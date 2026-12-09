@@ -1,0 +1,39 @@
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.XiCoreL_E1.Defs
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.XiCoreL_E1.Bridge
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.XiCoreL_E1.Stage11
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.XiCoreL_E1.Words10
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.XiCoreL_E1.Words11
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.XiLiftTools
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.XiKillTools
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.IcBlockShift
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.XiShuffles
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.MergeAssocStacked
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.XiYangBaxterZam
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.HexVarAssoc
+import Cattrace.Bicategory.Monoidal.SlotUnitForms.HexVarAssoc3Nested
+
+/-! Stage 10 of the chain of `xcLE1_core` (`XiCoreL_E1`); closes by the statement of stage 11. -/
+set_option linter.unusedSimpArgs false
+set_option linter.unusedSectionVars false
+universe w v u
+open CategoryTheory Bicategory
+open scoped Cattrace.MonoidalBicategory CategoryTheory.Prod CategoryTheory.Pseudofunctor.StrongTrans
+namespace Cattrace
+namespace TwoDualizableData
+open MonoidalBicategory BraidedMonoidalBicategory SyllepticMonoidalBicategory
+variable {B : Type u} [Bicategory.{w, v} B] [SymmetricMonoidalBicategory B]
+
+set_option maxHeartbeats 40000000 in
+/-- Stage 10 of `xcLE1_core` (G1): the right block split again; a braid-free right piece absorbed. -/
+theorem xcLE1_stage10 (X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀ : Obj B) :
+    rebrConj (xcLE1_w10_1 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_w10_2 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (ctxIso (xcLE1_w10_3 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (icW ((Word.whiskerL X₁ (Word.braid X₂ (X₅.tensor (X₆.tensor X₇)))).comp ((Word.whiskerL X₁ (Word.assoc X₅ (X₆.tensor X₇) X₂)).comp (Word.whiskerL X₁ (Word.whiskerL X₅ (Word.assoc X₆ X₇ X₂))))) (((((Word.whiskerL X₃ (Word.assocInv X₄ X₈ (X₉.tensor X₁₀))).comp (Word.assocInv X₃ (X₄.tensor X₈) (X₉.tensor X₁₀))).comp ((Word.assocInv X₃ X₄ X₈).whiskerR (X₉.tensor X₁₀))).comp ((Word.braid (X₃.tensor X₄) X₈).whiskerR (X₉.tensor X₁₀))).comp ((Word.assoc X₈ (X₃.tensor X₄) (X₉.tensor X₁₀)).comp (Word.whiskerL X₈ (Word.assoc X₃ X₄ (X₉.tensor X₁₀)))))) (xcLE1_w10_4 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀)) (xcLE1_wb10_1 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_wb10_2 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) ≪≫ rebrConj (xcLE1_w10_2 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_w10_5 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (ctxIso (xcLE1_w10_6 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (tlW X₁ (tlW X₂ (trW (tlW (X₅.tensor (X₆.tensor X₇)) (hexSVar₁W X₃ X₄ X₈)) (X₉.tensor X₁₀)))) (xcLE1_w10_7 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀)) (xcLE1_wb10_3 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_wb10_4 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) ≪≫ rebrConj (xcLE1_w10_5 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_w10_8 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (ctxIso (xcLE1_w10_9 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (icW (Word.whiskerL X₁ (Word.whiskerL X₂ (Word.braid X₃ (X₅.tensor (X₆.tensor X₇))))) ((Word.braid X₄ X₈).whiskerR (X₉.tensor X₁₀))) (xcLE1_w10_10 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀)) (xcLE1_wb10_5 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_wb10_6 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) ≪≫ rebrConj (xcLE1_w10_8 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_w10_11 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (ctxIso (xcLE1_w10_12 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (tlW X₁ (tlW X₂ (trW (trW (hexRVar₁W X₃ (X₅.tensor (X₆.tensor X₇)) X₈).symm X₄) (X₉.tensor X₁₀)))) (xcLE1_w10_13 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀)) (xcLE1_wb10_7 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_wb10_8 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) ≪≫ rebrConj (xcLE1_w10_11 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_w10_14 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (ctxIso (xcLE1_w10_15 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (tlW X₁ (tlW X₂ (trW (tlW X₃ (hexRVar₁W X₄ (X₅.tensor (X₆.tensor X₇)) X₈).symm) (X₉.tensor X₁₀)))) (xcLE1_w10_16 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀)) (xcLE1_wb10_9 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_wb10_10 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) ≪≫ rebrConj (xcLE1_w10_14 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_w10_17 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (ctxIso (xcLE1_w10_18 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (tlW X₁ (tlW X₂ (trW (hexSVar₁W X₃ X₄ (X₅.tensor (X₆.tensor (X₇.tensor X₈)))).symm (X₉.tensor X₁₀)))) (xcLE1_w10_19 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀)) (xcLE1_wb10_11 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_wb10_12 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) =
+    rebrConj (xcLE1_w10_1 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_w10_20 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (ctxIso (xcLE1_w10_21 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (tlW X₁ (tlW X₂ (trW (hexSVar₁W X₃ X₄ (X₅.tensor (X₆.tensor X₇))).symm (X₈.tensor (X₉.tensor X₁₀))))) (xcLE1_w10_22 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀)) (xcLE1_wb10_13 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_wb10_14 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) ≪≫ rebrConj (xcLE1_w10_20 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_w10_23 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (ctxIso (xcLE1_w10_24 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (icW ((Word.whiskerL X₁ (Word.braid X₂ (X₅.tensor (X₆.tensor X₇)))).comp ((Word.whiskerL X₁ (Word.assoc X₅ (X₆.tensor X₇) X₂)).comp (Word.whiskerL X₁ (Word.whiskerL X₅ (Word.assoc X₆ X₇ X₂))))) (((((Word.whiskerL X₃ (Word.assocInv X₄ X₈ (X₉.tensor X₁₀))).comp (Word.assocInv X₃ (X₄.tensor X₈) (X₉.tensor X₁₀))).comp ((Word.assocInv X₃ X₄ X₈).whiskerR (X₉.tensor X₁₀))).comp ((Word.braid (X₃.tensor X₄) X₈).whiskerR (X₉.tensor X₁₀))).comp ((Word.assoc X₈ (X₃.tensor X₄) (X₉.tensor X₁₀)).comp (Word.whiskerL X₈ (Word.assoc X₃ X₄ (X₉.tensor X₁₀)))))) (xcLE1_w10_25 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀)) (xcLE1_wb10_15 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_wb10_16 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) ≪≫ rebrConj (xcLE1_w10_23 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_w10_17 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (ctxIso (xcLE1_w10_26 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (tlW X₁ (tlW X₂ (trW (hexRVar₁W (X₃.tensor X₄) (X₅.tensor (X₆.tensor X₇)) X₈).symm (X₉.tensor X₁₀)))) (xcLE1_w10_27 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀)) (xcLE1_wb10_17 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) (xcLE1_wb10_18 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀) := by
+  -- step: icrestL L2
+  rw [icW_rest_left X₁ (Word.whiskerL X₂ (Word.braid X₃ (X₅.tensor (X₆.tensor X₇)))) ((Word.braid X₄ X₈).whiskerR (X₉.tensor X₁₀)) (by simp only [xcLE1_w10_1, xcLE1_w10_2, xcLE1_w10_3, xcLE1_w10_4, xcLE1_w10_5, xcLE1_w10_6, xcLE1_w10_7, xcLE1_w10_8, xcLE1_w10_9, xcLE1_w10_10, xcLE1_w10_11, xcLE1_w10_12, xcLE1_w10_13, xcLE1_w10_14, xcLE1_w10_15, xcLE1_w10_16, xcLE1_w10_17, xcLE1_w10_18, xcLE1_w10_19, xcLE1_w10_20, xcLE1_w10_21, xcLE1_w10_22, xcLE1_w10_23, xcLE1_w10_24, xcLE1_w10_25, xcLE1_w10_26, xcLE1_w10_27, Word.braids, Word.braidsAux, Obj.strands, List.append_assoc, List.nil_append, List.append_nil]) (by simp only [xcLE1_w10_1, xcLE1_w10_2, xcLE1_w10_3, xcLE1_w10_4, xcLE1_w10_5, xcLE1_w10_6, xcLE1_w10_7, xcLE1_w10_8, xcLE1_w10_9, xcLE1_w10_10, xcLE1_w10_11, xcLE1_w10_12, xcLE1_w10_13, xcLE1_w10_14, xcLE1_w10_15, xcLE1_w10_16, xcLE1_w10_17, xcLE1_w10_18, xcLE1_w10_19, xcLE1_w10_20, xcLE1_w10_21, xcLE1_w10_22, xcLE1_w10_23, xcLE1_w10_24, xcLE1_w10_25, xcLE1_w10_26, xcLE1_w10_27, Word.braids, Word.braidsAux, Obj.strands, List.append_assoc, List.nil_append, List.append_nil])]
+  erw [ctxIso_rebrConj]
+  erw [rebrConj_conj, rebrConj_ctx_nest]
+  all_goals try simp only [xcLE1_w10_1, xcLE1_w10_2, xcLE1_w10_3, xcLE1_w10_4, xcLE1_w10_5, xcLE1_w10_6, xcLE1_w10_7, xcLE1_w10_8, xcLE1_w10_9, xcLE1_w10_10, xcLE1_w10_11, xcLE1_w10_12, xcLE1_w10_13, xcLE1_w10_14, xcLE1_w10_15, xcLE1_w10_16, xcLE1_w10_17, xcLE1_w10_18, xcLE1_w10_19, xcLE1_w10_20, xcLE1_w10_21, xcLE1_w10_22, xcLE1_w10_23, xcLE1_w10_24, xcLE1_w10_25, xcLE1_w10_26, xcLE1_w10_27, Word.braids, Word.braidsAux, Obj.strands, List.append_assoc, List.nil_append, List.append_nil]
+  exact xcLE1_stage11 X₁ X₂ X₃ X₄ X₅ X₆ X₇ X₈ X₉ X₁₀
+
+end TwoDualizableData
+end Cattrace

@@ -1,0 +1,49 @@
+
+\chapter*{About this blueprint}
+
+This is a reading guide to a Lean 4 formalization of results from
+
+\begin{quote}
+J. A. Campbell and K. Ponto, \emph{Iterated traces in 2-categories and Lefschetz theorems},
+Algebr. Geom. Topol. 22 (2022) 815-{}-879, arXiv:1908.07497.
+\end{quote}
+
+It shows the nine results that were the targets of the formalization and everything they use
+directly: about eighty definitions and statements, in the order of the paper. Each one links to its
+Lean declaration. The \href{dep_graph_document.html}{dependency graph} shows how they fit together.
+
+\paragraph{Status.} All nine targets are proved in Lean, with no axiom beyond \texttt{propext},
+\texttt{Quot.sound} and \texttt{Classical.choice}. Every node shown here is formalized, so the whole
+graph is green. The targets are: Lemma 5.2, Theorem 5.5, Proposition 6.11, Theorem 6.18, Theorem 1.1,
+Lemma 4.11 and Theorem 4.16 of the paper; Theorem 1.1 for fully weak symmetric monoidal
+bicategories; and the statement that the Morita bicategory of a commutative ring is a symmetric
+monoidal bicategory.
+
+\paragraph{Where the text comes from.} The statements and the proofs in words were written during
+the project by AI agents, before the Lean proofs, as the nodes of a dependency graph. They are
+reproduced here without rewording, so they are long and repeat their setting, and they point into
+the project's working files (line numbers of the paper's LaTeX source, names of other nodes). The
+titles and the short texts at the head of each chapter were added for this blueprint. No
+mathematician has checked this text. The Lean proofs are what has been checked, by Lean.
+
+\paragraph{What is not shown.} The nine targets depend on 751 nodes of the project's dependency
+graph in all. This blueprint shows the top two levels. Where a proof uses nodes that are not shown,
+it says how many and names the first few. The complete graph can be explored in
+\href{https://github.com/srliu3264/iterated-traces-lean/blob/main/docs/dag-explorer.html}{\texttt{docs/dag-explorer.html}} of the
+repository, and all 751 nodes are in \texttt{blueprint/dag.json}.
+
+\paragraph{Notation.} The text is plain Unicode, not typeset mathematics. $M \odot N$ is written
+\texttt{M ⊙ N} and means ``first $M$, then $N$''; \texttt{U\_A} is the unit 1-cell of a 0-cell $A$;
+\texttt{B(A, A)} is the category of endomorphism 1-cells of $A$. The four functors of a penumbra are
+written \texttt{⟨−⟩}, \texttt{⟨⟨−⟩⟩}, \texttt{⟨⟨−⟩} and \texttt{⟨−⟩⟩}; the PDF of the paper draws them, in this
+order, as \texttt{⟨M⟩}, \texttt{⟩M⟨}, \texttt{⟨M⟨} and \texttt{⟩M⟩}, with doubled brackets. A composite of maps is written
+either along arrows, \texttt{X -{}-f-{}-> Y -{}-g-{}-> Z}, or as \texttt{f ; g}, both meaning ``$f$, then
+$g$''. Subscripts are written with an underscore, as in \texttt{θ\_\{M,N\}}.
+
+\input{duality}
+\input{umbra}
+\input{monoidal}
+\input{shadow}
+\input{toumbra}
+\input{main}
+\input{morita}

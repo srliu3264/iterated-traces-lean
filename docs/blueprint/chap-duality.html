@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Duality and traces</title>
+<link rel="next" href="chap-umbra.html" title="Penumbras and umbras" />
+<link rel="prev" href="sect0001.html" title="About this blueprint" />
+<link rel="up" href="index.html" title="Iterated traces in 2-categories: a Lean blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Iterated traces in 2-categories: a Lean blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref"></span> <span class="toc_entry">About this blueprint</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap-duality.html"><span class="toc_ref">1</span> <span class="toc_entry">Duality and traces</span></a>
+ </li>
+<li class="">
+  <a href="chap-umbra.html"><span class="toc_ref">2</span> <span class="toc_entry">Penumbras and umbras</span></a>
+ </li>
+<li class="">
+  <a href="chap-monoidal.html"><span class="toc_ref">3</span> <span class="toc_entry">Symmetric monoidal bicategories and dualizable 0-cells</span></a>
+ </li>
+<li class="">
+  <a href="chap-shadow.html"><span class="toc_ref">4</span> <span class="toc_entry">The shadow of a symmetric monoidal bicategory</span></a>
+ </li>
+<li class="">
+  <a href="chap-toumbra.html"><span class="toc_ref">5</span> <span class="toc_entry">From a symmetric monoidal bicategory to an umbra</span></a>
+ </li>
+<li class="">
+  <a href="chap-main.html"><span class="toc_ref">6</span> <span class="toc_entry">The main theorem and its consequences</span></a>
+ </li>
+<li class="">
+  <a href="chap-morita.html"><span class="toc_ref">7</span> <span class="toc_entry">The Morita bicategory</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:duality">1 Duality and traces</h1>
+
+<p>The notions of Section 2 of the paper: dual pairs in a symmetric monoidal category and in a bicategory, shadows, and the traces they give. Dual pairs and mates are Mathlib’s; the rest is defined in the library. The chapter ends with three general facts that the later proofs use. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def_symm_mon_duality">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.1</span>
+    <span class="definition_thmtitle">Dual pair in a symmetric monoidal category (paper: Definition 2.1)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-duality.html#def_symm_mon_duality">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/CategoryTheory.ExactPairing" class="lean_decl">CategoryTheory.ExactPairing</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let (C, ⊗, 1) be a monoidal category. (The paper states Definition 2.1 for a symmetric monoidal category; the notion uses only the monoidal structure, and Lemma 5.2 needs it for a monoidal category T, so it is recorded in that generality.) A dual pair (X, Y) in C consists of objects X, Y and maps η : 1 → X ⊗ Y (coevaluation) and ε : Y ⊗ X → 1 (evaluation) such that (D1) the composite X ≅ 1 ⊗ X →(η ⊗ id_X) (X ⊗ Y) ⊗ X ≅ X ⊗ (Y ⊗ X) →(id_X ⊗ ε) X ⊗ 1 ≅ X is the identity of X, i.e. (η ⊗ id_X) ; a ; (id_X ⊗ ε) = l_X ; r_X⁻¹ : 1 ⊗ X → X ⊗ 1; and (D2) the composite Y ≅ Y ⊗ 1 →(id_Y ⊗ η) Y ⊗ (X ⊗ Y) ≅ (Y ⊗ X) ⊗ Y →(ε ⊗ id_Y) 1 ⊗ Y ≅ Y is the identity of Y, i.e. (id_Y ⊗ η) ; a⁻¹ ; (ε ⊗ id_Y) = r_Y ; l_Y⁻¹ : Y ⊗ 1 → 1 ⊗ Y. The paper writes the two composites without the associator and unitors (lines 219-223: X → X ⊗ Y ⊗ X → X and Y → Y ⊗ X ⊗ Y → Y ’are both the identity’); (D1)-(D2) insert them where the typing requires. </p>
+<p>X is dualizable if there are such Y, η, ε; Y is then a dual of X. Sidedness: with η : 1 → X ⊗ Y and ε : Y ⊗ X → 1, Y is the right dual of X and X the left dual of Y; in a symmetric monoidal category the symmetry turns a right dual into a left dual, so ’dualizable’ is one notion there, and in a monoidal category a dual pair carries the orientation above. Composition is written f ; g = ’f then g’; a, l, r are the associator and unitors of C. Edge case: (1, 1) with η = l_1⁻¹ : 1 → 1 ⊗ 1 and ε = l_1 : 1 ⊗ 1 → 1 is a dual pair (Mathlib <span class="ttfamily">exactPairingUnit</span>). </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 2.1 (defn:symm_mon_duality), lines 215-224, Section 2.1 ’Symmetric monoidal duality’. PDF Section 2.1. <i class="itshape">Lean.</i> Mathlib, <span class="ttfamily">CategoryTheory.ExactPairing</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_symmetric_monoidal_trace">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.2</span>
+    <span class="definition_thmtitle">Trace of an endomorphism of a dualizable object</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-duality.html#def_symmetric_monoidal_trace">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-duality.html#def_symm_mon_duality">Definition 1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Monoidal/Trace.lean#L55" class="lean_decl">CategoryTheory.ExactPairing.trace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let (C, ⊗, 1, γ) be a symmetric monoidal category and (X, Y) a dual pair with coevaluation η : 1 → X ⊗ Y and evaluation ε : Y ⊗ X → 1 (Definition 2.1). The trace of an endomorphism f : X → X is the map tr(f) : 1 → 1 given by the composite 1 --η--&gt; X ⊗ Y --f ⊗ id_Y--&gt; X ⊗ Y --γ--&gt; Y ⊗ X --ε--&gt; 1. The trace of an endomorphism g : Y → Y of the dual is tr(g) : 1 --η--&gt; X ⊗ Y --id_X ⊗ g--&gt; X ⊗ Y --γ--&gt; Y ⊗ X --ε--&gt; 1, which is the trace of g with respect to the dual pair (Y, X) with coevaluation γ ∘ η and evaluation ε ∘ γ. tr(id_X) is the Euler characteristic (dimension) of X. This is the case Q = P = 1 of the trace of Ponto–Shulman (f : Q ⊗ M → M ⊗ P, tr(f) : Q → P), which does not depend on the choice of the dual, the evaluation and the coevaluation. In Theorem 5.5 and Theorem 1.1 the two outer traces are of this form, in T = B(I, I) with the dual pairs of Lemma 5.2. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Section 2.1, lines 254-262 (the trace of f : V → V as k --η--&gt; V ⊗ V* --f ⊗ id--&gt; V ⊗ V* ≅ V* ⊗ V --ε--&gt; k, ’the trace is a map rather than a number’) and 266-272; Section 3, lines 426-432 (tr_⟨N⟩(tr_M(φ)) : I → I); the two outer traces in Figure fig:commuting_traces (II-main_umbra_diagram.tex: B1 → D1 → H1 → I1 → K1 is coevaluation, tr_M(φ) ⊗ id, γ, evaluation; B1 → D4 → H5 → I4 → K1 is coevaluation, id ⊗ tr_N(φ), γ, evaluation). General definition: Ponto–Shulman, literature/ponto-shulman-shadows-traces-bicategories/src/traces_bicat.tex line 287 (def:twisted-comm-trace), which cites [DP80] <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Monoidal.Trace</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_dual_pair">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3</span>
+    <span class="definition_thmtitle">Dual pair of 1-cells in a bicategory (paper: Definition 2.9)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-duality.html#def_dual_pair">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/CategoryTheory.Bicategory.Adjunction" class="lean_decl">CategoryTheory.Bicategory.Adjunction</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let B be a bicategory, C and D 0-cells, and M ∈ B(C, D) a 1-cell (so for N ∈ B(D, C), M ⊙ N ∈ B(C, C) and N ⊙ M ∈ B(D, D)). M is right dualizable if there are a 1-cell N ∈ B(D, C) and 2-cells η : U_C → M ⊙ N (coevaluation) and ε : N ⊙ M → U_D (evaluation) satisfying the two triangle identities: (T1) l_B⁻¹ ; (η ⊙ id_M) ; a_B ; (id_M ⊙ ε) ; r_B = id_M : M → M, i.e. the composite M ≅ U_C ⊙ M → (M ⊙ N) ⊙ M ≅ M ⊙ (N ⊙ M) → M ⊙ U_D ≅ M is the identity of M; (T2) r_B⁻¹ ; (id_N ⊙ η) ; a_B⁻¹ ; (ε ⊙ id_N) ; l_B = id_N : N → N, i.e. the composite N ≅ N ⊙ U_C → N ⊙ (M ⊙ N) ≅ (N ⊙ M) ⊙ N → U_D ⊙ N ≅ N is the identity of N. Then (M, N) (with the chosen η, ε) is a dual pair, N is right dual to M, N is left dualizable, and M is its left dual. The paper says only ’such that the triangle identities hold’ (line 292); (T1)-(T2) are those identities with the associator and unitors of B written out, the standard form (May–Sigurdsson, whom the paper cites for the definition, line 285). </p>
+<p>Composition is written f ; g = ’f then g’. ⊙ is the horizontal composition of B, B(C, D) × B(D, E) → B(C, E), U_A the unit 1-cell of A, a_B the associator (X ⊙ Y) ⊙ Z → X ⊙ (Y ⊙ Z), l_B : U ⊙ X → X and r_B : X ⊙ U → X the unitors of B. Edge case: for every 0-cell A, (U_A, U_A) with η = l_B⁻¹ = r_B⁻¹ : U_A → U_A ⊙ U_A and ε = l_B = r_B : U_A ⊙ U_A → U_A is a dual pair (Mathlib <span class="ttfamily">Bicategory.Adjunction.id</span>). Caveat on the paper’s Remark (lines 296-298) that in the bicategory of categories right duals are left adjoints: it depends on how that example regards functors as 1-cells and is not part of the definition; under the identification below, which follows the typing of Definition 2.9 alone, the right dualizable 1-cell M is Mathlib’s left adjoint. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 2.9 (unlabeled), lines 287-294, Section 2.2 ’Bicategorical duality’; attribution to [may_sigurdson] line 285; Remark lines 296-298. PDF Section 2.2. <i class="itshape">Lean.</i> Mathlib, <span class="ttfamily">CategoryTheory.Bicategory.Adjunction</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_shadow">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.4</span>
+    <span class="definition_thmtitle">Shadow (paper: Definition 2.12)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-duality.html#def_shadow">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Shadow.lean#L59" class="lean_decl">Cattrace.ShadowStructure</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A shadow on a bicategory B valued in a category T consists of a functor ⟨−⟩ : B(R, R) → T for every 0-cell R of B, together with isomorphisms θ = θ_{M,N} : ⟨M ⊙ N⟩ → ⟨N ⊙ M⟩ for all 0-cells R, S and M ∈ B(R, S), N ∈ B(S, R), natural in M and N, such that: (i) for M ∈ B(R, S), N ∈ B(S, T’), P ∈ B(T’, R), the two composites ⟨(M ⊙ N) ⊙ P⟩ --θ_{M ⊙ N, P}--&gt; ⟨P ⊙ (M ⊙ N)⟩ --⟨a⟩--&gt; ⟨(P ⊙ M) ⊙ N⟩ and ⟨(M ⊙ N) ⊙ P⟩ --⟨a⟩--&gt; ⟨M ⊙ (N ⊙ P)⟩ --θ_{M, N ⊙ P}--&gt; ⟨(N ⊙ P) ⊙ M⟩ --⟨a⟩--&gt; ⟨N ⊙ (P ⊙ M)⟩ --θ_{N, P ⊙ M}--&gt; ⟨(P ⊙ M) ⊙ N⟩ agree, where a denotes the associator 2-cells of B; (ii) for M ∈ B(C, C), ⟨l⟩ ∘ θ_{M, U_C} = ⟨r⟩ : ⟨M ⊙ U_C⟩ → ⟨M⟩ and ⟨r⟩ ∘ θ_{U_C, M} = ⟨l⟩ : ⟨U_C ⊙ M⟩ → ⟨M⟩, where l : U_C ⊙ M → M and r : M ⊙ U_C → M are the unitor 2-cells. (In the PDF the shadow is written with doubled brackets; GOAL.md writes it ⟨−⟩.) </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 2.12 (defn_shadow), Section 2.2, lines 310-331 (the two diagrams are the axioms (i) and (ii)); also Ponto–Shulman, literature/ponto-shulman-shadows-traces-bicategories/src/traces_bicat.tex line 1111 (def:shadow) <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Shadow</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_euler_characteristic">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.5</span>
+    <span class="definition_thmtitle">Euler characteristic of a dualizable 1-cell (paper: Definition 2.13)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-duality.html#def_euler_characteristic">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-duality.html#def_shadow">Definition 1.4</a></li>
+          
+          <li><a href="chap-duality.html#def_dual_pair">Definition 1.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/EulerCharacteristic.lean#L77" class="lean_decl">Cattrace.ShadowStructure.eulerChar</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let B be a bicategory with a shadow ⟨−⟩ valued in a category T (Definition 2.12), with shadow isomorphisms θ_{M,N} : ⟨M ⊙ N⟩ → ⟨N ⊙ M⟩. Let M ∈ B(A, B’) be right dualizable with a chosen right dual N ∈ B(B’, A), so that (M, N) is a dual pair with coevaluation η : U_A → M ⊙ N and evaluation ε : N ⊙ M → U_B’ (Definition 2.9). The Euler characteristic of M (with respect to this dual pair) is the map of T χ(M) : ⟨U_A⟩ --⟨η⟩--&gt; ⟨M ⊙ N⟩ --θ_{M,N}--&gt; ⟨N ⊙ M⟩ --⟨ε⟩--&gt; ⟨U_B’⟩, written in diagrammatic order (first ⟨η⟩, then θ, then ⟨ε⟩). For an endomorphism 1-cell M ∈ B(A, A) it is an endomorphism χ(M) : ⟨U_A⟩ → ⟨U_A⟩ of the shadow of the unit, which is how Lemma 4.11 uses it. When the bicategory carries several shadows (the two shadows ⟨−⟩ and ⟨⟨−⟩⟩ of an umbra, Definition 5.3), χ(M) is formed for one of them; GOAL.md and Lemma 4.11 take the first shadow ⟨−⟩. The paper’s Example 2.15 (lines 356-358), that χ(M) is the twisted trace with respect to M of the unit isomorphism U_A ⊙ M → M ⊙ U_B’, is a statement about this definition, not part of it. </p>
+<p>Edge cases: for M = U_A with the dual pair (U_A, U_A) of mathlib_identity_adjunction, χ(U_A) = ⟨r_U^{-1}⟩ ; θ_{U,U} ; ⟨r_U⟩ = ⟨r_U^{-1}⟩ ; ⟨l_U⟩ = id_{⟨U_A⟩} by the unit axiom of a shadow and l_U = r_U; Ponto–Shulman note (line 1398) that the trace, hence χ(M), does not depend on the choice of N, η, ε. Notation: ⊙ is horizontal composition (M ⊙ N = M then N, Mathlib’s M ≫ N), U_A the unit 1-cell; f ; g = f then g. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 2.13 (unlabeled), Section 2.2 ’Bicategorical duality’, lines 335-340 (’The Euler characteristic of a (right) dualizable 1-cell M ∈ B(A, B) is the map ⟨U_A⟩ → ⟨M ⊙ N⟩ ≅ ⟨N ⊙ M⟩ → ⟨U_B⟩’); Example 2.15, lines 356-358. Also Ponto–Shulman, literature/ponto-shulman-shadows-traces-bicategories/src/traces_bicat.tex lines 1378-1400 (Definition 5.1 of the PDF: the bicategorical trace; with Q = U_R and P = U_S ’we obtain the trace of an endomorphism’, and χ(M) is the trace of id_M) and 1497-1500 (Euler characteristic of a module, Hattori–Stallings). <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.EulerCharacteristic</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_twisted_trace">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.6</span>
+    <span class="definition_thmtitle">Twisted trace (paper: Definition 2.14)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-duality.html#def_twisted_trace">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-duality.html#def_shadow">Definition 1.4</a></li>
+          
+          <li><a href="chap-duality.html#def_dual_pair">Definition 1.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/TwistedTrace.lean#L69" class="lean_decl">Cattrace.ShadowStructure.twistedTrace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let B be a bicategory with a shadow ⟨−⟩ valued in a category T (Definition 2.12), M ∈ B(A, B’) right dualizable with a right dual N ∈ B(B’, A), so that (M, N) is a dual pair with η : U_A → M ⊙ N, ε : N ⊙ M → U_B’ (Definition 2.9), P ∈ B(A, A), Q ∈ B(B’, B’), and φ : P ⊙ M → M ⊙ Q a 2-cell. The twisted trace of φ with respect to M is the map tr_M(φ) : ⟨P⟩ → ⟨Q⟩ of T given by the composite ⟨P⟩ ≅ ⟨P ⊙ U_A⟩ --⟨id_P ⊙ η⟩--&gt; ⟨P ⊙ M ⊙ N⟩ --⟨φ ⊙ id_N⟩--&gt; ⟨M ⊙ Q ⊙ N⟩ --θ_{M ⊙ Q, N}--&gt; ⟨N ⊙ M ⊙ Q⟩ --⟨ε ⊙ id_Q⟩--&gt; ⟨U_B’ ⊙ Q⟩ ≅ ⟨Q⟩, where the isomorphisms at the ends are ⟨−⟩ applied to the unitors of B and the associators of B are suppressed as in the paper. For an endomorphism 1-cell M ∈ B(A, A) and P = Q ∈ B(A, A), tr_M(φ) is an endomorphism of ⟨P⟩: Theorems 5.5 and 1.1 use it with M := Y right dualizable, P = Q := X and φ : X ⊙ Y → Y ⊙ X, giving tr_Y(φ) : ⟨⟨X⟩⟩ → ⟨⟨X⟩⟩ for the second shadow ⟨⟨−⟩⟩ of the umbra. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 2.14 (defn:twisted_trace), Section 2.2, lines 344-350; the same trace in Ponto–Shulman, literature/ponto-shulman-shadows-traces-bicategories/src/traces_bicat.tex line 1378 (Section 4) <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.TwistedTrace</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_twisted_trace_left_dual">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.7</span>
+    <span class="definition_thmtitle">Twisted trace with respect to a left dualizable 1-cell</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-duality.html#def_twisted_trace_left_dual">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-duality.html#def_shadow">Definition 1.4</a></li>
+          
+          <li><a href="chap-duality.html#def_dual_pair">Definition 1.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/TwistedTraceLeftDual.lean#L74" class="lean_decl">Cattrace.ShadowStructure.twistedTraceLeft</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    The left-dual counterpart of Definition 2.14 (the paper, line 353: ’There is a corresponding construction for twisted endomorphisms of N’; GOAL.md: ’Definition 2.14 and its left-dual counterpart’). Let B be a bicategory with a shadow ⟨−⟩ valued in a category T, N ∈ B(B’, A) left dualizable with a left dual M ∈ B(A, B’), so that (M, N) is a dual pair with η : U_A → M ⊙ N, ε : N ⊙ M → U_B’ (Definition 2.9), P ∈ B(A, A), Q ∈ B(B’, B’), and φ : N ⊙ P → Q ⊙ N a 2-cell. The twisted trace of φ with respect to N is the map tr_N(φ) : ⟨P⟩ → ⟨Q⟩ of T given by the composite ⟨P⟩ ≅ ⟨U_A ⊙ P⟩ --⟨η ⊙ id_P⟩--&gt; ⟨M ⊙ N ⊙ P⟩ --⟨id_M ⊙ φ⟩--&gt; ⟨M ⊙ Q ⊙ N⟩ --θ_{M, Q ⊙ N}--&gt; ⟨Q ⊙ N ⊙ M⟩ --⟨id_Q ⊙ ε⟩--&gt; ⟨Q ⊙ U_B’⟩ ≅ ⟨Q⟩ (isomorphisms at the ends: ⟨−⟩ of the unitors; associators suppressed). Theorems 5.5 and 1.1 use it with N := X left dualizable in B(A, A) with left dual X* (dual pair (X*, X), η_X : U_A → X* ⊙ X, ε_X : X ⊙ X* → U_A), P = Q := Y and φ : X ⊙ Y → Y ⊙ X, giving tr_X(φ) : ⟨Y⟩ ≅ ⟨U_A ⊙ Y⟩ → ⟨X* ⊙ X ⊙ Y⟩ → ⟨X* ⊙ Y ⊙ X⟩ → ⟨Y ⊙ X ⊙ X*⟩ → ⟨Y ⊙ U_A⟩ ≅ ⟨Y⟩, which is the left column of the diagram of Figure fig:commuting_traces (⟨η_M ⊙ id⟩, ⟨id ⊙ φ⟩, θ, ⟨id ⊙ ε_M⟩). </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: line 353 after Definition 2.14 (’There is a corresponding construction for twisted endomorphisms of N’); its explicit form is read off the proof diagram of Theorem 5.5, literature/iterated_traces-src/II-main_umbra_diagram.tex, nodes D1 → E1 → F1 → G1 → H1 (dashed arrow tr_M(φ) ⊗ id) <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.TwistedTraceLeftDual</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_mate">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.8</span>
+    <span class="definition_thmtitle">Mate (paper: Definition 2.18)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-duality.html#def_mate">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://leanprover-community.github.io/mathlib4_docs/find/#doc/CategoryTheory.Bicategory.mateEquiv" class="lean_decl">CategoryTheory.Bicategory.mateEquiv</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let B be a bicategory, M ∈ B(A, B) right dualizable with right dual N ∈ B(B, A), η : U_A → M ⊙ N, ε : N ⊙ M → U_B (Definition 2.9), P ∈ B(A, A), Q ∈ B(B, B), and f : P ⊙ M → M ⊙ Q a 2-cell (a twisted endomorphism of M). The mate of f is the 2-cell f* : N ⊙ P → Q ⊙ N defined as the composite N ⊙ P ≅ (N ⊙ P) ⊙ U_A →(id ⊙ η) N ⊙ P ⊙ M ⊙ N →(id_N ⊙ f ⊙ id_N) N ⊙ M ⊙ Q ⊙ N →(ε ⊙ id) U_B ⊙ (Q ⊙ N) ≅ Q ⊙ N (associators and unitors suppressed as in the paper). </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 2.18 (defn:mate), Section 2.2, lines 387-392; PDF p.6. The general form, for two dual pairs (M, M*), (N, N*) and f : Q ⊙ M → N ⊙ P, is [PS13] Section 6, literature/ponto-shulman-shadows-traces-bicategories/src/traces_bicat.tex lines 1317-1322 (PDF p.16) <i class="itshape">Lean.</i> Mathlib, <span class="ttfamily">CategoryTheory.Bicategory.mateEquiv</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-definition" id="prop_trace_with_dual">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.9</span>
+    <span class="proposition_thmtitle">The trace of a 2-cell and of its mate agree (paper: Proposition 2.19)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-duality.html#prop_trace_with_dual">#</a>
+    
+    <a class="icon proof" href="chap-duality.html#a0000000007"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-duality.html#def_shadow">Definition 1.4</a></li>
+          
+          <li><a href="chap-duality.html#def_dual_pair">Definition 1.3</a></li>
+          
+          <li><a href="chap-duality.html#def_twisted_trace">Definition 1.6</a></li>
+          
+          <li><a href="chap-duality.html#def_twisted_trace_left_dual">Definition 1.7</a></li>
+          
+          <li><a href="chap-duality.html#def_mate">Definition 1.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/TraceWithDual.lean#L127" class="lean_decl">Cattrace.ShadowStructure.twistedTrace_eq_twistedTraceLeft_mate</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    <b class="bfseries">In the paper.</b> Proposition 2.19 [PS13, 7.6]: Let f : P ⊙ M → M ⊙ Q be a twisted endomorphism where M is right dualizable. Then tr(f) = tr(f*). [PS13] Proposition 7.6: If M is right dualizable and f : Q ⊙ M → M ⊙ P is any 2-cell, then tr(f) = tr(f*) (their Q, P are the paper’s P, Q; their tr(f*) is ’the analogous notion of trace for the left dualizable object M*’, line 1966). </p>
+<p><b class="bfseries">As formalized.</b> Let B be a bicategory with a shadow (⟨−⟩, θ) valued in a category T (Definition 2.12, def_shadow). Let A and B be 0-cells (the paper’s letters; B also names the bicategory), M ∈ B(A, B) right dualizable with a chosen right dual N ∈ B(B, A), i.e. (M, N) is a dual pair with η : U_A → M ⊙ N and ε : N ⊙ M → U_B satisfying the triangle identities (Definition 2.9, def_dual_pair), P ∈ B(A, A), Q ∈ B(B, B), and f : P ⊙ M → M ⊙ Q a 2-cell (a twisted endomorphism of M). Let f* : N ⊙ P → Q ⊙ N be the mate of f with respect to (η, ε) (Definition 2.18, def_mate: (id_N ⊙ η) ; (id_N ⊙ f ⊙ id_N) ; (ε ⊙ id_{Q⊙N}) with the unitors and associators of B inserted). Then tr_M(f) = tr_N(f*) as morphisms ⟨P⟩ → ⟨Q⟩ of T, where both traces are formed with the same shadow ⟨−⟩ and the same η, ε: tr_M(f) is the twisted trace of f with respect to the right dualizable M (Definition 2.14, def_twisted_trace), the composite ⟨P⟩ →⟨r_P^{-1}⟩ ⟨P ⊙ U_A⟩ →⟨P ◁ η⟩ ⟨P ⊙ (M ⊙ N)⟩ →⟨a^{-1}_{P,M,N}⟩ ⟨(P ⊙ M) ⊙ N⟩ →⟨f ▷ N⟩ ⟨(M ⊙ Q) ⊙ N⟩ →θ_{M⊙Q, N} ⟨N ⊙ (M ⊙ Q)⟩ →⟨a^{-1}_{N,M,Q}⟩ ⟨(N ⊙ M) ⊙ Q⟩ →⟨ε ▷ Q⟩ ⟨U_B ⊙ Q⟩ →⟨l_Q⟩ ⟨Q⟩ (the right form: the coevaluation enters on the right of P and the evaluation leaves on the left of Q); and tr_N(f*) is the twisted trace of f* with respect to the left dualizable N, whose left dual is M (the left-dual counterpart of Definition 2.14, def_twisted_trace_left_dual), the composite ⟨P⟩ →⟨l_P^{-1}⟩ ⟨U_A ⊙ P⟩ →⟨η ▷ P⟩ ⟨(M ⊙ N) ⊙ P⟩ →⟨a_{M,N,P}⟩ ⟨M ⊙ (N ⊙ P)⟩ →⟨M ◁ f*⟩ ⟨M ⊙ (Q ⊙ N)⟩ →θ_{M, Q⊙N} ⟨(Q ⊙ N) ⊙ M⟩ →⟨a_{Q,N,M}⟩ ⟨Q ⊙ (N ⊙ M)⟩ →⟨Q ◁ ε⟩ ⟨Q ⊙ U_B⟩ →⟨r_Q⟩ ⟨Q⟩ (the left form: the coevaluation enters on the left of P and the evaluation leaves on the right of Q). </p>
+<p>The paper writes both as tr(f) = tr(f*) with associators and unitors suppressed; [PS13] calls the trace independent of the choice of (N, η, ε), but the statement here fixes one choice and uses it for f*, tr_M(f) and tr_N(f*). Conventions as in def_dual_pair: composition f ; g is diagrammatic (f then g); ⊙ is horizontal composition in diagrammatic order (X ∈ B(R, S), Y ∈ B(S, T) give X ⊙ Y ∈ B(R, T), Mathlib’s X ≫ Y); X ◁ φ = id_X ⊙ φ and φ ▷ Y = φ ⊙ id_Y (Mathlib’s whiskerings); a_{X,Y,Z} : (X ⊙ Y) ⊙ Z → X ⊙ (Y ⊙ Z), l_X : U ⊙ X → X, r_X : X ⊙ U → X the associator and unitors of B; θ_{X,Y} : ⟨X ⊙ Y⟩ → ⟨Y ⊙ X⟩ the shadow isomorphism. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Proposition 2.19 (trace_with_dual), Section 2.2, lines 394-397, cited from [PS13, 7.6]; PDF p.6. Source of the proof: [PS13] Proposition 7.6 (thm:tr-dual), literature/ponto-shulman-shadows-traces-bicategories/src/traces_bicat.tex lines 1965-2021 (statement lines 1968-1971, proof by the string diagram of Figure fig:trmate ’The trace of a mate’, lines 1975-2021); PDF literature/ponto-shulman-shadows-traces-bicategories/0910.1306.pdf p.25 <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.TraceWithDual</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000007">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The steps follow the cited source. </p>
+<ol class="enumerate">
+  <li><p>Unfold tr_M(f). By Definition 2.14 (def_twisted_trace) for the dual pair (M, N), with the associators of B inserted where the typing requires (as in ps_bicat_7_4, step 1), tr_M(f) : ⟨P⟩ → ⟨Q⟩ is the composite in T ⟨r_P^{-1}⟩ ; ⟨P ◁ η⟩ ; ⟨a^{-1}_{P,M,N}⟩ ; ⟨f ▷ N⟩ ; θ_{M⊙Q, N} ; ⟨a^{-1}_{N,M,Q}⟩ ; ⟨ε ▷ Q⟩ ; ⟨l_Q⟩ through ⟨P⟩, ⟨P ⊙ U_A⟩, ⟨P ⊙ (M ⊙ N)⟩, ⟨(P ⊙ M) ⊙ N⟩, ⟨(M ⊙ Q) ⊙ N⟩, ⟨N ⊙ (M ⊙ Q)⟩, ⟨(N ⊙ M) ⊙ Q⟩, ⟨U_B ⊙ Q⟩, ⟨Q⟩. The first four and the last three maps are the functors ⟨−⟩ : B(A, A) → T and ⟨−⟩ : B(B, B) → T applied to 2-cells of B; θ_{M⊙Q, N} : ⟨(M ⊙ Q) ⊙ N⟩ → ⟨N ⊙ (M ⊙ Q)⟩ is the shadow isomorphism for M ⊙ Q ∈ B(A, B), N ∈ B(B, A). </p>
+</li>
+  <li><p>Unfold tr_N(f*). N is left dualizable with left dual M: the same dual pair (M, N) with the same η, ε (Definition 2.9). By def_twisted_trace_left_dual with ψ := f* : N ⊙ P → Q ⊙ N, where f* is the mate of Definition 2.18 (def_mate) formed with the same η and ε, tr_N(f*) : ⟨P⟩ → ⟨Q⟩ is the composite ⟨l_P^{-1}⟩ ; ⟨η ▷ P⟩ ; ⟨a_{M,N,P}⟩ ; ⟨M ◁ f*⟩ ; θ_{M, Q⊙N} ; ⟨a_{Q,N,M}⟩ ; ⟨Q ◁ ε⟩ ; ⟨r_Q⟩ through ⟨P⟩, ⟨U_A ⊙ P⟩, ⟨(M ⊙ N) ⊙ P⟩, ⟨M ⊙ (N ⊙ P)⟩, ⟨M ⊙ (Q ⊙ N)⟩, ⟨(Q ⊙ N) ⊙ M⟩, ⟨Q ⊙ (N ⊙ M)⟩, ⟨Q ⊙ U_B⟩, ⟨Q⟩, with θ_{M, Q⊙N} : ⟨M ⊙ (Q ⊙ N)⟩ → ⟨(Q ⊙ N) ⊙ M⟩ the shadow isomorphism for M ∈ B(A, B), Q ⊙ N ∈ B(B, A). </p>
+</li>
+  <li><p>The mate against the coevaluation (the left half of [PS13]’s Figure fig:trmate: the M-string running from the mate’s coevaluation is pulled straight). Put α := l_P^{-1} ; (η ▷ P) ; a_{M,N,P} ; (M ◁ f*) : P → M ⊙ (Q ⊙ N) and β := r_P^{-1} ; (P ◁ η) ; a^{-1}_{P,M,N} ; (f ▷ N) ; a_{M,Q,N} : P → M ⊙ (Q ⊙ N), 2-cells of B(A, A). Then α = β: this is mathlib_mate_unit_pasting for the dual pair (M, N), f and its mate f* (in Mathlib, mateEquiv_eq_iff adj adj f _ unfolded with Adjunction.homEquiv₁_symm_apply and Adjunction.homEquiv₂_apply; its content is one interchange of η with β and the triangle identity (T1), written out in the leaf’s note). </p>
+</li>
+  <li><p>Shadows of α and β. ⟨−⟩ : B(A, A) → T is a functor, so (step 2) ⟨l_P^{-1}⟩ ; ⟨η ▷ P⟩ ; ⟨a_{M,N,P}⟩ ; ⟨M ◁ f*⟩ = ⟨α⟩, and (step 1) ⟨r_P^{-1}⟩ ; ⟨P ◁ η⟩ ; ⟨a^{-1}_{P,M,N}⟩ ; ⟨f ▷ N⟩ = ⟨β⟩ ; ⟨a^{-1}_{M,Q,N}⟩, because a_{M,Q,N} is an isomorphism of B(A, A) and ⟨a_{M,Q,N}⟩ ; ⟨a^{-1}_{M,Q,N}⟩ = ⟨a_{M,Q,N} ; a^{-1}_{M,Q,N}⟩ = ⟨id⟩ = id. By step 3, ⟨α⟩ = ⟨β⟩. Hence tr_N(f*) = ⟨β⟩ ; θ_{M, Q⊙N} ; ⟨a_{Q,N,M}⟩ ; ⟨Q ◁ ε⟩ ; ⟨r_Q⟩ and tr_M(f) = ⟨β⟩ ; ⟨a^{-1}_{M,Q,N}⟩ ; θ_{M⊙Q, N} ; ⟨a^{-1}_{N,M,Q}⟩ ; ⟨ε ▷ Q⟩ ; ⟨l_Q⟩, both ⟨P⟩ → ⟨M ⊙ (Q ⊙ N)⟩ → ⟨Q⟩. </p>
+</li>
+  <li><p>Contracting N ⊙ M on either side of Q (the right half of Figure fig:trmate). By lem_shadow_contract_either_side with R := A, S := B, the 1-cells M, N, Q and e := ε : N ⊙ M → U_B: θ_{M, Q⊙N} ; ⟨a_{Q,N,M}⟩ ; ⟨Q ◁ ε⟩ ; ⟨r_Q⟩ = ⟨a^{-1}_{M,Q,N}⟩ ; θ_{M⊙Q, N} ; ⟨a^{-1}_{N,M,Q}⟩ ; ⟨ε ▷ Q⟩ ; ⟨l_Q⟩ as morphisms ⟨M ⊙ (Q ⊙ N)⟩ → ⟨Q⟩ of T (its proof: the hexagon axiom (i) of the shadow with (M, Q, N), the naturality of θ_{Q,−} at ε, and the unit axiom (ii) θ_{Q, U_B} ; ⟨l_Q⟩ = ⟨r_Q⟩). </p>
+</li>
+  <li><p>Conclusion. Precomposing the identity of step 5 with ⟨β⟩ : ⟨P⟩ → ⟨M ⊙ (Q ⊙ N)⟩ and using the two expressions of step 4 (associativity of composition in T): tr_N(f*) = ⟨β⟩ ; (left side of step 5) = ⟨β⟩ ; (right side of step 5) = tr_M(f). This is the claim tr_M(f) = tr_N(f*). </p>
+</li>
+</ol>
+<p><small class="small">The proof also uses 1 further node of the project’s dependency graph that this blueprint does not show: <span class="ttfamily">lem_shadow_contract_either_side</span>.</small> </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-definition" id="ps_bicat_7_4">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">1.10</span>
+    <span class="lemma_thmtitle">The trace with respect to a unit 1-cell (Ponto-Shulman, Proposition 7.4)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-duality.html#ps_bicat_7_4">#</a>
+    
+    <a class="icon proof" href="chap-duality.html#a0000000008"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-duality.html#def_shadow">Definition 1.4</a></li>
+          
+          <li><a href="chap-duality.html#def_twisted_trace">Definition 1.6</a></li>
+          
+          <li><a href="chap-duality.html#def_dual_pair">Definition 1.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/TwistedTraceUnit.lean#L65" class="lean_decl">Cattrace.ShadowStructure.twistedTrace_adjunctionId</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let B be a bicategory with a shadow ⟨−⟩ valued in a category T (Definition 2.12), R a 0-cell, P, Q ∈ B(R, R) and f : P ⊙ U_R → U_R ⊙ Q a 2-cell. Form the twisted trace of f with respect to the unit U_R (Definition 2.14 with M := U_R, N := U_R and the dual pair (U_R, U_R) of mathlib_identity_adjunction, η_U = r_{U_R}^{-1}, ε_U = r_{U_R}): tr_{U_R}(f) : ⟨P⟩ → ⟨Q⟩. Then tr_{U_R}(f) = ⟨r_P^{-1} ; f ; l_Q⟩, the shadow functor applied to the 2-cell P --r_P^{-1}--&gt; P ⊙ U_R --f--&gt; U_R ⊙ Q --l_Q--&gt; Q, i.e. to f with the unit isomorphisms of B absorbed. Ponto–Shulman write this as tr(f) = ⟨f⟩, suppressing the unit isomorphisms, in their letters f : Q ⊙ U_R → U_R ⊙ P (their Q, P are this node’s P, Q, after Definition 2.14 of the paper). Composition is written diagrammatically, f ; g = f then g; ⊙ is horizontal composition, a, l, r the associator and unitors of B. </p>
+<p><small class="small"><i class="itshape">Source.</i> Ponto-Shulman, Shadows and traces in bicategories: Proposition 7.4 (thm:tr-unit), Section 7 ’Properties of trace in bicategories with shadows’, lines 1871-1877 of traces_bicat.tex; PDF literature/ponto-shulman-shadows-traces-bicategories/0910.1306.pdf pages 23-24 (arXiv v3, 7 Nov 2012). Cited by the paper as [PS13, 7.4] at line 639 (\cite[7.4]{ps:bicat}); the numbering of this arXiv version agrees with the paper’s citations [7.5] (Theorem 2.16 = thm:tr-vfunc) and [7.6] (Proposition 2.19 = thm:tr-dual). <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.TwistedTraceUnit</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000008">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The steps were written during the project. </p>
+<ol class="enumerate">
+  <li><p>Unfold Definition 2.14 with M = N = U_R, the dual pair (U_R, U_R) with η_U = r_U^{-1} : U_R → U_R ⊙ U_R and ε_U = r_U : U_R ⊙ U_R → U_R, P and Q, and the associators of B inserted where the typing requires: tr_{U_R}(f) is the composite ⟨P⟩ --⟨r_P^{-1}⟩--&gt; ⟨P ⊙ U⟩ --⟨id_P ⊙ η_U⟩--&gt; ⟨P ⊙ (U ⊙ U)⟩ --⟨a^{-1}⟩--&gt; ⟨(P ⊙ U) ⊙ U⟩ --⟨f ⊙ id_U⟩--&gt; ⟨(U ⊙ Q) ⊙ U⟩ --θ_{U ⊙ Q, U}--&gt; ⟨U ⊙ (U ⊙ Q)⟩ --⟨a^{-1}⟩--&gt; ⟨(U ⊙ U) ⊙ Q⟩ --⟨ε_U ⊙ id_Q⟩--&gt; ⟨U ⊙ Q⟩ --⟨l_Q⟩--&gt; ⟨Q⟩ (U := U_R). </p>
+</li>
+  <li><p>The first two inner 2-cells compose to the inverse right unitor of P ⊙ U: (id_P ⊙ η_U) ; a^{-1} = (id_P ⊙ r_U^{-1}) ; a^{-1} = r_{P ⊙ U}^{-1} : P ⊙ U → (P ⊙ U) ⊙ U, because r_{P ⊙ U} = a_{P,U,U} ; (id_P ⊙ r_U) (the unit coherence of a bicategory, Mathlib <span class="ttfamily">Bicategory.rightUnitor_comp</span>: (ρ_ (f ≫ g)).hom = (α_ f g (𝟙 c)).hom ≫ f ◁ (ρ_ g).hom). </p>
+</li>
+  <li><p>The last two inner 2-cells compose to the left unitor of U ⊙ Q: a^{-1} ; (ε_U ⊙ id_Q) = a^{-1} ; (r_U ⊙ id_Q) = a^{-1} ; (l_U ⊙ id_Q) = l_{U ⊙ Q} : U ⊙ (U ⊙ Q) → U ⊙ Q, because l_U = r_U for the unit 1-cell (Mathlib <span class="ttfamily">Bicategory.unitors_equal</span>) and l_{U ⊙ Q} = a_{U,U,Q}^{-1} ; (l_U ⊙ id_Q) (Mathlib <span class="ttfamily">Bicategory.leftUnitor_comp</span>: (λ_ (f ≫ g)).hom = (α_ (𝟙 a) f g).inv ≫ (λ_ f).hom ▷ g). </p>
+</li>
+  <li><p>By the unit axiom (ii) of a shadow applied to the 1-cell U ⊙ Q ∈ B(R, R): θ_{U ⊙ Q, U} ; ⟨l_{U ⊙ Q}⟩ = ⟨r_{U ⊙ Q}⟩ : ⟨(U ⊙ Q) ⊙ U⟩ → ⟨U ⊙ Q⟩. With the previous step, θ_{U ⊙ Q, U} ; ⟨a^{-1}⟩ ; ⟨ε_U ⊙ id_Q⟩ = ⟨r_{U ⊙ Q}⟩. </p>
+</li>
+  <li><p>So far tr_{U_R}(f) = ⟨r_P^{-1}⟩ ; ⟨r_{P ⊙ U}^{-1}⟩ ; ⟨f ⊙ id_U⟩ ; ⟨r_{U ⊙ Q}⟩ ; ⟨l_Q⟩. By naturality of the right unitor in the 2-cell f : P ⊙ U → U ⊙ Q (Mathlib <span class="ttfamily">Bicategory.rightUnitor_naturality</span>: (f ▷ U) ; r_{U ⊙ Q} = r_{P ⊙ U} ; f), r_{P ⊙ U}^{-1} ; (f ⊙ id_U) ; r_{U ⊙ Q} = f, and ⟨−⟩ is a functor, so the middle three maps compose to ⟨f⟩. </p>
+</li>
+  <li><p>Hence tr_{U_R}(f) = ⟨r_P^{-1}⟩ ; ⟨f⟩ ; ⟨l_Q⟩ = ⟨r_P^{-1} ; f ; l_Q⟩ by functoriality of ⟨−⟩, which is the claim. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-definition" id="lem_unit_cell_interchange">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">1.11</span>
+    <span class="lemma_thmtitle">Two 2-cells out of, or into, a unit 1-cell interchange</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-duality.html#lem_unit_cell_interchange">#</a>
+    
+    <a class="icon proof" href="chap-duality.html#a0000000009"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/UnitInterchange.lean#L55" class="lean_decl">CategoryTheory.Bicategory.unitCells_interchange</a></li>
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/UnitInterchange.lean#L81" class="lean_decl">CategoryTheory.Bicategory.counitCells_interchange</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let B be a bicategory; composition in diagrammatic order (f ⊙ g = ’f then g’, Mathlib f ≫ g; α ; β = ’α then β’), U_a the unit 1-cell of a 0-cell a, a_{x,y,z} : (x ⊙ y) ⊙ z ⇒ x ⊙ (y ⊙ z), l_x : U ⊙ x ⇒ x, r_x : x ⊙ U ⇒ x the associator and unitors, x ◁ η and η ▷ y the whiskerings. </p>
+<p>Statement (one conjunction, two identities): FOR ALL 1-cells f : a → b, g : b → a, h : a → c, k : c → a and 2-cells η₁ : U_a ⇒ f ⊙ g, η₂ : U_a ⇒ h ⊙ k, as 2-cells U_a ⇒ f ⊙ ((g ⊙ h) ⊙ k), η₂ ; (l_h⁻¹ ▷ k) ; ((η₁ ▷ h) ▷ k) ; (a_{f,g,h} ▷ k) ; a_{f, g ⊙ h, k} = η₁ ; (f ◁ r_g⁻¹) ; (f ◁ (g ◁ η₂)) ; (f ◁ a_{g,h,k}⁻¹) (two 2-cells out of the unit 1-cell interchange; Lean unitCells_interchange), AND for all 1-cells f : b → a, g : a → b, h : c → a, k : a → c and 2-cells ε₁ : k ⊙ h ⇒ U_a, ε₂ : g ⊙ f ⇒ U_a, as 2-cells (k ⊙ (h ⊙ g)) ⊙ f ⇒ U_a, a_{k, h ⊙ g, f} ; (k ◁ a_{h,g,f}) ; (k ◁ (h ◁ ε₂)) ; (k ◁ r_h) ; ε₁ = (a_{k,h,g}⁻¹ ▷ f) ; ((ε₁ ▷ g) ▷ f) ; (l_g ▷ f) ; ε₂ (two 2-cells into the unit 1-cell interchange; Lean counitCells_interchange). In Theorem 5.5 (thm_main_umbra, steps 8 and 12) the two identities are used with f = *M, g = M, h = N, k = N*, η₁ = η_M, η₂ = η_N, ε₁ = ε_N, ε₂ = ε_M, all 1-cells in B(A, A): the two regions of Figure 5.6 whose vertices are ⟨⟨U_A⟩, ⟨⟨N ⊙ N*⟩, ⟨⟨*M ⊙ M⟩, ⟨⟨*M ⊙ M ⊙ N ⊙ N*⟩ and ⟨N* ⊙ N ⊙ M ⊙ *M⟩⟩, ⟨N* ⊙ N⟩⟩, ⟨M ⊙ *M⟩⟩, ⟨U_A⟩⟩, which the paper’s text does not single out (it says ’the remaining small squares commute by naturality of the penumbra structure maps’; these two commute by the interchange law of B instead). </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: implicit in the proof of Theorem 5.5 (thm:main_umbra), lines 942-951, and Figure 5.6 (fig:commuting_traces, II-main_umbra_diagram.tex): the two regions named above; the statement is a general fact about bicategories (the interchange law whisker_exchange conjugated by coherence isomorphisms), not stated in the paper or in Mathlib <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.UnitInterchange</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000009">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The steps were written during the project. </p>
+<ol class="enumerate">
+  <li><p>First identity (unitCells_interchange): Both sides are 2-cells U_a ⇒ f ⊙ ((g ⊙ h) ⊙ k). Rewrite the left side as l_{U_a}⁻¹ ; (U_a ◁ η₂) ; (η₁ ▷ (h ⊙ k)) ; a_{f,g,h ⊙ k} ; (f ◁ a_{g,h,k}⁻¹): the two sides contain the same 2-cells η₂, η₁ in the same order and differ only by structural 2-cells (unitors, associators, whiskerings by units), which agree by naturality of l and a (η₂ = l_{U_a}⁻¹ ; (U_a ◁ η₂) ; l_{h ⊙ k}, (η₁ ▷ h) ▷ k = a_{U_a,h,k} ; (η₁ ▷ (h ⊙ k)) ; a_{f ⊙ g,h,k}⁻¹) and by coherence for bicategories (Mathlib’s <span class="ttfamily">bicategory</span> tactic). </p>
+</li>
+  <li><p>First identity (unitCells_interchange): By the interchange law whisker_exchange with the 2-cells η₁ : U_a ⇒ f ⊙ g and η₂ : U_a ⇒ h ⊙ k, (U_a ◁ η₂) ; (η₁ ▷ (h ⊙ k)) = (η₁ ▷ U_a) ; ((f ⊙ g) ◁ η₂). </p>
+</li>
+  <li><p>First identity (unitCells_interchange): The result l_{U_a}⁻¹ ; (η₁ ▷ U_a) ; ((f ⊙ g) ◁ η₂) ; a_{f,g,h ⊙ k} ; (f ◁ a_{g,h,k}⁻¹) equals the right side η₁ ; (f ◁ r_g⁻¹) ; (f ◁ (g ◁ η₂)) ; (f ◁ a_{g,h,k}⁻¹): same 2-cells η₁, η₂ in the same order; the structural parts agree by naturality of r and a (η₁ = r_{U_a}⁻¹ ; (η₁ ▷ U_a) ; r_{f ⊙ g}, (f ⊙ g) ◁ η₂ = a_{f,g,U_a}⁻¹ ; (f ◁ (g ◁ η₂)) ; a_{f,g,h ⊙ k}), by l_{U_a} = r_{U_a} (Mathlib unitors_equal) and by coherence (<span class="ttfamily">bicategory</span>). </p>
+</li>
+  <li><p>Second identity (counitCells_interchange): the mirror image: rewrite the left side as a_{k,h ⊙ g,f} ; (k ◁ a_{h,g,f}) ; a_{k,h,g ⊙ f}⁻¹ ; ((k ⊙ h) ◁ ε₂) ; (ε₁ ▷ U_a) ; l_{U_a} (same 2-cells ε₂, ε₁ in the same order, structural parts by naturality of r, a and coherence); apply whisker_exchange to ε₁ : k ⊙ h ⇒ U_a and ε₂ : g ⊙ f ⇒ U_a, ((k ⊙ h) ◁ ε₂) ; (ε₁ ▷ U_a) = (ε₁ ▷ (g ⊙ f)) ; (U_a ◁ ε₂); the result equals the right side (a_{k,h,g}⁻¹ ▷ f) ; ((ε₁ ▷ g) ▷ f) ; (l_g ▷ f) ; ε₂ by naturality of l, a, l_{U_a} = r_{U_a} and coherence. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0001.html" title="About this blueprint"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Iterated traces in 2-categories: a Lean blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-umbra.html" title="Penumbras and umbras"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

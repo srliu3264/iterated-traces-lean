@@ -1,0 +1,274 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4: provenance, scope, production and review of this formalization.
+#
+# TODO (fields a person has to fill in):
+#   - project.authors and project.responsible_maintainers: names of people;
+#   - related_formalizations[0].id: check the URL of the companion repository;
+#   - review: correct it if a person has audited the statements against the paper.
+
+version: "v0.4"
+
+project:
+  name: "Iterated traces in 2-categories and Lefschetz theorems (Campbell–Ponto), in Lean 4"
+  description: >-
+    A Lean 4 formalization of the main results of J. A. Campbell and K. Ponto, "Iterated traces
+    in 2-categories and Lefschetz theorems" (Algebr. Geom. Topol. 22 (2022) 815-879). The main
+    theorem (Theorem 1.1): in a symmetric monoidal bicategory all of whose 0-cells are
+    2-dualizable, for endomorphism 1-cells X (left dualizable) and Y (right dualizable) of a
+    0-cell and a 2-cell phi : X . Y -> Y . X, the two iterated traces of phi agree, as
+    endomorphisms of the unit of the symmetric monoidal category B(I, I). It is proved both for
+    quasistrict symmetric monoidal bicategories (Schommer-Pries's normal form, the model in
+    which the paper's proofs are written) and for fully weak ones (Stay's definition, which the
+    paper cites). Also formalized: Lemma 5.2 (a penumbra preserves dual pairs), Theorem 5.5 (the
+    main theorem for an abstract umbra), Proposition 6.11 (the shadow of a symmetric monoidal
+    bicategory with 1-dualizable 0-cells), Theorem 6.18 (such a bicategory with 2-dualizable
+    0-cells carries an umbra), Lemma 4.11 (the Euler characteristic of a shadow) and Theorem 4.16
+    (Lefschetz reciprocity), and the statement that the Morita bicategory of algebras over a
+    commutative ring, bimodules and bimodule maps is a fully weak symmetric monoidal bicategory,
+    obtained through Shulman's theorem on fibrant symmetric monoidal double categories. The
+    library defines shadows, twisted traces, penumbras, umbras, monoidal, braided, sylleptic and
+    symmetric monoidal bicategories, dualizable 0-cells and double categories over Mathlib.
+  authors:
+    - "TODO: name of the person who directed the formalization"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "TODO: name of the person responsible for this repository"
+
+classification:
+  arxiv: ["math.CT", "math.AT"]
+  msc2020: ["18N10", "18M05", "18M10", "55M20"]
+
+sources:
+  - title: "Iterated traces in 2-categories and Lefschetz theorems"
+    authors:
+      - "Jonathan A. Campbell"
+      - "Kate Ponto"
+    id: "arXiv:1908.07497"
+    type: "paper"
+    location: >-
+      Algebr. Geom. Topol. 22 (2022) 815-879, https://doi.org/10.2140/agt.2022.22.815. Theorem
+      1.1; Section 2; Lemma 4.11 and Theorem 4.16; Section 5; Section 6. Numbering of the arXiv
+      version.
+    relationship: "formalizes"
+    note: >-
+      The targets and the definitions they use follow the paper. The proofs of Lemma 5.2 and
+      Theorem 5.5 follow the paper's diagrams. For Section 6 the paper argues with circuit and
+      surface diagrams whose regions "commute by naturality"; the Lean proofs replace each
+      diagram by equations of 2-cells and prove those, in large part by generated case analysis
+      and with a coherence argument that is not in the paper.
+    license: "arXiv.org perpetual non-exclusive licence (arXiv version)"
+  - title: "Shadows and traces in bicategories"
+    authors: ["Kate Ponto", "Michael Shulman"]
+    id: "arXiv:0910.1306"
+    type: "paper"
+    location: "J. Homotopy Relat. Struct. 8 (2013) 151-200"
+    relationship: "background"
+    note: >-
+      Source of shadows and traces in bicategories. Its Propositions 7.4 and 7.6, which the
+      formalized paper cites, are proved in the library because Lemma 4.11 and Theorem 4.16
+      need them.
+  - title: "Compact closed bicategories"
+    authors: ["Michael Stay"]
+    id: "arXiv:1301.1053"
+    type: "paper"
+    location: "Theory Appl. Categ. 31 (2016), Paper No. 26, 755-798"
+    relationship: "background"
+    note: "Source of the fully weak definitions of monoidal, braided, sylleptic and symmetric monoidal bicategories."
+  - title: "The classification of two-dimensional extended topological field theories"
+    authors: ["Christopher J. Schommer-Pries"]
+    id: "arXiv:1112.1000"
+    type: "other"
+    location: "Ph.D. thesis, University of California, Berkeley, 2009; Chapter 2"
+    relationship: "background"
+    note: "Source of the quasistrict model of a symmetric monoidal bicategory."
+  - title: "Constructing symmetric monoidal bicategories"
+    authors: ["Michael Shulman"]
+    id: "arXiv:1004.0993"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Its Theorem 5.1 (the horizontal bicategory of a fibrant symmetric monoidal double category
+      is a symmetric monoidal bicategory) is formalized and used for the Morita bicategory.
+
+related_formalizations:
+  - id: "https://github.com/srliu3264/cattrace-umbra"
+    relationship: "other"
+    note: >-
+      A small repository holding the ten modules of this library on which Lemma 5.2 and Theorem
+      5.5 depend, ported to Lean's module system, with a statement file that imports only
+      Mathlib. It exists because a public registry requires a self-contained statement file and
+      limits repository size; this library is too large for it.
+
+status:
+  scope: >-
+    Formalized: the nine statements listed under main_results and everything they depend on.
+    Not formalized: that the 0-cells of the Morita bicategory are 2-dualizable (so the main
+    theorem is not instantiated there); any coherence or strictification theorem relating fully
+    weak and quasistrict symmetric monoidal bicategories; the equivalence of the four conditions
+    in the paper's definition of a 2-dualizable 0-cell; Sections 3, 7 and 8 of the paper; its
+    examples; the applications of Section 4 to dg-categories and spectral categories; derived
+    Morita bicategories.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Cattrace.penumbra_dualPair"
+      file: "Cattrace/Targets/PenumbraDual.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Cattrace.umbra_iteratedTrace_comm"
+      file: "Cattrace/Targets/MainUmbra.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Cattrace.shadowOfSymmetricMonoidal"
+      file: "Cattrace/Targets/ShadowOfSymmetricMonoidal.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Cattrace.umbraOfSymmetricMonoidal"
+      file: "Cattrace/Targets/MonoidalToUmbra.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Cattrace.iteratedTrace_comm"
+      file: "Cattrace/Targets/MainTheorem.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Cattrace.eulerChar_shadow_eq_trace_eulerChar"
+      file: "Cattrace/Targets/EulerCharShadow.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Cattrace.lefschetzReciprocity"
+      file: "Cattrace/Targets/LefschetzReciprocity.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Cattrace.moritaSymmetricMonoidal"
+      file: "Cattrace/Targets/MoritaSymmetricMonoidal.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Cattrace.iteratedTrace_comm_weak"
+      file: "Cattrace/Targets/MainTheoremWeak.lean"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["claude-fable-5-1", "claude-fable-5-2"]
+      framework: "Claude Code, orchestrated by SHEAF"
+      tool_setup: >-
+        SHEAF is a set of written role contracts and scripts under which several Claude Code
+        sessions formalize a paper: a launcher starts one maintainer session and four lead
+        sessions; each lead runs up to eight worker sub-agents; the maintainer alone builds and
+        merges. The work goes through three stages: a dependency graph of statements with proofs
+        written in words, then Lean statements, then Lean proofs. A target statement is reviewed
+        against the paper by an agent that did not write it before it is locked. The sessions
+        ran Claude Fable 5.1 from 2026-10-24 and Claude Fable 5.2 from 2026-12-02, at reasoning
+        effort "xhigh", with the Lean language server and Mathlib search tools. Much of the proof
+        of Theorem 6.18 was produced by programs the agents wrote, which emit Lean modules from
+        a symbolic description of a composite of structural 2-cells.
+      cost:
+        wall_time: >-
+          2026-10-24 to 2026-12-03, with interruptions: a reboot on 2026-10-29, a pause from
+          2026-11-03 to 2026-11-11 after the scope had been cut, and a machine outage from
+          2026-11-18 to 2026-12-02.
+        spend_usd: "not tracked"
+        hardware: "one cloud instance with 96 cores and about 1.1 TB of memory for builds; model inference through a cloud API"
+      prompting_notes: >-
+        The person in charge chose the paper and the targets, decided scope and questions of
+        reading, and supplied or declined documents. The agents received the role contracts, the
+        paper's LaTeX source and the target list. No Lean was written by a person. The person's
+        decisions are listed in docs/production.md.
+    - method: "agent"
+      models: ["claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        One interactive session, on 2026-12-08, prepared this repository from the project's
+        working repository: it selected the modules the targets import, copied them unchanged,
+        verified the copies, and wrote the documentation, the blueprint generator and the paper.
+        It changed no Lean file.
+      cost:
+        spend_usd: "not tracked"
+  spend_usd: "not tracked"
+  notes: >-
+    The mathematics is that of the cited papers. The formalization was produced by AI systems
+    under the direction of the listed author. See docs/production.md.
+
+fidelity:
+  divergences: >-
+    (1) Seven of the nine statements take "symmetric monoidal bicategory" in the quasistrict
+    sense (Schommer-Pries), not in the fully weak sense of the definitions the paper cites; the
+    main theorem is proved in both senses, Proposition 6.11, Theorem 6.18, Lemma 4.11 and
+    Theorem 4.16 as targets only in the quasistrict one.
+    (2) Dualizability of 0-cells and of 1-cells is given as chosen data, and the constructions
+    depend on the choice; 2-dualizability is taken in the form "the coevaluation and the
+    evaluation have right duals", one of the four conditions the paper states to be equivalent.
+    (3) "The traces are defined" in Theorem 1.1 is read as: X is left dualizable and Y is right
+    dualizable.
+    (4) The two sides of Theorem 1.1 and of Theorem 5.5 live in two different shadows; on one
+    side the trace is taken through the second member of a dual pair.
+    (5) The right-hand side of Theorem 4.16 is written with the second shadow, as the paper's
+    proof yields it, where the paper's statement writes the first; its hypothesis "monoidal
+    bicategory" is read as "symmetric monoidal bicategory", which its proof needs.
+    (6) Associators and unitors that the paper suppresses are written out.
+    (7) The Morita bicategory is the non-derived one, over an arbitrary commutative ring.
+    (8) The statement about the Morita bicategory is a definition (an instance of a class),
+    together with a theorem that identifies it with the structure given by Shulman's theorem;
+    Comparator compares the definition by its type only.
+    Challenge.lean contains ten deliberate sorry placeholders. It imports fourteen modules of
+    the library for the definitions its statements use, so it is not a self-contained statement
+    file.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI worker agents of the same project, each reviewing statements it had not written"
+  notes: >-
+    Every target statement was compared with the paper by an agent that had not written it, and
+    again when a definition under it changed; the record is docs/statement-review.md. Comparator
+    accepted the library against Challenge.lean on 2026-12-03, without its sandbox and with
+    Lean's kernel only; see VERIFICATION.md for what that run does and does not establish, and
+    for what was rechecked when this repository was prepared. No mathematician has reviewed the
+    statements, the definitions or the proofs in words, and the paper's authors were not
+    involved.
+
+alignment:
+  namespace: "Cattrace"
+  statements:
+    - source: "Lemma 5.2"
+      lean: "Cattrace.penumbra_dualPair"
+      module: "Cattrace.Targets.PenumbraDual"
+      status: "proved"
+    - source: "Theorem 5.5"
+      lean: "Cattrace.umbra_iteratedTrace_comm"
+      module: "Cattrace.Targets.MainUmbra"
+      status: "proved"
+    - source: "Proposition 6.11"
+      lean: "Cattrace.shadowOfSymmetricMonoidal"
+      module: "Cattrace.Targets.ShadowOfSymmetricMonoidal"
+      status: "proved"
+      note: "Quasistrict setting. The five shadow axioms for the named functor and isomorphism."
+    - source: "Theorem 6.18"
+      lean: "Cattrace.umbraOfSymmetricMonoidal"
+      module: "Cattrace.Targets.MonoidalToUmbra"
+      status: "proved"
+      note: "Quasistrict setting. A conjunction of 31 equations; the bundled umbra is Cattrace.UmbraOfSymmetricMonoidal.umbra. The fully weak form is Cattrace.UmbraOfSymmetricMonoidal.umbra_weak."
+    - source: "Theorem 1.1"
+      lean: "Cattrace.iteratedTrace_comm"
+      module: "Cattrace.Targets.MainTheorem"
+      status: "proved"
+      note: "Quasistrict setting."
+    - source: "Theorem 1.1"
+      lean: "Cattrace.iteratedTrace_comm_weak"
+      module: "Cattrace.Targets.MainTheoremWeak"
+      status: "proved"
+      note: "Fully weak setting."
+    - source: "Lemma 4.11"
+      lean: "Cattrace.eulerChar_shadow_eq_trace_eulerChar"
+      module: "Cattrace.Targets.EulerCharShadow"
+      status: "proved"
+      note: "Quasistrict setting."
+    - source: "Theorem 4.16"
+      lean: "Cattrace.lefschetzReciprocity"
+      module: "Cattrace.Targets.LefschetzReciprocity"
+      status: "adapted"
+      note: "Quasistrict setting; right-hand side with the second shadow (see fidelity)."
+    - source: "Text after Definition 6.3 (the bicategory of rings and bimodules is monoidal)"
+      lean: "Cattrace.moritaSymmetricMonoidal"
+      module: "Cattrace.Targets.MoritaSymmetricMonoidal"
+      status: "proved"
+      note: "Fully weak symmetric monoidal structure, for algebras over a commutative ring."
+
+acknowledgements: >-
+  Built on Mathlib, in particular its bicategories, pseudofunctors, adjunctions and mates in a
+  bicategory, monoidal, braided and rigid categories, bimodule objects, and the bicategory and
+  monoidal coherence tactics.

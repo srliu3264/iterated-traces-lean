@@ -1,0 +1,24 @@
+name: Check sources
+
+# The library is too large to build on a hosted runner, so this workflow does not build it.
+# It runs the checks that need no Lean: the repository holds exactly the modules the targets
+# import, and none of them contains `sorry`, `admit`, `native_decide` or an axiom declaration.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the Lean sources without building them
+        run: python3 scripts/check_sources.py

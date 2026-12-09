@@ -1,0 +1,31 @@
+name = "cattrace"
+version = "0.1.0"
+defaultTargets = ["Cattrace", "TargetsCheck", "Challenge"]
+# Heartbeat budget for the whole library (maintainer, 2026-11-14, coord/ledger.md): generated slot-engine proofs elaborate
+# slower under the weak-class binders, and the TRIAL of G1's later in-place set met them one per build round. A weak argument:
+# not part of the build trace, so no module is rebuilt for it, and no module's meaning changes. A per-declaration
+# `set_option maxHeartbeats N in` still overrides it; tools/lean_file.sh passes the same option.
+weakLeanArgs = ["-DmaxHeartbeats=4000000"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+# The library: every module under Cattrace/ is built, imported by the root or not.
+[[lean_lib]]
+name = "Cattrace"
+globs = ["Cattrace.+"]
+
+# What the targets need: imports the target modules and nothing else (stages/2-statements.md §4).
+[[lean_lib]]
+name = "TargetsCheck"
+
+# The locked target statements, verbatim, with sorry proofs (stages/2-statements.md §4).
+[[lean_lib]]
+name = "Challenge"

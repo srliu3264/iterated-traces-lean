@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "TargetsCheck",
+  "theorem_names": [
+    "Cattrace.penumbra_dualPair",
+    "Cattrace.umbra_iteratedTrace_comm",
+    "Cattrace.shadowOfSymmetricMonoidal",
+    "Cattrace.umbraOfSymmetricMonoidal",
+    "Cattrace.iteratedTrace_comm",
+    "Cattrace.eulerChar_shadow_eq_trace_eulerChar",
+    "Cattrace.lefschetzReciprocity",
+    "Cattrace.Morita.symmetricMonoidal_def",
+    "Cattrace.iteratedTrace_comm_weak"
+  ],
+  "definition_names": [
+    "Cattrace.moritaSymmetricMonoidal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

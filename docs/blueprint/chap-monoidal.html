@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Symmetric monoidal bicategories and dualizable 0-cells</title>
+<link rel="next" href="chap-shadow.html" title="The shadow of a symmetric monoidal bicategory" />
+<link rel="prev" href="chap-umbra.html" title="Penumbras and umbras" />
+<link rel="up" href="index.html" title="Iterated traces in 2-categories: a Lean blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Iterated traces in 2-categories: a Lean blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref"></span> <span class="toc_entry">About this blueprint</span></a>
+ </li>
+<li class="">
+  <a href="chap-duality.html"><span class="toc_ref">1</span> <span class="toc_entry">Duality and traces</span></a>
+ </li>
+<li class="">
+  <a href="chap-umbra.html"><span class="toc_ref">2</span> <span class="toc_entry">Penumbras and umbras</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap-monoidal.html"><span class="toc_ref">3</span> <span class="toc_entry">Symmetric monoidal bicategories and dualizable 0-cells</span></a>
+ </li>
+<li class="">
+  <a href="chap-shadow.html"><span class="toc_ref">4</span> <span class="toc_entry">The shadow of a symmetric monoidal bicategory</span></a>
+ </li>
+<li class="">
+  <a href="chap-toumbra.html"><span class="toc_ref">5</span> <span class="toc_entry">From a symmetric monoidal bicategory to an umbra</span></a>
+ </li>
+<li class="">
+  <a href="chap-main.html"><span class="toc_ref">6</span> <span class="toc_entry">The main theorem and its consequences</span></a>
+ </li>
+<li class="">
+  <a href="chap-morita.html"><span class="toc_ref">7</span> <span class="toc_entry">The Morita bicategory</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:monoidal">3 Symmetric monoidal bicategories and dualizable 0-cells</h1>
+
+<p>The definitions of Section 6 of the paper. Each notion appears twice. The fully weak one is the definition the paper cites from Stay, with every coherence 2-cell present. The quasistrict one adds the requirement that most of that structure is an identity; it is the model in which the paper’s own proofs are written. Every quasistrict structure is a weak one. The chapter ends with the symmetric monoidal category B(I, I) in which the shadows of Section 6 take their values. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def_monoidal_bicategory_weak">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.1</span>
+    <span class="definition_thmtitle">Monoidal bicategory, fully weak (paper: Definition 6.3)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#def_monoidal_bicategory_weak">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/Weak/Basic.lean#L39" class="lean_decl">Cattrace.MonoidalBicategoryWeak</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A monoidal bicategory in the FULLY WEAK sense: Stay’s definition in full (literature/stay-compact-closed-bicategories/src/ccb.tex lines 690-1103), as the paper’s Definition 6.3 (iterated_traces.tex lines 963-983) recalls it, with no strictness of any kind: the underlying bicategory is an arbitrary bicategory, ⊗ an arbitrary pseudofunctor with its tensorator and unit constraint, a, L, R arbitrary pseudonatural adjoint equivalences, π, λ, μ, ρ arbitrary invertible modifications, subject only to Stay’s five axioms (A1), (U1)-(U4). This is the weak twin (dag/README.md, the _weak rule for the two targets of 2026-11-11; the human’s decision of 2026-11-11 in SETUP.md) of def_monoidal_bicategory, whose statement since the ruling of 2026-10-30 adds the quasistrict normalizations GM1-GM3 of Schommer-Pries (a strict 2-category, ⊗ strictly associative and unital, a, L, R, π, λ, μ, ρ identities, ⊗ cubical). </p>
+<p>The present node is that statement with its paragraph ’QUASISTRICT NORMALIZATIONS’ removed and nothing else changed: the conventions (diagrammatic order f ⊙ g, the identity-object convention A ⊗ g := U_A ⊗ g, the tensorator direction χ : (f ⊙ f’) ⊗ (g ⊙ g’) ≅ (f ⊗ g) ⊙ (f’ ⊗ g’) = ⊗.mapComp, the unit constraint ι = ⊗.mapId, the direction of naturality 2-cells σ_f : F f ⊙ σ_Y ≅ σ_X ⊙ G f), the data (D1)-(D8) and the axioms (A1), (U1)-(U4) below are those of def_monoidal_bicategory word for word, so that every quasistrict monoidal bicategory is one in this sense by forgetting the normalizations (the Lean projection instance of the note), and so that the two classes share every helper of Cattrace.Bicategory.Monoidal.Basic stated over MonoidalBicategoryStruct (assocSource, pentSrc, pentSrcNat, leftTwoUnitorSrc, ..., compNat, whiskerNatLeft/Right, tensorIdLeft/Right). Morita k (def_morita_bicategory) is a monoidal bicategory in this sense and in no stricter one (thm_morita_symmetric_monoidal). </p>
+<p>CONVENTIONS. Composition is written in diagrammatic order throughout: for 1-cells f : X → Y and g : Y → Z, f ⊙ g : X → Z is ’f then g’ (Mathlib f ≫ g; Stay writes g ∘ f); for 2-cells α : f ⇒ g, β : g ⇒ h, α ; β is ’α then β’ (Mathlib α ≫ β); the whiskerings are f ⊙ β (Mathlib f ◁ β) and α ⊙ g (Mathlib α ▷ g); U_X is the unit 1-cell, a_B, l_B, r_B the associator and unitors of B. For the pseudofunctor ⊗ : B × B → B on the product bicategory: A ⊗ C on 0-cells; f ⊗ g := ⊗(f, g) on 1-cells and α ⊗ β := ⊗(α, β) on 2-cells; for a 0-cell A, A ⊗ g := U_A ⊗ g, f ⊗ A := f ⊗ U_A, A ⊗ β := 1_{U_A} ⊗ β and α ⊗ A := α ⊗ 1_{U_A} (Stay writes Ag, fA, Aβ). The constraint cells of ⊗ are the tensorator χ_{(f,g),(f’,g’)} : (f ⊙ f’) ⊗ (g ⊙ g’) ≅ (f ⊗ g) ⊙ (f’ ⊗ g’) (Mathlib’s ⊗.mapComp (f, g) (f’, g’); the paper writes its inverse (M ⊗ N) ⊙ (M’ ⊗ N’) ⇒ (M ⊙ M’) ⊗ (N ⊙ N’)) and the unit constraint ι_{A,C} : U_A ⊗ U_C ≅ U_{A ⊗ C} (⊗.mapId (A, C)), subject to the pseudofunctor axioms (mathlib_pseudofunctor). </p>
+<p>A pseudonatural transformation σ : F ⇒ G between pseudofunctors F, G : J → B (mathlib_pseudonatural_transformation) has components σ_X : F X → G X and invertible naturality 2-cells σ_f : F f ⊙ σ_Y ≅ σ_X ⊙ G f for f : X → Y (Mathlib’s direction; Stay’s ’invertible modification from f(gh) ∘ a_{ABC} to a_{DEF} ∘ (fg)h’, line 702, is the inverse). A pseudonatural adjoint equivalence is an adjoint equivalence in the bicategory Bicat_ps(J, B) of pseudofunctors, pseudonatural transformations and modifications (def_pseudonatural_adjoint_equivalence, mathlib_pseudofunctor_bicategory, mathlib_bicategory_equivalence): a pair of pseudonatural transformations σ, σ^• with invertible unit and counit modifications satisfying the triangle identities; below the inverse 1-cells are a^•, L^•, R^• (the paper writes L_A^{-1}, R_A^{-1} for the components of L^•, R^• in Definition 6.4). An invertible modification is an isomorphism in a hom-category of Bicat_ps(J, B), i.e. a modification (mathlib_modification) whose components are invertible 2-cells (mathlib_invertible_modification). </p>
+<p>Pseudofunctors are combined by composition (Mathlib’s Pseudofunctor.comp, written H ∘ K), identities 1_B and products F × G (def_pseudofunctor_prod); pseudonatural transformations by vertical composition ⊙ (componentwise), products σ × τ (def_pseudonatural_transformation_prod) and whiskering with pseudofunctors, σ ∘ K (pre-whiskering, components σ_{K X}) and H ∘ σ (post-whiskering, components H(σ_X)) (def_pseudonatural_transformation_whisker). B^n is the n-fold product bicategory (mathlib_product_bicategory), any bracketing, the bracketings being identified through the strict isomorphism ((X, Y), Z) ↦ (X, (Y, Z)); (I, 1_B, 1_B) : B^2 → B^3 denotes the pseudofunctor (A, B) ↦ (I, A, B), f ↦ (U_I, f) etc., and (I, 1_B) : B → B^2, A ↦ (I, A), f ↦ (U_I, f) (Mathlib’s Prod.sectR I B), (1_B, I) : A ↦ (A, I) (Prod.sectL B I). </p>
+<p>DATA. </p>
+<p>(D1) A bicategory B (mathlib_bicategory). </p>
+<p>(D2) A pseudofunctor ⊗ : B × B → B, the tensor product, with its tensorator χ and unit constraint ι as above (the paper’s ’functor ⊗ : B × B → B with an invertible 2-morphism (M ⊗ N) ⊙ (M’ ⊗ N’) ⇒ (M ⊙ M’) ⊗ (N ⊙ N’)’, lines 965-967; Stay lines 692-696). </p>
+<p>(D3) A 0-cell I of B, the monoidal unit (paper line 976; Stay line 838). </p>
+<p>(D4) The associator: a pseudonatural adjoint equivalence a from ⊗ ∘ (⊗ × 1_B) : B^3 → B, (A, B, C) ↦ (A ⊗ B) ⊗ C, to ⊗ ∘ (1_B × ⊗), (A, B, C) ↦ A ⊗ (B ⊗ C), with components a_{A,B,C} : (A ⊗ B) ⊗ C → A ⊗ (B ⊗ C), adjoint inverse a^• with components a^•_{A,B,C} : A ⊗ (B ⊗ C) → (A ⊗ B) ⊗ C, and naturality 2-cells a_{(f,g,h)} : ((f ⊗ g) ⊗ h) ⊙ a_{A’,B’,C’} ≅ a_{A,B,C} ⊙ (f ⊗ (g ⊗ h)) for f : A → A’, g : B → B’, h : C → C’ (paper line 969; Stay lines 700-702). </p>
+<p>(D5) The left unitor: a pseudonatural adjoint equivalence L (Stay’s l) from ⊗ ∘ (I, 1_B) : B → B, A ↦ I ⊗ A, f ↦ U_I ⊗ f, to 1_B, with components L_A : I ⊗ A → A, adjoint inverse L^• with components L^•_A : A → I ⊗ A, and naturality 2-cells L_f : (I ⊗ f) ⊙ L_{A’} ≅ L_A ⊙ f for f : A → A’ (paper line 978; Stay lines 839-840). </p>
+<p>(D6) The right unitor: a pseudonatural adjoint equivalence R (Stay’s r) from ⊗ ∘ (1_B, I) : A ↦ A ⊗ I, f ↦ f ⊗ U_I, to 1_B, with components R_A : A ⊗ I → A, adjoint inverse R^•, and naturality 2-cells R_f : (f ⊗ I) ⊙ R_{A’} ≅ R_A ⊙ f. </p>
+<p>(D7) The pentagonator: an invertible modification π in Bicat_ps(B^4, B) from the pseudonatural transformation [⊗ ∘ (a × 1_{1_B})] ⊙ [a ∘ (1_B × ⊗ × 1_B)] ⊙ [⊗ ∘ (1_{1_B} × a)] to [a ∘ (⊗ × 1_B × 1_B)] ⊙ [a ∘ (1_B × 1_B × ⊗)], both from (A, B, C, D) ↦ ((A ⊗ B) ⊗ C) ⊗ D to (A, B, C, D) ↦ A ⊗ (B ⊗ (C ⊗ D)) (their naturality 2-cells are the pastings of those of a with the tensorator, as the whiskering and product definitions say), with components </p>
+<p>π_{A,B,C,D} : (a_{A,B,C} ⊗ D) ⊙ a_{A,B⊗C,D} ⊙ (A ⊗ a_{B,C,D}) ⇒ a_{A⊗B,C,D} ⊙ a_{A,B,C⊗D} </p>
+<p>(Stay’s pentagon, lines 703-720: π from the lower path (a D) then a then (A a) to the upper path a then a; paper line 971). </p>
+<p>(D8) The three 2-unitors (Stay lines 841-875; paper lines 979-981, which copy Stay’s orientations), invertible modifications in Bicat_ps(B^2, B): </p>
+<p>λ : ⊗ ∘ (L × 1_{1_B}) ⇒ [a ∘ (I, 1_B, 1_B)] ⊙ [L ∘ ⊗], with components λ_{A,B} : L_A ⊗ B ⇒ a_{I,A,B} ⊙ L_{A⊗B} (paper: λ : l ⊗ B ⇒ l ∘ a); </p>
+<p>μ : ⊗ ∘ (R × 1_{1_B}) ⇒ [a ∘ (1_B, I, 1_B)] ⊙ [⊗ ∘ (1_{1_B} × L)], with components μ_{A,B} : R_A ⊗ B ⇒ a_{A,I,B} ⊙ (A ⊗ L_B) (paper: μ : r ⊗ B ⇒ (A ⊗ l) ∘ a); </p>
+<p>ρ : R ∘ ⊗ ⇒ [a ∘ (1_B, 1_B, I)] ⊙ [⊗ ∘ (1_{1_B} × R)], with components ρ_{A,B} : R_{A⊗B} ⇒ a_{A,B,I} ⊙ (A ⊗ R_B) (paper: ρ : r ⇒ (A ⊗ r) ∘ a). </p>
+<p>AXIOMS. Each axiom is an equation between two 2-cells of B with the same source and the same target 1-cell, each side the vertical composite of the whiskered 2-cells listed, in the order listed (first listed first). The 1-cell composites are bracketed in any fixed way, and the associator a_B and unitors l_B, r_B of B, the tensorator χ and unit constraint ι of ⊗ (which compare, e.g., A ⊗ (f ⊙ g) with (A ⊗ f) ⊙ (A ⊗ g), and U_{C⊗D} with U_C ⊗ U_D in ’L_B ⊗ (C ⊗ D)’ versus the naturality 2-cell of a at (L_B, U_C, U_D)) are inserted where the two sides of a pasting need them; by the coherence theorems for bicategories and for pseudofunctors the equation does not depend on these choices (Stay lines 616 and 694-696, citing Gurski, Remark 3.1.6; Johnson–Yau Convention conv:boundary-bracketing, pasting.tex line 1623). In the formulas, ’A ⊗ π_{B,C,D,E}’ and ’λ_{B,C} ⊗ D’ denote the 2-cells U_A ⊗ π_{B,C,D,E} and λ_{B,C} ⊗ 1_{U_D} conjugated by the tensorator so that their source and target are the composites written; a_{(f,g,h)}, L_f, R_f are the naturality 2-cells of a, L, R; an inverse is marked ^{-1}; a ⊗ D, A ⊗ a stand for a ⊗ U_D, U_A ⊗ a. </p>
+<p>(A1) Associahedron (Stay lines 721-836, ’an equation of modifications with fourteen vertices relating the various ways of getting from the parentheses clustered at the left to clustered at the right’; paper line 973). For 0-cells A, B, C, D, E, both sides are 2-cells from </p>
+<p>S := ((a_{A,B,C} ⊗ D) ⊗ E) ⊙ (a_{A,B⊗C,D} ⊗ E) ⊙ ((A ⊗ a_{B,C,D}) ⊗ E) ⊙ a_{A,B⊗(C⊗D),E} ⊙ (A ⊗ a_{B,C⊗D,E}) ⊙ (A ⊗ (B ⊗ a_{C,D,E})) </p>
+<p>to </p>
+<p>T := a_{(A⊗B)⊗C,D,E} ⊙ a_{A⊗B,C,D⊗E} ⊙ a_{A,B,C⊗(D⊗E)}, </p>
+<p>both 1-cells (((A ⊗ B) ⊗ C) ⊗ D) ⊗ E → A ⊗ (B ⊗ (C ⊗ (D ⊗ E))). </p>
+<p>Left side (Stay’s upper diagram), five 2-cells: </p>
+<p>1. ((a_{A,B,C} ⊗ D) ⊗ E) ⊙ (a_{A,B⊗C,D} ⊗ E) ⊙ a_{(U_A, a_{B,C,D}, U_E)} ⊙ (A ⊗ a_{B,C⊗D,E}) ⊙ (A ⊗ (B ⊗ a_{C,D,E})), where a_{(U_A, a_{B,C,D}, U_E)} : ((A ⊗ a_{B,C,D}) ⊗ E) ⊙ a_{A,B⊗(C⊗D),E} ≅ a_{A,(B⊗C)⊗D,E} ⊙ (A ⊗ (a_{B,C,D} ⊗ E)); </p>
+<p>2. ((a_{A,B,C} ⊗ D) ⊗ E) ⊙ (a_{A,B⊗C,D} ⊗ E) ⊙ a_{A,(B⊗C)⊗D,E} ⊙ (A ⊗ π_{B,C,D,E}), where A ⊗ π_{B,C,D,E} : (A ⊗ (a_{B,C,D} ⊗ E)) ⊙ (A ⊗ a_{B,C⊗D,E}) ⊙ (A ⊗ (B ⊗ a_{C,D,E})) ⇒ (A ⊗ a_{B⊗C,D,E}) ⊙ (A ⊗ a_{B,C,D⊗E}); </p>
+<p>3. ((a_{A,B,C} ⊗ D) ⊗ E) ⊙ π_{A,B⊗C,D,E} ⊙ (A ⊗ a_{B,C,D⊗E}), where π_{A,B⊗C,D,E} : (a_{A,B⊗C,D} ⊗ E) ⊙ a_{A,(B⊗C)⊗D,E} ⊙ (A ⊗ a_{B⊗C,D,E}) ⇒ a_{A⊗(B⊗C),D,E} ⊙ a_{A,B⊗C,D⊗E}; </p>
+<p>4. a_{(a_{A,B,C}, U_D, U_E)} ⊙ a_{A,B⊗C,D⊗E} ⊙ (A ⊗ a_{B,C,D⊗E}), where a_{(a_{A,B,C}, U_D, U_E)} : ((a_{A,B,C} ⊗ D) ⊗ E) ⊙ a_{A⊗(B⊗C),D,E} ≅ a_{(A⊗B)⊗C,D,E} ⊙ (a_{A,B,C} ⊗ (D ⊗ E)); </p>
+<p>5. a_{(A⊗B)⊗C,D,E} ⊙ π_{A,B,C,D⊗E}, where π_{A,B,C,D⊗E} : (a_{A,B,C} ⊗ (D ⊗ E)) ⊙ a_{A,B⊗C,D⊗E} ⊙ (A ⊗ a_{B,C,D⊗E}) ⇒ a_{A⊗B,C,D⊗E} ⊙ a_{A,B,C⊗(D⊗E)}. </p>
+<p>Right side (Stay’s lower diagram), four 2-cells: </p>
+<p>1. (π_{A,B,C,D} ⊗ E) ⊙ a_{A,B⊗(C⊗D),E} ⊙ (A ⊗ a_{B,C⊗D,E}) ⊙ (A ⊗ (B ⊗ a_{C,D,E})), where π_{A,B,C,D} ⊗ E : ((a_{A,B,C} ⊗ D) ⊗ E) ⊙ (a_{A,B⊗C,D} ⊗ E) ⊙ ((A ⊗ a_{B,C,D}) ⊗ E) ⇒ (a_{A⊗B,C,D} ⊗ E) ⊙ (a_{A,B,C⊗D} ⊗ E); </p>
+<p>2. (a_{A⊗B,C,D} ⊗ E) ⊙ π_{A,B,C⊗D,E} ⊙ (A ⊗ (B ⊗ a_{C,D,E})), where π_{A,B,C⊗D,E} : (a_{A,B,C⊗D} ⊗ E) ⊙ a_{A,B⊗(C⊗D),E} ⊙ (A ⊗ a_{B,C⊗D,E}) ⇒ a_{A⊗B,C⊗D,E} ⊙ a_{A,B,(C⊗D)⊗E}; </p>
+<p>3. (a_{A⊗B,C,D} ⊗ E) ⊙ a_{A⊗B,C⊗D,E} ⊙ a_{(U_A, U_B, a_{C,D,E})}^{-1}, where a_{(U_A, U_B, a_{C,D,E})} : ((A ⊗ B) ⊗ a_{C,D,E}) ⊙ a_{A,B,C⊗(D⊗E)} ≅ a_{A,B,(C⊗D)⊗E} ⊙ (A ⊗ (B ⊗ a_{C,D,E})); </p>
+<p>4. π_{A⊗B,C,D,E} ⊙ a_{A,B,C⊗(D⊗E)}, where π_{A⊗B,C,D,E} : (a_{A⊗B,C,D} ⊗ E) ⊙ a_{A⊗B,C⊗D,E} ⊙ ((A ⊗ B) ⊗ a_{C,D,E}) ⇒ a_{(A⊗B)⊗C,D,E} ⊙ a_{A⊗B,C,D⊗E}. </p>
+<p>(The three pentagons and two naturality squares of each diagram are, in Stay’s colouring, the red and green faces; the ’unmarked 2-morphisms’ ≅ are the naturality 2-cells of a.) </p>
+<p>(U1)-(U4) The four unit equations (Stay lines 876-1103, ’four equations of modifications’, one for each of the four positions of I among four objects; paper line 982). </p>
+<p>(U1) Objects I, B, C, D (Stay lines 879-947). Both sides are 2-cells from (a_{I,B,C} ⊗ D) ⊙ a_{I,B⊗C,D} ⊙ (I ⊗ a_{B,C,D}) ⊙ L_{B⊗(C⊗D)} to a_{I⊗B,C,D} ⊙ (L_B ⊗ (C ⊗ D)), 1-cells ((I ⊗ B) ⊗ C) ⊗ D → B ⊗ (C ⊗ D). </p>
+<p>Left side: [π_{I,B,C,D} ⊙ L_{B⊗(C⊗D)}] ; [a_{I⊗B,C,D} ⊙ λ_{B,C⊗D}^{-1}], where λ_{B,C⊗D}^{-1} : a_{I,B,C⊗D} ⊙ L_{B⊗(C⊗D)} ⇒ L_B ⊗ (C ⊗ D). </p>
+<p>Right side: [(a_{I,B,C} ⊗ D) ⊙ a_{I,B⊗C,D} ⊙ L_{a_{B,C,D}}] ; [(a_{I,B,C} ⊗ D) ⊙ λ_{B⊗C,D}^{-1} ⊙ a_{B,C,D}] ; [(λ_{B,C}^{-1} ⊗ D) ⊙ a_{B,C,D}] ; [a_{(L_B, U_C, U_D)}], where L_{a_{B,C,D}} : (I ⊗ a_{B,C,D}) ⊙ L_{B⊗(C⊗D)} ≅ L_{(B⊗C)⊗D} ⊙ a_{B,C,D}, λ_{B⊗C,D}^{-1} : a_{I,B⊗C,D} ⊙ L_{(B⊗C)⊗D} ⇒ L_{B⊗C} ⊗ D, λ_{B,C}^{-1} ⊗ D : (a_{I,B,C} ⊗ D) ⊙ (L_{B⊗C} ⊗ D) ⇒ (L_B ⊗ C) ⊗ D, and a_{(L_B, U_C, U_D)} : ((L_B ⊗ C) ⊗ D) ⊙ a_{B,C,D} ≅ a_{I⊗B,C,D} ⊙ (L_B ⊗ (C ⊗ D)). (Stay’s source labels the edge (IB)(CD) → B(CD) of his right-hand diagram ’(lC)D’; it is l(CD) = L_B ⊗ (C ⊗ D) as in his left-hand diagram, both diagrams having the same boundary.) </p>
+<p>(U2) Objects A, I, C, D (Stay lines 949-1001). Both sides are 2-cells from (a_{A,I,C} ⊗ D) ⊙ a_{A,I⊗C,D} ⊙ (A ⊗ (L_C ⊗ D)) to a_{A⊗I,C,D} ⊙ (R_A ⊗ (C ⊗ D)), 1-cells ((A ⊗ I) ⊗ C) ⊗ D → A ⊗ (C ⊗ D). </p>
+<p>Left side: [(a_{A,I,C} ⊗ D) ⊙ a_{A,I⊗C,D} ⊙ (A ⊗ λ_{C,D})] ; [π_{A,I,C,D} ⊙ (A ⊗ L_{C⊗D})] ; [a_{A⊗I,C,D} ⊙ μ_{A,C⊗D}^{-1}], where A ⊗ λ_{C,D} : A ⊗ (L_C ⊗ D) ⇒ (A ⊗ a_{I,C,D}) ⊙ (A ⊗ L_{C⊗D}) and μ_{A,C⊗D}^{-1} : a_{A,I,C⊗D} ⊙ (A ⊗ L_{C⊗D}) ⇒ R_A ⊗ (C ⊗ D). </p>
+<p>Right side: [(a_{A,I,C} ⊗ D) ⊙ a_{(U_A, L_C, U_D)}^{-1}] ; [(μ_{A,C}^{-1} ⊗ D) ⊙ a_{A,C,D}] ; [a_{(R_A, U_C, U_D)}], where a_{(U_A, L_C, U_D)} : ((A ⊗ L_C) ⊗ D) ⊙ a_{A,C,D} ≅ a_{A,I⊗C,D} ⊙ (A ⊗ (L_C ⊗ D)), μ_{A,C}^{-1} ⊗ D : (a_{A,I,C} ⊗ D) ⊙ ((A ⊗ L_C) ⊗ D) ⇒ (R_A ⊗ C) ⊗ D, and a_{(R_A, U_C, U_D)} : ((R_A ⊗ C) ⊗ D) ⊙ a_{A,C,D} ≅ a_{A⊗I,C,D} ⊙ (R_A ⊗ (C ⊗ D)). </p>
+<p>(U3) Objects A, B, I, D (Stay lines 1003-1055). Both sides are 2-cells from (a_{A,B,I} ⊗ D) ⊙ a_{A,B⊗I,D} ⊙ (A ⊗ (R_B ⊗ D)) to a_{A⊗B,I,D} ⊙ a_{A,B,I⊗D} ⊙ (A ⊗ (B ⊗ L_D)), 1-cells ((A ⊗ B) ⊗ I) ⊗ D → A ⊗ (B ⊗ D). </p>
+<p>Left side: [(a_{A,B,I} ⊗ D) ⊙ a_{A,B⊗I,D} ⊙ (A ⊗ μ_{B,D})] ; [π_{A,B,I,D} ⊙ (A ⊗ (B ⊗ L_D))], where A ⊗ μ_{B,D} : A ⊗ (R_B ⊗ D) ⇒ (A ⊗ a_{B,I,D}) ⊙ (A ⊗ (B ⊗ L_D)). </p>
+<p>Right side: [(a_{A,B,I} ⊗ D) ⊙ a_{(U_A, R_B, U_D)}^{-1}] ; [(ρ_{A,B}^{-1} ⊗ D) ⊙ a_{A,B,D}] ; [μ_{A⊗B,D} ⊙ a_{A,B,D}] ; [a_{A⊗B,I,D} ⊙ a_{(U_A, U_B, L_D)}], where a_{(U_A, R_B, U_D)} : ((A ⊗ R_B) ⊗ D) ⊙ a_{A,B,D} ≅ a_{A,B⊗I,D} ⊙ (A ⊗ (R_B ⊗ D)), ρ_{A,B}^{-1} ⊗ D : (a_{A,B,I} ⊗ D) ⊙ ((A ⊗ R_B) ⊗ D) ⇒ R_{A⊗B} ⊗ D, μ_{A⊗B,D} : R_{A⊗B} ⊗ D ⇒ a_{A⊗B,I,D} ⊙ ((A ⊗ B) ⊗ L_D), and a_{(U_A, U_B, L_D)} : ((A ⊗ B) ⊗ L_D) ⊙ a_{A,B,D} ≅ a_{A,B,I⊗D} ⊙ (A ⊗ (B ⊗ L_D)). </p>
+<p>(U4) Objects A, B, C, I (Stay lines 1057-1103). Both sides are 2-cells from (a_{A,B,C} ⊗ I) ⊙ R_{A⊗(B⊗C)} to a_{A⊗B,C,I} ⊙ a_{A,B,C⊗I} ⊙ (A ⊗ (B ⊗ R_C)), 1-cells ((A ⊗ B) ⊗ C) ⊗ I → A ⊗ (B ⊗ C). </p>
+<p>Left side: [(a_{A,B,C} ⊗ I) ⊙ ρ_{A,B⊗C}] ; [(a_{A,B,C} ⊗ I) ⊙ a_{A,B⊗C,I} ⊙ (A ⊗ ρ_{B,C})] ; [π_{A,B,C,I} ⊙ (A ⊗ (B ⊗ R_C))], where ρ_{A,B⊗C} : R_{A⊗(B⊗C)} ⇒ a_{A,B⊗C,I} ⊙ (A ⊗ R_{B⊗C}) and A ⊗ ρ_{B,C} : A ⊗ R_{B⊗C} ⇒ (A ⊗ a_{B,C,I}) ⊙ (A ⊗ (B ⊗ R_C)). </p>
+<p>Right side: [R_{a_{A,B,C}}] ; [ρ_{A⊗B,C} ⊙ a_{A,B,C}] ; [a_{A⊗B,C,I} ⊙ a_{(U_A, U_B, R_C)}], where R_{a_{A,B,C}} : (a_{A,B,C} ⊗ I) ⊙ R_{A⊗(B⊗C)} ≅ R_{(A⊗B)⊗C} ⊙ a_{A,B,C}, ρ_{A⊗B,C} : R_{(A⊗B)⊗C} ⇒ a_{A⊗B,C,I} ⊙ ((A ⊗ B) ⊗ R_C), and a_{(U_A, U_B, R_C)} : ((A ⊗ B) ⊗ R_C) ⊙ a_{A,B,C} ≅ a_{A,B,C⊗I} ⊙ (A ⊗ (B ⊗ R_C)). </p>
+<p>CORRESPONDENCE WITH THE PAPER (Definition 6.3, lines 963-983) AND WITH STAY. The paper’s ’functor ⊗ : B × B → B with an invertible 2-morphism (M ⊗ N) ⊙ (M’ ⊗ N’) ⇒ (M ⊙ M’) ⊗ (N ⊙ N’)’ is (D2), the 2-morphism being the inverse tensorator (a pseudofunctor also carries the unit constraint and the axioms, which Stay’s ’functor’ includes, lines 617-619, 692-696); ’an adjoint equivalence a : (A ⊗ B) ⊗ C → A ⊗ (B ⊗ C) that is pseudonatural in A, B, C’ is (D4); ’an invertible modification π’ is (D7); ’an equation of modifications relating the various ways of getting from the parentheses clustered at the left of five objects to clustered at the right’ is (A1); ’a 0-cell I’ is (D3); ’adjoint equivalence 1-cells L_A : I ⊗ A → A and R_A : A ⊗ I → A that are pseudonatural in A’ are (D5), (D6) (Stay’s l, r); ’invertible modifications λ : l ⊗ B ⇒ l ∘ a, μ : r ⊗ B ⇒ (A ⊗ l) ∘ a, and ρ : r ⇒ (A ⊗ r) ∘ a’ are (D8), with exactly Stay’s orientations (his triangles, lines 843-875; his composition is in function order, so l ∘ a is a ⊙ l); ’four equations of modifications relating the unit modifications’ are (U1)-(U4). </p>
+<p>Nothing in the paper’s list differs from Stay’s definition except notation (L, R for l, r; ⊙ for ∘ of 1-cells). Johnson–Yau (Explanation expl:monoidal-bicat, monoidal_bicat.tex lines 48-190, and Definition def:tricategory, tricat.tex lines 421-870) give the same data with the same π and λ but with μ and ρ replaced by their mates along R^• (their μ : (1 ⊗ ℓ) a (r^• ⊗ 1) ⇒ 1, ρ : 1 ⊗ r^• ⇒ a r^•) and with two unit axioms (left and right normalization) in place of Stay’s four, two of which are consequences of the others (Gurski); the paper follows Stay, so Stay’s data and five axioms are the definition of this node. Throughout the paper B is an arbitrary bicategory; nothing is assumed strict. Mathlib has no monoidal bicategory (searches below); the Lean statement is to be built from the Mathlib notions and the definitions named in stmt_deps. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 6.3 (unlabeled), Section 6 ’Monoidal bicategories to umbras’, lines 961-983, which lists the structure and names the axioms following [stay]; the complete definition is Stay, literature/stay-compact-closed-bicategories/src/ccb.tex: data and conventions lines 617-631 and 690-702, pentagonator lines 703-720, associahedron lines 721-836, unit I and unitors lines 837-840, 2-unitors lines 841-875, the four unit equations lines 876-1103 (one tikz pair each at 879-947, 949-1001, 1003-1055, 1057-1103); cross-checked against Johnson–Yau, literature/johnson-yau-2-dimensional-categories/src/monoidal_bicat.tex Definition def:monoidal-bicat and Explanation expl:monoidal-bicat, lines 44-190, and literature/johnson-yau-2-dimensional-categories/src/tricat.tex Definition def:tricategory, lines 421-870; the fully weak reading, with no strictness, is the human’s instruction of 2026-11-11 for the two targets of that date (SETUP.md ’Decided by the human on 2026-11-11’, GOAL.md notation paragraph and last two rows); the quasistrict twin is def_monoidal_bicategory <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.Weak.Basic</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_braided_monoidal_bicategory_weak">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.2</span>
+    <span class="definition_thmtitle">Braided monoidal bicategory, fully weak (paper: Definition 6.10)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#def_braided_monoidal_bicategory_weak">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_monoidal_bicategory_weak">Definition 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/Weak/Braided.lean#L258" class="lean_decl">Cattrace.BraidedMonoidalBicategoryWeak</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    A braided monoidal bicategory in the FULLY WEAK sense: Stay’s definition in full (ccb.tex lines 1106-1941), as the paper’s Definition 6.10 recalls it, on a fully weak monoidal bicategory (def_monoidal_bicategory_weak), with the braiding b an arbitrary pseudonatural adjoint equivalence, R and S arbitrary invertible modifications, subject only to Stay’s four axioms (3)-(6). Weak twin of def_braided_monoidal_bicategory (dag/README.md, _weak rule): its statement with the paragraph ’(7) QUASISTRICT NORMALIZATIONS’ removed and the references to the quasistrict nodes re-pointed to their weak twins, nothing else changed (same conventions (0), same variations (V1)-(V4) and full reversal, same orientations of b, R, S, same pasting orders), so that every quasistrict braided monoidal bicategory is one in this sense by forgetting the normalizations. Nothing is assumed about b at the unit I, about b_{(f,g)} at identities, or about the tensorator at a component of b. </p>
+<p>A braided monoidal bicategory, following Stay: a monoidal bicategory (B, ⊗, I, a, π, L, R, λ, μ, ρ) (def_monoidal_bicategory_weak) with the data (1)-(2) below, subject to the four equations (3)-(6). The paper’s Definition 6.10 lists exactly this (the braiding b, the modifications R and S filling the two hexagons, ’two equations shuffling one object into three objects’, ’an equation shuffling two objects into two objects’, ’an equation relating multiple applications of b’) and names Stay for the equations; they are transcribed here from Stay’s pasting diagrams. </p>
+<p>(0) Conventions, used in this node and in def_sylleptic_monoidal_bicategory_weak and def_symmetric_monoidal_bicategory_weak. 1-cells of B compose by ⊙ in diagrammatic order (f ⊙ g : X → Z for f : X → Y, g : Y → Z; Stay’s g ∘ f; Mathlib’s f ≫ g); 2-cells compose vertically by · in the same order (Γ · Δ is Γ then Δ) and are whiskered by 1-cells on either side (f ⊙ Γ, Γ ⊙ h; Mathlib f ◁ Γ, Γ ▷ h); ’Γ : F ⇒ G’ names the domain and the codomain of every 2-cell, and ’on the factors ...’ says which part of a composite a 2-cell acts on, the rest being whiskered. The associator α and the unitors λ°, ρ° of B for ⊙ are inserted wherever a composite of 1-cells is rebracketed or an identity 1-cell appears or disappears; by the coherence theorem for bicategories every insertion gives the same 2-cell, so they are not written (in Lean they are, for instance with Mathlib’s bicategoricalComp ⊗≫; the one place where they are the content of an axiom, def_symmetric_monoidal_bicategory_weak, writes them). </p>
+<p>An object X in the place of a 1-cell stands for the identity 1-cell U_X, and in the place of a 2-cell for the identity 2-cell of U_X; thus X ⊗ f is ⊗ applied to the 1-cell (U_X, f) of B × B, X ⊗ Γ is ⊗ applied to the 2-cell (1_{U_X}, Γ), and AB, A(BC), (AB)C are A ⊗ B, A ⊗ (B ⊗ C), (A ⊗ B) ⊗ C. The pseudofunctor structure of ⊗ (mathlib_pseudofunctor: the tensorator (f ⊗ g) ⊙ (f’ ⊗ g’) ≅ (f ⊙ f’) ⊗ (g ⊙ g’), i.e. ⊗.mapComp, and U_X ⊗ U_Y ≅ U_{X ⊗ Y}, i.e. ⊗.mapId) is inserted wherever a composite of ⊗-whiskered 1-cells is regrouped, in particular to read a 2-cell Γ ⊗ D or A ⊗ Γ between composites ((f ⊗ D) ⊙ (g ⊗ D) is identified with (f ⊙ g) ⊗ D, and (U_A ⊗ U_B) ⊗ f with U_{AB} ⊗ f); Stay elides these 2-cells and the coherence theorem for pseudofunctors makes every insertion equal, so they are named only where they are the content of a face ((5) R6). Pseudonaturality 2-cells: for a pseudonatural transformation t : F ⇒ G (mathlib_pseudonatural_transformation) between pseudofunctors F, G : B^n → B and a 1-cell f of B^n from x to y, t_f : F(f) ⊙ t_y ⇒ t_x ⊙ G(f) is its invertible naturality 2-cell (Mathlib (t.naturality f).hom); ’the pseudonaturality of a at (f, g, h)’ is a_{(f,g,h)} for the 1-cell (f, g, h) of B × B × B, an object X in an entry standing for U_X; the direction in which each one is used is written out. </p>
+<p>Adjoint equivalences (mathlib_bicategory_equivalence; for pseudonatural ones, def_pseudonatural_adjoint_equivalence): an adjoint equivalence f : X → Y consists of f, f^• : Y → X and invertible 2-cells η_f : U_X ⇒ f ⊙ f^• (unit) and ε_f : f^• ⊙ f ⇒ U_Y (counit) satisfying the triangle identities; (f^•)^• = f with η_{f^•} = ε_f^{-1} and ε_{f^•} = η_f^{-1}; a composite F = f_1 ⊙ ... ⊙ f_n of adjoint equivalences is an adjoint equivalence with F^• = f_n^• ⊙ ... ⊙ f_1^•, η_F = η_{f_1} · (f_1 ⊙ η_{f_2 ⊙ ... ⊙ f_n} ⊙ f_1^•) and ε_F = (f_n^• ⊙ ... ⊙ f_2^• ⊙ ε_{f_1} ⊙ f_2 ⊙ ... ⊙ f_n) · ε_{f_2 ⊙ ... ⊙ f_n} recursively; a pseudofunctor carries adjoint equivalences to adjoint equivalences, so X ⊗ f and f ⊗ X are adjoint equivalences with (X ⊗ f)^• = X ⊗ f^•, unit and counit ⊗ applied to (1_{U_X}, η_f) and (1_{U_X}, ε_f) conjugated by ⊗.mapId and ⊗.mapComp. The associator a of def_monoidal_bicategory_weak and the braiding b of (1) are pseudonatural adjoint equivalences (def_pseudonatural_adjoint_equivalence), that is adjoint equivalences in the bicategory Bicat_ps of pseudofunctors (mathlib_pseudofunctor_bicategory): the pseudo-inverse a^• : A(BC) → (AB)C is itself pseudonatural, with pseudonaturality 2-cells (a^•)_f, and η_a, ε_a are invertible modifications; ’a^•’ on an edge of one of Stay’s diagrams is this pseudo-inverse (the paper’s second hexagon writes a for it). </p>
+<p>Variations of a 2-cell along an adjoint equivalence (Stay, lines 666-688: ’reversing an edge’; Stay numbers the results α_1, α_2, ... without recording which edge was reversed, so each one used below is specified by the edges it reverses). Let Γ : F ⇒ G be a 2-cell between composites F, G : X → Y of adjoint equivalences, and h an adjoint equivalence that is the first or the last factor of F or of G. Then (V1) if F = h ⊙ F’, the variation of Γ along h is F’ ⇒ h^• ⊙ G, (ε_h^{-1} ⊙ F’) · (h^• ⊙ Γ); (V2) if G = h ⊙ G’, it is h^• ⊙ F ⇒ G’, (h^• ⊙ Γ) · (ε_h ⊙ G’); (V3) if F = F’ ⊙ h, it is F’ ⇒ G ⊙ h^•, (F’ ⊙ η_h) · (Γ ⊙ h^•); (V4) if G = G’ ⊙ h, it is F ⊙ h^• ⇒ G’, (Γ ⊙ h^•) · (G’ ⊙ η_h^{-1}). Each variation is invertible when Γ is, variation is a bijection on 2-cells (its inverse is the variation along h^•), and variations along several edges are taken in turn. The full reversal Γ^• : F^• ⇒ G^• of an invertible 2-cell Γ : F ⇒ G is the mate of Γ^{-1} : G ⇒ F along every edge at once: Γ^• := (F^• ⊙ η_G) · (F^• ⊙ Γ^{-1} ⊙ G^•) · (ε_F ⊙ G^•) (with the composite units and counits above); it is Stay’s ’Γ with every edge reversed’ (π^•, R^•, S^• below) and equals the result of reversing the edges one at a time by (V1)-(V4), by the calculus of mates. </p>
+<p>(1) The braiding. A pseudonatural adjoint equivalence b : ⊗ ⇒ ⊗ ∘ swap (def_pseudonatural_adjoint_equivalence: an adjoint equivalence in the bicategory Bicat_ps(B × B, B), mathlib_pseudofunctor_bicategory), where ⊗ ∘ swap is the composite (mathlib_pseudofunctor) of the swap pseudofunctor of the product bicategory B × B (mathlib_product_bicategory) with ⊗, the pseudofunctor (A, B) ↦ B ⊗ A: a pseudonatural transformation b with components b_{A,B} : A ⊗ B → B ⊗ A and pseudonaturality 2-cells b_{(f,g)} : (f ⊗ g) ⊙ b_{A’,B’} ⇒ b_{A,B} ⊙ (g ⊗ f) for 1-cells f : A → A’, g : B → B’ (invertible, natural in (f, g), compatible with identities and composites), a pseudonatural transformation b^• : ⊗ ∘ swap ⇒ ⊗ with components b^•_{A,B} : B ⊗ A → A ⊗ B and pseudonaturality 2-cells (b^•)_{(f,g)} : (g ⊗ f) ⊙ b^•_{A’,B’} ⇒ b^•_{A,B} ⊙ (f ⊗ g), and invertible modifications η_b : 1_⊗ ⇒ b ⊙ b^• and ε_b : b^• ⊙ b ⇒ 1_{⊗ ∘ swap} satisfying the triangle identities; componentwise, (b_{A,B}, b^•_{A,B}, η_{b,(A,B)}, ε_{b,(A,B)}) is an adjoint equivalence A ⊗ B ≃ B ⊗ A in B. (Stay line 1119: ’the (1,1)-shuffle polytope ... a braiding, which encodes how A moves past B; it is an adjoint equivalence pseudonatural in A, B, b : AB → BA’; the paper, line 1054.) </p>
+<p>(2) The hexagon modifications. Two invertible modifications R and S (mathlib_modification, mathlib_invertible_modification) between pseudonatural transformations of pseudofunctors B × B × B → B, with components, for 0-cells A, B, C: R_{A,B,C} : a_{A,B,C} ⊙ b_{A,BC} ⊙ a_{B,C,A} ⇒ (b_{A,B} ⊗ C) ⊙ a_{B,A,C} ⊙ (B ⊗ b_{A,C}), both sides 1-cells (AB)C → B(CA) (the hexagon (AB)C --a--&gt; A(BC) --b--&gt; (BC)A --a--&gt; B(CA) against (AB)C --b ⊗ C--&gt; (BA)C --a--&gt; B(AC) --B ⊗ b--&gt; B(CA); Stay lines 1142-1160, the paper’s first hexagon, lines 1058-1062); S_{A,B,C} : a^•_{A,B,C} ⊙ b_{AB,C} ⊙ a^•_{C,A,B} ⇒ (A ⊗ b_{B,C}) ⊙ a^•_{A,C,B} ⊙ (b_{A,C} ⊗ B), both sides 1-cells A(BC) → (CA)B (the hexagon A(BC) --a^•--&gt; (AB)C --b--&gt; C(AB) --a^•--&gt; (CA)B against A(BC) --A ⊗ b--&gt; A(CB) --a^•--&gt; (AC)B --b ⊗ B--&gt; (CA)B; Stay lines 1162-1180, the paper’s second hexagon, lines 1064-1070, whose three edges a^• are drawn in the direction of a^• but labeled a). ’Modification’ means: the two sides of R are pseudonatural transformations from the pseudofunctor (A, B, C) ↦ (AB)C to the pseudofunctor (A, B, C) ↦ B(CA) (B³ → B), namely the vertical composites of a, b, a (resp. of b ⊗ C = ⊗ ∘ (b × 1_{1_B}), a, B ⊗ b = ⊗ ∘ (1_{1_B} × b)), each pre-whiskered by the pseudofunctor B³ → B³ or B³ → B² that permutes and tensors the arguments (def_pseudonatural_transformation_whisker, def_pseudonatural_transformation_prod, def_pseudofunctor_prod; the paper’s ’b ⊗ C’ and ’B ⊗ b’), and for 1-cells f : A → A’, g : B → B’, h : C → C’ the components R_{A,B,C}, R_{A’,B’,C’} are compatible with the pseudonaturality 2-cells of the two sides at (f, g, h) (Mathlib Modification.naturality); likewise for S. (Stay, line 1123: ’two triangles because the braiding is not necessarily symmetric’.) </p>
+<p>Named variations used in the axioms (each by (V1)-(V4) and the full reversal; each is invertible): π^•_{A,B,C,D} : (A ⊗ a^•_{B,C,D}) ⊙ a^•_{A,BC,D} ⊙ (a^•_{A,B,C} ⊗ D) ⇒ a^•_{A,B,CD} ⊙ a^•_{AB,C,D} [A(B(CD)) → ((AB)C)D], the full reversal of the pentagonator π_{A,B,C,D} : (a_{A,B,C} ⊗ D) ⊙ a_{A,BC,D} ⊙ (A ⊗ a_{B,C,D}) ⇒ a_{AB,C,D} ⊙ a_{A,B,CD} of def_monoidal_bicategory_weak (Stay lines 707-725: from the three-edge path through (A(BC))D and A((BC)D) to the two-edge path through (AB)(CD)); R^•_{A,B,C} : a^•_{B,C,A} ⊙ b^•_{BC,A} ⊙ a^•_{A,B,C} ⇒ (B ⊗ b^•_{A,C}) ⊙ a^•_{B,A,C} ⊙ (b^•_{A,B} ⊗ C) [B(CA) → (AB)C], the full reversal of R_{A,B,C}; S^•_{A,B,C} : a_{C,A,B} ⊙ b^•_{AB,C} ⊙ a_{A,B,C} ⇒ (b^•_{A,C} ⊗ B) ⊙ a_{A,C,B} ⊙ (A ⊗ b^•_{B,C}) [(CA)B → A(BC)], the full reversal of S_{A,B,C} (R^•, S^• are used in def_sylleptic_monoidal_bicategory_weak); π_1(A,B,C,D) : (a^•_{A,B,C} ⊗ D) ⊙ a_{AB,C,D} ⇒ a_{A,BC,D} ⊙ (A ⊗ a_{B,C,D}) ⊙ a^•_{A,B,CD} [(A(BC))D → (AB)(CD)], from π^{-1}_{A,B,C,D} by (V2) along a_{A,B,C} ⊗ D, then (V3) along a_{A,B,CD}; π_2(C,D,A,B) : a_{C,D,AB} ⊙ (C ⊗ a^•_{D,A,B}) ⇒ a^•_{CD,A,B} ⊙ (a_{C,D,A} ⊗ B) ⊙ a_{C,DA,B} [(CD)(AB) → C((DA)B)], from π^{-1}_{C,D,A,B} by (V1) along a_{CD,A,B}, then (V4) along C ⊗ a_{D,A,B}; π_3(C,A,B,D) : a_{C,AB,D} ⇒ (a^•_{C,A,B} ⊗ D) ⊙ a_{CA,B,D} ⊙ a_{C,A,BD} ⊙ (C ⊗ a^•_{A,B,D}) [(C(AB))D → C((AB)D)], from π_{C,A,B,D} by (V1) along a_{C,A,B} ⊗ D, then (V3) along C ⊗ a_{A,B,D}; π_4(A,C,D,B) : (A ⊗ a_{C,D,B}) ⊙ a^•_{A,C,DB} ⊙ a^•_{AC,D,B} ⊙ (a_{A,C,D} ⊗ B) ⇒ a^•_{A,CD,B} [A((CD)B) → (A(CD))B], from π^{-1}_{A,C,D,B} by (V2) along a_{A,C,D} ⊗ B, then (V4) along A ⊗ a_{C,D,B}, which gives Θ : (a^•_{A,C,D} ⊗ B) ⊙ a_{AC,D,B} ⊙ a_{A,C,DB} ⊙ (A ⊗ a^•_{C,D,B}) ⇒ a_{A,CD,B}, and then π_4 := Θ^•; R_1(A,B,C) : b_{A,BC} ⇒ a^•_{A,B,C} ⊙ (b_{A,B} ⊗ C) ⊙ a_{B,A,C} ⊙ (B ⊗ b_{A,C}) ⊙ a^•_{B,C,A} [A(BC) → (BC)A], from R_{A,B,C} by (V1) along a_{A,B,C}, then (V3) along a_{B,C,A}; S’_1(B,A,C) : b_{BA,C} ⊙ a^•_{C,B,A} ⇒ a_{B,A,C} ⊙ (B ⊗ b_{A,C}) ⊙ a^•_{B,C,A} ⊙ (b_{B,C} ⊗ A) [(BA)C → (CB)A], from S_{B,A,C} by (V1) along a^•_{B,A,C} (Stay’s first ’S_1’, line 1928); S’’_1(A,B,C) : a^•_{A,B,C} ⊙ b_{AB,C} ⇒ (A ⊗ b_{B,C}) ⊙ a^•_{A,C,B} ⊙ (b_{A,C} ⊗ B) ⊙ a_{C,A,B} [A(BC) → C(AB)], from S_{A,B,C} by (V3) along a^•_{C,A,B} (Stay’s second ’S_1’, line 1930). </p>
+<p>(3) Axiom (1,3): shuffling one object A past three objects B, C, D (Stay lines 1182-1337, ’This equation governs shuffling one object A into three objects B, C, D’; the paper’s first ’equation shuffling one object into three objects’). For all 0-cells A, B, C, D the following two 2-cells from P := (a_{A,B,C} ⊗ D) ⊙ a_{A,BC,D} ⊙ b_{A,(BC)D} ⊙ a_{BC,D,A} ⊙ a_{B,C,DA} to Q := ((b_{A,B} ⊗ C) ⊗ D) ⊙ (a_{B,A,C} ⊗ D) ⊙ a_{B,AC,D} ⊙ (B ⊗ a_{A,C,D}) ⊙ (B ⊗ b_{A,CD}) ⊙ (B ⊗ a_{C,D,A}), both 1-cells ((AB)C)D → B(C(DA)), are equal. Left side (Stay’s upper diagram), the vertical composite of six 2-cells, each whiskered by the factors it does not touch: L1. π^{-1}_{B,C,D,A} : a_{BC,D,A} ⊙ a_{B,C,DA} ⇒ (a_{B,C,D} ⊗ A) ⊙ a_{B,CD,A} ⊙ (B ⊗ a_{C,D,A}), on the last two factors of P; L2. the pseudonaturality of b at (A, a_{B,C,D}), in the direction b_{A,(BC)D} ⊙ (a_{B,C,D} ⊗ A) ⇒ (A ⊗ a_{B,C,D}) ⊙ b_{A,B(CD)}; L3. π_{A,B,C,D} : (a_{A,B,C} ⊗ D) ⊙ a_{A,BC,D} ⊙ (A ⊗ a_{B,C,D}) ⇒ a_{AB,C,D} ⊙ a_{A,B,CD}; L4. </p>
+<p>R_{A,B,CD} : a_{A,B,CD} ⊙ b_{A,B(CD)} ⊙ a_{B,CD,A} ⇒ (b_{A,B} ⊗ CD) ⊙ a_{B,A,CD} ⊙ (B ⊗ b_{A,CD}); L5. the pseudonaturality of a at (b_{A,B}, C, D), in the direction a_{AB,C,D} ⊙ (b_{A,B} ⊗ CD) ⇒ ((b_{A,B} ⊗ C) ⊗ D) ⊙ a_{BA,C,D}; L6. π^{-1}_{B,A,C,D} : a_{BA,C,D} ⊙ a_{B,A,CD} ⇒ (a_{B,A,C} ⊗ D) ⊙ a_{B,AC,D} ⊙ (B ⊗ a_{A,C,D}). (The 1-cell after each step: after L1, (a_{A,B,C} ⊗ D) ⊙ a_{A,BC,D} ⊙ b_{A,(BC)D} ⊙ (a_{B,C,D} ⊗ A) ⊙ a_{B,CD,A} ⊙ (B ⊗ a_{C,D,A}); after L2, (a_{A,B,C} ⊗ D) ⊙ a_{A,BC,D} ⊙ (A ⊗ a_{B,C,D}) ⊙ b_{A,B(CD)} ⊙ a_{B,CD,A} ⊙ (B ⊗ a_{C,D,A}); after L3, a_{AB,C,D} ⊙ a_{A,B,CD} ⊙ b_{A,B(CD)} ⊙ a_{B,CD,A} ⊙ (B ⊗ a_{C,D,A}); after L4, a_{AB,C,D} ⊙ (b_{A,B} ⊗ CD) ⊙ a_{B,A,CD} ⊙ (B ⊗ b_{A,CD}) ⊙ (B ⊗ a_{C,D,A}); after L5, ((b_{A,B} ⊗ C) ⊗ D) ⊙ a_{BA,C,D} ⊙ a_{B,A,CD} ⊙ (B ⊗ b_{A,CD}) ⊙ (B ⊗ a_{C,D,A}); after L6, Q.) Right side (Stay’s lower diagram): R1. R_{A,BC,D} : a_{A,BC,D} ⊙ b_{A,(BC)D} ⊙ a_{BC,D,A} ⇒ (b_{A,BC} ⊗ D) ⊙ a_{BC,A,D} ⊙ (BC ⊗ b_{A,D}), on the second to fourth factors of P; R2. the pseudonaturality of a at (B, C, b_{A,D}), in the direction (BC ⊗ b_{A,D}) ⊙ a_{B,C,DA} ⇒ a_{B,C,AD} ⊙ (B ⊗ (C ⊗ b_{A,D})); R3. π^{-1}_{B,C,A,D} : a_{BC,A,D} ⊙ a_{B,C,AD} ⇒ (a_{B,C,A} ⊗ D) ⊙ a_{B,CA,D} ⊙ (B ⊗ a_{C,A,D}); R4. </p>
+<p>R_{A,B,C} ⊗ D : (a_{A,B,C} ⊗ D) ⊙ (b_{A,BC} ⊗ D) ⊙ (a_{B,C,A} ⊗ D) ⇒ ((b_{A,B} ⊗ C) ⊗ D) ⊙ (a_{B,A,C} ⊗ D) ⊙ ((B ⊗ b_{A,C}) ⊗ D); R5. the pseudonaturality of a at (B, b_{A,C}, D), in the direction ((B ⊗ b_{A,C}) ⊗ D) ⊙ a_{B,CA,D} ⇒ a_{B,AC,D} ⊙ (B ⊗ (b_{A,C} ⊗ D)); R6. B ⊗ R^{-1}_{A,C,D} : (B ⊗ (b_{A,C} ⊗ D)) ⊙ (B ⊗ a_{C,A,D}) ⊙ (B ⊗ (C ⊗ b_{A,D})) ⇒ (B ⊗ a_{A,C,D}) ⊙ (B ⊗ b_{A,CD}) ⊙ (B ⊗ a_{C,D,A}). (After R1, (a_{A,B,C} ⊗ D) ⊙ (b_{A,BC} ⊗ D) ⊙ a_{BC,A,D} ⊙ (BC ⊗ b_{A,D}) ⊙ a_{B,C,DA}; after R2, (a_{A,B,C} ⊗ D) ⊙ (b_{A,BC} ⊗ D) ⊙ a_{BC,A,D} ⊙ a_{B,C,AD} ⊙ (B ⊗ (C ⊗ b_{A,D})); after R3, (a_{A,B,C} ⊗ D) ⊙ (b_{A,BC} ⊗ D) ⊙ (a_{B,C,A} ⊗ D) ⊙ a_{B,CA,D} ⊙ (B ⊗ a_{C,A,D}) ⊙ (B ⊗ (C ⊗ b_{A,D})); after R4, ((b_{A,B} ⊗ C) ⊗ D) ⊙ (a_{B,A,C} ⊗ D) ⊙ ((B ⊗ b_{A,C}) ⊗ D) ⊙ a_{B,CA,D} ⊙ (B ⊗ a_{C,A,D}) ⊙ (B ⊗ (C ⊗ b_{A,D})); after R5, ((b_{A,B} ⊗ C) ⊗ D) ⊙ (a_{B,A,C} ⊗ D) ⊙ a_{B,AC,D} ⊙ (B ⊗ (b_{A,C} ⊗ D)) ⊙ (B ⊗ a_{C,A,D}) ⊙ (B ⊗ (C ⊗ b_{A,D})); after R6, Q.) </p>
+<p>(4) Axiom (3,1): shuffling one object D past three objects A, B, C (Stay lines 1338-1507, ’This equation governs shuffling one object D into three objects A, B, C’; the paper’s second ’equation shuffling one object into three objects’). For all A, B, C, D the two 2-cells from P’ := (A ⊗ a^•_{B,C,D}) ⊙ a^•_{A,BC,D} ⊙ b_{A(BC),D} ⊙ a^•_{D,A,BC} ⊙ a^•_{DA,B,C} to Q’ := (A ⊗ (B ⊗ b_{C,D})) ⊙ (A ⊗ a^•_{B,D,C}) ⊙ a^•_{A,BD,C} ⊙ (a^•_{A,B,D} ⊗ C) ⊙ (b_{AB,D} ⊗ C) ⊙ (a^•_{D,A,B} ⊗ C), both A(B(CD)) → ((DA)B)C, are equal. Left side: L1. π^{•-1}_{D,A,B,C} : a^•_{D,A,BC} ⊙ a^•_{DA,B,C} ⇒ (D ⊗ a^•_{A,B,C}) ⊙ a^•_{D,AB,C} ⊙ (a^•_{D,A,B} ⊗ C), on the last two factors of P’; L2. the pseudonaturality of b at (a^•_{A,B,C}, D), in the direction b_{A(BC),D} ⊙ (D ⊗ a^•_{A,B,C}) ⇒ (a^•_{A,B,C} ⊗ D) ⊙ b_{(AB)C,D}; L3. π^•_{A,B,C,D} : (A ⊗ a^•_{B,C,D}) ⊙ a^•_{A,BC,D} ⊙ (a^•_{A,B,C} ⊗ D) ⇒ a^•_{A,B,CD} ⊙ a^•_{AB,C,D}; L4. </p>
+<p>S_{AB,C,D} : a^•_{AB,C,D} ⊙ b_{(AB)C,D} ⊙ a^•_{D,AB,C} ⇒ (AB ⊗ b_{C,D}) ⊙ a^•_{AB,D,C} ⊙ (b_{AB,D} ⊗ C); L5. the pseudonaturality of a^• at (A, B, b_{C,D}), in the direction a^•_{A,B,CD} ⊙ (AB ⊗ b_{C,D}) ⇒ (A ⊗ (B ⊗ b_{C,D})) ⊙ a^•_{A,B,DC}; L6. π^{•-1}_{A,B,D,C} : a^•_{A,B,DC} ⊙ a^•_{AB,D,C} ⇒ (A ⊗ a^•_{B,D,C}) ⊙ a^•_{A,BD,C} ⊙ (a^•_{A,B,D} ⊗ C). (After L1, (A ⊗ a^•_{B,C,D}) ⊙ a^•_{A,BC,D} ⊙ b_{A(BC),D} ⊙ (D ⊗ a^•_{A,B,C}) ⊙ a^•_{D,AB,C} ⊙ (a^•_{D,A,B} ⊗ C); after L2, (A ⊗ a^•_{B,C,D}) ⊙ a^•_{A,BC,D} ⊙ (a^•_{A,B,C} ⊗ D) ⊙ b_{(AB)C,D} ⊙ a^•_{D,AB,C} ⊙ (a^•_{D,A,B} ⊗ C); after L3, a^•_{A,B,CD} ⊙ a^•_{AB,C,D} ⊙ b_{(AB)C,D} ⊙ a^•_{D,AB,C} ⊙ (a^•_{D,A,B} ⊗ C); after L4, a^•_{A,B,CD} ⊙ (AB ⊗ b_{C,D}) ⊙ a^•_{AB,D,C} ⊙ (b_{AB,D} ⊗ C) ⊙ (a^•_{D,A,B} ⊗ C); after L5, (A ⊗ (B ⊗ b_{C,D})) ⊙ a^•_{A,B,DC} ⊙ a^•_{AB,D,C} ⊙ (b_{AB,D} ⊗ C) ⊙ (a^•_{D,A,B} ⊗ C); after L6, Q’.) Right side: R1. S_{A,BC,D} : a^•_{A,BC,D} ⊙ b_{A(BC),D} ⊙ a^•_{D,A,BC} ⇒ (A ⊗ b_{BC,D}) ⊙ a^•_{A,D,BC} ⊙ (b_{A,D} ⊗ BC), on the second to fourth factors of P’; R2. the pseudonaturality of a^• at (b_{A,D}, B, C), in the direction (b_{A,D} ⊗ BC) ⊙ a^•_{DA,B,C} ⇒ a^•_{AD,B,C} ⊙ ((b_{A,D} ⊗ B) ⊗ C); R3. π^{•-1}_{A,D,B,C} : a^•_{A,D,BC} ⊙ a^•_{AD,B,C} ⇒ (A ⊗ a^•_{D,B,C}) ⊙ a^•_{A,DB,C} ⊙ (a^•_{A,D,B} ⊗ C); R4. </p>
+<p>A ⊗ S_{B,C,D} : (A ⊗ a^•_{B,C,D}) ⊙ (A ⊗ b_{BC,D}) ⊙ (A ⊗ a^•_{D,B,C}) ⇒ (A ⊗ (B ⊗ b_{C,D})) ⊙ (A ⊗ a^•_{B,D,C}) ⊙ (A ⊗ (b_{B,D} ⊗ C)); R5. the pseudonaturality of a^• at (A, b_{B,D}, C), in the direction (A ⊗ (b_{B,D} ⊗ C)) ⊙ a^•_{A,DB,C} ⇒ a^•_{A,BD,C} ⊙ ((A ⊗ b_{B,D}) ⊗ C); R6. S^{-1}_{A,B,D} ⊗ C : ((A ⊗ b_{B,D}) ⊗ C) ⊙ (a^•_{A,D,B} ⊗ C) ⊙ ((b_{A,D} ⊗ B) ⊗ C) ⇒ (a^•_{A,B,D} ⊗ C) ⊙ (b_{AB,D} ⊗ C) ⊙ (a^•_{D,A,B} ⊗ C). (After R1, (A ⊗ a^•_{B,C,D}) ⊙ (A ⊗ b_{BC,D}) ⊙ a^•_{A,D,BC} ⊙ (b_{A,D} ⊗ BC) ⊙ a^•_{DA,B,C}; after R2, (A ⊗ a^•_{B,C,D}) ⊙ (A ⊗ b_{BC,D}) ⊙ a^•_{A,D,BC} ⊙ a^•_{AD,B,C} ⊙ ((b_{A,D} ⊗ B) ⊗ C); after R3, (A ⊗ a^•_{B,C,D}) ⊙ (A ⊗ b_{BC,D}) ⊙ (A ⊗ a^•_{D,B,C}) ⊙ a^•_{A,DB,C} ⊙ (a^•_{A,D,B} ⊗ C) ⊙ ((b_{A,D} ⊗ B) ⊗ C); after R4, (A ⊗ (B ⊗ b_{C,D})) ⊙ (A ⊗ a^•_{B,D,C}) ⊙ (A ⊗ (b_{B,D} ⊗ C)) ⊙ a^•_{A,DB,C} ⊙ (a^•_{A,D,B} ⊗ C) ⊙ ((b_{A,D} ⊗ B) ⊗ C); after R5, (A ⊗ (B ⊗ b_{C,D})) ⊙ (A ⊗ a^•_{B,D,C}) ⊙ a^•_{A,BD,C} ⊙ ((A ⊗ b_{B,D}) ⊗ C) ⊙ (a^•_{A,D,B} ⊗ C) ⊙ ((b_{A,D} ⊗ B) ⊗ C); after R6, Q’.) </p>
+<p>(5) Axiom (2,2): shuffling two objects A, B past two objects C, D (Stay lines 1508-1792, ’This equation governs shuffling two objects A, B into two objects C, D’; the paper’s ’equation shuffling two objects into two objects’). For all A, B, C, D the two 2-cells from P’’ := (a^•_{A,B,C} ⊗ D) ⊙ (b_{AB,C} ⊗ D) ⊙ a_{C,AB,D} ⊙ (C ⊗ b_{AB,D}) ⊙ (C ⊗ a^•_{D,A,B}) to Q’’ := a_{A,BC,D} ⊙ (A ⊗ a_{B,C,D}) ⊙ (A ⊗ b_{B,CD}) ⊙ a^•_{A,CD,B} ⊙ (b_{A,CD} ⊗ B) ⊙ (a_{C,D,A} ⊗ B) ⊙ a_{C,DA,B}, both (A(BC))D → C((DA)B), are equal. Left side (Stay’s upper diagram, four faces): L1. R^{-1}_{AB,C,D} : (b_{AB,C} ⊗ D) ⊙ a_{C,AB,D} ⊙ (C ⊗ b_{AB,D}) ⇒ a_{AB,C,D} ⊙ b_{AB,CD} ⊙ a_{C,D,AB}, on the second to fourth factors of P’’; L2. π_1(A,B,C,D) : (a^•_{A,B,C} ⊗ D) ⊙ a_{AB,C,D} ⇒ a_{A,BC,D} ⊙ (A ⊗ a_{B,C,D}) ⊙ a^•_{A,B,CD}; L3. π_2(C,D,A,B) : a_{C,D,AB} ⊙ (C ⊗ a^•_{D,A,B}) ⇒ a^•_{CD,A,B} ⊙ (a_{C,D,A} ⊗ B) ⊙ a_{C,DA,B}; L4. </p>
+<p>S_{A,B,CD} : a^•_{A,B,CD} ⊙ b_{AB,CD} ⊙ a^•_{CD,A,B} ⇒ (A ⊗ b_{B,CD}) ⊙ a^•_{A,CD,B} ⊙ (b_{A,CD} ⊗ B). (After L1, (a^•_{A,B,C} ⊗ D) ⊙ a_{AB,C,D} ⊙ b_{AB,CD} ⊙ a_{C,D,AB} ⊙ (C ⊗ a^•_{D,A,B}); after L2, a_{A,BC,D} ⊙ (A ⊗ a_{B,C,D}) ⊙ a^•_{A,B,CD} ⊙ b_{AB,CD} ⊙ a_{C,D,AB} ⊙ (C ⊗ a^•_{D,A,B}); after L3, a_{A,BC,D} ⊙ (A ⊗ a_{B,C,D}) ⊙ a^•_{A,B,CD} ⊙ b_{AB,CD} ⊙ a^•_{CD,A,B} ⊙ (a_{C,D,A} ⊗ B) ⊙ a_{C,DA,B}; after L4, Q’’.) Right side (Stay’s lower diagram, fifteen faces): R1. π_3(C,A,B,D) : a_{C,AB,D} ⇒ (a^•_{C,A,B} ⊗ D) ⊙ a_{CA,B,D} ⊙ a_{C,A,BD} ⊙ (C ⊗ a^•_{A,B,D}), on the third factor of P’’; R2. S_{A,B,C} ⊗ D : (a^•_{A,B,C} ⊗ D) ⊙ (b_{AB,C} ⊗ D) ⊙ (a^•_{C,A,B} ⊗ D) ⇒ ((A ⊗ b_{B,C}) ⊗ D) ⊙ (a^•_{A,C,B} ⊗ D) ⊙ ((b_{A,C} ⊗ B) ⊗ D); R3. C ⊗ S_{A,B,D} : (C ⊗ a^•_{A,B,D}) ⊙ (C ⊗ b_{AB,D}) ⊙ (C ⊗ a^•_{D,A,B}) ⇒ (C ⊗ (A ⊗ b_{B,D})) ⊙ (C ⊗ a^•_{A,D,B}) ⊙ (C ⊗ (b_{A,D} ⊗ B)); R4. the pseudonaturality of a at (b_{A,C}, B, D), in the direction ((b_{A,C} ⊗ B) ⊗ D) ⊙ a_{CA,B,D} ⇒ a_{AC,B,D} ⊙ (b_{A,C} ⊗ BD); R5. the pseudonaturality of a at (C, A, b_{B,D}), in the direction a_{C,A,BD} ⊙ (C ⊗ (A ⊗ b_{B,D})) ⇒ (CA ⊗ b_{B,D}) ⊙ a_{C,A,DB}; R6. the interchange 2-cell of ⊗ for b_{A,C} and b_{B,D}, (b_{A,C} ⊗ BD) ⊙ (CA ⊗ b_{B,D}) ⇒ (AC ⊗ b_{B,D}) ⊙ (b_{A,C} ⊗ DB): the composite of the inverse tensorator (⊗.mapComp)^{-1} at ((b_{A,C}, U_{BD}), (U_{CA}, b_{B,D})), giving (b_{A,C} ⊙ U_{CA}) ⊗ (U_{BD} ⊙ b_{B,D}), the unitors ρ°, λ° of B inside ⊗ (as ⊗ applied to the 2-cell (ρ°_{b_{A,C}}, λ°_{b_{B,D}})), giving b_{A,C} ⊗ b_{B,D}, the inverse unitors inside ⊗ (⊗ applied to (λ°^{-1}_{b_{A,C}}, ρ°^{-1}_{b_{B,D}})), giving (U_{AC} ⊙ b_{A,C}) ⊗ (b_{B,D} ⊙ U_{DB}), and the tensorator ⊗.mapComp at ((U_{AC}, b_{B,D}), (b_{A,C}, U_{DB})) (Stay line 1509: ’there is a pair of braidings that commute, so one face is a square’); R7. π_1(A,C,B,D) : (a^•_{A,C,B} ⊗ D) ⊙ a_{AC,B,D} ⇒ a_{A,CB,D} ⊙ (A ⊗ a_{C,B,D}) ⊙ a^•_{A,C,BD}; R8. π_2(C,A,D,B) : a_{C,A,DB} ⊙ (C ⊗ a^•_{A,D,B}) ⇒ a^•_{CA,D,B} ⊙ (a_{C,A,D} ⊗ B) ⊙ a_{C,AD,B}; R9. the pseudonaturality of a at (A, b_{B,C}, D), in the direction ((A ⊗ b_{B,C}) ⊗ D) ⊙ a_{A,CB,D} ⇒ a_{A,BC,D} ⊙ (A ⊗ (b_{B,C} ⊗ D)); R10. the pseudonaturality of a at (C, b_{A,D}, B), in the direction a_{C,AD,B} ⊙ (C ⊗ (b_{A,D} ⊗ B)) ⇒ ((C ⊗ b_{A,D}) ⊗ B) ⊙ a_{C,DA,B}; R11. the pseudonaturality of a^• at (A, C, b_{B,D}), in the direction a^•_{A,C,BD} ⊙ (AC ⊗ b_{B,D}) ⇒ (A ⊗ (C ⊗ b_{B,D})) ⊙ a^•_{A,C,DB}; R12. the pseudonaturality of a^• at (b_{A,C}, D, B), in the direction (b_{A,C} ⊗ DB) ⊙ a^•_{CA,D,B} ⇒ a^•_{AC,D,B} ⊙ ((b_{A,C} ⊗ D) ⊗ B); R13. </p>
+<p>A ⊗ R^{-1}_{B,C,D} : (A ⊗ (b_{B,C} ⊗ D)) ⊙ (A ⊗ a_{C,B,D}) ⊙ (A ⊗ (C ⊗ b_{B,D})) ⇒ (A ⊗ a_{B,C,D}) ⊙ (A ⊗ b_{B,CD}) ⊙ (A ⊗ a_{C,D,B}); R14. R^{-1}_{A,C,D} ⊗ B : ((b_{A,C} ⊗ D) ⊗ B) ⊙ (a_{C,A,D} ⊗ B) ⊙ ((C ⊗ b_{A,D}) ⊗ B) ⇒ (a_{A,C,D} ⊗ B) ⊙ (b_{A,CD} ⊗ B) ⊙ (a_{C,D,A} ⊗ B); R15. π_4(A,C,D,B) : (A ⊗ a_{C,D,B}) ⊙ a^•_{A,C,DB} ⊙ a^•_{AC,D,B} ⊙ (a_{A,C,D} ⊗ B) ⇒ a^•_{A,CD,B}. (The 1-cell after each step: after R1, (a^•_{A,B,C} ⊗ D) ⊙ (b_{AB,C} ⊗ D) ⊙ (a^•_{C,A,B} ⊗ D) ⊙ a_{CA,B,D} ⊙ a_{C,A,BD} ⊙ (C ⊗ a^•_{A,B,D}) ⊙ (C ⊗ b_{AB,D}) ⊙ (C ⊗ a^•_{D,A,B}); after R2, ((A ⊗ b_{B,C}) ⊗ D) ⊙ (a^•_{A,C,B} ⊗ D) ⊙ ((b_{A,C} ⊗ B) ⊗ D) ⊙ a_{CA,B,D} ⊙ a_{C,A,BD} ⊙ (C ⊗ a^•_{A,B,D}) ⊙ (C ⊗ b_{AB,D}) ⊙ (C ⊗ a^•_{D,A,B}); after R3, ((A ⊗ b_{B,C}) ⊗ D) ⊙ (a^•_{A,C,B} ⊗ D) ⊙ ((b_{A,C} ⊗ B) ⊗ D) ⊙ a_{CA,B,D} ⊙ a_{C,A,BD} ⊙ (C ⊗ (A ⊗ b_{B,D})) ⊙ (C ⊗ a^•_{A,D,B}) ⊙ (C ⊗ (b_{A,D} ⊗ B)); after R4, ((A ⊗ b_{B,C}) ⊗ D) ⊙ (a^•_{A,C,B} ⊗ D) ⊙ a_{AC,B,D} ⊙ (b_{A,C} ⊗ BD) ⊙ a_{C,A,BD} ⊙ (C ⊗ (A ⊗ b_{B,D})) ⊙ (C ⊗ a^•_{A,D,B}) ⊙ (C ⊗ (b_{A,D} ⊗ B)); after R5, ((A ⊗ b_{B,C}) ⊗ D) ⊙ (a^•_{A,C,B} ⊗ D) ⊙ a_{AC,B,D} ⊙ (b_{A,C} ⊗ BD) ⊙ (CA ⊗ b_{B,D}) ⊙ a_{C,A,DB} ⊙ (C ⊗ a^•_{A,D,B}) ⊙ (C ⊗ (b_{A,D} ⊗ B)); after R6, ((A ⊗ b_{B,C}) ⊗ D) ⊙ (a^•_{A,C,B} ⊗ D) ⊙ a_{AC,B,D} ⊙ (AC ⊗ b_{B,D}) ⊙ (b_{A,C} ⊗ DB) ⊙ a_{C,A,DB} ⊙ (C ⊗ a^•_{A,D,B}) ⊙ (C ⊗ (b_{A,D} ⊗ B)); after R7, ((A ⊗ b_{B,C}) ⊗ D) ⊙ a_{A,CB,D} ⊙ (A ⊗ a_{C,B,D}) ⊙ a^•_{A,C,BD} ⊙ (AC ⊗ b_{B,D}) ⊙ (b_{A,C} ⊗ DB) ⊙ a_{C,A,DB} ⊙ (C ⊗ a^•_{A,D,B}) ⊙ (C ⊗ (b_{A,D} ⊗ B)); after R8, ((A ⊗ b_{B,C}) ⊗ D) ⊙ a_{A,CB,D} ⊙ (A ⊗ a_{C,B,D}) ⊙ a^•_{A,C,BD} ⊙ (AC ⊗ b_{B,D}) ⊙ (b_{A,C} ⊗ DB) ⊙ a^•_{CA,D,B} ⊙ (a_{C,A,D} ⊗ B) ⊙ a_{C,AD,B} ⊙ (C ⊗ (b_{A,D} ⊗ B)); after R9, a_{A,BC,D} ⊙ (A ⊗ (b_{B,C} ⊗ D)) ⊙ (A ⊗ a_{C,B,D}) ⊙ a^•_{A,C,BD} ⊙ (AC ⊗ b_{B,D}) ⊙ (b_{A,C} ⊗ DB) ⊙ a^•_{CA,D,B} ⊙ (a_{C,A,D} ⊗ B) ⊙ a_{C,AD,B} ⊙ (C ⊗ (b_{A,D} ⊗ B)); after R10, a_{A,BC,D} ⊙ (A ⊗ (b_{B,C} ⊗ D)) ⊙ (A ⊗ a_{C,B,D}) ⊙ a^•_{A,C,BD} ⊙ (AC ⊗ b_{B,D}) ⊙ (b_{A,C} ⊗ DB) ⊙ a^•_{CA,D,B} ⊙ (a_{C,A,D} ⊗ B) ⊙ ((C ⊗ b_{A,D}) ⊗ B) ⊙ a_{C,DA,B}; after R11, a_{A,BC,D} ⊙ (A ⊗ (b_{B,C} ⊗ D)) ⊙ (A ⊗ a_{C,B,D}) ⊙ (A ⊗ (C ⊗ b_{B,D})) ⊙ a^•_{A,C,DB} ⊙ (b_{A,C} ⊗ DB) ⊙ a^•_{CA,D,B} ⊙ (a_{C,A,D} ⊗ B) ⊙ ((C ⊗ b_{A,D}) ⊗ B) ⊙ a_{C,DA,B}; after R12, a_{A,BC,D} ⊙ (A ⊗ (b_{B,C} ⊗ D)) ⊙ (A ⊗ a_{C,B,D}) ⊙ (A ⊗ (C ⊗ b_{B,D})) ⊙ a^•_{A,C,DB} ⊙ a^•_{AC,D,B} ⊙ ((b_{A,C} ⊗ D) ⊗ B) ⊙ (a_{C,A,D} ⊗ B) ⊙ ((C ⊗ b_{A,D}) ⊗ B) ⊙ a_{C,DA,B}; after R13, a_{A,BC,D} ⊙ (A ⊗ a_{B,C,D}) ⊙ (A ⊗ b_{B,CD}) ⊙ (A ⊗ a_{C,D,B}) ⊙ a^•_{A,C,DB} ⊙ a^•_{AC,D,B} ⊙ ((b_{A,C} ⊗ D) ⊗ B) ⊙ (a_{C,A,D} ⊗ B) ⊙ ((C ⊗ b_{A,D}) ⊗ B) ⊙ a_{C,DA,B}; after R14, a_{A,BC,D} ⊙ (A ⊗ a_{B,C,D}) ⊙ (A ⊗ b_{B,CD}) ⊙ (A ⊗ a_{C,D,B}) ⊙ a^•_{A,C,DB} ⊙ a^•_{AC,D,B} ⊙ (a_{A,C,D} ⊗ B) ⊙ (b_{A,CD} ⊗ B) ⊙ (a_{C,D,A} ⊗ B) ⊙ a_{C,DA,B}; after R15, Q’’.) </p>
+<p>(6) The Breen axiom (Stay lines 1793-1940, ’the Breen polytope’; the paper’s ’equation relating multiple applications of b’). For all A, B, C the two 2-cells from Y := a^•_{A,B,C} ⊙ (b_{A,B} ⊗ C) ⊙ a_{B,A,C} ⊙ (B ⊗ b_{A,C}) ⊙ a^•_{B,C,A} ⊙ (b_{B,C} ⊗ A) to Z := (A ⊗ b_{B,C}) ⊙ a^•_{A,C,B} ⊙ (b_{A,C} ⊗ B) ⊙ a_{C,A,B} ⊙ (C ⊗ b_{A,B}) ⊙ a^•_{C,B,A}, both A(BC) → (CB)A (the two sides of the Yang-Baxter hexagon, with associators), are equal. Left side (Stay’s upper diagram): L1. R_1(A,B,C)^{-1} : a^•_{A,B,C} ⊙ (b_{A,B} ⊗ C) ⊙ a_{B,A,C} ⊙ (B ⊗ b_{A,C}) ⊙ a^•_{B,C,A} ⇒ b_{A,BC}, on the first five factors of Y; L2. the pseudonaturality of b at (A, b_{B,C}), in the direction b_{A,BC} ⊙ (b_{B,C} ⊗ A) ⇒ (A ⊗ b_{B,C}) ⊙ b_{A,CB}; L3. R_1(A,C,B) : b_{A,CB} ⇒ a^•_{A,C,B} ⊙ (b_{A,C} ⊗ B) ⊙ a_{C,A,B} ⊙ (C ⊗ b_{A,B}) ⊙ a^•_{C,B,A}. (After L1, b_{A,BC} ⊙ (b_{B,C} ⊗ A); after L2, (A ⊗ b_{B,C}) ⊙ b_{A,CB}; after L3, Z.) Right side (Stay’s lower diagram): R1. </p>
+<p>S’_1(B,A,C)^{-1} : a_{B,A,C} ⊙ (B ⊗ b_{A,C}) ⊙ a^•_{B,C,A} ⊙ (b_{B,C} ⊗ A) ⇒ b_{BA,C} ⊙ a^•_{C,B,A}, on the last four factors of Y; R2. the pseudonaturality of b at (b_{A,B}, C), in the direction (b_{A,B} ⊗ C) ⊙ b_{BA,C} ⇒ b_{AB,C} ⊙ (C ⊗ b_{A,B}); R3. S’’_1(A,B,C) : a^•_{A,B,C} ⊙ b_{AB,C} ⇒ (A ⊗ b_{B,C}) ⊙ a^•_{A,C,B} ⊙ (b_{A,C} ⊗ B) ⊙ a_{C,A,B}. (After R1, a^•_{A,B,C} ⊙ (b_{A,B} ⊗ C) ⊙ b_{BA,C} ⊙ a^•_{C,B,A}; after R2, a^•_{A,B,C} ⊙ b_{AB,C} ⊙ (C ⊗ b_{A,B}) ⊙ a^•_{C,B,A}; after R3, Z.) </p>
+<p>Nothing else: Stay’s braided monoidal bicategory has no axiom relating b to the unit I or to L, R (none is listed by Stay, by the paper, or by McCrudden’s definition that Stay follows, line 563; they are derivable, Gurski, Loop spaces and coherence for monoidal and braided monoidal bicategories, 2011). A symmetric monoidal bicategory in the paper’s sense is a braided one with the syllepsis and axioms of def_sylleptic_monoidal_bicategory_weak and def_symmetric_monoidal_bicategory_weak. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 6.10 (unlabeled), Section 6, lines 1052-1075 (the braiding, the hexagons R and S and the names of the four equations); the complete definition is Stay’s, literature/stay-compact-closed-bicategories/src/ccb.tex lines 1106-1941 (’A braided monoidal bicategory C is a monoidal bicategory in which objects can be moved past each other’): braiding line 1119, R and S lines 1122-1180, axiom (1,3) lines 1182-1337, axiom (3,1) lines 1338-1507, axiom (2,2) lines 1508-1792, Breen axiom lines 1793-1940; conventions for adjoint equivalences and reversed edges lines 657-688; Stay PDF literature/stay-compact-closed-bicategories/1301.1053.pdf Section 3; the fully weak reading, with no strictness, is the human’s instruction of 2026-11-11 for the two targets of that date (SETUP.md ’Decided by the human on 2026-11-11’, GOAL.md notation paragraph and last two rows); the quasistrict twin is def_braided_monoidal_bicategory <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.Weak.Braided</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_sylleptic_monoidal_bicategory_weak">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.3</span>
+    <span class="definition_thmtitle">Sylleptic monoidal bicategory, fully weak (paper: Definition 6.10)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#def_sylleptic_monoidal_bicategory_weak">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_braided_monoidal_bicategory_weak">Definition 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/Weak/Sylleptic.lean#L153" class="lean_decl">Cattrace.SyllepticMonoidalBicategoryWeak</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    A sylleptic monoidal bicategory in the FULLY WEAK sense: Stay’s definition in full (ccb.tex lines 1942-2086), as the paper’s Definition 6.10 recalls it (’An invertible modification ν : b → b satisfying two equations relating ν and the modifications R and S above’, lines 1076-1078), on a fully weak braided monoidal bicategory (def_braided_monoidal_bicategory_weak), with the syllepsis ν an arbitrary invertible modification b ⊙ b^{sw} ⇛ 1_⊗ subject only to Stay’s two axioms (2), (3). Weak twin of def_sylleptic_monoidal_bicategory (dag/README.md, _weak rule): its statement with the paragraph ’(4) THE σ BLOCK OF THE QUASISTRICT MODEL’ removed and the references re-pointed to the weak twins, nothing else changed (same form of ν, fixed by the lead of G2 on 2026-10-25 so as to agree with the nodes of Theorem 6.18, same R^•, S^•, same pasting orders). In particular b_{X,Y} ⊙ b_{Y,X} is NOT the identity 1-cell and ν is not a cast: in Morita k, b_{A,B} ⊙ b_{B,A} is the bimodule (B ⊗_k A) ⊗_{B ⊗ A} (A ⊗_k B) ≅ A ⊗_k B, isomorphic but not equal to U_{A ⊗ B} (thm_morita_symmetric_monoidal). </p>
+<p>A sylleptic monoidal bicategory, following Stay: a braided monoidal bicategory (def_braided_monoidal_bicategory_weak, whose conventions (0), variations (V1)-(V4), full reversal Γ^• and named 2-cells R^•, S^• are used here) with the following datum, subject to the two equations (2) and (3). </p>
+<p>(1) The syllepsis, in the form of an invertible modification between the composite braiding and the identity (the form of Stay’s symmetry axiom and of the nodes of Theorem 6.18, fixed by the lead of G2 on 2026-10-25): an invertible modification ν : b ⊙ b^{sw} ⇛ 1_⊗ (mathlib_modification, mathlib_invertible_modification) between pseudonatural transformations ⊗ ⇒ ⊗ of pseudofunctors B × B → B. Here b : ⊗ ⇒ ⊗ ∘ swap is the braiding; b^{sw} := b ∘ swap : ⊗ ∘ swap ⇒ ⊗ ∘ swap ∘ swap = ⊗ is its pre-whiskering by the swap pseudofunctor (def_pseudonatural_transformation_whisker), with components b^{sw}_{(A,B)} = b_{B,A} : B ⊗ A → A ⊗ B and naturality 2-cells b^{sw}_{(f,g)} = b_{(g,f)} (swap ∘ swap is the identity pseudofunctor, so the target is ⊗; in Lean the composite pseudofunctor is a different term with the same data, and the target of ν is the canonical invertible transformation ⊗ ⇒ ⊗ ∘ swap ∘ swap with components U_{A ⊗ B}); b ⊙ b^{sw} is the vertical composite, with components b_{A,B} ⊙ b_{B,A} : A ⊗ B → A ⊗ B and naturality 2-cell at (f, g) the pasting (b_{(f,g)} ⊙ b_{B’,A’}) · (b_{A,B} ⊙ b_{(g,f)}) : (f ⊗ g) ⊙ b_{A’,B’} ⊙ b_{B’,A’} ⇒ b_{A,B} ⊙ b_{B,A} ⊙ (f ⊗ g); and 1_⊗ is the identity transformation of ⊗, with components U_{A ⊗ B} and naturality 2-cells the unitors (f ⊗ g) ⊙ U ≅ U ⊙ (f ⊗ g). </p>
+<p>So the data are invertible 2-cells ν_{A,B} : b_{A,B} ⊙ b_{B,A} ⇒ U_{A ⊗ B} for all 0-cells A, B, and the modification condition says that for all 1-cells f : A → A’, g : B → B’: ((f ⊗ g) ⊙ ν_{A’,B’}) · ρ°_{f ⊗ g} = (b_{(f,g)} ⊙ b_{B’,A’}) · (b_{A,B} ⊙ b_{(g,f)}) · (ν_{A,B} ⊙ (f ⊗ g)) · λ°_{f ⊗ g}, as 2-cells (f ⊗ g) ⊙ b_{A’,B’} ⊙ b_{B’,A’} ⇒ f ⊗ g (Mathlib Modification.naturality for the vertical composite and the identity transformation). Correspondence with Stay’s figure: Stay (lines 1942-1954) draws the syllepsis as v : b ⇒ b^• between AB and BA, that is an invertible modification v : b ⇛ b^{•,sw} of transformations ⊗ ⇒ ⊗ ∘ swap with components v_{A,B} : b_{A,B} ⇒ b^•_{B,A}, where b^{•,sw} = b^• ∘ swap has components b^•_{B,A} : A ⊗ B → B ⊗ A, the adjoint pseudo-inverse of b_{B,A} (def_pseudonatural_adjoint_equivalence, mathlib_bicategory_equivalence). The two forms determine each other by the mate bijection along the adjoint equivalence b^{sw} (variations (V4) and (V3) of def_braided_monoidal_bicategory_weak): ν = (v ⊙ b^{sw}) · ε_{b^{sw}}, componentwise ν_{A,B} = (v_{A,B} ⊙ b_{B,A}) · ε_{b_{B,A}} with ε_{b_{B,A}} : b^•_{B,A} ⊙ b_{B,A} ⇒ U_{A ⊗ B} the counit; and v = (b ⊙ η_{b^{sw}}) · (ν ⊙ b^{•,sw}) · λ°, componentwise v_{A,B} = (b_{A,B} ⊙ η_{b_{B,A}}) · (ν_{A,B} ⊙ b^•_{B,A}) · λ°_{b^•_{B,A}} with η_{b_{B,A}} : U_{B ⊗ A} ⇒ b_{B,A} ⊙ b^•_{B,A} the unit. </p>
+<p>The ν taken here is Stay’s own v_1 (line 2105), the 2-cell of his symmetry axiom. Correspondence with the paper: the paper (lines 1076-1077) writes ’an invertible modification ν : b → b’; read with its second b as the inverse of the braiding b_{B,A} : B ⊗ A → A ⊗ B (the paper writes the inverses of its adjoint equivalences as L_A^{-1}, R_A^{-1} in Definition 6.4), both sides being 1-cells A ⊗ B → B ⊗ A, the paper’s ν is Stay’s v : b_{A,B} ⇒ (b_{B,A})^•, hence, through the bijection, the modification ν : b ⊙ b^{sw} ⇛ 1_⊗ taken here. In (2) and (3) the axioms are written as Stay draws them, with v (defined from ν by the formula above) and the reversed hexagons S^•, R^•; substituting the formula gives them in terms of ν. </p>
+<p>(2) First axiom, the syllepsis against R (Stay lines 1956-2020, ’the interaction of the syllepsis with the (n=1,k=2) braiding’; the paper’s first ’equation relating ν and the modifications R and S’). For all A, B, C: R_{A,B,C} = (a_{A,B,C} ⊙ v_{A,BC} ⊙ a_{B,C,A}) · S^•_{B,C,A} · ((v^{-1}_{A,B} ⊗ C) ⊙ a_{B,A,C} ⊙ (B ⊗ v^{-1}_{A,C})), as 2-cells a_{A,B,C} ⊙ b_{A,BC} ⊙ a_{B,C,A} ⇒ (b_{A,B} ⊗ C) ⊙ a_{B,A,C} ⊙ (B ⊗ b_{A,C}), 1-cells (AB)C → B(CA). Here v_{A,BC} : b_{A,BC} ⇒ b^•_{BC,A}, so the first factor is a 2-cell to a_{A,B,C} ⊙ b^•_{BC,A} ⊙ a_{B,C,A}; S^•_{B,C,A} : a_{A,B,C} ⊙ b^•_{BC,A} ⊙ a_{B,C,A} ⇒ (b^•_{B,A} ⊗ C) ⊙ a_{B,A,C} ⊙ (B ⊗ b^•_{C,A}) is the full reversal of S_{B,C,A} : a^•_{B,C,A} ⊙ b_{BC,A} ⊙ a^•_{A,B,C} ⇒ (B ⊗ b_{C,A}) ⊙ a^•_{B,A,C} ⊙ (b_{B,A} ⊗ C); and v^{-1}_{A,B} : b^•_{B,A} ⇒ b_{A,B}, v^{-1}_{A,C} : b^•_{C,A} ⇒ b_{A,C}. (Stay’s right-hand diagram: the hexagon S^• with the syllepsis v on its edge b, v^{-1} C on its edge b C and B v^{-1} on its edge B b, pasted to the boundary of R.) </p>
+<p>(3) Second axiom, the syllepsis against S (Stay lines 2021-2085, ’the interaction of the syllepsis with the (n=2,k=1) braiding’; the paper’s second equation). For all A, B, C: S_{A,B,C} = (a^•_{A,B,C} ⊙ v_{AB,C} ⊙ a^•_{C,A,B}) · R^•_{C,A,B} · ((A ⊗ v^{-1}_{B,C}) ⊙ a^•_{A,C,B} ⊙ (v^{-1}_{A,C} ⊗ B)), as 2-cells a^•_{A,B,C} ⊙ b_{AB,C} ⊙ a^•_{C,A,B} ⇒ (A ⊗ b_{B,C}) ⊙ a^•_{A,C,B} ⊙ (b_{A,C} ⊗ B), 1-cells A(BC) → (CA)B. Here v_{AB,C} : b_{AB,C} ⇒ b^•_{C,AB}; R^•_{C,A,B} : a^•_{A,B,C} ⊙ b^•_{C,AB} ⊙ a^•_{C,A,B} ⇒ (A ⊗ b^•_{C,B}) ⊙ a^•_{A,C,B} ⊙ (b^•_{C,A} ⊗ B) is the full reversal of R_{C,A,B} : a_{C,A,B} ⊙ b_{C,AB} ⊙ a_{A,B,C} ⇒ (b_{C,A} ⊗ B) ⊙ a_{A,C,B} ⊙ (A ⊗ b_{C,B}); and v^{-1}_{B,C} : b^•_{C,B} ⇒ b_{B,C}, v^{-1}_{A,C} : b^•_{C,A} ⇒ b_{A,C}. (Stay’s right-hand diagram: the hexagon R^• with v on its edge b, A v^{-1} on its edge A b and v^{-1} B on its edge b B; Stay’s figure labels that last edge ’Bb’, a slip for bB.) </p>
+<p>Nothing else: Stay’s sylleptic monoidal bicategory has exactly these two axioms, which the paper names as ’two equations relating ν and the modifications R and S’; the ’equation relating ν applied to A ⊗ B and B ⊗ A’ is the symmetry axiom of def_symmetric_monoidal_bicategory_weak. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 6.10 (unlabeled), Section 6, lines 1076-1078 (’An invertible modification ν : b → b satisfying two equations relating ν and the modifications R and S above’); the complete definition is Stay’s, literature/stay-compact-closed-bicategories/src/ccb.tex lines 1942-2086 (’A sylleptic monoidal bicategory C is a braided monoidal bicategory equipped with an invertible modification called the syllepsis’); Stay PDF literature/stay-compact-closed-bicategories/1301.1053.pdf Section 3; the fully weak reading, with no strictness, is the human’s instruction of 2026-11-11 for the two targets of that date (SETUP.md ’Decided by the human on 2026-11-11’, GOAL.md notation paragraph and last two rows); the quasistrict twin is def_sylleptic_monoidal_bicategory <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.Weak.Sylleptic</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_symmetric_monoidal_bicategory_weak">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.4</span>
+    <span class="definition_thmtitle">Symmetric monoidal bicategory, fully weak (paper: Definition 6.10)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#def_symmetric_monoidal_bicategory_weak">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_sylleptic_monoidal_bicategory_weak">Definition 3.3</a></li>
+          
+          <li><a href="chap-monoidal.html#def_braided_monoidal_bicategory_weak">Definition 3.2</a></li>
+          
+          <li><a href="chap-monoidal.html#def_monoidal_bicategory_weak">Definition 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/Weak/Symmetric.lean#L27" class="lean_decl">Cattrace.SymmetricMonoidalBicategoryWeak</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    A symmetric monoidal bicategory in the FULLY WEAK sense: Stay’s definition in full (ccb.tex lines 2088-2126), as the paper’s Definition 6.10 recalls it (’an equation relating ν applied to A ⊗ B and B ⊗ A’, line 1078), on a fully weak sylleptic monoidal bicategory (def_sylleptic_monoidal_bicategory_weak), with Stay’s one symmetry axiom and nothing else. Weak twin of def_symmetric_monoidal_bicategory (dag/README.md, _weak rule): its statement with the paragraph ’QUASISTRICT’ removed and the references re-pointed to the weak twins, nothing else changed. This is the sense of ’symmetric monoidal bicategory’ of the two targets of 2026-11-11 (GOAL.md last two rows): thm_morita_symmetric_monoidal states that Morita k is one, and thm_main_bzn_weak states Theorem 1.1 for every one all of whose 0-cells are 2-dualizable. Every quasistrict symmetric monoidal bicategory (def_symmetric_monoidal_bicategory) is one in this sense by forgetting the normalizations; the converse fails (Morita k), and the passage from this notion back to the quasistrict one is Schommer-Pries’s strictification theorem (route (i) of SETUP.md direction 5, the other worker’s split of thm_main_bzn_weak). </p>
+<p>A symmetric monoidal bicategory, following Stay (and the paper’s Definition 6.10, which lists the structure of a braided, then sylleptic, monoidal bicategory and ends with ’an equation relating ν applied to A ⊗ B and B ⊗ A’): a sylleptic monoidal bicategory (def_sylleptic_monoidal_bicategory_weak; the conventions are those of def_braided_monoidal_bicategory_weak (0): ⊙ and · in diagrammatic order, an object for its identity 1-cell) such that for all 0-cells A, B </p>
+<p>(ν_{A,B} ⊙ b_{A,B}) · λ°_{b_{A,B}} = α_{b_{A,B}, b_{B,A}, b_{A,B}} · (b_{A,B} ⊙ ν_{B,A}) · ρ°_{b_{A,B}} </p>
+<p>as 2-cells (b_{A,B} ⊙ b_{B,A}) ⊙ b_{A,B} ⇒ b_{A,B} (1-cells A ⊗ B → B ⊗ A), where ν_{A,B} : b_{A,B} ⊙ b_{B,A} ⇒ U_{A ⊗ B} and ν_{B,A} : b_{B,A} ⊙ b_{A,B} ⇒ U_{B ⊗ A} are the components of the syllepsis ν : b ⊙ b^{sw} ⇛ 1_⊗ of def_sylleptic_monoidal_bicategory_weak (1) (Stay’s v_1), λ°_f : U ⊙ f ⇒ f and ρ°_f : f ⊙ U ⇒ f are the unitors and α_{f,g,h} : (f ⊙ g) ⊙ h ⇒ f ⊙ (g ⊙ h) the associator of the bicategory B for ⊙ (Mathlib λ_, ρ_, α_; mathlib_bicategory). So the left side is ν_{A,B} whiskered on the right by b_{A,B}, followed by the left unitor, and the right side is ν_{B,A} whiskered on the left by b_{A,B}, followed by the right unitor, after rebracketing. </p>
+<p>This is Stay’s axiom (lines 2088-2126, ’A symmetric monoidal bicategory is a sylleptic monoidal bicategory subject to the following axiom, where the unlabeled green cells are identities: for all objects A and B’): the two pastings of the square with vertices AB, BA, BA, AB whose four sides are b_{A,B} : AB → BA (top), b_{A,B} : AB → BA (left), b_{B,A} : BA → AB (bottom) and b_{A,B} : AB → BA (right); on the left side of the equation the diagonal is the identity 1-cell of AB, the triangle below it carries v_1 (= ν_{A,B}, between b_{A,B} ⊙ b_{B,A} and U_{AB}) and the triangle above it the identity (the unitor U_{AB} ⊙ b_{A,B} ≅ b_{A,B}); on the right side the diagonal is the identity 1-cell of BA, the triangle below it carries v_1 (= ν_{B,A}, between b_{B,A} ⊙ b_{A,B} and U_{BA}) and the triangle above it the unitor b_{A,B} ⊙ U_{BA} ≅ b_{A,B}. Both pastings are 2-cells from the three-edge path b_{A,B} ⊙ b_{B,A} ⊙ b_{A,B} to the one-edge path b_{A,B}. </p>
+<p>Since ν is invertible, the axiom is equivalent to the same equation with ν^{-1} : U ⇒ b ⊙ b in place of ν on both sides (and the inverse unitors), so the orientation of the ⇓ arrows in Stay’s figure does not affect it. It is the paper’s ’equation relating ν applied to A ⊗ B and B ⊗ A’ (line 1078). </p>
+<p>Nothing else is required: a symmetric monoidal bicategory is the data (B, ⊗, I, a, a^•, η_a, ε_a, π, L, R, λ, μ, ρ) of def_monoidal_bicategory_weak, (b, b^•, η_b, ε_b, R, S) of def_braided_monoidal_bicategory_weak with its four axioms, ν of def_sylleptic_monoidal_bicategory_weak with its two axioms, and this axiom. Every target of GOAL.md that assumes ’a symmetric monoidal bicategory’ (Proposition 6.11, Theorems 6.18, 1.1, 4.16, Lemma 4.11) assumes exactly this structure. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 6.10 (unlabeled), Section 6, lines 1052-1079 (the whole definition; the symmetry axiom is ’an equation relating ν applied to A ⊗ B and B ⊗ A’, line 1078); the complete definition is Stay’s, literature/stay-compact-closed-bicategories/src/ccb.tex lines 2088-2126 (’A symmetric monoidal bicategory is a sylleptic monoidal bicategory subject to the following axiom’), the braided and sylleptic parts at lines 1106 and 1942 (def_braided_monoidal_bicategory, def_sylleptic_monoidal_bicategory); Stay PDF literature/stay-compact-closed-bicategories/1301.1053.pdf Section 3; the fully weak reading, with no strictness, is the human’s instruction of 2026-11-11 for the two targets of that date (SETUP.md ’Decided by the human on 2026-11-11’, GOAL.md notation paragraph and last two rows); the quasistrict twin is def_symmetric_monoidal_bicategory <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.Weak.Symmetric</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_monoidal_bicategory">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.5</span>
+    <span class="definition_thmtitle">Monoidal bicategory, quasistrict</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#def_monoidal_bicategory">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/Basic.lean#L123" class="lean_decl">Cattrace.MonoidalBicategory</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   A monoidal bicategory (B, ⊗, I, a, L, R, π, λ, μ, ρ), following Stay’s definition, which the paper’s Definition 6.3 lists without writing the axioms. </p>
+<p>CONVENTIONS. Composition is written in diagrammatic order throughout: for 1-cells f : X → Y and g : Y → Z, f ⊙ g : X → Z is ’f then g’ (Mathlib f ≫ g; Stay writes g ∘ f); for 2-cells α : f ⇒ g, β : g ⇒ h, α ; β is ’α then β’ (Mathlib α ≫ β); the whiskerings are f ⊙ β (Mathlib f ◁ β) and α ⊙ g (Mathlib α ▷ g); U_X is the unit 1-cell, a_B, l_B, r_B the associator and unitors of B. For the pseudofunctor ⊗ : B × B → B on the product bicategory: A ⊗ C on 0-cells; f ⊗ g := ⊗(f, g) on 1-cells and α ⊗ β := ⊗(α, β) on 2-cells; for a 0-cell A, A ⊗ g := U_A ⊗ g, f ⊗ A := f ⊗ U_A, A ⊗ β := 1_{U_A} ⊗ β and α ⊗ A := α ⊗ 1_{U_A} (Stay writes Ag, fA, Aβ). The constraint cells of ⊗ are the tensorator χ_{(f,g),(f’,g’)} : (f ⊙ f’) ⊗ (g ⊙ g’) ≅ (f ⊗ g) ⊙ (f’ ⊗ g’) (Mathlib’s ⊗.mapComp (f, g) (f’, g’); the paper writes its inverse (M ⊗ N) ⊙ (M’ ⊗ N’) ⇒ (M ⊙ M’) ⊗ (N ⊙ N’)) and the unit constraint ι_{A,C} : U_A ⊗ U_C ≅ U_{A ⊗ C} (⊗.mapId (A, C)), subject to the pseudofunctor axioms (mathlib_pseudofunctor). </p>
+<p>A pseudonatural transformation σ : F ⇒ G between pseudofunctors F, G : J → B (mathlib_pseudonatural_transformation) has components σ_X : F X → G X and invertible naturality 2-cells σ_f : F f ⊙ σ_Y ≅ σ_X ⊙ G f for f : X → Y (Mathlib’s direction; Stay’s ’invertible modification from f(gh) ∘ a_{ABC} to a_{DEF} ∘ (fg)h’, line 702, is the inverse). A pseudonatural adjoint equivalence is an adjoint equivalence in the bicategory Bicat_ps(J, B) of pseudofunctors, pseudonatural transformations and modifications (def_pseudonatural_adjoint_equivalence, mathlib_pseudofunctor_bicategory, mathlib_bicategory_equivalence): a pair of pseudonatural transformations σ, σ^• with invertible unit and counit modifications satisfying the triangle identities; below the inverse 1-cells are a^•, L^•, R^• (the paper writes L_A^{-1}, R_A^{-1} for the components of L^•, R^• in Definition 6.4). An invertible modification is an isomorphism in a hom-category of Bicat_ps(J, B), i.e. a modification (mathlib_modification) whose components are invertible 2-cells (mathlib_invertible_modification). </p>
+<p>Pseudofunctors are combined by composition (Mathlib’s Pseudofunctor.comp, written H ∘ K), identities 1_B and products F × G (def_pseudofunctor_prod); pseudonatural transformations by vertical composition ⊙ (componentwise), products σ × τ (def_pseudonatural_transformation_prod) and whiskering with pseudofunctors, σ ∘ K (pre-whiskering, components σ_{K X}) and H ∘ σ (post-whiskering, components H(σ_X)) (def_pseudonatural_transformation_whisker). B^n is the n-fold product bicategory (mathlib_product_bicategory), any bracketing, the bracketings being identified through the strict isomorphism ((X, Y), Z) ↦ (X, (Y, Z)); (I, 1_B, 1_B) : B^2 → B^3 denotes the pseudofunctor (A, B) ↦ (I, A, B), f ↦ (U_I, f) etc., and (I, 1_B) : B → B^2, A ↦ (I, A), f ↦ (U_I, f) (Mathlib’s Prod.sectR I B), (1_B, I) : A ↦ (A, I) (Prod.sectL B I). </p>
+<p>DATA. </p>
+<p>(D1) A bicategory B (mathlib_bicategory). </p>
+<p>(D2) A pseudofunctor ⊗ : B × B → B, the tensor product, with its tensorator χ and unit constraint ι as above (the paper’s ’functor ⊗ : B × B → B with an invertible 2-morphism (M ⊗ N) ⊙ (M’ ⊗ N’) ⇒ (M ⊙ M’) ⊗ (N ⊙ N’)’, lines 965-967; Stay lines 692-696). </p>
+<p>(D3) A 0-cell I of B, the monoidal unit (paper line 976; Stay line 838). </p>
+<p>(D4) The associator: a pseudonatural adjoint equivalence a from ⊗ ∘ (⊗ × 1_B) : B^3 → B, (A, B, C) ↦ (A ⊗ B) ⊗ C, to ⊗ ∘ (1_B × ⊗), (A, B, C) ↦ A ⊗ (B ⊗ C), with components a_{A,B,C} : (A ⊗ B) ⊗ C → A ⊗ (B ⊗ C), adjoint inverse a^• with components a^•_{A,B,C} : A ⊗ (B ⊗ C) → (A ⊗ B) ⊗ C, and naturality 2-cells a_{(f,g,h)} : ((f ⊗ g) ⊗ h) ⊙ a_{A’,B’,C’} ≅ a_{A,B,C} ⊙ (f ⊗ (g ⊗ h)) for f : A → A’, g : B → B’, h : C → C’ (paper line 969; Stay lines 700-702). </p>
+<p>(D5) The left unitor: a pseudonatural adjoint equivalence L (Stay’s l) from ⊗ ∘ (I, 1_B) : B → B, A ↦ I ⊗ A, f ↦ U_I ⊗ f, to 1_B, with components L_A : I ⊗ A → A, adjoint inverse L^• with components L^•_A : A → I ⊗ A, and naturality 2-cells L_f : (I ⊗ f) ⊙ L_{A’} ≅ L_A ⊙ f for f : A → A’ (paper line 978; Stay lines 839-840). </p>
+<p>(D6) The right unitor: a pseudonatural adjoint equivalence R (Stay’s r) from ⊗ ∘ (1_B, I) : A ↦ A ⊗ I, f ↦ f ⊗ U_I, to 1_B, with components R_A : A ⊗ I → A, adjoint inverse R^•, and naturality 2-cells R_f : (f ⊗ I) ⊙ R_{A’} ≅ R_A ⊙ f. </p>
+<p>(D7) The pentagonator: an invertible modification π in Bicat_ps(B^4, B) from the pseudonatural transformation [⊗ ∘ (a × 1_{1_B})] ⊙ [a ∘ (1_B × ⊗ × 1_B)] ⊙ [⊗ ∘ (1_{1_B} × a)] to [a ∘ (⊗ × 1_B × 1_B)] ⊙ [a ∘ (1_B × 1_B × ⊗)], both from (A, B, C, D) ↦ ((A ⊗ B) ⊗ C) ⊗ D to (A, B, C, D) ↦ A ⊗ (B ⊗ (C ⊗ D)) (their naturality 2-cells are the pastings of those of a with the tensorator, as the whiskering and product definitions say), with components </p>
+<p>π_{A,B,C,D} : (a_{A,B,C} ⊗ D) ⊙ a_{A,B⊗C,D} ⊙ (A ⊗ a_{B,C,D}) ⇒ a_{A⊗B,C,D} ⊙ a_{A,B,C⊗D} </p>
+<p>(Stay’s pentagon, lines 703-720: π from the lower path (a D) then a then (A a) to the upper path a then a; paper line 971). </p>
+<p>(D8) The three 2-unitors (Stay lines 841-875; paper lines 979-981, which copy Stay’s orientations), invertible modifications in Bicat_ps(B^2, B): </p>
+<p>λ : ⊗ ∘ (L × 1_{1_B}) ⇒ [a ∘ (I, 1_B, 1_B)] ⊙ [L ∘ ⊗], with components λ_{A,B} : L_A ⊗ B ⇒ a_{I,A,B} ⊙ L_{A⊗B} (paper: λ : l ⊗ B ⇒ l ∘ a); </p>
+<p>μ : ⊗ ∘ (R × 1_{1_B}) ⇒ [a ∘ (1_B, I, 1_B)] ⊙ [⊗ ∘ (1_{1_B} × L)], with components μ_{A,B} : R_A ⊗ B ⇒ a_{A,I,B} ⊙ (A ⊗ L_B) (paper: μ : r ⊗ B ⇒ (A ⊗ l) ∘ a); </p>
+<p>ρ : R ∘ ⊗ ⇒ [a ∘ (1_B, 1_B, I)] ⊙ [⊗ ∘ (1_{1_B} × R)], with components ρ_{A,B} : R_{A⊗B} ⇒ a_{A,B,I} ⊙ (A ⊗ R_B) (paper: ρ : r ⇒ (A ⊗ r) ∘ a). </p>
+<p>AXIOMS. Each axiom is an equation between two 2-cells of B with the same source and the same target 1-cell, each side the vertical composite of the whiskered 2-cells listed, in the order listed (first listed first). The 1-cell composites are bracketed in any fixed way, and the associator a_B and unitors l_B, r_B of B, the tensorator χ and unit constraint ι of ⊗ (which compare, e.g., A ⊗ (f ⊙ g) with (A ⊗ f) ⊙ (A ⊗ g), and U_{C⊗D} with U_C ⊗ U_D in ’L_B ⊗ (C ⊗ D)’ versus the naturality 2-cell of a at (L_B, U_C, U_D)) are inserted where the two sides of a pasting need them; by the coherence theorems for bicategories and for pseudofunctors the equation does not depend on these choices (Stay lines 616 and 694-696, citing Gurski, Remark 3.1.6; Johnson–Yau Convention conv:boundary-bracketing, pasting.tex line 1623). In the formulas, ’A ⊗ π_{B,C,D,E}’ and ’λ_{B,C} ⊗ D’ denote the 2-cells U_A ⊗ π_{B,C,D,E} and λ_{B,C} ⊗ 1_{U_D} conjugated by the tensorator so that their source and target are the composites written; a_{(f,g,h)}, L_f, R_f are the naturality 2-cells of a, L, R; an inverse is marked ^{-1}; a ⊗ D, A ⊗ a stand for a ⊗ U_D, U_A ⊗ a. </p>
+<p>(A1) Associahedron (Stay lines 721-836, ’an equation of modifications with fourteen vertices relating the various ways of getting from the parentheses clustered at the left to clustered at the right’; paper line 973). For 0-cells A, B, C, D, E, both sides are 2-cells from </p>
+<p>S := ((a_{A,B,C} ⊗ D) ⊗ E) ⊙ (a_{A,B⊗C,D} ⊗ E) ⊙ ((A ⊗ a_{B,C,D}) ⊗ E) ⊙ a_{A,B⊗(C⊗D),E} ⊙ (A ⊗ a_{B,C⊗D,E}) ⊙ (A ⊗ (B ⊗ a_{C,D,E})) </p>
+<p>to </p>
+<p>T := a_{(A⊗B)⊗C,D,E} ⊙ a_{A⊗B,C,D⊗E} ⊙ a_{A,B,C⊗(D⊗E)}, </p>
+<p>both 1-cells (((A ⊗ B) ⊗ C) ⊗ D) ⊗ E → A ⊗ (B ⊗ (C ⊗ (D ⊗ E))). </p>
+<p>Left side (Stay’s upper diagram), five 2-cells: </p>
+<p>1. ((a_{A,B,C} ⊗ D) ⊗ E) ⊙ (a_{A,B⊗C,D} ⊗ E) ⊙ a_{(U_A, a_{B,C,D}, U_E)} ⊙ (A ⊗ a_{B,C⊗D,E}) ⊙ (A ⊗ (B ⊗ a_{C,D,E})), where a_{(U_A, a_{B,C,D}, U_E)} : ((A ⊗ a_{B,C,D}) ⊗ E) ⊙ a_{A,B⊗(C⊗D),E} ≅ a_{A,(B⊗C)⊗D,E} ⊙ (A ⊗ (a_{B,C,D} ⊗ E)); </p>
+<p>2. ((a_{A,B,C} ⊗ D) ⊗ E) ⊙ (a_{A,B⊗C,D} ⊗ E) ⊙ a_{A,(B⊗C)⊗D,E} ⊙ (A ⊗ π_{B,C,D,E}), where A ⊗ π_{B,C,D,E} : (A ⊗ (a_{B,C,D} ⊗ E)) ⊙ (A ⊗ a_{B,C⊗D,E}) ⊙ (A ⊗ (B ⊗ a_{C,D,E})) ⇒ (A ⊗ a_{B⊗C,D,E}) ⊙ (A ⊗ a_{B,C,D⊗E}); </p>
+<p>3. ((a_{A,B,C} ⊗ D) ⊗ E) ⊙ π_{A,B⊗C,D,E} ⊙ (A ⊗ a_{B,C,D⊗E}), where π_{A,B⊗C,D,E} : (a_{A,B⊗C,D} ⊗ E) ⊙ a_{A,(B⊗C)⊗D,E} ⊙ (A ⊗ a_{B⊗C,D,E}) ⇒ a_{A⊗(B⊗C),D,E} ⊙ a_{A,B⊗C,D⊗E}; </p>
+<p>4. a_{(a_{A,B,C}, U_D, U_E)} ⊙ a_{A,B⊗C,D⊗E} ⊙ (A ⊗ a_{B,C,D⊗E}), where a_{(a_{A,B,C}, U_D, U_E)} : ((a_{A,B,C} ⊗ D) ⊗ E) ⊙ a_{A⊗(B⊗C),D,E} ≅ a_{(A⊗B)⊗C,D,E} ⊙ (a_{A,B,C} ⊗ (D ⊗ E)); </p>
+<p>5. a_{(A⊗B)⊗C,D,E} ⊙ π_{A,B,C,D⊗E}, where π_{A,B,C,D⊗E} : (a_{A,B,C} ⊗ (D ⊗ E)) ⊙ a_{A,B⊗C,D⊗E} ⊙ (A ⊗ a_{B,C,D⊗E}) ⇒ a_{A⊗B,C,D⊗E} ⊙ a_{A,B,C⊗(D⊗E)}. </p>
+<p>Right side (Stay’s lower diagram), four 2-cells: </p>
+<p>1. (π_{A,B,C,D} ⊗ E) ⊙ a_{A,B⊗(C⊗D),E} ⊙ (A ⊗ a_{B,C⊗D,E}) ⊙ (A ⊗ (B ⊗ a_{C,D,E})), where π_{A,B,C,D} ⊗ E : ((a_{A,B,C} ⊗ D) ⊗ E) ⊙ (a_{A,B⊗C,D} ⊗ E) ⊙ ((A ⊗ a_{B,C,D}) ⊗ E) ⇒ (a_{A⊗B,C,D} ⊗ E) ⊙ (a_{A,B,C⊗D} ⊗ E); </p>
+<p>2. (a_{A⊗B,C,D} ⊗ E) ⊙ π_{A,B,C⊗D,E} ⊙ (A ⊗ (B ⊗ a_{C,D,E})), where π_{A,B,C⊗D,E} : (a_{A,B,C⊗D} ⊗ E) ⊙ a_{A,B⊗(C⊗D),E} ⊙ (A ⊗ a_{B,C⊗D,E}) ⇒ a_{A⊗B,C⊗D,E} ⊙ a_{A,B,(C⊗D)⊗E}; </p>
+<p>3. (a_{A⊗B,C,D} ⊗ E) ⊙ a_{A⊗B,C⊗D,E} ⊙ a_{(U_A, U_B, a_{C,D,E})}^{-1}, where a_{(U_A, U_B, a_{C,D,E})} : ((A ⊗ B) ⊗ a_{C,D,E}) ⊙ a_{A,B,C⊗(D⊗E)} ≅ a_{A,B,(C⊗D)⊗E} ⊙ (A ⊗ (B ⊗ a_{C,D,E})); </p>
+<p>4. π_{A⊗B,C,D,E} ⊙ a_{A,B,C⊗(D⊗E)}, where π_{A⊗B,C,D,E} : (a_{A⊗B,C,D} ⊗ E) ⊙ a_{A⊗B,C⊗D,E} ⊙ ((A ⊗ B) ⊗ a_{C,D,E}) ⇒ a_{(A⊗B)⊗C,D,E} ⊙ a_{A⊗B,C,D⊗E}. </p>
+<p>(The three pentagons and two naturality squares of each diagram are, in Stay’s colouring, the red and green faces; the ’unmarked 2-morphisms’ ≅ are the naturality 2-cells of a.) </p>
+<p>(U1)-(U4) The four unit equations (Stay lines 876-1103, ’four equations of modifications’, one for each of the four positions of I among four objects; paper line 982). </p>
+<p>(U1) Objects I, B, C, D (Stay lines 879-947). Both sides are 2-cells from (a_{I,B,C} ⊗ D) ⊙ a_{I,B⊗C,D} ⊙ (I ⊗ a_{B,C,D}) ⊙ L_{B⊗(C⊗D)} to a_{I⊗B,C,D} ⊙ (L_B ⊗ (C ⊗ D)), 1-cells ((I ⊗ B) ⊗ C) ⊗ D → B ⊗ (C ⊗ D). </p>
+<p>Left side: [π_{I,B,C,D} ⊙ L_{B⊗(C⊗D)}] ; [a_{I⊗B,C,D} ⊙ λ_{B,C⊗D}^{-1}], where λ_{B,C⊗D}^{-1} : a_{I,B,C⊗D} ⊙ L_{B⊗(C⊗D)} ⇒ L_B ⊗ (C ⊗ D). </p>
+<p>Right side: [(a_{I,B,C} ⊗ D) ⊙ a_{I,B⊗C,D} ⊙ L_{a_{B,C,D}}] ; [(a_{I,B,C} ⊗ D) ⊙ λ_{B⊗C,D}^{-1} ⊙ a_{B,C,D}] ; [(λ_{B,C}^{-1} ⊗ D) ⊙ a_{B,C,D}] ; [a_{(L_B, U_C, U_D)}], where L_{a_{B,C,D}} : (I ⊗ a_{B,C,D}) ⊙ L_{B⊗(C⊗D)} ≅ L_{(B⊗C)⊗D} ⊙ a_{B,C,D}, λ_{B⊗C,D}^{-1} : a_{I,B⊗C,D} ⊙ L_{(B⊗C)⊗D} ⇒ L_{B⊗C} ⊗ D, λ_{B,C}^{-1} ⊗ D : (a_{I,B,C} ⊗ D) ⊙ (L_{B⊗C} ⊗ D) ⇒ (L_B ⊗ C) ⊗ D, and a_{(L_B, U_C, U_D)} : ((L_B ⊗ C) ⊗ D) ⊙ a_{B,C,D} ≅ a_{I⊗B,C,D} ⊙ (L_B ⊗ (C ⊗ D)). (Stay’s source labels the edge (IB)(CD) → B(CD) of his right-hand diagram ’(lC)D’; it is l(CD) = L_B ⊗ (C ⊗ D) as in his left-hand diagram, both diagrams having the same boundary.) </p>
+<p>(U2) Objects A, I, C, D (Stay lines 949-1001). Both sides are 2-cells from (a_{A,I,C} ⊗ D) ⊙ a_{A,I⊗C,D} ⊙ (A ⊗ (L_C ⊗ D)) to a_{A⊗I,C,D} ⊙ (R_A ⊗ (C ⊗ D)), 1-cells ((A ⊗ I) ⊗ C) ⊗ D → A ⊗ (C ⊗ D). </p>
+<p>Left side: [(a_{A,I,C} ⊗ D) ⊙ a_{A,I⊗C,D} ⊙ (A ⊗ λ_{C,D})] ; [π_{A,I,C,D} ⊙ (A ⊗ L_{C⊗D})] ; [a_{A⊗I,C,D} ⊙ μ_{A,C⊗D}^{-1}], where A ⊗ λ_{C,D} : A ⊗ (L_C ⊗ D) ⇒ (A ⊗ a_{I,C,D}) ⊙ (A ⊗ L_{C⊗D}) and μ_{A,C⊗D}^{-1} : a_{A,I,C⊗D} ⊙ (A ⊗ L_{C⊗D}) ⇒ R_A ⊗ (C ⊗ D). </p>
+<p>Right side: [(a_{A,I,C} ⊗ D) ⊙ a_{(U_A, L_C, U_D)}^{-1}] ; [(μ_{A,C}^{-1} ⊗ D) ⊙ a_{A,C,D}] ; [a_{(R_A, U_C, U_D)}], where a_{(U_A, L_C, U_D)} : ((A ⊗ L_C) ⊗ D) ⊙ a_{A,C,D} ≅ a_{A,I⊗C,D} ⊙ (A ⊗ (L_C ⊗ D)), μ_{A,C}^{-1} ⊗ D : (a_{A,I,C} ⊗ D) ⊙ ((A ⊗ L_C) ⊗ D) ⇒ (R_A ⊗ C) ⊗ D, and a_{(R_A, U_C, U_D)} : ((R_A ⊗ C) ⊗ D) ⊙ a_{A,C,D} ≅ a_{A⊗I,C,D} ⊙ (R_A ⊗ (C ⊗ D)). </p>
+<p>(U3) Objects A, B, I, D (Stay lines 1003-1055). Both sides are 2-cells from (a_{A,B,I} ⊗ D) ⊙ a_{A,B⊗I,D} ⊙ (A ⊗ (R_B ⊗ D)) to a_{A⊗B,I,D} ⊙ a_{A,B,I⊗D} ⊙ (A ⊗ (B ⊗ L_D)), 1-cells ((A ⊗ B) ⊗ I) ⊗ D → A ⊗ (B ⊗ D). </p>
+<p>Left side: [(a_{A,B,I} ⊗ D) ⊙ a_{A,B⊗I,D} ⊙ (A ⊗ μ_{B,D})] ; [π_{A,B,I,D} ⊙ (A ⊗ (B ⊗ L_D))], where A ⊗ μ_{B,D} : A ⊗ (R_B ⊗ D) ⇒ (A ⊗ a_{B,I,D}) ⊙ (A ⊗ (B ⊗ L_D)). </p>
+<p>Right side: [(a_{A,B,I} ⊗ D) ⊙ a_{(U_A, R_B, U_D)}^{-1}] ; [(ρ_{A,B}^{-1} ⊗ D) ⊙ a_{A,B,D}] ; [μ_{A⊗B,D} ⊙ a_{A,B,D}] ; [a_{A⊗B,I,D} ⊙ a_{(U_A, U_B, L_D)}], where a_{(U_A, R_B, U_D)} : ((A ⊗ R_B) ⊗ D) ⊙ a_{A,B,D} ≅ a_{A,B⊗I,D} ⊙ (A ⊗ (R_B ⊗ D)), ρ_{A,B}^{-1} ⊗ D : (a_{A,B,I} ⊗ D) ⊙ ((A ⊗ R_B) ⊗ D) ⇒ R_{A⊗B} ⊗ D, μ_{A⊗B,D} : R_{A⊗B} ⊗ D ⇒ a_{A⊗B,I,D} ⊙ ((A ⊗ B) ⊗ L_D), and a_{(U_A, U_B, L_D)} : ((A ⊗ B) ⊗ L_D) ⊙ a_{A,B,D} ≅ a_{A,B,I⊗D} ⊙ (A ⊗ (B ⊗ L_D)). </p>
+<p>(U4) Objects A, B, C, I (Stay lines 1057-1103). Both sides are 2-cells from (a_{A,B,C} ⊗ I) ⊙ R_{A⊗(B⊗C)} to a_{A⊗B,C,I} ⊙ a_{A,B,C⊗I} ⊙ (A ⊗ (B ⊗ R_C)), 1-cells ((A ⊗ B) ⊗ C) ⊗ I → A ⊗ (B ⊗ C). </p>
+<p>Left side: [(a_{A,B,C} ⊗ I) ⊙ ρ_{A,B⊗C}] ; [(a_{A,B,C} ⊗ I) ⊙ a_{A,B⊗C,I} ⊙ (A ⊗ ρ_{B,C})] ; [π_{A,B,C,I} ⊙ (A ⊗ (B ⊗ R_C))], where ρ_{A,B⊗C} : R_{A⊗(B⊗C)} ⇒ a_{A,B⊗C,I} ⊙ (A ⊗ R_{B⊗C}) and A ⊗ ρ_{B,C} : A ⊗ R_{B⊗C} ⇒ (A ⊗ a_{B,C,I}) ⊙ (A ⊗ (B ⊗ R_C)). </p>
+<p>Right side: [R_{a_{A,B,C}}] ; [ρ_{A⊗B,C} ⊙ a_{A,B,C}] ; [a_{A⊗B,C,I} ⊙ a_{(U_A, U_B, R_C)}], where R_{a_{A,B,C}} : (a_{A,B,C} ⊗ I) ⊙ R_{A⊗(B⊗C)} ≅ R_{(A⊗B)⊗C} ⊙ a_{A,B,C}, ρ_{A⊗B,C} : R_{(A⊗B)⊗C} ⇒ a_{A⊗B,C,I} ⊙ ((A ⊗ B) ⊗ R_C), and a_{(U_A, U_B, R_C)} : ((A ⊗ B) ⊗ R_C) ⊙ a_{A,B,C} ≅ a_{A,B,C⊗I} ⊙ (A ⊗ (B ⊗ R_C)). </p>
+<p>CORRESPONDENCE WITH THE PAPER (Definition 6.3, lines 963-983) AND WITH STAY. The paper’s ’functor ⊗ : B × B → B with an invertible 2-morphism (M ⊗ N) ⊙ (M’ ⊗ N’) ⇒ (M ⊙ M’) ⊗ (N ⊙ N’)’ is (D2), the 2-morphism being the inverse tensorator (a pseudofunctor also carries the unit constraint and the axioms, which Stay’s ’functor’ includes, lines 617-619, 692-696); ’an adjoint equivalence a : (A ⊗ B) ⊗ C → A ⊗ (B ⊗ C) that is pseudonatural in A, B, C’ is (D4); ’an invertible modification π’ is (D7); ’an equation of modifications relating the various ways of getting from the parentheses clustered at the left of five objects to clustered at the right’ is (A1); ’a 0-cell I’ is (D3); ’adjoint equivalence 1-cells L_A : I ⊗ A → A and R_A : A ⊗ I → A that are pseudonatural in A’ are (D5), (D6) (Stay’s l, r); ’invertible modifications λ : l ⊗ B ⇒ l ∘ a, μ : r ⊗ B ⇒ (A ⊗ l) ∘ a, and ρ : r ⇒ (A ⊗ r) ∘ a’ are (D8), with exactly Stay’s orientations (his triangles, lines 843-875; his composition is in function order, so l ∘ a is a ⊙ l); ’four equations of modifications relating the unit modifications’ are (U1)-(U4). </p>
+<p>Nothing in the paper’s list differs from Stay’s definition except notation (L, R for l, r; ⊙ for ∘ of 1-cells). Johnson–Yau (Explanation expl:monoidal-bicat, monoidal_bicat.tex lines 48-190, and Definition def:tricategory, tricat.tex lines 421-870) give the same data with the same π and λ but with μ and ρ replaced by their mates along R^• (their μ : (1 ⊗ ℓ) a (r^• ⊗ 1) ⇒ 1, ρ : 1 ⊗ r^• ⇒ a r^•) and with two unit axioms (left and right normalization) in place of Stay’s four, two of which are consequences of the others (Gurski); the paper follows Stay, so Stay’s data and five axioms are the definition of this node. Throughout the paper B is an arbitrary bicategory; nothing is assumed strict. Mathlib has no monoidal bicategory (searches below); the Lean statement is to be built from the Mathlib notions and the definitions named in stmt_deps. </p>
+<p>QUASISTRICT NORMALIZATIONS (the ruling of 2026-10-30; coord/changes/quasistrict.md §3, §6.1). A monoidal bicategory of this project is moreover a Gray monoid in the sense of Schommer-Pries (Definition 2.26, def:graymonoid): (SP 2.26 (1)) the underlying bicategory B is a strict 2-category (mathlib_strict_bicategory); (SP 2.26 (2)) ⊗ is strictly associative and unital as an equality of pseudofunctors (⊗ ∘ (⊗ × 1) = ⊗ ∘ (1 × ⊗) on B × B × B, ⊗ ∘ (I, 1) = 1 = ⊗ ∘ (1, I)), the associator a and the unitors L, R are the identity adjoint equivalences transported along these equalities (so their components, naturality 2-cells, units and counits are casts: ’identities with trivial adjunction data’), and π, λ, μ, ρ are the identity modifications (casts between their equal source and target 1-cells); (SP 2.26 (3)) ⊗ is cubical: U_X ⊗ U_Y = U_{X ⊗ Y} with the unit constraint ι the cast, and the tensorator χ_{(g,g’),(f,f’)} : (g ⊙ f) ⊗ (g’ ⊙ f’) ≅ (g ⊗ g’) ⊙ (f ⊗ f’) is the cast whenever f = U (the later map’s left component) or g’ = U (the earlier map’s right component); consequently (g ⊗ g’) ⊙ (U ⊗ f’) = g ⊗ (g’ ⊙ f’), (g ⊗ U) ⊙ (f ⊗ f’) = (g ⊙ f) ⊗ f’ and h ⊗ k = (h ⊗ U) ⊙ (U ⊗ k) (’first the maps on the left’, Pstrągowski line 207), and def_gray_monoid holds for every monoidal bicategory of the project. </p>
+<p>All of D1-D8, A1, U1-U4 above stay (the axioms are now consequences). ’Identity’ is always an equality of 1-cells with eqToHom/eqToIso of it (Mathlib’s Bicategory.Strict pattern); nothing is definitional. The only non-identity constraint cell of the monoidal structure is the tensorator away from identities (the interchanger Σ_{f,g}). GM1 (the strict 2-category) is part of Schommer-Pries’s definition and not named in the ruling’s one-line summary; it is stated as such in coord/changes/quasistrict.md §1 and in the targets review. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 6.3 (unlabeled), Section 6 ’Monoidal bicategories to umbras’, lines 961-983, which lists the structure and names the axioms following [stay]; the complete definition is Stay, literature/stay-compact-closed-bicategories/src/ccb.tex: data and conventions lines 617-631 and 690-702, pentagonator lines 703-720, associahedron lines 721-836, unit I and unitors lines 837-840, 2-unitors lines 841-875, the four unit equations lines 876-1103 (one tikz pair each at 879-947, 949-1001, 1003-1055, 1057-1103); cross-checked against Johnson–Yau, literature/johnson-yau-2-dimensional-categories/src/monoidal_bicat.tex Definition def:monoidal-bicat and Explanation expl:monoidal-bicat, lines 44-190, and literature/johnson-yau-2-dimensional-categories/src/tricat.tex Definition def:tricategory, lines 421-870; the ruling of 2026-10-30 (coord/HUMAN.md question 1, answered by the human: option (B), quasistrict (Schommer-Pries); recorded in SETUP.md and in the notation paragraph of GOAL.md) and the maintainer’s reading of 2026-10-30 that ’quasistrict (Schommer-Pries)’ is his Definition 2.28 in full (the human’s confirmation of the wording pending): Schommer-Pries, literature/schommer-pries-classification-2d-etfts/src/chap2-SymBicat.tex, Definition 2.26 (def:graymonoid, lines 2352-2366), Definition 2.27 (def:CransSemiStrict, lines 2371-2386), Definition 2.28 (def:quasistrict, lines 2388-2409), PDF 1112.1000.pdf pp. 144-145; coord/changes/quasistrict.md <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.Basic</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_symmetric_monoidal_bicategory">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.6</span>
+    <span class="definition_thmtitle">Symmetric monoidal bicategory, quasistrict</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#def_symmetric_monoidal_bicategory">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_monoidal_bicategory">Definition 3.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/Symmetric.lean#L94" class="lean_decl">Cattrace.SymmetricMonoidalBicategory</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    A symmetric monoidal bicategory, following Stay (and the paper’s Definition 6.10, which lists the structure of a braided, then sylleptic, monoidal bicategory and ends with ’an equation relating ν applied to A ⊗ B and B ⊗ A’): a sylleptic monoidal bicategory (def_sylleptic_monoidal_bicategory; the conventions are those of def_braided_monoidal_bicategory (0): ⊙ and · in diagrammatic order, an object for its identity 1-cell) such that for all 0-cells A, B </p>
+<p>(ν_{A,B} ⊙ b_{A,B}) · λ°_{b_{A,B}} = α_{b_{A,B}, b_{B,A}, b_{A,B}} · (b_{A,B} ⊙ ν_{B,A}) · ρ°_{b_{A,B}} </p>
+<p>as 2-cells (b_{A,B} ⊙ b_{B,A}) ⊙ b_{A,B} ⇒ b_{A,B} (1-cells A ⊗ B → B ⊗ A), where ν_{A,B} : b_{A,B} ⊙ b_{B,A} ⇒ U_{A ⊗ B} and ν_{B,A} : b_{B,A} ⊙ b_{A,B} ⇒ U_{B ⊗ A} are the components of the syllepsis ν : b ⊙ b^{sw} ⇛ 1_⊗ of def_sylleptic_monoidal_bicategory (1) (Stay’s v_1), λ°_f : U ⊙ f ⇒ f and ρ°_f : f ⊙ U ⇒ f are the unitors and α_{f,g,h} : (f ⊙ g) ⊙ h ⇒ f ⊙ (g ⊙ h) the associator of the bicategory B for ⊙ (Mathlib λ_, ρ_, α_; mathlib_bicategory). So the left side is ν_{A,B} whiskered on the right by b_{A,B}, followed by the left unitor, and the right side is ν_{B,A} whiskered on the left by b_{A,B}, followed by the right unitor, after rebracketing. </p>
+<p>This is Stay’s axiom (lines 2088-2126, ’A symmetric monoidal bicategory is a sylleptic monoidal bicategory subject to the following axiom, where the unlabeled green cells are identities: for all objects A and B’): the two pastings of the square with vertices AB, BA, BA, AB whose four sides are b_{A,B} : AB → BA (top), b_{A,B} : AB → BA (left), b_{B,A} : BA → AB (bottom) and b_{A,B} : AB → BA (right); on the left side of the equation the diagonal is the identity 1-cell of AB, the triangle below it carries v_1 (= ν_{A,B}, between b_{A,B} ⊙ b_{B,A} and U_{AB}) and the triangle above it the identity (the unitor U_{AB} ⊙ b_{A,B} ≅ b_{A,B}); on the right side the diagonal is the identity 1-cell of BA, the triangle below it carries v_1 (= ν_{B,A}, between b_{B,A} ⊙ b_{A,B} and U_{BA}) and the triangle above it the unitor b_{A,B} ⊙ U_{BA} ≅ b_{A,B}. Both pastings are 2-cells from the three-edge path b_{A,B} ⊙ b_{B,A} ⊙ b_{A,B} to the one-edge path b_{A,B}. </p>
+<p>Since ν is invertible, the axiom is equivalent to the same equation with ν^{-1} : U ⇒ b ⊙ b in place of ν on both sides (and the inverse unitors), so the orientation of the ⇓ arrows in Stay’s figure does not affect it. It is the paper’s ’equation relating ν applied to A ⊗ B and B ⊗ A’ (line 1078). </p>
+<p>Nothing else is required: a symmetric monoidal bicategory is the data (B, ⊗, I, a, a^•, η_a, ε_a, π, L, R, λ, μ, ρ) of def_monoidal_bicategory, (b, b^•, η_b, ε_b, R, S) of def_braided_monoidal_bicategory with its four axioms, ν of def_sylleptic_monoidal_bicategory with its two axioms, and this axiom. Every target of GOAL.md that assumes ’a symmetric monoidal bicategory’ (Proposition 6.11, Theorems 6.18, 1.1, 4.16, Lemma 4.11) assumes exactly this structure. </p>
+<p>QUASISTRICT (the ruling of 2026-10-30; coord/changes/quasistrict.md). A symmetric monoidal bicategory of this project is Schommer-Pries’s quasistrict symmetric monoidal 2-category in full (Definitions 2.26-2.28): the underlying bicategory a strict 2-category; ⊗ strictly associative and unital with a, L, R, π, λ, μ, ρ casts and cubical tensorator (def_monoidal_bicategory); R, S casts, b, b^•, η^b, ε^b casts at the unit, b_{(f,g)} a cast when f or g is an identity, the tensorator a cast at a component of b (def_braided_monoidal_bicategory); the syllepsis ν a cast with b_{A,B} ⊙ b_{B,A} = U and b^•_{A,B} = b_{B,A} (def_sylleptic_monoidal_bicategory’s σ block; fallback ’ν weak’ if the human keeps the ruling’s parenthetical). The only non-identity structure 2-cells are b_{(f,g)} with both components non-identity and the tensorator away from identities and braidings; the braiding 1-cells b_{A,B} are not identities. </p>
+<p>Stay’s symmetry axiom above stays (now a consequence); this definition adds nothing of its own. The five Section 6 targets (prop_shadow, thm_monoidal_to_umbra, thm_main_bzn, thm_lunts_1, thm_mate) quantify over this notion and are to be reviewed again (stages/2-statements.md §4), the review stating that B is a strict 2-category and b ⊙ b = U strictly through the class (coord/changes/quasistrict.md §9.4). The fully weak (Stay) statement is out of scope by the ruling. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 6.10 (unlabeled), Section 6, lines 1052-1079 (the whole definition; the symmetry axiom is ’an equation relating ν applied to A ⊗ B and B ⊗ A’, line 1078); the complete definition is Stay’s, literature/stay-compact-closed-bicategories/src/ccb.tex lines 2088-2126 (’A symmetric monoidal bicategory is a sylleptic monoidal bicategory subject to the following axiom’), the braided and sylleptic parts at lines 1106 and 1942 (def_braided_monoidal_bicategory, def_sylleptic_monoidal_bicategory); Stay PDF literature/stay-compact-closed-bicategories/1301.1053.pdf Section 3; the ruling of 2026-10-30 (coord/HUMAN.md question 1: option (B), quasistrict (Schommer-Pries); SETUP.md; GOAL.md notation paragraph) and the maintainer’s reading of 2026-10-30 that ’quasistrict (Schommer-Pries)’ is his Definition 2.28 in full (the human’s confirmation of the wording pending): Schommer-Pries, literature/schommer-pries-classification-2d-etfts/src/chap2-SymBicat.tex, Definition 2.28 (def:quasistrict, lines 2388-2409, (QS.1): ’the modifications R, S and σ are identities’), PDF 1112.1000.pdf pp. 144-145; Gurski–Osorno, literature/gurski-osorno-coherence-symmetric-monoidal-bicategories/src/coherence.tex lines 260-272 (the adjoint-equivalence data of the braiding through the syllepsis); coord/changes/quasistrict.md <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.Symmetric</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_1_dualizable">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.7</span>
+    <span class="definition_thmtitle">1-dualizable 0-cell (paper: Definition 6.4)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#def_1_dualizable">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_monoidal_bicategory">Definition 3.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/Dualizable.lean#L100" class="lean_decl">Cattrace.OneDualizableData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let B be a monoidal bicategory (Definition 6.3) with unit 0-cell I and unitor adjoint equivalences L_A : I ⊗ A → A, R_A : A ⊗ I → A (with chosen inverses L_A^{-1}, R_A^{-1}). A 0-cell A is 1-dualizable if there are a 0-cell A* (the dual), 1-cells C ∈ B(I, A ⊗ A*) (the coevaluation) and E ∈ B(A* ⊗ A, I) (the evaluation), and invertible 2-cells △_A : U_A ⇒ L_A^{-1} ⊙ (C ⊗ U_A) ⊙ (U_A ⊗ E) ⊙ R_A in B(A, A) and △_{A*} : U_{A*} ⇒ R_{A*}^{-1} ⊙ (U_{A*} ⊗ C) ⊙ (E ⊗ U_{A*}) ⊙ L_{A*} in B(A*, A*) (the triangle 2-cells of Figure fig:dualizable_0_cell; the names △_A, △_{A*} are those of def_triangle_star and the other nodes of Theorem 6.18), the composites read in diagrammatic order with the associator of ⊗ suppressed: A → I ⊗ A → (A ⊗ A*) ⊗ A ≅ A ⊗ (A* ⊗ A) → A ⊗ I → A, and A* → A* ⊗ I → A* ⊗ (A ⊗ A*) ≅ (A* ⊗ A) ⊗ A* → I ⊗ A* → A*. The data (A*, C, E, △_A, △_{A*}) are part of the structure: Proposition 6.11 and Theorem 6.18 build their functors from the chosen C and E. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 6.4 (defn:1_dualizable), Section 6, lines 988-1003; Example 6.5 (a ring A with A* = A^op); Figure fig:dualizable_0_cell (II-dual_coeval_eval_for_0_cells.tex) for the triangle 2-cells as circuit diagrams <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.Dualizable</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_1_dualizable_weak">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.8</span>
+    <span class="definition_thmtitle">1-dualizable 0-cell, fully weak setting</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#def_1_dualizable_weak">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_monoidal_bicategory_weak">Definition 3.1</a></li>
+          
+          <li><a href="chap-monoidal.html#def_1_dualizable">Definition 3.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/DualizableWeak.lean#L91" class="lean_decl">Cattrace.OneDualizableDataWeak</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let B be a monoidal bicategory in the fully weak sense of Definition 6.3 (Stay, no strictness; def_monoidal_bicategory_weak), with unit 0-cell I, associator pseudonatural adjoint equivalence a (components a_{X,Y,Z} : (X ⊗ Y) ⊗ Z → X ⊗ (Y ⊗ Z), chosen adjoint inverse a^{-1}) and unitor pseudonatural adjoint equivalences L_A : I ⊗ A → A, R_A : A ⊗ I → A with chosen adjoint inverses L_A^{-1}, R_A^{-1}. A 0-cell A is 1-dualizable if there are a 0-cell A* (the dual), 1-cells C ∈ B(I, A ⊗ A*) (the coevaluation) and E ∈ B(A* ⊗ A, I) (the evaluation), and invertible 2-cells △_A : U_A ⇒ L_A^{-1} ⊙ (C ⊗ U_A) ⊙ a_{A,A*,A} ⊙ (U_A ⊗ E) ⊙ R_A in B(A, A) and △_{A*} : U_{A*} ⇒ R_{A*}^{-1} ⊙ (U_{A*} ⊗ C) ⊙ a^{-1}_{A*,A,A*} ⊙ (E ⊗ U_{A*}) ⊙ L_{A*} in B(A*, A*) (the triangle 2-cells of Figure fig:dualizable_0_cell), composites read in diagrammatic order (f ⊙ g = ’f then g’): A → I ⊗ A → (A ⊗ A*) ⊗ A → A ⊗ (A* ⊗ A) → A ⊗ I → A and A* → A* ⊗ I → A* ⊗ (A ⊗ A*) → (A* ⊗ A) ⊗ A* → I ⊗ A* → A*. </p>
+<p>The components a_{A,A*,A}, a^{-1}_{A*,A,A*}, L^{-1}, R, R^{-1}, L that the paper suppresses (’We will also suppress associativity and unit 1-cells’, line 1048) are written out and are genuine 1-cells of the weak structure, not identities. The data (A*, C, E, △_A, △_{A*}) are part of the structure, as in def_1_dualizable: Proposition 6.11 and Theorem 6.18 build their functors from the chosen C and E. This is Definition 6.4 word for word; it differs from def_1_dualizable (the quasistrict node of the ruling of 2026-10-30) only in what ’monoidal bicategory’ means. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 6.4 (defn:1_dualizable), Section 6, lines 988-1003, read with the fully weak Definition 6.3 (line 963; Stay, literature/stay-compact-closed-bicategories/src/ccb.tex from line 690); Figure fig:dualizable_0_cell (II-dual_coeval_eval_for_0_cells.tex) for the triangle 2-cells <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.DualizableWeak</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_2_dualizable">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.9</span>
+    <span class="definition_thmtitle">2-dualizable 0-cell (paper: Definition 6.16)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#def_2_dualizable">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_1_dualizable">Definition 3.7</a></li>
+          
+          <li><a href="chap-duality.html#def_dual_pair">Definition 1.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/TwoDualizable.lean#L95" class="lean_decl">Cattrace.TwoDualizableData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let B be a monoidal bicategory and A a 1-dualizable 0-cell with witnessing 1-cells C ∈ B(I, A ⊗ A^∨) and E ∈ B(A^∨ ⊗ A, I) (Definition 6.4). A is 2-dualizable if C and E satisfy any of the following conditions, which the paper states to be equivalent (the unlabeled Lemma after Proposition 6.11, line 1136: C is left (respectively right) dualizable if and only if E is right (respectively left) dualizable), dualizability of 1-cells being that of Definition 2.9: (1) C and E are left dualizable; (2) C is left and right dualizable; (3) C and E are right dualizable; (4) E is left and right dualizable. The proof of Theorem 6.18 uses right duals C* ∈ B(A ⊗ A^∨, I) of C and E* ∈ B(I, A^∨ ⊗ A) of E, i.e. dual pairs (C, C*) and (E, E*) as in condition (3), with their triangle 2-cells (Figure fig:dual_triangle_2); a formalization that takes condition (3) with the two dual pairs as data needs no equivalence lemma for the targets of GOAL.md. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 6.16 (defn:2_dualizable), Section 6, lines 1194-1202 (’This is a special case of fully dualizable objects in an n-category’); the equivalence of the four conditions is the unlabeled Lemma at line 1136 with proof lines 1156-1172 <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.TwoDualizable</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_2_dualizable_weak">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.10</span>
+    <span class="definition_thmtitle">2-dualizable 0-cell, fully weak setting</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#def_2_dualizable_weak">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_1_dualizable_weak">Definition 3.8</a></li>
+          
+          <li><a href="chap-duality.html#def_dual_pair">Definition 1.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/TwoDualizableWeak.lean#L108" class="lean_decl">Cattrace.TwoDualizableDataWeak</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let B be a monoidal bicategory in the fully weak sense of Definition 6.3 (def_monoidal_bicategory_weak) and A a 1-dualizable 0-cell in the weak sense (def_1_dualizable_weak) with witnessing 1-cells C ∈ B(I, A ⊗ A*) and E ∈ B(A* ⊗ A, I). A is 2-dualizable if C and E satisfy any of the following conditions, which the paper states to be equivalent (the unlabeled Lemma after Proposition 6.11, line 1136), dualizability of 1-cells being that of Definition 2.9 (def_dual_pair, Mathlib’s Bicategory.Adjunction, a notion of the underlying bicategory alone): (1) C and E are left dualizable; (2) C is left and right dualizable; (3) C and E are right dualizable; (4) E is left and right dualizable. As in def_2_dualizable, the formalization takes condition (3) with the two dual pairs as data: right duals C* ∈ B(A ⊗ A*, I) of C and E* ∈ B(I, A* ⊗ A) of E with coevaluations I_C : U_I ⇒ C ⊙ C*, C_E : U_{A* ⊗ A} ⇒ E ⊙ E* and evaluations P_C : C* ⊙ C ⇒ U_{A ⊗ A*}, L_E : E* ⊙ E ⇒ U_I satisfying the triangle identities (Figures fig:coeval_1_cell, fig:coeval_1_cell_2); the equivalence of the four conditions is not needed by the targets. </p>
+<p>This is Definition 6.16 word for word; it differs from def_2_dualizable only in what ’monoidal bicategory’ means (every 0-cell of B 2-dualizable in this sense is the hypothesis of thm_main_bzn_weak). </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 6.16 (defn:2_dualizable), Section 6, lines 1194-1202, read with the fully weak Definitions 6.3 and 6.4 (def_monoidal_bicategory_weak, def_1_dualizable_weak); the unlabeled Lemma at line 1136 with proof lines 1156-1172 for the equivalence of the four conditions <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.TwoDualizableWeak</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_unit_endomorphism_category">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.11</span>
+    <span class="definition_thmtitle">The symmetric monoidal category B(I, I)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#def_unit_endomorphism_category">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_monoidal_bicategory">Definition 3.5</a></li>
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory">Definition 3.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/UnitEndomorphismCategory.lean#L140" class="lean_decl">Cattrace.EndMonoidal.unitEndSymmetricCategory</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let B be a symmetric monoidal bicategory (Definition 6.10, def_symmetric_monoidal_bicategory) with monoidal unit 0-cell I, unit 1-cell U_I ∈ B(I, I), horizontal composition ⊙ written in diagrammatic order (M ⊙ N = ’M then N’, Mathlib M ≫ N) and the unit adjoint equivalences L_A : I ⊗ A → A, R_A : A ⊗ I → A of its monoidal structure (Definition 6.3, def_monoidal_bicategory). The symmetric monoidal category T = B(I, I) is: (a) the hom-category B(I, I) of the bicategory B: objects the 1-cells X : I → I, morphisms the 2-cells between them, composition the vertical composition of 2-cells (mathlib_bicategory; Mathlib: the hom-category <span class="ttfamily">I ⟶ I</span>, <span class="ttfamily">CategoryTheory.EndMonoidal I</span>); (b) its monoidal structure by horizontal composition (mathlib_endomorphism_monoidal_category): X ⊗_T Y := X ⊙ Y, f ⊗_T g := f ⊙ g (whiskerings X ◁ g, f ▷ Y), unit object I_T := U_I, associator a_T := a_B : (X ⊙ Y) ⊙ Z ≅ X ⊙ (Y ⊙ Z), unitors l_T := l_B : U_I ⊙ X ≅ X and r_T := r_B : X ⊙ U_I ≅ X (Mathlib <span class="ttfamily">CategoryTheory.instMonoidalCategoryHom : MonoidalCategory (I ⟶ I)</span>, with tensorObj_def : X ⊗ Y = X ≫ Y); (c) its symmetry γ_{X,Y} : X ⊙ Y ≅ Y ⊙ X, the Eckmann–Hilton symmetry of def_unit_endomorphism_symmetry: the invertible 2-cell of B built from the tensor product ⊗ of B restricted to I (the multiplication φ(X, Y) = L_I^• ⊙ (X ⊗ Y) ⊙ R_I on B(I, I)), the interchange 2-cells (M ⊗ N) ⊙ (M’ ⊗ N’) ⇒ (M ⊙ M’) ⊗ (N ⊙ N’) of the pseudofunctor ⊗ (the tensorator), the pseudonaturality 2-cells of L and R, L_I ≅ R_I and the unitors of B, by the Joyal–Street formula; (d) the symmetric monoidal category axioms for (B(I, I), ⊙, U_I, γ) (naturality of γ, the two hexagons, γ_{Y,X} ∘ γ_{X,Y} = id), which are lem_unit_endomorphism_symmetric_monoidal, proved from the braiding b and the axioms of B (mathlib_symmetric_monoidal_category, Mathlib <span class="ttfamily">SymmetricCategory (I ⟶ I)</span>). </p>
+<p>Decision on the product, fixed here from the paper’s figures because the Lean statement of every target that mentions tr in B(I, I) depends on it: ⊗_T is the bicategorical composition ⊙, not the tensor ⊗ of B restricted to I (the two monoidal structures on B(I, I) are equivalent by the Eckmann–Hilton argument but not equal). Evidence: the paper’s circuit diagrams represent ⊙ by horizontal concatenation and ⊗ of B by vertical stacking (Section 6, lines 1012 and 1026-1027), and in Figure fig:penumbra_maps_B (II-four_shadows_maps.tex; local PDF Figure 6.26 (E)-(L), p. 26; GOAL.md’s ’Figure 19’; the structure maps of the penumbra of Theorem 6.18, valued in B(I, I), which def_penumbra_maps_B writes out with the same reading of the product) every tensor product in T of two shadows is drawn as horizontal concatenation at one height: the target of \spl : ⟨⟨M ⊙ N⟩ → ⟨M⟩ ⊗ ⟨⟨N⟩⟩ is the diagram of ⟨M⟩ (C_1, M, twist, E_2 at x = 0..3) followed on the right by the diagram of ⟨⟨N⟩⟩ (E*_3, twist, N, C*_x at x = 4..7); the source of \uspl : ⟨⟨M⟩⟩ ⊗ ⟨N⟩ → ⟨M ⊙ N⟩⟩ is ⟨⟨M⟩⟩ followed by ⟨N⟩; likewise \rspl, \luspl, \lspl and \ruspl. </p>
+<p>The unit I_T is the empty diagram, that is U_I: the source of \iunit : I → ⟨⟨U_A⟩ is an empty box, and line 1142 says ’The empty nodes in this diagram should be regarded as filled by the unit 1-cell for the monoidal unit I’. The symmetry γ of T is drawn as the arrows ↔ labeled γ in Figures fig:shadow_isomorphism, fig:shadow_isomorphism_assoc, fig:shadow_isomorphism_unit and fig:compare_3_shadows (local PDF Figures 6.13, 6.14, 6.15 and 7.2; GOAL.md’s ’Figure 10’ is fig:shadow_isomorphism), which slide one side-by-side block past another through the vertical (⊗) direction, ’by the naturality of the monoidal symmetry map and the unit maps’ (line 1118). Consequences for the targets: ⟨M⟩ ⊗ ⟨⟨N⟩⟩ means ⟨M⟩ ⊙ ⟨⟨N⟩⟩ = ⟨M⟩ ≫ ⟨⟨N⟩⟩ in Mathlib’s order; a dual pair (⟨N⟩, ⟨⟨M⟩⟩) in T (Lemma 5.2) is an <span class="ttfamily">ExactPairing</span> for ⊙, i.e. duality data for the 1-cells ⟨N⟩, ⟨⟨M⟩⟩ : I → I as in Definition 2.9 at the 0-cell I; and tr(f) : I_T → I_T for an endomorphism f in B(I, I) (Theorems 1.1, 4.16, 5.5, Lemma 4.11) is a 2-cell U_I ⇒ U_I of B. </p>
+<p>Uses: T is the value category of the shadow of Proposition 6.11 (lines 1085-1086) and of the umbra of Theorem 6.18 (line 1214), hence of the traces tr in Theorems 1.1, 4.16, 5.5 and Lemma 4.11 (Section 3, lines 422-428), of the dual pairs (⟨N⟩, ⟨⟨M⟩⟩) of Lemma 5.2 and of the symmetry γ of Definition 5.3 when T = B(I, I). </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: the paper names the category but leaves its symmetric monoidal structure implicit: Section 3 lines 422-428 (’there is a shadow and it takes values in B(I,I)’; ’If ⟨N⟩ is dualizable in B(I,I), we are entitled to take the trace of this map’), Proposition 6.11 lines 1085-1086 (’a shadow that takes values in the category B(I,I)’), Theorem 6.18 line 1214 with the proof’s Figure fig:penumbra_maps_B (II-four_shadows.tex, II-four_shadows_maps.tex; local PDF Figure 6.26, p. 26, GOAL.md’s ’Figure 19’: the maps of the penumbra in B(I, I), tensor products drawn as horizontal concatenation = ⊙), Definition 5.3 line 912 (γ, the symmetry of T), the circuit-diagram conventions at lines 1012 and 1026-1027 and the unit at line 1142; PDF p.7, p.20, p.22-23 <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.UnitEndomorphismCategory</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_unit_endomorphism_category_weak">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.12</span>
+    <span class="definition_thmtitle">The symmetric monoidal category B(I, I), fully weak setting</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#def_unit_endomorphism_category_weak">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_monoidal_bicategory_weak">Definition 3.1</a></li>
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory_weak">Definition 3.4</a></li>
+          
+          <li><a href="chap-monoidal.html#lem_unit_endomorphism_symmetric_monoidal_weak">Lemma 3.13</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/UnitEndomorphismCategoryWeak.lean" class="lean_decl">Cattrace.EndMonoidal.unitEndSymmetricCategoryWeak</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    Let B be a symmetric monoidal bicategory in the fully weak sense of Definitions 6.3 and 6.10 (def_symmetric_monoidal_bicategory_weak) with monoidal unit 0-cell I, unit 1-cell U_I ∈ B(I, I), horizontal composition ⊙ in diagrammatic order (M ⊙ N = ’M then N’, Mathlib M ≫ N) and the unit pseudonatural adjoint equivalences L_A : I ⊗ A → A, R_A : A ⊗ I → A of its monoidal structure. The symmetric monoidal category T = B(I, I) is: (a) the hom-category B(I, I) of the bicategory B (objects the 1-cells X : I → I, morphisms the 2-cells, composition the vertical composition); (b) its monoidal structure by horizontal composition (mathlib_endomorphism_monoidal_category): X ⊗_T Y := X ⊙ Y, f ⊗_T g := f ⊙ g, unit U_I, associator and unitors those of B for ⊙; (c) its symmetry γ_{X,Y} : X ⊙ Y ≅ Y ⊙ X, the Eckmann–Hilton symmetry of def_unit_endomorphism_symmetry read over the weak structure (the invertible 2-cell built from the multiplication φ(X, Y) = L_I^{-1} ⊙ (X ⊗ Y) ⊙ R_I, the tensorator and unit constraint of ⊗, the pseudonaturality 2-cells of L and R, the 2-cell υ : L_I ≅ R_I and the unitors of B; every cell a datum of Definition 6.3, so the composite is the same as in the quasistrict node, with no cast); (d) the axioms of a symmetric monoidal category for γ, which are lem_unit_endomorphism_symmetric_monoidal_weak, from which this definition takes its structure (AGENTS.md §5). </p>
+<p>The product of T is ⊙, not ⊗ restricted to I, for the reasons recorded in def_unit_endomorphism_category (the paper’s figures draw tensor products in T as horizontal concatenation); the traces of thm_main_bzn_weak are 2-cells U_I ⇒ U_I of B. This is def_unit_endomorphism_category with the weak hypothesis. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: the paper names the category and leaves its structure implicit: Section 3 lines 422-428, Proposition 6.11 lines 1085-1086, Theorem 6.18 line 1214 with Figure fig:penumbra_maps_B, Definition 5.3 line 912 (γ); now read with the fully weak Definitions 6.3 (line 963) and 6.10 (line 1052) <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.UnitEndomorphismCategoryWeak</span>.</small> </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-definition" id="lem_unit_endomorphism_symmetric_monoidal_weak">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.13</span>
+    <span class="lemma_thmtitle">B(I, I) is symmetric monoidal, fully weak setting</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-monoidal.html#lem_unit_endomorphism_symmetric_monoidal_weak">#</a>
+    
+    <a class="icon proof" href="chap-monoidal.html#a0000000012"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory_weak">Definition 3.4</a></li>
+          
+          <li><a href="chap-monoidal.html#def_braided_monoidal_bicategory_weak">Definition 3.2</a></li>
+          
+          <li><a href="chap-monoidal.html#def_monoidal_bicategory_weak">Definition 3.1</a></li>
+          
+          <li><a href="chap-monoidal.html#def_sylleptic_monoidal_bicategory_weak">Definition 3.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/UnitEndomorphismSymmetricWeak.lean#L258" class="lean_decl">Cattrace.MonoidalBicategory.unitEndSymmetry_symmetry_weak</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    Let B be a symmetric monoidal bicategory in the fully weak sense of Definitions 6.3 and 6.10 (def_symmetric_monoidal_bicategory_weak; no strictness), with unit 0-cell I, let (B(I, I), ⊙, U_I, a°, l°, r°) be the monoidal category of endomorphism 1-cells of I by horizontal composition (mathlib_endomorphism_monoidal_category; composites in diagrammatic order, X ⊙ Y = ’X then Y’, f ; g = ’f then g’), and let γ_{X,Y} : X ⊙ Y ⇒ Y ⊙ X be the Eckmann–Hilton symmetry of def_unit_endomorphism_symmetry read over the weak structure: the invertible 2-cell built from the multiplication φ(X, Y) = L_I^{-1} ⊙ (X ⊗ Y) ⊙ R_I on B(I, I), the tensorator χ and unit constraint ι of ⊗, the pseudonaturality 2-cells of L and R, the 2-cell υ : L_I ≅ R_I of lem_unit_equivalences_agree (from the 2-unitors λ, μ, ρ) and the unitors of B, exactly the composite fixed in def_unit_endomorphism_symmetry, every one of whose cells is a datum of Definition 6.3 and so exists unchanged in the weak structure. </p>
+<p>CLAIM: (B(I, I), ⊙, U_I, a°, l°, r°, γ) is a symmetric monoidal category (mathlib_symmetric_monoidal_category): (N) γ is natural in both variables; (H1), (H2) the two hexagons; (S) γ_{X,Y} ; γ_{Y,X} = id_{X ⊙ Y}. (N), (H1), (H2) use only the monoidal bicategory structure, through the multiplication (Joyal–Street, joyal_street_prop_3; lem_unit_endomorphism_multiplication); (S) uses the braiding b of B and the unit 2-cells of the braiding (b_{I,X} ⊙ L_X ≅ R_X and its mates, the content of lem_braiding_unit and lem_braiding_unit_2cells_agree), as in lem_unit_endomorphism_symmetric_monoidal, whose statement this is with the weak hypothesis. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: implicit in Proposition 6.11 (line 1085: ’a shadow that takes values in the category B(I,I)’) and Theorem 6.18 (line 1214: B(I, I) is the symmetric monoidal T of Definition 5.3, line 912), now for the fully weak Definitions 6.3 (line 963) and 6.10 (line 1052); literature as in lem_unit_endomorphism_symmetric_monoidal: Cheng–Gurski, literature/cheng-gurski-degenerate-tricategories/src/degen2.tex Proposition jsprop (line 751) and Theorem degenmults (line 761); Joyal–Street 1986 §3 Proposition 3 (literature/joyal-street-braided-monoidal-categories-1986/JS1.pdf p. 14) <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.UnitEndomorphismSymmetricWeak</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000012">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The steps were written during the project. </p>
+<ol class="enumerate">
+  <li><p>NOTATION AND SETTING, WEAK. T := B(I, I) is the monoidal category (⊙, U := U_I, a°, l°, r°) of mathlib_endomorphism_monoidal_category — built from the bicategory B alone, so (a) generic, used unchanged. B is a symmetric monoidal bicategory in the FULLY WEAK sense (def_symmetric_monoidal_bicategory_weak: a sylleptic one, def_sylleptic_monoidal_bicategory_weak, which is a braided one, def_braided_monoidal_bicategory_weak, on a monoidal one, def_monoidal_bicategory_weak, with Stay’s axioms only). GENUINE CELLS, where the quasistrict template lem_unit_endomorphism_symmetric_monoidal has casts: the pseudonatural adjoint equivalences a, L, R with adjoint inverses a^•, L^•, R^•, units and counits η^a, ε^a, η^L, ε^L, η^R, ε^R and pseudonaturality 2-cells a_{(f,g,h)}, L_f, R_f; the tensorator χ_{(f,g),(f’,g’)} : (f ⊙ f’) ⊗ (g ⊙ g’) ≅ (f ⊗ g) ⊙ (f’ ⊗ g’) and unit constraint ι_{A,C} : U_A ⊗ U_C ≅ U_{A⊗C} of the pseudofunctor ⊗; the invertible modifications π, λ, μ, ρ; the braiding b with b^•, η^b, ε^b and pseudonaturality 2-cells b_{(f,g)} : (f ⊗ g) ⊙ b_{A’,C’} ⇒ b_{A,C} ⊙ (g ⊗ f); the hexagon modifications R, S; the syllepsis ν and the symmetry axiom (both unused below, as in the template). </p>
+<p>Conventions (0) of def_braided_monoidal_bicategory_weak: ⊙ and ; diagrammatic, an object for its identity 1-cell, a°, l°, r° inserted where the bracketing requires (mathlib_bicategory_coherence). The data of def_unit_endomorphism_symmetry are read over the weak structure, as the statement of this node fixes: υ : L_I ⇒ R_I is the 2-cell of lem_unit_equivalences_agree (the weak twin, created by this split: Kelly’s argument from λ_{I,I}, μ_{I,I}, L_{L_I}, R_{L_I}, R_{R_I} and the cancellations along L_I and R_{I⊗I}, every cell a datum of def_monoidal_bicategory_weak); φ(X, Y) = L_I^• ⊙ (X ⊗ Y) ⊙ R_I with φ_2 (from θ := (υ^{-1} ▷ L^•) ; η_L^{-1} and χ^{-1}), φ_0 (from ε_L^{-1}, υ, l°, ι^{-1}), λ^φ_X (from υ^{-1}, L_X, ε_L, l°), ρ^φ_Y (from R_Y, υ^{-1}, ε_L, l°), and γ_{X,Y} := ((ρ^φ_X)^{-1} ⊙ (λ^φ_Y)^{-1}) ; φ_2 ; φ(r°_X, l°_Y) ; φ(l°_X^{-1}, r°_Y^{-1}) ; φ_2^{-1} ; (λ^φ_Y ⊙ ρ^φ_X), exactly the composites of def_unit_endomorphism_symmetry (1), (2), whose landed Lean (Cattrace.Bicategory.Monoidal.UnitEndomorphismSymmetry, binder [MonoidalBicategory B]) is written from lunit, runit, lunitInv, the unit/counit of lunitEquiv, lunitNat, runitNat, mapComp, mapId, unitorsAgreeIso and the associator/unitors of B only — no normalization field (checked 2026-11-12). </p>
+<p>TWIN DECISION for the definition: its composite carries over unchanged (G4’s reading in the statement of this node and of def_unit_endomorphism_category_weak); its hypothesis node is the quasistrict def_monoidal_bicategory, and a def_*_weak twin or a widened hypothesis is G4’s decision, reported to the lead (no G3 hand creates a def_*_weak). In Lean the module is re-typeclassed over the weak class (the quasistrict declaration becoming its instance). </p>
+</li>
+  <li><p>φ IS A MULTIPLICATION ON T. By lem_unit_endomorphism_multiplication_weak (twin decision (b): the template lem_unit_endomorphism_multiplication is stated over the quasistrict def_monoidal_bicategory, so the weak proof needs its twin, created by this split with the template’s 14 steps re-pointed to the weak ids), (φ, φ_2, φ_0, λ^φ, ρ^φ) is a multiplication on (T, ⊙, U) in the sense of cheng_gurski_defn_2 ((a) generic, 1-categorical): φ : T × T → T is a strong monoidal functor for the componentwise structure of T × T, and λ^φ, ρ^φ are invertible monoidal natural transformations φ ∘ (U, id) ⇒ id, φ ∘ (id, U) ⇒ id. GENUINE CELLS entering, step by step of the twin: χ and ι with the pseudofunctor axioms of ⊗ (map₂_associator for MF3, map₂_left_unitor and map₂_right_unitor for MF1, MF2, mapComp_naturality_left/right for the naturality of φ_2); L_f, R_f with the pseudonaturality axioms of L and R (naturality_naturality for the naturality of λ^φ, ρ^φ; naturality_comp at (X, Y) for (P1), (P2); naturality_id at I for the unit equations); η_L, ε_L with the triangle identities of L_I ⊣ L_I^• and the transported adjunction R_I ⊣ L_I^• (lem_adjunction_of_iso_left, (a) generic) for (P1), (P2); υ (lem_unit_equivalences_agree); the interchange law and the coherence of B for ⊙. </p>
+<p>In the quasistrict template the same cells enter and are then casts; the proof text is identical, since it never uses that they are. Lean: Cattrace.Bicategory.Monoidal.UnitEndomorphismMultiplication (784 lines, sorry-free, import closure of 15 modules without a normalization field in code), to be re-typeclassed. </p>
+</li>
+  <li><p>(N), (H1), (H2). By Joyal–Street’s Proposition 3 (joyal_street_prop_3, (a) generic: a statement about multiplications on a monoidal category, proved in Joyal–Street 1986 §3, JS1.pdf printed p. 14-15 = PDF p. 23-24, with Cheng–Gurski’s Proposition jsprop, degen2.tex line 751, as the restatement) applied to the multiplication φ of step 2 on (T, ⊙, U), the family c^φ_{X,Y} := ((ρ^φ_X)^{-1} ⊙ (λ^φ_Y)^{-1}) ; φ_{2,(X,U),(U,Y)} ; φ(r°_X, l°_Y) ; φ(l°_X^{-1}, r°_Y^{-1}) ; φ_{2,(U,Y),(X,U)}^{-1} ; (λ^φ_Y ⊙ ρ^φ_X) : X ⊙ Y ⇒ Y ⊙ X is a braiding on T: natural in X and Y and satisfying the two hexagon identities. Comparing the two formulas factor by factor, c^φ_{X,Y} is exactly the γ_{X,Y} of def_unit_endomorphism_symmetry (2) read over the weak structure (⊗ := ⊙, A := X, B := Y; in the landed Lean the bridge unitEndSymmetry_eq_jsBraiding is rfl after unfolding, and that proof does not see the class). </p>
+<p>Hence (N): (f ⊙ g) ; γ_{X’,Y’} = γ_{X,Y} ; (g ⊙ f); (H1): a°_{X,Y,Z} ; γ_{X,Y⊙Z} ; a°_{Y,Z,X} = (γ_{X,Y} ▷ Z) ; a°_{Y,X,Z} ; (Y ◁ γ_{X,Z}); (H2): a°^{-1}_{X,Y,Z} ; γ_{X⊙Y,Z} ; a°^{-1}_{Z,X,Y} = (X ◁ γ_{Y,Z}) ; a°^{-1}_{X,Z,Y} ; (γ_{X,Z} ▷ Y) — Mathlib’s braiding_naturality_left/right, hexagon_forward, hexagon_reverse: (T, ⊙, U, γ) is a braided monoidal category (mathlib_braided_monoidal_category). GENUINE CELLS: none beyond those of step 2 — this step is 1-categorical in T and uses only the monoidal bicategory structure through φ; the braiding b of B, ν and the symmetry axiom are not used, so (N), (H1), (H2) hold for every weak MONOIDAL bicategory (Cheng–Gurski’s Corollary degenbraids, degen2.tex line 767, transposed). </p>
+</li>
+  <li><p>THE OPPOSITE MULTIPLICATION. Let φ^op := φ ∘ swap be the opposite multiplication of φ (def_opposite_multiplication, (a) generic): φ^op(X, Y) = φ(Y, X), φ^op_2 = φ_2 with the pairs swapped, λ^op = ρ^φ, ρ^op = λ^φ. By lem_opposite_multiplication_braiding ((a) generic, 1-categorical, Lean Cattrace.Monoidal.MultiplicationOpBraiding sorry-free), φ^op is a multiplication on T and its Joyal–Street braiding is the reverse of that of φ: c^{φ^op}_{X,Y} = (c^φ_{Y,X})^{-1} = (γ_{Y,X})^{-1} for all X, Y ∈ T (Mathlib’s reverseBraiding). GENUINE CELLS: none new (the step is about T). </p>
+</li>
+  <li><p>THE COMPARISON τ : φ ⇒ φ^op FROM THE BRAIDING OF B — the one step where the braided structure of B enters, and the only one whose weak form is not yet fully proved. (i) The unit 2-cells of the braiding at I. lem_braiding_unit_weak (twin decision (b); created by this split with the template’s 9 steps re-pointed: the invertible modification u : (b ∘ (I, 1_B)) ⊙ R ⇛ L with components u_X : b_{I,X} ⊙ R_X ⇒ L_X, built as the left cancellation along L_{I⊗X} of the eleven-cell composite from S_{I,I,X}, ρ_{I,X}, ρ_{X,I}, μ_{I,X}, R_{b^•_{I,X}}, b_{(R_I,U_X)}, L_{b_{I,X} ⊙ R_X}, L_{L_X}, the counits ε^a at three triples, the units η^b_{I,X}, η^{b⊗I}_X (with ι and χ) and the compositor of I ⊗ −; and at X = I the invertible β_I : b_{I,I} ⇒ U_{I⊗I} := (u_I ; υ ; l°^{-1}_{R_I}) / R_I, the right cancellation along R_I with η^R_I) gives u_I : b_{I,I} ⊙ R_I ⇒ L_I; lem_braiding_unit_modifications_weak (twin decision (b); created, 8 steps re-pointed: the mirror modification ζ : (b ∘ (1_B, I)) ⊙ L ⇛ R from R_{X,I,I}, λ_{X,I}, λ_{I,X}, μ_{X,I}, L_{b^•_{X,I}}, b_{(U_X,L_I)}, R_{b_{X,I} ⊙ L_X}, R_{R_X}, η^a, ε^a, η^b_{X,I}, η^{I⊗b}_X, the compositor of − ⊗ I, cancelled along R_{X⊗I}) gives ζ_I : b_{I,I} ⊙ L_I ⇒ R_I. </p>
+<p>Every cell named is a datum of def_braided_monoidal_bicategory_weak / def_monoidal_bicategory_weak; the two constructions and their modification axioms (proved in Bicat_ps(B, B) from the generic lemmas lem_modification_whisker_pseudofunctor, lem_pseudonaturality_interchanger_modification, lem_post_whisker_compositor_modification, lem_variation_of_modification) use no normalization; their landed Lean (BraidingUnit, BraidingLeftUnitor, binder [BraidedMonoidalBicategoryHexStruct B]) uses none in code. (ii) (D3): u_I ; υ = (b_{I,I} ◁ υ^{-1}) ; ζ_I as 2-cells b_{I,I} ⊙ R_I ⇒ R_I, i.e. one and the same β_I trivializes b_{I,I} against both unit 2-cells. Twin decision (b): lem_braiding_unit_2cells_agree_weak, created by this split with an EMPTY proof (status open): the quasistrict proof of lem_braiding_unit_2cells_agree is a cast computation (its steps 2-6: both sides are casts, IsCast.ext, under the local instances MonoidalBicategory.strict and isGrayMonoid; Lean BraidingUnitAgree, the ONLY module of the (S) chain whose code uses the quasistrict fields) and does not apply to genuine R_{I,I,I}, S_{I,I,I}; in the weak class the claim is a genuine coherence statement relating the two hexagon modifications at the unit, with no written proof in literature/ (Gurski 2011 derives Crans’s unit conditions for the strictification from his coherence theorem only, advbmb2rev.tex lines 1572-1593). </p>
+<p>Its note records the three routes with estimates: (α) a coherence result (Gurski 2011 Corollary 26 through F_br(*), node gurski_cor_unique_iso_free_braided, blocked ’never stated’; or, B being symmetric here, Gurski–Osorno’s Corollary coherenceset, gurski_osorno_cor_coherenceset, blocked, its unblocking asked of the human by the maintainer on 2026-11-12), (β) a direct derivation from Stay’s axioms (3)-(6) at (I,I,I,I) with (U1)-(U4), which closes in the degenerate model (the template’s note), 10-20 hand-days with risk, (γ) the syllepsis trade, which only moves the coherence to ’ν_{I,I} = β_I ⊙ β_I’. WHY (D3) CANNOT BE DROPPED (template’s note, re-checked 2026-11-12): τ inserts and removes b_{I,I} by one 2-cell β; (C3)’s first equation converts R_X into L_X through b_{(U,X)}, governed by u (hexagon S), and forces β to be normalized by u_I; the second converts L_X into R_X through b_{(X,U)}, governed by ζ (hexagon R), and forces β to be normalized by ζ_I; the two normalizations agree exactly when (D3) holds. (iii) τ. lem_unit_endomorphism_braiding_comparison_weak (twin decision (b); created, 9 steps re-pointed): from β := β_I^{-1} : U_{I⊗I} ⇒ b_{I,I} (normalized by (β ▷ R_I) ; u_I ; υ = l°_{R_I}, step 2 there, by the left triangle identity of the adjoint equivalence R_I) and, for X, Y ∈ T, τ_{X,Y} := L^• ◁ [ r°^{-1} ; ((X ⊗ Y) ◁ β) ; b_{(X,Y)} ; (β^{-1} ▷ (Y ⊗ X)) ; l° ] ▷ R : φ(X, Y) ⇒ φ(Y, X) (insert b_{I,I} after X ⊗ Y by β, slide it to the front by the pseudonaturality 2-cell b_{(X,Y)}, remove it by β^{-1}), it proves (C1) τ is a natural isomorphism φ ⇒ φ^op (the naturality of b_{(f,g)} in 2-cells, Mathlib StrongTrans.naturality_naturality, the content of lem_braiding_naturality_2cell_natural, generic), (C2) (τ_{X,Y} ⊙ τ_{X’,Y’}) ; φ^op_2 = φ_2 ; τ_{X⊙X’,Y⊙Y’} (the composition axiom StrongTrans.naturality_comp of b at ((X,Y),(X’,Y’)) with the tensorators χ_{(X,Y),(X’,Y’)}, χ_{(Y,X),(Y’,X’)} — GENUINE here — and the cancellation of β against β^{-1} in the middle slot; θ of φ_2 commutes by the interchange law), (C3) τ_{U,X} ; ρ^φ_X = λ^φ_X (the modification axiom of u at X and (β-R)) and τ_{X,U} ; λ^φ_X = ρ^φ_X (the modification axiom of ζ at X and (β-L), which is where (D3) is used). </p>
+<p>These are the hypotheses (a), (b) of lem_braiding_of_isomorphic_multiplications for (φ, φ^op). GENUINE CELLS of this step: b_{I,I}, b_{(X,Y)}, b_{(U,X)}, b_{(X,U)}, η^R_I, ε^R_I, υ, u_I, ζ_I, the tensorators in (C2), the unitors of B; in the template every one of β_I, u_I, ζ_I, υ is a cast and (D3) is IsCast.ext — here only (D3) is open. </p>
+</li>
+  <li><p>THE TWO BRAIDINGS COINCIDE. By lem_braiding_of_isomorphic_multiplications ((a) generic, 1-categorical: a natural isomorphism of multiplications compatible with the tensor and unit constraints identifies their Joyal–Street braidings; Lean Cattrace.Monoidal.IsomorphicMultiplications sorry-free) applied to τ : φ ⇒ φ^op of step 5, c^φ_{X,Y} = c^{φ^op}_{X,Y} for all X, Y ∈ T. GENUINE CELLS: none new. </p>
+</li>
+  <li><p>(S) AND CONCLUSION. Combining steps 3, 4 and 6: γ_{X,Y} = c^φ_{X,Y} = c^{φ^op}_{X,Y} = (γ_{Y,X})^{-1}, that is γ_{X,Y} ; γ_{Y,X} = id_{X ⊙ Y} for all X, Y ∈ T, which is (S). With (N), (H1), (H2) of step 3, (T, ⊙, U_I, a°, l°, r°, γ) is a symmetric monoidal category (mathlib_symmetric_monoidal_category: SymmetricCategory (I ⟶ I) with braiding γ; a braided monoidal category, mathlib_braided_monoidal_category, whose braiding is an involution). WHAT WAS USED OF THE WEAK STRUCTURE: the monoidal data for (N), (H1), (H2) (steps 1-3); the braiding b with its pseudonaturality 2-cells, their 2-cell naturality and composition axiom, the hexagon modifications R and S through u and ζ, and (D3), for (S) (steps 4-7); not used: π and the unit equations (U1)-(U4) (except inside a direct proof of (D3), route (β)), the braided axioms (3)-(6) (same remark), the syllepsis ν and the symmetry axiom — so the lemma holds for every weak BRAIDED monoidal bicategory, the stabilization step of the periodic table (Cheng–Gurski, degen2.tex lines 61-66, 256), B being assumed symmetric as the paper does and as def_unit_endomorphism_category_weak needs. </p>
+<p>SUMMARY OF THE TWIN DECISIONS of this split: (a) generic, unchanged: mathlib_endomorphism_monoidal_category, cheng_gurski_defn_2, joyal_street_prop_3, def_opposite_multiplication, lem_opposite_multiplication_braiding, lem_braiding_of_isomorphic_multiplications, lem_adjunction_of_iso_left, lem_whisker_cancel_equivalence, the modification-calculus lemmas and the mathlib_* leaves; also lem_braiding_naturality_2cell_natural (an instance of a Mathlib axiom, see lem_unit_endomorphism_braiding_comparison_weak’s note) and the data definitions def_unit_endomorphism_symmetry, def_tensor_with_0_cell (Lean over the Struct or over data only; their def_*_weak twins or widened hypotheses are G4’s call, reported). (b) weak twins, created: lem_unit_equivalences_agree, lem_unit_endomorphism_multiplication_weak, lem_braiding_unit_weak, lem_braiding_unit_modifications_weak, lem_unit_endomorphism_braiding_comparison_weak (all five with the template’s complete, weak-valid steps re-pointed; status split) and lem_braiding_unit_2cells_agree_weak (proof open: the one gap). </p>
+<p>LEAN (stage 2): the five theorems unitEndSymmetry_naturality_left/right, _hexagon_forward/reverse, _symmetry of Cattrace.Bicategory.Monoidal.UnitEndomorphismSymmetric (243 lines, sorry-free) with the same text over the weak classes, the module and its (S) chain re-typeclassed (UnitorsAgree 207, UnitEndomorphismSymmetry 194, UnitEndomorphismMultiplication 784, BraidingUnit 467, BraidingLeftUnitor 384, BraidingNaturality 149, ModificationAxioms 478, UnitEndomorphismComparison 763 lines; TensorWith and Dualizable already over MonoidalBicategoryStruct; the Multiplication* modules 1-categorical), and BraidingUnitAgree replaced by the weak (D3); the instances unitEndBraidedCategory / unitEndSymmetricCategory of UnitEndomorphismCategory belong to the definition node that takes its structure from this lemma (def_unit_endomorphism_category_weak, which names this node in its stmt_deps; it is therefore not a <span class="ttfamily">uses</span> of this proof, as in the quasistrict template). </p>
+</li>
+</ol>
+<p><small class="small">The proof also uses 14 further nodes of the project’s dependency graph that this blueprint does not show: <span class="ttfamily">def_unit_endomorphism_symmetry</span>, <span class="ttfamily">lem_unit_equivalences_agree</span>, <span class="ttfamily">lem_unit_endomorphism_multiplication</span>, <span class="ttfamily">cheng_gurski_defn_2</span>, <span class="ttfamily">lem_adjunction_of_iso_left</span>, <span class="ttfamily">joyal_street_prop_3</span>, <span class="ttfamily">def_opposite_multiplication</span>, <span class="ttfamily">lem_opposite_multiplication_braiding</span>, <span class="ttfamily">lem_braiding_unit</span>, <span class="ttfamily">lem_braiding_unit_modifications</span> and 4 more.</small> </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-umbra.html" title="Penumbras and umbras"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Iterated traces in 2-categories: a Lean blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-shadow.html" title="The shadow of a symmetric monoidal bicategory"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

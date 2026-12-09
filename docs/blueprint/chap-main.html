@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The main theorem and its consequences</title>
+<link rel="next" href="chap-morita.html" title="The Morita bicategory" />
+<link rel="prev" href="chap-toumbra.html" title="From a symmetric monoidal bicategory to an umbra" />
+<link rel="up" href="index.html" title="Iterated traces in 2-categories: a Lean blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Iterated traces in 2-categories: a Lean blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref"></span> <span class="toc_entry">About this blueprint</span></a>
+ </li>
+<li class="">
+  <a href="chap-duality.html"><span class="toc_ref">1</span> <span class="toc_entry">Duality and traces</span></a>
+ </li>
+<li class="">
+  <a href="chap-umbra.html"><span class="toc_ref">2</span> <span class="toc_entry">Penumbras and umbras</span></a>
+ </li>
+<li class="">
+  <a href="chap-monoidal.html"><span class="toc_ref">3</span> <span class="toc_entry">Symmetric monoidal bicategories and dualizable 0-cells</span></a>
+ </li>
+<li class="">
+  <a href="chap-shadow.html"><span class="toc_ref">4</span> <span class="toc_entry">The shadow of a symmetric monoidal bicategory</span></a>
+ </li>
+<li class="">
+  <a href="chap-toumbra.html"><span class="toc_ref">5</span> <span class="toc_entry">From a symmetric monoidal bicategory to an umbra</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap-main.html"><span class="toc_ref">6</span> <span class="toc_entry">The main theorem and its consequences</span></a>
+ </li>
+<li class="">
+  <a href="chap-morita.html"><span class="toc_ref">7</span> <span class="toc_entry">The Morita bicategory</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:main">6 The main theorem and its consequences</h1>
+
+<p>Theorem 1.1 of the paper is Theorem 5.5 applied to the umbra of Theorem 6.18. It is proved for quasistrict and for fully weak symmetric monoidal bicategories. Lemma 4.11 and Theorem 4.16 are the two consequences from Section 4 of the paper that do not involve dg-categories or spectra; they are proved in the quasistrict setting. </p>
+<div class="theorem_thmwrapper theorem-style-definition" id="thm_main_bzn">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">6.1</span>
+    <span class="theorem_thmtitle">Iterated traces commute (paper: Theorem 1.1)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-main.html#thm_main_bzn">#</a>
+    
+    <a class="icon proof" href="chap-main.html#a0000000035"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory">Definition 3.6</a></li>
+          
+          <li><a href="chap-monoidal.html#def_2_dualizable">Definition 3.9</a></li>
+          
+          <li><a href="chap-duality.html#def_dual_pair">Definition 1.3</a></li>
+          
+          <li><a href="chap-duality.html#def_shadow">Definition 1.4</a></li>
+          
+          <li><a href="chap-duality.html#def_twisted_trace">Definition 1.6</a></li>
+          
+          <li><a href="chap-duality.html#def_twisted_trace_left_dual">Definition 1.7</a></li>
+          
+          <li><a href="chap-umbra.html#def_umbra">Definition 2.4</a></li>
+          
+          <li><a href="chap-toumbra.html#thm_monoidal_to_umbra">Theorem 5.22</a></li>
+          
+          <li><a href="chap-umbra.html#lem_penumbra_dual">Lemma 2.3</a></li>
+          
+          <li><a href="chap-duality.html#def_symm_mon_duality">Definition 1.1</a></li>
+          
+          <li><a href="chap-duality.html#def_symmetric_monoidal_trace">Definition 1.2</a></li>
+          
+          <li><a href="chap-umbra.html#thm_main_umbra">Theorem 2.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/MainTheorem.lean#L106" class="lean_decl">Cattrace.iteratedTrace_comm</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    <b class="bfseries">In the paper.</b> Let X, Y be endomorphism 1-cells in a symmetric monoidal bicategory B where all 0-cells are 2-dualizable. If φ : X ⊙ Y → Y ⊙ X is a 2-morphism and the traces of φ with respect to X and Y are defined then tr_X(tr_Y(φ)) = tr_Y(tr_X(φ)). </p>
+<p><b class="bfseries">As formalized.</b> Let B be a symmetric monoidal bicategory in which every 0-cell is 2-dualizable (Definition 6.16), A a 0-cell, X, Y ∈ B(A, A) endomorphism 1-cells with X left dualizable and Y right dualizable (so that the twisted traces tr_X and tr_Y are defined), and φ : X ⊙ Y → Y ⊙ X a 2-cell. Then the two iterated traces agree: tr(tr_X(φ) : ⟨Y⟩ → ⟨Y⟩) = tr(tr_Y(φ) : ⟨⟨X⟩⟩ → ⟨⟨X⟩⟩) in B(I, I), the shadows and outer traces being those of the umbra of Theorem 6.18. This is Theorem 5.5 for that umbra. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Theorem 1.1 (thm:main_bzn), Section 1 ’Introduction’, line 122; proved as Theorem 5.5 applied to the umbra of Theorem 6.18 (Section 6, line 1212: ’complete the proof of thm:main_bzn’) <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Targets.MainTheorem</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000035">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The steps follow the cited source. </p>
+<ol class="enumerate">
+  <li><p>B is a symmetric monoidal bicategory (Definition 6.10) in which every 0-cell is 2-dualizable (Definition 6.16), so Theorem 6.18 applies to it: B carries an umbra (⟨−⟩, ⟨⟨−⟩⟩, ⟨⟨−⟩, ⟨−⟩⟩) (Definition 5.3) valued in the symmetric monoidal category T := B(I, I), whose two shadows ⟨−⟩ and ⟨⟨−⟩⟩ are the shadows named in the statement. The unit object of T is U_I, so an endomorphism of the unit of T, where the traces in T live, is a 2-cell U_I ⇒ U_I of B; ’in B(I, I)’ in the statement means this. </p>
+</li>
+  <li><p>Fix the duality data the hypotheses provide (Definition 2.9). X ∈ B(A, A) is left dualizable: there is a left dual X* ∈ B(A, A) with (X*, X) a dual pair, η_X : U_A → X* ⊙ X, ε_X : X ⊙ X* → U_A. Y ∈ B(A, A) is right dualizable: there is a right dual Y* ∈ B(A, A) with (Y, Y*) a dual pair, η_Y : U_A → Y ⊙ Y*, ε_Y : Y* ⊙ Y → U_A. These are the data ’the traces of φ with respect to X and Y are defined’ refers to, and the twisted traces of the statement are formed from them: tr_X(φ) : ⟨Y⟩ → ⟨Y⟩ is the twisted trace of φ : X ⊙ Y → Y ⊙ X with respect to the left dualizable X for the shadow ⟨−⟩ (the left-dual counterpart of Definition 2.14, with N := X, M := X*, P = Q := Y), namely ⟨Y⟩ ≅ ⟨U_A ⊙ Y⟩ --⟨η_X ⊙ id⟩--&gt; ⟨X* ⊙ X ⊙ Y⟩ --⟨id ⊙ φ⟩--&gt; ⟨X* ⊙ Y ⊙ X⟩ --θ--&gt; ⟨Y ⊙ X ⊙ X*⟩ --⟨id ⊙ ε_X⟩--&gt; ⟨Y ⊙ U_A⟩ ≅ ⟨Y⟩; and tr_Y(φ) : ⟨⟨X⟩⟩ → ⟨⟨X⟩⟩ is the twisted trace of φ with respect to the right dualizable Y for the shadow ⟨⟨−⟩⟩ (Definition 2.14 with M := Y, N := Y*, P = Q := X), namely ⟨⟨X⟩⟩ ≅ ⟨⟨X ⊙ U_A⟩⟩ --⟨⟨id ⊙ η_Y⟩⟩--&gt; ⟨⟨X ⊙ Y ⊙ Y*⟩⟩ --⟨⟨φ ⊙ id⟩⟩--&gt; ⟨⟨Y ⊙ X ⊙ Y*⟩⟩ --θ--&gt; ⟨⟨Y* ⊙ Y ⊙ X⟩⟩ --⟨⟨ε_Y ⊙ id⟩⟩--&gt; ⟨⟨U_A ⊙ X⟩⟩ ≅ ⟨⟨X⟩⟩. </p>
+</li>
+  <li><p>By Lemma 5.2 applied to the penumbra underlying the umbra of step 1 and to the dual pair (Y, Y*) of step 2, (⟨Y⟩, ⟨⟨Y*⟩⟩) is a dual pair in T, with coevaluation I → ⟨⟨U_A⟩ → ⟨⟨Y ⊙ Y*⟩ → ⟨Y⟩ ⊗ ⟨⟨Y*⟩⟩ and evaluation ⟨⟨Y*⟩⟩ ⊗ ⟨Y⟩ → ⟨Y* ⊙ Y⟩⟩ → ⟨U_A⟩⟩ → I; applied to the dual pair (X*, X), (⟨X*⟩, ⟨⟨X⟩⟩) is a dual pair in T, with coevaluation I → ⟨⟨U_A⟩ → ⟨⟨X* ⊙ X⟩ → ⟨X*⟩ ⊗ ⟨⟨X⟩⟩ and evaluation ⟨⟨X⟩⟩ ⊗ ⟨X*⟩ → ⟨X ⊙ X*⟩⟩ → ⟨U_A⟩⟩ → I. These are the dual pairs of Definition 2.1 with respect to which the outer traces of the statement are taken (as GOAL.md and the statement of Theorem 5.5 say): tr(tr_X(φ)) is the composite I --coev--&gt; ⟨Y⟩ ⊗ ⟨⟨Y*⟩⟩ --tr_X(φ) ⊗ id--&gt; ⟨Y⟩ ⊗ ⟨⟨Y*⟩⟩ --γ--&gt; ⟨⟨Y*⟩⟩ ⊗ ⟨Y⟩ --ev--&gt; I, the trace of an endomorphism of the first member of a dual pair, and tr(tr_Y(φ)) is the composite I --coev--&gt; ⟨X*⟩ ⊗ ⟨⟨X⟩⟩ --id ⊗ tr_Y(φ)--&gt; ⟨X*⟩ ⊗ ⟨⟨X⟩⟩ --γ--&gt; ⟨⟨X⟩⟩ ⊗ ⟨X*⟩ --ev--&gt; I, the trace of an endomorphism of the second member of a dual pair; both are 2-cells U_I ⇒ U_I of B. (These are the two outer paths, through the dashed arrows, of the diagram of Figure fig:commuting_traces.) </p>
+</li>
+  <li><p>Apply Theorem 5.5 to the umbra of step 1 on B, with M := X, which is left dualizable in B(A, A) with the data (X*, η_X, ε_X) of step 2, N := Y, which is right dualizable in B(A, A) with the data (Y*, η_Y, ε_Y) of step 2, and the 2-cell φ : M ⊙ N = X ⊙ Y → Y ⊙ X = N ⊙ M. Its hypotheses are exactly these (an umbra valued in a symmetric monoidal category, M left dualizable, N right dualizable, a 2-cell φ : M ⊙ N → N ⊙ M), and its conclusion is tr(⟨N⟩ --tr_M(φ)--&gt; ⟨N⟩) = tr(⟨⟨M⟩⟩ --tr_N(φ)--&gt; ⟨⟨M⟩⟩) in T(I, I), where tr_M(φ) and tr_N(φ) are the twisted traces of step 2 (tr_M for the shadow ⟨−⟩, tr_N for the shadow ⟨⟨−⟩⟩) and the outer traces are taken in T with respect to the dual pairs (⟨N⟩, ⟨⟨N*⟩⟩) and (⟨M*⟩, ⟨⟨M⟩⟩) of Lemma 5.2, as in step 3. </p>
+</li>
+  <li><p>Substituting M = X and N = Y, the left side of the equation of step 4 is tr(tr_X(φ) : ⟨Y⟩ → ⟨Y⟩) and the right side is tr(tr_Y(φ) : ⟨⟨X⟩⟩ → ⟨⟨X⟩⟩), both as described in step 3. Hence tr(tr_X(φ)) = tr(tr_Y(φ)) in B(I, I), which is the statement; in the paper’s notation, tr_X(tr_Y(φ)) = tr_Y(tr_X(φ)). </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-definition" id="thm_main_bzn_weak">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">6.2</span>
+    <span class="theorem_thmtitle">The paper’s Theorem 1.1, fully weak form</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-main.html#thm_main_bzn_weak">#</a>
+    
+    <a class="icon proof" href="chap-main.html#a0000000036"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory_weak">Definition 3.4</a></li>
+          
+          <li><a href="chap-monoidal.html#def_monoidal_bicategory_weak">Definition 3.1</a></li>
+          
+          <li><a href="chap-monoidal.html#def_2_dualizable_weak">Definition 3.10</a></li>
+          
+          <li><a href="chap-monoidal.html#def_1_dualizable_weak">Definition 3.8</a></li>
+          
+          <li><a href="chap-duality.html#def_dual_pair">Definition 1.3</a></li>
+          
+          <li><a href="chap-duality.html#def_shadow">Definition 1.4</a></li>
+          
+          <li><a href="chap-duality.html#def_twisted_trace">Definition 1.6</a></li>
+          
+          <li><a href="chap-duality.html#def_twisted_trace_left_dual">Definition 1.7</a></li>
+          
+          <li><a href="chap-umbra.html#def_umbra">Definition 2.4</a></li>
+          
+          <li><a href="chap-umbra.html#def_penumbra">Definition 2.1</a></li>
+          
+          <li><a href="chap-toumbra.html#thm_monoidal_to_umbra_weak">Theorem 5.23</a></li>
+          
+          <li><a href="chap-monoidal.html#def_unit_endomorphism_category_weak">Definition 3.12</a></li>
+          
+          <li><a href="chap-umbra.html#lem_penumbra_dual">Lemma 2.3</a></li>
+          
+          <li><a href="chap-duality.html#def_symm_mon_duality">Definition 1.1</a></li>
+          
+          <li><a href="chap-duality.html#def_symmetric_monoidal_trace">Definition 1.2</a></li>
+          
+          <li><a href="chap-umbra.html#thm_main_umbra">Theorem 2.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/MainTheoremWeak.lean#L135" class="lean_decl">Cattrace.iteratedTrace_comm_weak</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    <b class="bfseries">In the paper.</b> Let X, Y be endomorphism 1-cells in a symmetric monoidal bicategory B where all 0-cells are 2-dualizable. If φ : X ⊙ Y → Y ⊙ X is a 2-morphism and the traces of φ with respect to X and Y are defined then tr_X(tr_Y(φ)) = tr_Y(tr_X(φ)). </p>
+<p><b class="bfseries">As formalized.</b> Let B be a symmetric monoidal bicategory in the fully weak sense of Definitions 6.3 and 6.10 (Stay’s definitions as the paper recalls them, with no strictness) in which every 0-cell is 2-dualizable (Definition 6.16), A a 0-cell, X, Y ∈ B(A, A) endomorphism 1-cells with X left dualizable and Y right dualizable (so that the twisted traces tr_X and tr_Y are defined), and φ : X ⊙ Y → Y ⊙ X a 2-cell. Then the two iterated traces agree: tr(tr_X(φ)) = tr(tr_Y(φ)) in B(I, I), the shadows and outer traces being those of the umbra that Theorem 6.18 gives B. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Theorem 1.1 (thm:main_bzn), Section 1 ’Introduction’, line 122, read with the fully weak Definitions 6.3 (line 963) and 6.10 (line 1052) and Definition 6.16 (line 1194); proved in the paper as Theorem 5.5 applied to the umbra of Theorem 6.18 (line 1212) <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Targets.MainTheoremWeak</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000036">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The steps follow the cited source. </p>
+<ol class="enumerate">
+  <li><p>B is a symmetric monoidal bicategory in the fully weak sense (Definitions 6.3 and 6.10 as Stay states them, def_symmetric_monoidal_bicategory_weak) in which every 0-cell is 2-dualizable in the weak sense (Definition 6.16, def_2_dualizable_weak; fix the data for every 0-cell), so Theorem 6.18 for weak B (thm_monoidal_to_umbra_weak) applies: B carries the umbra (⟨−⟩, ⟨⟨−⟩⟩, ⟨⟨−⟩, ⟨−⟩⟩) of Definition 5.3 (def_umbra) valued in the symmetric monoidal category T := B(I, I) of def_unit_endomorphism_category_weak (product ⊙, unit U_I, Eckmann–Hilton symmetry γ), whose two shadows ⟨M⟩ = C ⊙ (M ⊗ U_{A*}) ⊙ b_{A,A*} ⊙ E and ⟨⟨M⟩⟩ = E* ⊙ b_{A*,A} ⊙ (M ⊗ U_{A*}) ⊙ C* with θ, θ’ are the shadows named in the statement. The unit object of T is U_I, so an endomorphism of the unit of T is a 2-cell U_I ⇒ U_I of B; ’in B(I, I)’ means this. </p>
+</li>
+  <li><p>Fix the duality data the hypotheses provide (Definition 2.9, a notion of the underlying bicategory, unchanged by the weak reading: def_dual_pair). X ∈ B(A, A) is left dualizable: a left dual *X with (*X, X) a dual pair, η_X : U_A → *X ⊙ X, ε_X : X ⊙ *X → U_A. Y ∈ B(A, A) is right dualizable: a right dual Y* with (Y, Y*) a dual pair, η_Y : U_A → Y ⊙ Y*, ε_Y : Y* ⊙ Y → U_A. These are the data ’the traces of φ with respect to X and Y are defined’ refers to (GOAL.md’s reading, as for thm_main_bzn). tr_X(φ) : ⟨Y⟩ → ⟨Y⟩ is the twisted trace of φ with respect to the left dualizable X for the shadow ⟨−⟩ (def_twisted_trace_left_dual, N := X, M := *X, P = Q := Y): ⟨Y⟩ ≅ ⟨U_A ⊙ Y⟩ → ⟨*X ⊙ X ⊙ Y⟩ → ⟨*X ⊙ Y ⊙ X⟩ --θ--&gt; ⟨Y ⊙ X ⊙ *X⟩ → ⟨Y ⊙ U_A⟩ ≅ ⟨Y⟩; tr_Y(φ) : ⟨⟨X⟩⟩ → ⟨⟨X⟩⟩ is the twisted trace of Definition 2.14 with respect to the right dualizable Y for ⟨⟨−⟩⟩ (def_twisted_trace, M := Y, N := Y*, P = Q := X). </p>
+<p>Both are formed from the shadow functors and θ, θ’ alone, which are 2-cells of B (Definitions 2.12, 2.14 are notions of the bicategory B and the category T). </p>
+</li>
+  <li><p>By Lemma 5.2 (lem_penumbra_dual, proved for every penumbra on every bicategory valued in every monoidal category, so unchanged) applied to the penumbra underlying the umbra of step 1 and to (Y, Y*): (⟨Y⟩, ⟨⟨Y*⟩⟩) is a dual pair in T with coevaluation I → ⟨⟨U_A⟩ → ⟨⟨Y ⊙ Y*⟩ → ⟨Y⟩ ⊗ ⟨⟨Y*⟩⟩ and evaluation ⟨⟨Y*⟩⟩ ⊗ ⟨Y⟩ → ⟨Y* ⊙ Y⟩⟩ → ⟨U_A⟩⟩ → I; applied to (*X, X): (⟨*X⟩, ⟨⟨X⟩⟩) is a dual pair in T. These are the dual pairs of Definition 2.1 (def_symm_mon_duality) with respect to which the outer traces are taken (def_symmetric_monoidal_trace): tr(tr_X(φ)) = coev ; (tr_X(φ) ⊗ id) ; γ ; ev, the trace of an endomorphism of the first member, and tr(tr_Y(φ)) = coev ; (id ⊗ tr_Y(φ)) ; γ ; ev, of the second member; both are 2-cells U_I ⇒ U_I of B, with γ the Eckmann–Hilton symmetry of def_unit_endomorphism_category_weak. </p>
+</li>
+  <li><p>Apply Theorem 5.5 (thm_main_umbra, proved for every umbra on every bicategory valued in every symmetric monoidal category: Cattrace.umbra_iteratedTrace_comm) to the umbra of step 1 with M := X (left dualizable, data of step 2), N := Y (right dualizable) and φ : M ⊙ N = X ⊙ Y → Y ⊙ X = N ⊙ M. Its conclusion is tr(⟨N⟩ --tr_M(φ)--&gt; ⟨N⟩) = tr(⟨⟨M⟩⟩ --tr_N(φ)--&gt; ⟨⟨M⟩⟩) in T(I, I), the twisted traces those of step 2 and the outer traces with respect to the dual pairs of step 3. </p>
+</li>
+  <li><p>Substituting M = X and N = Y gives tr(tr_X(φ) : ⟨Y⟩ → ⟨Y⟩) = tr(tr_Y(φ) : ⟨⟨X⟩⟩ → ⟨⟨X⟩⟩) in B(I, I), the statement; in the paper’s notation tr_X(tr_Y(φ)) = tr_Y(tr_X(φ)). In Lean the statement is the quasistrict <span class="ttfamily">Cattrace.iteratedTrace_comm</span> word for word with the weak class and the weak umbra bundle of thm_monoidal_to_umbra_weak in place of <span class="ttfamily">umbra data</span>, and the proof is the one term <span class="ttfamily">umbra_iteratedTrace_comm (umbra_weak data) adjX adjY φ</span>; everything that is specific to the weak setting is inside thm_monoidal_to_umbra_weak. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-definition" id="thm_lunts_1">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">6.3</span>
+    <span class="theorem_thmtitle">The Euler characteristic of a shadow (paper: Lemma 4.11)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-main.html#thm_lunts_1">#</a>
+    
+    <a class="icon proof" href="chap-main.html#a0000000037"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory">Definition 3.6</a></li>
+          
+          <li><a href="chap-monoidal.html#def_2_dualizable">Definition 3.9</a></li>
+          
+          <li><a href="chap-duality.html#def_dual_pair">Definition 1.3</a></li>
+          
+          <li><a href="chap-toumbra.html#thm_monoidal_to_umbra">Theorem 5.22</a></li>
+          
+          <li><a href="chap-umbra.html#def_umbra">Definition 2.4</a></li>
+          
+          <li><a href="chap-umbra.html#def_penumbra">Definition 2.1</a></li>
+          
+          <li><a href="chap-duality.html#def_shadow">Definition 1.4</a></li>
+          
+          <li><a href="chap-duality.html#def_euler_characteristic">Definition 1.5</a></li>
+          
+          <li><a href="chap-umbra.html#lem_penumbra_dual">Lemma 2.3</a></li>
+          
+          <li><a href="chap-duality.html#def_symmetric_monoidal_trace">Definition 1.2</a></li>
+          
+          <li><a href="chap-duality.html#def_symm_mon_duality">Definition 1.1</a></li>
+          
+          <li><a href="chap-main.html#thm_main_bzn">Theorem 6.1</a></li>
+          
+          <li><a href="chap-duality.html#def_twisted_trace">Definition 1.6</a></li>
+          
+          <li><a href="chap-duality.html#def_twisted_trace_left_dual">Definition 1.7</a></li>
+          
+          <li><a href="chap-duality.html#ps_bicat_7_4">Lemma 1.10</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/EulerCharShadow.lean#L134" class="lean_decl">Cattrace.eulerChar_shadow_eq_trace_eulerChar</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    <b class="bfseries">In the paper.</b> Let B be a symmetric monoidal bicategory where all zero cells are 2-dualizable. If M ∈ B(A,A) is right dualizable then χ(⟨M⟩) = tr_{⟨U_A⟩}(⟨U_A⟩ --χ(M)--&gt; ⟨U_A⟩). </p>
+<p><b class="bfseries">As formalized.</b> Let B be a symmetric monoidal bicategory in which every 0-cell is 2-dualizable (Definition 6.16), A a 0-cell and M ∈ B(A, A) right dualizable. Then χ(⟨M⟩) = tr(χ(M) : ⟨U_A⟩ → ⟨U_A⟩) in B(I, I): the Euler characteristic (Definition 2.13) of the shadow of M, taken in the symmetric monoidal category B(I, I), equals the trace in B(I, I) of the Euler characteristic of M, which is an endomorphism of ⟨U_A⟩. The shadow and the traces are those of the umbra of Theorem 6.18. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Lemma 4.11 (thm:lunts_1), Section 4 ’Applications: generalized Lefschetz theorems’, line 634; proof lines 638-650 <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Targets.EulerCharShadow</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000037">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The steps were written during the project. </p>
+<ol class="enumerate">
+  <li><p>Setting. B is a symmetric monoidal bicategory in which every 0-cell is 2-dualizable. By Theorem 6.18 (thm_monoidal_to_umbra), B carries an umbra (⟨−⟩, ⟨⟨−⟩⟩, ⟨⟨−⟩, ⟨−⟩⟩) valued in the symmetric monoidal category T = B(I, I) (def_umbra); by condition (1) of Definition 5.3 both ⟨−⟩ and ⟨⟨−⟩⟩ are shadows on B (def_shadow), with shadow isomorphisms both written θ. Fix the 0-cell A and the right dualizable M ∈ B(A, A); choose a right dual N ∈ B(A, A) with coevaluation η : U_A → M ⊙ N and evaluation ε : N ⊙ M → U_A, so that (M, N) is a dual pair and N is left dualizable with left dual M (Definition 2.9). Write U for U_A, and a, l, r for the associator and unitors of B. </p>
+</li>
+  <li><p>The unit is self-dual. (U, U) is a dual pair with η_U = r_U^{-1} : U → U ⊙ U and ε_U = r_U : U ⊙ U → U (mathlib_identity_adjunction; l_U = r_U), so U is right dualizable and left dualizable; the paper says ’The unit U_A is left dualizable’ (line 638). All twisted traces with respect to U below use this dual pair. </p>
+</li>
+  <li><p>The dual pairs in T. By Lemma 5.2 (lem_penumbra_dual) applied to the dual pair (M, N) (its (N’, M’) := (M, N)), (⟨M⟩, ⟨⟨N⟩⟩) is a dual pair in T, with coevaluation c_M : I → ⟨M⟩ ⊗ ⟨⟨N⟩⟩ and evaluation e_M : ⟨⟨N⟩⟩ ⊗ ⟨M⟩ → I. By Lemma 5.2 applied to the dual pair (U, U) of the previous step, (⟨U⟩, ⟨⟨U⟩⟩) is a dual pair in T, with coevaluation c_U and evaluation e_U. These are the dual pairs with respect to which χ(⟨M⟩) = tr(id_{⟨M⟩}) and tr(χ(M)) in the statement are formed (statement_reading), and also those with respect to which Theorem 1.1 takes its outer traces. </p>
+</li>
+  <li><p>Apply Theorem 1.1 (thm_main_bzn) to the unit isomorphism, in the form j : N ⊙ U → U ⊙ N, j = r_N ; l_N^{-1} (N ⊙ U → N → U ⊙ N), with X := N (left dualizable, left dual M), Y := U (right dualizable, right dual U) and φ := j : X ⊙ Y → Y ⊙ X. It gives, in T: tr(tr_N(j) : ⟨U⟩ → ⟨U⟩) = tr(tr_U(j) : ⟨⟨N⟩⟩ → ⟨⟨N⟩⟩). Here tr_N(j) is the twisted trace with respect to the left dualizable N, for the shadow ⟨−⟩, with P = Q = U (def_twisted_trace_left_dual); tr_U(j) is the twisted trace of Definition 2.14 with respect to the right dualizable U, for the shadow ⟨⟨−⟩⟩, with M := U, N := U, P = Q = N and the dual pair (U, U) (def_twisted_trace); the left outer trace is the trace in T of an endomorphism of ⟨U⟩ with respect to the dual pair (⟨U⟩, ⟨⟨U⟩⟩), and the right outer trace is the trace in T of an endomorphism g of the dual ⟨⟨N⟩⟩ with respect to the dual pair (⟨M⟩, ⟨⟨N⟩⟩), tr(g) = c_M ; (id_{⟨M⟩} ⊗ g) ; γ ; e_M (def_symmetric_monoidal_trace). (The paper applies Theorem 1.1 instead to i : U ⊙ M → M ⊙ U with X = U, Y = M; see the note for why the roles are exchanged here.) </p>
+</li>
+  <li><p>Right side, the inner trace. By [PS13, 7.4] (ps_bicat_7_4) for the shadow ⟨⟨−⟩⟩, the 0-cell R = A, P = Q = N and f = j : N ⊙ U → U ⊙ N: tr_U(j) = ⟨⟨r_N^{-1} ; j ; l_N⟩⟩ = ⟨⟨r_N^{-1} ; r_N ; l_N^{-1} ; l_N⟩⟩ = ⟨⟨id_N⟩⟩ = id_{⟨⟨N⟩⟩}, by functoriality of ⟨⟨−⟩⟩. This is the paper’s step ’⟨M⟩ --tr_{U_A}(i)--&gt; ⟨M⟩ = ⟨M⟩ --⟨id_M⟩--&gt; ⟨M⟩’ (line 639), for the mirror-image unit isomorphism. </p>
+</li>
+  <li><p>Right side, the outer trace. tr(id_{⟨⟨N⟩⟩}) = c_M ; (id_{⟨M⟩} ⊗ id_{⟨⟨N⟩⟩}) ; γ ; e_M = c_M ; γ ; e_M = c_M ; (id_{⟨M⟩} ⊗ id_{⟨⟨N⟩⟩}) ; γ ; e_M = tr(id_{⟨M⟩}) = χ(⟨M⟩): the trace of the identity of the dual ⟨⟨N⟩⟩ and the trace of the identity of ⟨M⟩, both with respect to the dual pair (⟨M⟩, ⟨⟨N⟩⟩), are the same composite c_M ; γ ; e_M, since id ⊗ id = id (def_symmetric_monoidal_trace: tr(f) = c ; (f ⊗ id) ; γ ; e for f : X → X and tr(g) = c ; (id ⊗ g) ; γ ; e for g : Y → Y; tr(id_X) is the Euler characteristic of X). So the right side of Theorem 1.1 is χ(⟨M⟩), ’By definition the trace of this map is χ(⟨M⟩)’ (line 639). </p>
+</li>
+  <li><p>Left side, the inner trace: tr_N(j) = χ(M). Unfold def_twisted_trace_left_dual with the dual pair (M, N), P = Q = U and φ = j, inserting the associators of B: tr_N(j) is the composite ⟨U⟩ --⟨l_U^{-1}⟩--&gt; ⟨U ⊙ U⟩ --⟨η ⊙ id_U⟩--&gt; ⟨(M ⊙ N) ⊙ U⟩ --⟨a⟩--&gt; ⟨M ⊙ (N ⊙ U)⟩ --⟨id_M ⊙ j⟩--&gt; ⟨M ⊙ (U ⊙ N)⟩ --θ_{M, U ⊙ N}--&gt; ⟨(U ⊙ N) ⊙ M⟩ --⟨a⟩--&gt; ⟨U ⊙ (N ⊙ M)⟩ --⟨id_U ⊙ ε⟩--&gt; ⟨U ⊙ U⟩ --⟨r_U⟩--&gt; ⟨U⟩, and χ(M) is ⟨U⟩ --⟨η⟩--&gt; ⟨M ⊙ N⟩ --θ_{M,N}--&gt; ⟨N ⊙ M⟩ --⟨ε⟩--&gt; ⟨U⟩ (def_euler_characteristic). Consider the diagram with top row the inner part of tr_N(j), ⟨U ⊙ U⟩ → ⟨(M ⊙ N) ⊙ U⟩ → ⟨M ⊙ (U ⊙ N)⟩ → ⟨(U ⊙ N) ⊙ M⟩ → ⟨U ⊙ U⟩ (the maps ⟨η ⊙ id_U⟩, then ⟨a⟩ ; ⟨id_M ⊙ j⟩, then θ_{M, U ⊙ N}, then ⟨a⟩ ; ⟨id_U ⊙ ε⟩), bottom row χ(M) with an identity inserted, ⟨U⟩ → ⟨M ⊙ N⟩ → ⟨M ⊙ N⟩ → ⟨N ⊙ M⟩ → ⟨U⟩ (⟨η⟩, id, θ_{M,N}, ⟨ε⟩), and vertical maps ⟨r_U⟩ : ⟨U ⊙ U⟩ → ⟨U⟩, ⟨r_{M ⊙ N}⟩ : ⟨(M ⊙ N) ⊙ U⟩ → ⟨M ⊙ N⟩, ⟨id_M ⊙ l_N⟩ : ⟨M ⊙ (U ⊙ N)⟩ → ⟨M ⊙ N⟩, ⟨l_N ⊙ id_M⟩ : ⟨(U ⊙ N) ⊙ M⟩ → ⟨N ⊙ M⟩, ⟨l_U⟩ : ⟨U ⊙ U⟩ → ⟨U⟩. </p>
+<p>It is the mirror image (⊙-order reversed, l and r exchanged) of the paper’s diagram at lines 641-649, whose rows are tr_M(i) and χ(M) and whose verticals are ⟨l⟩, ⟨l ⊙ id⟩, ⟨r ⊙ id⟩, ⟨id ⊙ r⟩, ⟨r⟩. The next four steps show its four squares commute; the ⟨−⟩ of a 2-cell equation is used throughout since ⟨−⟩ is a functor. </p>
+</li>
+  <li><p>Square 1 (⟨η ⊙ id_U⟩ against ⟨η⟩): (η ⊙ id_U) ; r_{M ⊙ N} = r_U ; η as 2-cells U ⊙ U → M ⊙ N, by naturality of the right unitor in the 2-cell η : U → M ⊙ N (Mathlib <span class="ttfamily">Bicategory.rightUnitor_naturality</span>). </p>
+</li>
+  <li><p>Square 2 (⟨a⟩ ; ⟨id_M ⊙ j⟩ against the identity of ⟨M ⊙ N⟩): a ; (id_M ⊙ j) ; (id_M ⊙ l_N) = a ; (id_M ⊙ (j ; l_N)) = a ; (id_M ⊙ r_N) = r_{M ⊙ N} as 2-cells (M ⊙ N) ⊙ U → M ⊙ N, because j ; l_N = r_N ; l_N^{-1} ; l_N = r_N by the definition of j, whiskering is functorial, and r_{M ⊙ N} = a_{M,N,U} ; (id_M ⊙ r_N) is the unit coherence of a bicategory (Mathlib <span class="ttfamily">Bicategory.rightUnitor_comp</span>: (ρ_ (f ≫ g)).hom = (α_ f g (𝟙 c)).hom ≫ f ◁ (ρ_ g).hom). </p>
+</li>
+  <li><p>Square 3 (θ_{M, U ⊙ N} against θ_{M,N}): ⟨id_M ⊙ l_N⟩ ; θ_{M,N} = θ_{M, U ⊙ N} ; ⟨l_N ⊙ id_M⟩ as maps ⟨M ⊙ (U ⊙ N)⟩ → ⟨N ⊙ M⟩, by naturality of the shadow isomorphism θ in its second variable, applied to the 2-cell l_N : U ⊙ N → N (def_shadow: θ_{M,N} is natural in M and N). </p>
+</li>
+  <li><p>Square 4 (⟨a⟩ ; ⟨id_U ⊙ ε⟩ against ⟨ε⟩): a ; (id_U ⊙ ε) ; l_U = a ; l_{N ⊙ M} ; ε = (l_N ⊙ id_M) ; ε as 2-cells (U ⊙ N) ⊙ M → U, by naturality of the left unitor in ε : N ⊙ M → U (Mathlib <span class="ttfamily">Bicategory.leftUnitor_naturality</span>: (id_U ⊙ ε) ; l_U = l_{N ⊙ M} ; ε) and the unit coherence l_{N ⊙ M} = a_{U,N,M}^{-1} ; (l_N ⊙ id_M) (Mathlib <span class="ttfamily">Bicategory.leftUnitor_comp</span>: (λ_ (f ≫ g)).hom = (α_ (𝟙 a) f g).inv ≫ (λ_ f).hom ▷ g). </p>
+</li>
+  <li><p>Conclusion of the left side. The four squares commute, so the whole diagram does: (top row) ; ⟨l_U⟩ = ⟨r_U⟩ ; χ(M). Hence tr_N(j) = ⟨l_U^{-1}⟩ ; (top row) ; ⟨r_U⟩ = ⟨l_U^{-1}⟩ ; (top row) ; ⟨l_U⟩ = ⟨l_U^{-1}⟩ ; ⟨r_U⟩ ; χ(M) = χ(M), using l_U = r_U for the unit 1-cell (Mathlib <span class="ttfamily">Bicategory.unitors_equal</span>) twice and the functoriality of ⟨−⟩ (⟨l_U^{-1}⟩ ; ⟨r_U⟩ = ⟨l_U^{-1} ; l_U⟩ = id). This is the paper’s ’the trace of i with respect to M is χ(M)’ (line 640), for j in place of i. </p>
+</li>
+  <li><p>Combine. By the two sides, Theorem 1.1 reads tr(χ(M) : ⟨U⟩ → ⟨U⟩) = χ(⟨M⟩), the left trace being taken in T with respect to the dual pair (⟨U⟩, ⟨⟨U⟩⟩) and χ(⟨M⟩) with respect to (⟨M⟩, ⟨⟨N⟩⟩), both from Lemma 5.2. This is the statement. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-definition" id="thm_mate">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">6.4</span>
+    <span class="theorem_thmtitle">Lefschetz reciprocity (paper: Theorem 4.16)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-main.html#thm_mate">#</a>
+    
+    <a class="icon proof" href="chap-main.html#a0000000038"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory">Definition 3.6</a></li>
+          
+          <li><a href="chap-monoidal.html#def_2_dualizable">Definition 3.9</a></li>
+          
+          <li><a href="chap-duality.html#def_dual_pair">Definition 1.3</a></li>
+          
+          <li><a href="chap-duality.html#def_shadow">Definition 1.4</a></li>
+          
+          <li><a href="chap-duality.html#def_twisted_trace">Definition 1.6</a></li>
+          
+          <li><a href="chap-duality.html#def_mate">Definition 1.8</a></li>
+          
+          <li><a href="chap-umbra.html#def_umbra">Definition 2.4</a></li>
+          
+          <li><a href="chap-toumbra.html#thm_monoidal_to_umbra">Theorem 5.22</a></li>
+          
+          <li><a href="chap-monoidal.html#def_unit_endomorphism_category">Definition 3.11</a></li>
+          
+          <li><a href="chap-duality.html#def_symm_mon_duality">Definition 1.1</a></li>
+          
+          <li><a href="chap-umbra.html#lem_penumbra_dual">Lemma 2.3</a></li>
+          
+          <li><a href="chap-duality.html#def_symmetric_monoidal_trace">Definition 1.2</a></li>
+          
+          <li><a href="chap-duality.html#def_twisted_trace_left_dual">Definition 1.7</a></li>
+          
+          <li><a href="chap-umbra.html#thm_main_umbra">Theorem 2.5</a></li>
+          
+          <li><a href="chap-duality.html#prop_trace_with_dual">Proposition 1.9</a></li>
+          
+          <li><a href="chap-main.html#thm_main_bzn">Theorem 6.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/LefschetzReciprocity.lean#L161" class="lean_decl">Cattrace.lefschetzReciprocity</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    <b class="bfseries">In the paper.</b> If (M,N) is a dual pair in a monoidal bicategory B where all objects are 2-dualizable, Q is left dualizable and f : Q ⊙ M → M ⊙ Q then tr_{⟨M⟩}(⟨M⟩ --tr_Q(f)--&gt; ⟨M⟩) = tr_{⟨Q⟩}(⟨Q⟩ --tr_N(f*)--&gt; ⟨Q⟩). </p>
+<p><b class="bfseries">As formalized.</b> Let B be a symmetric monoidal bicategory (Definitions 6.3, 6.10) in which every 0-cell is 2-dualizable (Definition 6.16), and let (⟨−⟩, ⟨⟨−⟩⟩, ⟨⟨−⟩, ⟨−⟩⟩) be the umbra of Theorem 6.18 on B, valued in the symmetric monoidal category B(I, I) (so ⟨−⟩ and ⟨⟨−⟩⟩ are shadows on B, Definition 2.12). Let A be a 0-cell, (M, N) a dual pair of 1-cells with M ∈ B(A, A) (Definition 2.9: η : U_A → M ⊙ N, ε : N ⊙ M → U_A satisfying the triangle identities; so M is right dualizable with right dual N, and N is left dualizable with left dual M), Q ∈ B(A, A) left dualizable with a chosen left dual *Q (a dual pair (*Q, Q): η_Q : U_A → *Q ⊙ Q, ε_Q : Q ⊙ *Q → U_A), and f : Q ⊙ M → M ⊙ Q a 2-cell. Let f* : N ⊙ Q → Q ⊙ N be the mate of f (Definition 2.18): f* = (ε ⊙ id_{Q ⊙ N}) ∘ (id_N ⊙ f ⊙ id_N) ∘ (id_{N ⊙ Q} ⊙ η). Then tr(tr_Q(f) : ⟨M⟩ → ⟨M⟩) = tr(tr_N(f*) : ⟨⟨Q⟩⟩ → ⟨⟨Q⟩⟩) as endomorphisms U_I → U_I of the unit object of B(I, I). </p>
+<p>Here tr_Q(f) is the twisted trace of f with respect to the left dualizable Q, formed with the shadow ⟨−⟩ (the left-dual counterpart of Definition 2.14, def_twisted_trace_left_dual): ⟨M⟩ ≅ ⟨U_A ⊙ M⟩ →⟨η_Q ⊙ id⟩ ⟨*Q ⊙ Q ⊙ M⟩ →⟨id ⊙ f⟩ ⟨*Q ⊙ M ⊙ Q⟩ ≅_θ ⟨M ⊙ Q ⊙ *Q⟩ →⟨id ⊙ ε_Q⟩ ⟨M ⊙ U_A⟩ ≅ ⟨M⟩; tr_N(f*) is the twisted trace of f* with respect to the left dualizable N (left dual M), formed with the shadow ⟨⟨−⟩⟩ (the left-dual counterpart of Definition 2.14, def_twisted_trace_left_dual): ⟨⟨Q⟩⟩ ≅ ⟨⟨U_A ⊙ Q⟩⟩ →⟨⟨η ⊙ id⟩⟩ ⟨⟨M ⊙ N ⊙ Q⟩⟩ →⟨⟨id ⊙ f*⟩⟩ ⟨⟨M ⊙ Q ⊙ N⟩⟩ ≅_θ ⟨⟨Q ⊙ N ⊙ M⟩⟩ →⟨⟨id ⊙ ε⟩⟩ ⟨⟨Q ⊙ U_A⟩⟩ ≅ ⟨⟨Q⟩⟩; and the outer traces tr are the traces in the symmetric monoidal category B(I, I) (def_symmetric_monoidal_trace; [PS13, Definition 2.2] with Q = P = I) with respect to the dual pairs of Lemma 5.2: (⟨M⟩, ⟨⟨N⟩⟩) from the dual pair (M, N), so tr(g : ⟨M⟩ → ⟨M⟩) = ε’ ∘ γ ∘ (g ⊗ id) ∘ η’ with η’ : I → ⟨M⟩ ⊗ ⟨⟨N⟩⟩, ε’ : ⟨⟨N⟩⟩ ⊗ ⟨M⟩ → I; and (⟨*Q⟩, ⟨⟨Q⟩⟩) from the dual pair (*Q, Q), which by the symmetry γ of B(I, I) makes ⟨⟨Q⟩⟩ dualizable with dual ⟨*Q⟩, so tr(h : ⟨⟨Q⟩⟩ → ⟨⟨Q⟩⟩) = ε’’ ∘ γ ∘ (id ⊗ h) ∘ η’’ with η’’ : I → ⟨*Q⟩ ⊗ ⟨⟨Q⟩⟩, ε’’ : ⟨⟨Q⟩⟩ ⊗ ⟨*Q⟩ → I. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Theorem 4.16 (thm:mate), Section 4, line 709; proof lines 717-721, using Proposition 2.19 (trace_with_dual) for the mate f* <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Targets.LefschetzReciprocity</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000038">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The steps follow the cited source. </p>
+<ol class="enumerate">
+  <li><p>The umbra. By Theorem 6.18, B carries the umbra (⟨−⟩, ⟨⟨−⟩⟩, ⟨⟨−⟩, ⟨−⟩⟩) valued in the symmetric monoidal category T := B(I, I) (product ⊙ of 1-cells I → I, unit U_I, symmetry γ). By Definition 5.3 (1), ⟨−⟩ and ⟨⟨−⟩⟩ are shadows on B valued in T (Definition 2.12), each with its shadow isomorphism θ; so twisted traces (Definition 2.14, def_twisted_trace, and its left-dual counterpart, def_twisted_trace_left_dual) may be formed with either shadow. Theorem 1.1 and Theorem 5.5 are stated for exactly these shadows: the twisted trace with respect to the left dualizable 1-cell is formed with ⟨−⟩, the one with respect to the right dualizable 1-cell with ⟨⟨−⟩⟩. </p>
+</li>
+  <li><p>The dual pairs in B. (M, N) is a dual pair (η : U_A → M ⊙ N, ε : N ⊙ M → U_A, triangle identities), so M ∈ B(A, A) is right dualizable with right dual N and N is left dualizable with left dual M. Q is left dualizable: fix a left dual *Q, i.e. a dual pair (*Q, Q) with η_Q : U_A → *Q ⊙ Q and ε_Q : Q ⊙ *Q → U_A. </p>
+</li>
+  <li><p>The left-hand side is defined. tr_Q(f) : ⟨M⟩ → ⟨M⟩ is the twisted trace of f : Q ⊙ M → M ⊙ Q with respect to the left dualizable Q, with the shadow ⟨−⟩ (left-dual counterpart of Definition 2.14 (def_twisted_trace_left_dual) with N := Q, M := *Q, P := M, Q := M, ψ := f): ⟨M⟩ ≅ ⟨U_A ⊙ M⟩ →⟨η_Q ⊙ id_M⟩ ⟨*Q ⊙ Q ⊙ M⟩ →⟨id_{*Q} ⊙ f⟩ ⟨*Q ⊙ M ⊙ Q⟩ →θ ⟨M ⊙ Q ⊙ *Q⟩ →⟨id_M ⊙ ε_Q⟩ ⟨M ⊙ U_A⟩ ≅ ⟨M⟩. Lemma 5.2 applied to the dual pair (M, N) makes (⟨M⟩, ⟨⟨N⟩⟩) a dual pair in T: η’ : I → ⟨M⟩ ⊗ ⟨⟨N⟩⟩ and ε’ : ⟨⟨N⟩⟩ ⊗ ⟨M⟩ → I with the triangle identities (Definition 2.1), so ⟨M⟩ is dualizable in T and tr(tr_Q(f)) := ε’ ∘ γ ∘ (tr_Q(f) ⊗ id_{⟨⟨N⟩⟩}) ∘ η’ : I → I is its trace (def_symmetric_monoidal_trace; [PS13, Definition 2.2] with Q = P = I). </p>
+</li>
+  <li><p>The right-hand side is defined. f* : N ⊙ Q → Q ⊙ N is the mate of f with respect to the dual pair (M, N) (Definition 2.18 with P := Q, Q := Q): f* = (ε ⊙ id_{Q ⊙ N}) ∘ (id_N ⊙ f ⊙ id_N) ∘ (id_{N ⊙ Q} ⊙ η). tr_N(f*) : ⟨⟨Q⟩⟩ → ⟨⟨Q⟩⟩ is the twisted trace of f* with respect to the left dualizable N (left dual M), with the shadow ⟨⟨−⟩⟩ (left-dual counterpart of Definition 2.14 (def_twisted_trace_left_dual) with P := Q, Q := Q, ψ := f*): ⟨⟨Q⟩⟩ ≅ ⟨⟨U_A ⊙ Q⟩⟩ →⟨⟨η ⊙ id_Q⟩⟩ ⟨⟨M ⊙ N ⊙ Q⟩⟩ →⟨⟨id_M ⊙ f*⟩⟩ ⟨⟨M ⊙ Q ⊙ N⟩⟩ →θ ⟨⟨Q ⊙ N ⊙ M⟩⟩ →⟨⟨id_Q ⊙ ε⟩⟩ ⟨⟨Q ⊙ U_A⟩⟩ ≅ ⟨⟨Q⟩⟩. Lemma 5.2 applied to the dual pair (*Q, Q) makes (⟨*Q⟩, ⟨⟨Q⟩⟩) a dual pair in T: η’’ : I → ⟨*Q⟩ ⊗ ⟨⟨Q⟩⟩, ε’’ : ⟨⟨Q⟩⟩ ⊗ ⟨*Q⟩ → I. Since T is symmetric, (⟨⟨Q⟩⟩, ⟨*Q⟩, γ ∘ η’’, ε’’ ∘ γ) is again a dual pair (Definition 2.1; the two triangle identities follow from those of (η’’, ε’’) by naturality of γ and γ ∘ γ = id; mathlib_exact_pairing_swap), so ⟨⟨Q⟩⟩ is dualizable in T with dual ⟨*Q⟩, and for h : ⟨⟨Q⟩⟩ → ⟨⟨Q⟩⟩ its trace (def_symmetric_monoidal_trace; [PS13, Definition 2.2] with Q = P = I) is tr(h) = (ε’’ ∘ γ) ∘ γ ∘ (h ⊗ id) ∘ (γ ∘ η’’) = ε’’ ∘ (h ⊗ id) ∘ γ ∘ η’’ = ε’’ ∘ γ ∘ (id_{⟨*Q⟩} ⊗ h) ∘ η’’, using γ ∘ γ = id and the naturality γ ∘ (id ⊗ h) = (h ⊗ id) ∘ γ. </p>
+<p>This is the composite the right column of the paper’s Figure 5.6 writes for the trace of an endomorphism of ⟨⟨−⟩⟩ of a left dualizable 1-cell. </p>
+</li>
+  <li><p>Apply Theorem 1.1 (the paper’s first sentence of the proof). Its hypotheses hold: B is symmetric monoidal with every 0-cell 2-dualizable (the hypothesis of this theorem, read as GOAL.md says), X := Q ∈ B(A, A) is left dualizable (step 2), Y := M ∈ B(A, A) is right dualizable (step 2), and φ := f : Q ⊙ M → M ⊙ Q is a 2-cell X ⊙ Y → Y ⊙ X. Theorem 1.1 gives tr(tr_Q(f) : ⟨M⟩ → ⟨M⟩) = tr(tr_M(f) : ⟨⟨Q⟩⟩ → ⟨⟨Q⟩⟩) in T(I, I), where tr_M(f) is the twisted trace of f with respect to the right dualizable M (Definition 2.14, def_twisted_trace, with P := Q, Q := Q), formed with the shadow ⟨⟨−⟩⟩: ⟨⟨Q⟩⟩ ≅ ⟨⟨Q ⊙ U_A⟩⟩ →⟨⟨id_Q ⊙ η⟩⟩ ⟨⟨Q ⊙ M ⊙ N⟩⟩ →⟨⟨f ⊙ id_N⟩⟩ ⟨⟨M ⊙ Q ⊙ N⟩⟩ →θ ⟨⟨N ⊙ M ⊙ Q⟩⟩ →⟨⟨ε ⊙ id_Q⟩⟩ ⟨⟨U_A ⊙ Q⟩⟩ ≅ ⟨⟨Q⟩⟩, and the two outer traces are taken with the dual pairs (⟨M⟩, ⟨⟨N⟩⟩) and (⟨*Q⟩, ⟨⟨Q⟩⟩) of steps 3 and 4, exactly as in the statement of Theorem 1.1 (thm_main_bzn) and of Theorem 5.5. </p>
+<p>The paper’s text writes both shadows as ⟨−⟩; Theorem 1.1 as proved (Theorem 5.5 for the umbra of Theorem 6.18) puts the trace with respect to the right dualizable M into the second shadow ⟨⟨−⟩⟩ of the left dualizable Q, and only ⟨⟨Q⟩⟩ is known to be dualizable in T (step 4). </p>
+</li>
+  <li><p>Apply Proposition 2.19 (the paper’s second sentence) to the bicategory B with the shadow ⟨⟨−⟩⟩ : B(R, R) → T (a shadow by step 1), the right dualizable M ∈ B(A, A) with right dual N (η, ε), P := Q, Q := Q, and the twisted endomorphism f : Q ⊙ M → M ⊙ Q: tr_M(f) = tr_N(f*) as morphisms ⟨⟨Q⟩⟩ → ⟨⟨Q⟩⟩ of T, where f* : N ⊙ Q → Q ⊙ N is the mate of step 4 and tr_N(f*) is the twisted trace with respect to the left dualizable N of step 4 (Proposition 2.19 compares exactly the right form for M with the left form for N, [PS13, Proposition 7.6]). </p>
+</li>
+  <li><p>Conclusion. The trace in T is a function of the endomorphism, for a fixed dual pair: substituting the equal morphism tr_N(f*) for tr_M(f) in the composite ε’’ ∘ γ ∘ (id ⊗ (−)) ∘ η’’ of step 4 gives tr(tr_M(f) : ⟨⟨Q⟩⟩ → ⟨⟨Q⟩⟩) = tr(tr_N(f*) : ⟨⟨Q⟩⟩ → ⟨⟨Q⟩⟩). Together with step 5, tr(tr_Q(f) : ⟨M⟩ → ⟨M⟩) = tr(tr_N(f*) : ⟨⟨Q⟩⟩ → ⟨⟨Q⟩⟩), which is the claim. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-toumbra.html" title="From a symmetric monoidal bicategory to an umbra"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Iterated traces in 2-categories: a Lean blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-morita.html" title="The Morita bicategory"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+import Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.BridgeRA46
+import Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.BridgeRA46p2
+import Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.BridgeRA46p3
+import Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.BridgeRB16
+import Cattrace.Paper.ThreeFoldTwistingGamma1.Stage4Part2
+import Cattrace.Paper.ThreeFoldTwistingGamma1.Stage4Part3
+import Cattrace.Paper.ThreeFoldTwistingGamma1.Stage4Part4
+import Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.XiRT1Open
+import Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.XiRChainDefsChain
+import Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.XiSigma
+import Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.XiRAssemblyBridges
+import Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.XiRAssemblyFrame
+import Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.XiRF1CastCells
+import Cattrace.Bicategory.Monoidal.Quasistrict
+import Cattrace.Bicategory.Monoidal.NecklaceCasts
+import Cattrace.Bicategory.Monoidal.NecklaceCasts.Tactic
+import Cattrace.Bicategory.Monoidal.NecklaceSigma
+import Cattrace.Bicategory.Monoidal.NecklaceSigma.Erase
+import Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.XiRFrameTransport.ES.KC.P20
+import Cattrace.Bicategory.Monoidal.NecklaceSigma.SigmaPastCross
+import Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.XiRF1CastsL
+import Cattrace.Bicategory.Monoidal.NecklaceSigma.DepthCores
+
+/-!
+# xrs_frame_transport: the κ-square of the cast step `g1eRACarry46Step26` (G4 erase+sort emitter, es_castsq.py, κ v4)
+κ-runs `kL25` (κ of the word before) and `kL26` (after) from the K modules, their cast facts from the KC modules; the square by `square_of_castConj` with explicit conjugacy terms, head lemmas where the two runs spell a swap differently (EMITTER_SPLIT.md).
+-/
+
+universe w v u
+
+open CategoryTheory Bicategory
+open scoped Cattrace.MonoidalBicategory CategoryTheory.Prod CategoryTheory.Pseudofunctor.StrongTrans
+
+namespace Cattrace
+
+namespace TwoDualizableData
+
+namespace XrsFrameTransport
+
+open MonoidalBicategory BraidedMonoidalBicategory SyllepticMonoidalBicategory
+
+variable {B : Type u} [Bicategory.{w, v} B] [SymmetricMonoidalBicategory B] {A : B}
+
+attribute [local instance] MonoidalBicategory.strict MonoidalBicategory.isGrayMonoid
+
+noncomputable section
+
+/-- Hand-class aux (G1 hand I): a letter equation of this step's κ-words, used by its heads and end bridge. -/
+theorem g1eRACarry46Step26_aux1 (d : TwoDualizableData A) (R : B) :
+    (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ ((assocInv A d.dual (A ⊗ (d.dual ⊗ R))) ≫ ((assocInv (A ⊗ d.dual) A (d.dual ⊗ R)) ≫ (((braid (A ⊗ d.dual) A) ⊗ₘ 𝟙 (d.dual ⊗ R)) ≫ ((assoc A (A ⊗ d.dual) (d.dual ⊗ R)) ≫ (𝟙 A ⊗ₘ (assoc A d.dual (d.dual ⊗ R))))))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ ((assocInv A d.dual (d.dual ⊗ R)) ≫ ((assocInv (A ⊗ d.dual) d.dual R) ≫ (((braid (A ⊗ d.dual) d.dual) ⊗ₘ 𝟙 R) ≫ ((assoc d.dual (A ⊗ d.dual) R) ≫ (𝟙 d.dual ⊗ₘ (assoc A d.dual R))))))))) = (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ ((((𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (assocInv A d.dual R))) ≫ (assocInv A d.dual ((A ⊗ d.dual) ⊗ R))) ≫ (assocInv (A ⊗ d.dual) (A ⊗ d.dual) R)) ≫ (((braid (A ⊗ d.dual) (A ⊗ d.dual)) ⊗ₘ 𝟙 R) ≫ ((assoc (A ⊗ d.dual) (A ⊗ d.dual) R) ≫ ((assoc A d.dual ((A ⊗ d.dual) ⊗ R)) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (assoc A d.dual R))))))))) := by
+  simp only [braid_hex (A ⊗ d.dual) A d.dual, assoc_eqToHom, assocInv_eqToHom, comp_tensorHom_id, id_tensorHom_comp, tensorHom_id_id_assoc,
+    id_tensorHom_id_assoc, eqToHom_tensorHom_id, id_tensorHom_eqToHom, Category.assoc, eqToHom_trans, eqToHom_trans_assoc]
+
+
+/- The step's IsCastIso is the landed fact `Cattrace.TwoDualizableData.xrs_isCast_g1eRACarry46Step26` (Cattrace.Paper.ThreeFoldTwistingGamma1SlotREq.XiRF1CastsL): cited, not restated. -/
+
+/-! ### The end bridge: the step's move (`HRm`) replayed on κ(w)'s end word, then the crossing moves/creations between the two end words (1 cast steps) -/
+
+/-- A word of the end bridge of `castEnd`. -/
+abbrev ceG1eRACarry46Step26Word0 (d : TwoDualizableData A) (M N P : A ⟶ A) : unitObj B ⟶ unitObj B :=
+  kL25Word24 d M N P
+
+/-- A bookkeeping cell of step 1 (`rebr`). -/
+noncomputable def ceG1eRACarry46Step26Aux1 (d : TwoDualizableData A) (M N P : A ⟶ A) : (((assocInv A d.dual (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))) ≫ ((assocInv (A ⊗ d.dual) A (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))) ≫ (((braid (A ⊗ d.dual) A) ⊗ₘ 𝟙 (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))) ≫ ((assoc A (A ⊗ d.dual) (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))) ≫ (𝟙 A ⊗ₘ (assoc A d.dual (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))))))) ≫ (𝟙 A ⊗ₘ ((assocInv A d.dual (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))) ≫ ((assocInv (A ⊗ d.dual) d.dual (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))) ≫ (((braid (A ⊗ d.dual) d.dual) ⊗ₘ 𝟙 (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))) ≫ ((assoc d.dual (A ⊗ d.dual) (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))) ≫ (𝟙 d.dual ⊗ₘ (assoc A d.dual (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))))))))) ≅ ((((𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (assocInv A d.dual (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))) ≫ (assocInv A d.dual ((A ⊗ d.dual) ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))) ≫ (assocInv (A ⊗ d.dual) (A ⊗ d.dual) (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))) ≫ ((((assocInv (A ⊗ d.dual) A d.dual) ≫ (((braid (A ⊗ d.dual) A) ⊗ₘ 𝟙 d.dual) ≫ ((assoc A (A ⊗ d.dual) d.dual) ≫ ((𝟙 A ⊗ₘ (braid (A ⊗ d.dual) d.dual)) ≫ (assocInv A d.dual (A ⊗ d.dual)))))) ⊗ₘ 𝟙 (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))) ≫ ((assoc (A ⊗ d.dual) (A ⊗ d.dual) (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))) ≫ ((assoc A d.dual ((A ⊗ d.dual) ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (assoc A d.dual (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))))))) :=
+  rebr (Word.comp (Word.comp (Word.assocInv (Obj.atom A) (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A))))))) (Word.comp (Word.assocInv (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A)))))) (Word.comp (Word.whiskerR (Word.braid (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.atom A)) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A)))))) (Word.comp (Word.assoc (Obj.atom A) (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A)))))) (Word.whiskerL (Obj.atom A) (Word.assoc (Obj.atom A) (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A))))))))))) (Word.whiskerL (Obj.atom A) (Word.comp (Word.assocInv (Obj.atom A) (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A)))))) (Word.comp (Word.assocInv (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A))))) (Word.comp (Word.whiskerR (Word.braid (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.atom d.dual)) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A))))) (Word.comp (Word.assoc (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A))))) (Word.whiskerL (Obj.atom d.dual) (Word.assoc (Obj.atom A) (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A)))))))))))) (Word.comp (Word.comp (Word.comp (Word.whiskerL (Obj.atom A) (Word.whiskerL (Obj.atom d.dual) (Word.assocInv (Obj.atom A) (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A))))))) (Word.assocInv (Obj.atom A) (Obj.atom d.dual) (Obj.tensor (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A))))))) (Word.assocInv (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A)))))) (Word.comp (Word.whiskerR (Word.comp (Word.assocInv (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.atom A) (Obj.atom d.dual)) (Word.comp (Word.whiskerR (Word.braid (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.atom A)) (Obj.atom d.dual)) (Word.comp (Word.assoc (Obj.atom A) (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.atom d.dual)) (Word.comp (Word.whiskerL (Obj.atom A) (Word.braid (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.atom d.dual))) (Word.assocInv (Obj.atom A) (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.atom d.dual))))))) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A))))) (Word.comp (Word.assoc (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A))))) (Word.comp (Word.assoc (Obj.atom A) (Obj.atom d.dual) (Obj.tensor (Obj.tensor (Obj.atom A) (Obj.atom d.dual)) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A)))))) (Word.whiskerL (Obj.atom A) (Word.whiskerL (Obj.atom d.dual) (Word.assoc (Obj.atom A) (Obj.atom d.dual) (Obj.tensor (Obj.atom A) (Obj.tensor (Obj.atom d.dual) (Obj.tensor (Obj.atom d.dual) (Obj.atom A)))))))))))
+
+/-- The word after step 1: `Cc, E8, C1, Eb, C5, M, N, P, beta1, cross_C5_u5, cross_C5_u6, cross_C5_u7+cross_C5_u8, jEb, E6, Ca, Ed, C7, C2`. -/
+abbrev ceG1eRACarry46Step26Word1 (d : TwoDualizableData A) (M N P : A ⟶ A) : unitObj B ⟶ unitObj B :=
+  d.coev ≫ (𝟙 A ⊗ₘ (lunitInv d.dual ≫ (d.evDual ⊗ₘ 𝟙 d.dual) ≫ assoc d.dual A d.dual)) ≫ (lunitInv (A ⊗ (d.dual ⊗ (A ⊗ d.dual))) ≫ (d.coev ⊗ₘ 𝟙 (A ⊗ (d.dual ⊗ (A ⊗ d.dual)))) ≫ assoc A d.dual (A ⊗ (d.dual ⊗ (A ⊗ d.dual)))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (runitInv d.dual ≫ (𝟙 d.dual ⊗ₘ d.evDual))))))) ≫ (lunitInv (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))))) ≫ (d.coev ⊗ₘ 𝟙 (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))))) ≫ assoc A d.dual (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (M ⊗ₘ 𝟙 (d.dual ⊗ (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 d.dual ⊗ₘ N))))))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (P ⊗ₘ 𝟙 (d.dual ⊗ (d.dual ⊗ A))))))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (((((𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ ((𝟙 A ⊗ₘ ((𝟙 d.dual ⊗ₘ (assocInv A d.dual (d.dual ⊗ A))) ≫ (assocInv d.dual (A ⊗ d.dual) (d.dual ⊗ A)))) ≫ (assocInv A (d.dual ⊗ (A ⊗ d.dual)) (d.dual ⊗ A))))) ≫ (assocInv A d.dual ((A ⊗ (d.dual ⊗ (A ⊗ d.dual))) ⊗ (d.dual ⊗ A)))) ≫ (assocInv (A ⊗ d.dual) (A ⊗ (d.dual ⊗ (A ⊗ d.dual))) (d.dual ⊗ A))) ≫ ((braid (A ⊗ d.dual) (A ⊗ (d.dual ⊗ (A ⊗ d.dual)))) ⊗ₘ 𝟙 (d.dual ⊗ A))) ≫ ((assoc (A ⊗ (d.dual ⊗ (A ⊗ d.dual))) (A ⊗ d.dual) (d.dual ⊗ A)) ≫ ((assoc A (d.dual ⊗ (A ⊗ d.dual)) ((A ⊗ d.dual) ⊗ (d.dual ⊗ A))) ≫ (𝟙 A ⊗ₘ ((assoc d.dual (A ⊗ d.dual) ((A ⊗ d.dual) ⊗ (d.dual ⊗ A))) ≫ (𝟙 d.dual ⊗ₘ ((assoc A d.dual ((A ⊗ d.dual) ⊗ (d.dual ⊗ A))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (assoc A d.dual (d.dual ⊗ A))))))))))))) ≫ ((assocInv A d.dual (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))))) ≫ ((assocInv (A ⊗ d.dual) A (d.dual ⊗ (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))))) ≫ (((braid (A ⊗ d.dual) A) ⊗ₘ 𝟙 (d.dual ⊗ (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))))) ≫ ((assoc A (A ⊗ d.dual) (d.dual ⊗ (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))))) ≫ (𝟙 A ⊗ₘ (assoc A d.dual (d.dual ⊗ (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))))))))) ≫ (𝟙 A ⊗ₘ ((assocInv A d.dual (d.dual ⊗ (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))))) ≫ ((assocInv (A ⊗ d.dual) d.dual (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))) ≫ (((braid (A ⊗ d.dual) d.dual) ⊗ₘ 𝟙 (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))) ≫ ((assoc d.dual (A ⊗ d.dual) (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))) ≫ (𝟙 d.dual ⊗ₘ (assoc A d.dual (A ⊗ (d.dual ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))))))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ ((((𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (assocInv A d.dual (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))) ≫ (assocInv A d.dual ((A ⊗ d.dual) ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))) ≫ (assocInv (A ⊗ d.dual) (A ⊗ d.dual) (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))) ≫ (((braid (A ⊗ d.dual) (A ⊗ d.dual)) ⊗ₘ 𝟙 (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))) ≫ ((assoc (A ⊗ d.dual) (A ⊗ d.dual) (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))) ≫ ((assoc A d.dual ((A ⊗ d.dual) ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (assoc A d.dual (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))))))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ ((braid d.dual (d.dual ⊗ A)) ≫ (assoc d.dual A d.dual))))))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (assocInv d.dual A (d.dual ⊗ (A ⊗ d.dual)) ≫ (d.ev ⊗ₘ 𝟙 (d.dual ⊗ (A ⊗ d.dual))) ≫ lunit (d.dual ⊗ (A ⊗ d.dual)))))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (assocInv A d.dual (A ⊗ d.dual) ≫ (d.coevDual ⊗ₘ 𝟙 (A ⊗ d.dual)) ≫ lunit (A ⊗ d.dual)))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (𝟙 A ⊗ₘ (assocInv d.dual A d.dual ≫ (d.ev ⊗ₘ 𝟙 d.dual) ≫ lunit d.dual)))) ≫ (assocInv A d.dual (A ⊗ d.dual) ≫ (d.coevDual ⊗ₘ 𝟙 (A ⊗ d.dual)) ≫ lunit (A ⊗ d.dual)) ≫ d.coevDual
+
+/-- Step 1: hexagon merge of `cross_C5_u7`, `cross_C5_u8`. -/
+noncomputable def ceG1eRACarry46Step26Step1 (d : TwoDualizableData A) (M N P : A ⟶ A) : ceG1eRACarry46Step26Word0 d M N P ≅ ceG1eRACarry46Step26Word1 d M N P :=
+  whiskerLeftIso _ (whiskerLeftIso _ (whiskerLeftIso _ (whiskerLeftIso _ (whiskerLeftIso _ (whiskerLeftIso _ (whiskerLeftIso _ (whiskerLeftIso _ (whiskerLeftIso _ (whiskerLeftIso _ (whiskerLeftIso _ (((α_ _ _ _).symm ≪≫ whiskerRightIso (tlComp₂₁ A (tlComp₂₁ d.dual ((ceG1eRACarry46Step26Aux1 d M N P) ≪≫ whiskerLeftIso (((𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (assocInv A d.dual (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))) ≫ (assocInv A d.dual ((A ⊗ d.dual) ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))) ≫ (assocInv (A ⊗ d.dual) (A ⊗ d.dual) (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))) (whiskerRightIso (trWhisk (hexRVar₁ (A ⊗ d.dual) A d.dual).symm (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))) ((assoc (A ⊗ d.dual) (A ⊗ d.dual) (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))) ≫ ((assoc A d.dual ((A ⊗ d.dual) ⊗ (A ⊗ (d.dual ⊗ (d.dual ⊗ A))))) ≫ (𝟙 A ⊗ₘ (𝟙 d.dual ⊗ₘ (assoc A d.dual (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))))))))))) _))))))))))))
+
+set_option maxHeartbeats 1000000 in
+/-- Bridge step is a cast (kit). -/
+theorem ceG1eRACarry46Step26Step1_isCast (d : TwoDualizableData A) (M N P : A ⟶ A) : IsCastIso (ceG1eRACarry46Step26Step1 d M N P) := by
+  unfold ceG1eRACarry46Step26Step1
+  kit_closure
+
+/-- The end words of the two κ-runs are equal 1-cells: the bridge steps' equations. -/
+theorem castEnd_g1eRACarry46Step26 (d : TwoDualizableData A) (M N P : A ⟶ A) : XrsFrameTransport.kL25Word24 d M N P = XrsFrameTransport.kL26Word20 d M N P := by
+  have e := (ceG1eRACarry46Step26Step1_isCast d M N P).choose
+  simp only [ceG1eRACarry46Step26Word0, ceG1eRACarry46Step26Word1, kL25Word24, kL26Word20, Category.assoc] at e ⊢
+  exact e
+
+/-- Σ_1: EQUAL head — the engine could not spell the region transpositions (('not the same events', ['Cc', 'E8', 'C1', 'C5', 'beta1', 'cross_C5_u5', 'cross_C5_u6', 'cross_C5_u7', 'cross_C5_u8', 'M; two-leg: two-leg bridge impossible either way: no engine jump creates the cros). -/
+theorem castSq_g1eRACarry46Step26_head1 (d : TwoDualizableData A) (M N P : A ⟶ A) : CastConj (XrsFrameTransport.kL25Step3 d M N P).hom (XrsFrameTransport.kL26Step3 d M N P).hom := by
+  unfold kL25Step3 kL26Step3
+  simp only [Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom]
+  iterate 7 (refine CastConj.whiskerLeft_congr rfl ?_)
+  iterate 1 (apply CastConj.merge_W)
+  refine CastConj.whiskerLeft_congr ?_ (CastConj.refl _)
+  rw [g1eRACarry46Step26_aux1 d (A ⊗ d.dual)]
+
+/-- Σ_2: EQUAL head — the engine could not spell the region transpositions (('not the same events', ['Cc', 'E8', 'C1', 'C5', 'Eb', 'beta1', 'cross_C5_u5', 'cross_C5_u6', 'cross_C5_u7', 'cross_C5_u; two-leg: two-leg bridge impossible either way: no engine jump creates the cros). -/
+theorem castSq_g1eRACarry46Step26_head2 (d : TwoDualizableData A) (M N P : A ⟶ A) : CastConj (XrsFrameTransport.kL25Step9 d M N P).hom (XrsFrameTransport.kL26Step8 d M N P).hom := by
+  unfold kL25Step9 kL26Step8
+  simp only [Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom]
+  iterate 3 (refine CastConj.whiskerLeft_congr rfl ?_)
+  refine CastConj.assoc_spelling₂' (CastConj.refl _) ?_
+  have e := g1eRACarry46Step26_aux1 d (A ⊗ (d.dual ⊗ (d.dual ⊗ A)))
+  simp only [Category.assoc] at e ⊢
+  rw [reassoc_of% e]
+
+/-- **κ-square of the cast step `g1eRACarry46Step26`** (engine kind `HRm`): the step followed by κ(w') is κ(w) followed by the end cast. -/
+@[reassoc]
+theorem castSq_g1eRACarry46Step26 (d : TwoDualizableData A) (M N P : A ⟶ A) :
+    (g1eRACarry46Step26 d M N P).hom ≫ (XrsFrameTransport.kL26C d M N P).hom = (XrsFrameTransport.kL25C d M N P).hom ≫ eqToHom (castEnd_g1eRACarry46Step26 d M N P) := by
+  simp only [kL25C, kL26C, Iso.trans_hom]
+  refine CastConj.square_of_castConj (W := (kL25C d M N P).hom) ?_ ?_
+  · exact CastConj.comp_left (Cattrace.TwoDualizableData.xrs_isCast_g1eRACarry46Step26 d M N P) (CastConj.cast_left (kL25Step1_isCast d M N P) (CastConj.cast_left (kL25Step2_isCast d M N P) (CastConj.comp_left (kL26Step1_isCast d M N P) (CastConj.comp_left (kL26Step2_isCast d M N P) (CastConj.comp (castSq_g1eRACarry46Step26_head1 d M N P) (CastConj.cast_left (kL25Step4_isCast d M N P) (CastConj.cast_left (kL25Step5_isCast d M N P) (CastConj.cast_left (kL25Step6_isCast d M N P) (CastConj.cast_left (kL25Step7_isCast d M N P) (CastConj.cast_left (kL25Step8_isCast d M N P) (CastConj.comp_left (kL26Step4_isCast d M N P) (CastConj.comp_left (kL26Step5_isCast d M N P) (CastConj.comp_left (kL26Step6_isCast d M N P) (CastConj.comp_left (kL26Step7_isCast d M N P) (CastConj.cast_right (CastConj.comp_right (castSq_g1eRACarry46Step26_head2 d M N P) (IsCast.comp (kL26Step9_isCast d M N P) (IsCast.comp (kL26Step10_isCast d M N P) (IsCast.comp (kL26Step11_isCast d M N P) (IsCast.comp (kL26Step12_isCast d M N P) (IsCast.comp (kL26Step13_isCast d M N P) (IsCast.comp (kL26Step14_isCast d M N P) (IsCast.comp (kL26Step15_isCast d M N P) (IsCast.comp (kL26Step16_isCast d M N P) (IsCast.comp (kL26Step17_isCast d M N P) (IsCast.comp (kL26Step18_isCast d M N P) (IsCast.comp (kL26Step19_isCast d M N P) (kL26Step20_isCast d M N P))))))))))))) (IsCast.comp (kL25Step10_isCast d M N P) (IsCast.comp (kL25Step11_isCast d M N P) (IsCast.comp (kL25Step12_isCast d M N P) (IsCast.comp (kL25Step13_isCast d M N P) (IsCast.comp (kL25Step14_isCast d M N P) (IsCast.comp (kL25Step15_isCast d M N P) (IsCast.comp (kL25Step16_isCast d M N P) (IsCast.comp (kL25Step17_isCast d M N P) (IsCast.comp (kL25Step18_isCast d M N P) (IsCast.comp (kL25Step19_isCast d M N P) (IsCast.comp (kL25Step20_isCast d M N P) (IsCast.comp (kL25Step21_isCast d M N P) (IsCast.comp (kL25Step22_isCast d M N P) (IsCast.comp (kL25Step23_isCast d M N P) (kL25Step24_isCast d M N P))))))))))))))))))))))))))))))
+  · exact CastConj.comp_right (CastConj.refl _) (IsCast.eqToHom _)
+
+
+end
+
+end XrsFrameTransport
+
+end TwoDualizableData
+
+end Cattrace

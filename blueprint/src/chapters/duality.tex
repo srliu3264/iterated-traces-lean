@@ -1,0 +1,157 @@
+\chapter{Duality and traces}
+\label{chap:duality}
+
+The notions of Section 2 of the paper: dual pairs in a symmetric monoidal category and in a bicategory, shadows, and the traces they give. Dual pairs and mates are Mathlib's; the rest is defined in the library. The chapter ends with three general facts that the later proofs use.
+
+\begin{definition}[Dual pair in a symmetric monoidal category (paper: Definition 2.1)]
+  \label{def_symm_mon_duality}
+  \lean{CategoryTheory.ExactPairing}
+  \mathlibok
+  Let (C, ⊗, 1) be a monoidal category. (The paper states Definition 2.1 for a symmetric monoidal category; the notion uses only the monoidal structure, and Lemma 5.2 needs it for a monoidal category T, so it is recorded in that generality.) A dual pair (X, Y) in C consists of objects X, Y and maps η : 1 → X ⊗ Y (coevaluation) and ε : Y ⊗ X → 1 (evaluation) such that (D1) the composite X ≅ 1 ⊗ X →(η ⊗ id\_X) (X ⊗ Y) ⊗ X ≅ X ⊗ (Y ⊗ X) →(id\_X ⊗ ε) X ⊗ 1 ≅ X is the identity of X, i.e. (η ⊗ id\_X) ; a ; (id\_X ⊗ ε) = l\_X ; r\_X⁻¹ : 1 ⊗ X → X ⊗ 1; and (D2) the composite Y ≅ Y ⊗ 1 →(id\_Y ⊗ η) Y ⊗ (X ⊗ Y) ≅ (Y ⊗ X) ⊗ Y →(ε ⊗ id\_Y) 1 ⊗ Y ≅ Y is the identity of Y, i.e. (id\_Y ⊗ η) ; a⁻¹ ; (ε ⊗ id\_Y) = r\_Y ; l\_Y⁻¹ : Y ⊗ 1 → 1 ⊗ Y. The paper writes the two composites without the associator and unitors (lines 219-223: X → X ⊗ Y ⊗ X → X and Y → Y ⊗ X ⊗ Y → Y 'are both the identity'); (D1)-(D2) insert them where the typing requires.
+
+X is dualizable if there are such Y, η, ε; Y is then a dual of X. Sidedness: with η : 1 → X ⊗ Y and ε : Y ⊗ X → 1, Y is the right dual of X and X the left dual of Y; in a symmetric monoidal category the symmetry turns a right dual into a left dual, so 'dualizable' is one notion there, and in a monoidal category a dual pair carries the orientation above. Composition is written f ; g = 'f then g'; a, l, r are the associator and unitors of C. Edge case: (1, 1) with η = l\_1⁻¹ : 1 → 1 ⊗ 1 and ε = l\_1 : 1 ⊗ 1 → 1 is a dual pair (Mathlib \texttt{exactPairingUnit}).
+
+  {\small \textit{Source.} Campbell-Ponto: Definition 2.1 (defn:symm\_mon\_duality), lines 215-224, Section 2.1 'Symmetric monoidal duality'. PDF Section 2.1. \textit{Lean.} Mathlib, \texttt{CategoryTheory.ExactPairing}.}
+\end{definition}
+
+\begin{definition}[Trace of an endomorphism of a dualizable object]
+  \label{def_symmetric_monoidal_trace}
+  \lean{CategoryTheory.ExactPairing.trace}
+  \leanok
+  \uses{def_symm_mon_duality}
+  Let (C, ⊗, 1, γ) be a symmetric monoidal category and (X, Y) a dual pair with coevaluation η : 1 → X ⊗ Y and evaluation ε : Y ⊗ X → 1 (Definition 2.1). The trace of an endomorphism f : X → X is the map tr(f) : 1 → 1 given by the composite 1 -{}-η-{}-> X ⊗ Y -{}-f ⊗ id\_Y-{}-> X ⊗ Y -{}-γ-{}-> Y ⊗ X -{}-ε-{}-> 1. The trace of an endomorphism g : Y → Y of the dual is tr(g) : 1 -{}-η-{}-> X ⊗ Y -{}-id\_X ⊗ g-{}-> X ⊗ Y -{}-γ-{}-> Y ⊗ X -{}-ε-{}-> 1, which is the trace of g with respect to the dual pair (Y, X) with coevaluation γ ∘ η and evaluation ε ∘ γ. tr(id\_X) is the Euler characteristic (dimension) of X. This is the case Q = P = 1 of the trace of Ponto–Shulman (f : Q ⊗ M → M ⊗ P, tr(f) : Q → P), which does not depend on the choice of the dual, the evaluation and the coevaluation. In Theorem 5.5 and Theorem 1.1 the two outer traces are of this form, in T = B(I, I) with the dual pairs of Lemma 5.2.
+
+  {\small \textit{Source.} Campbell-Ponto: Section 2.1, lines 254-262 (the trace of f : V → V as k -{}-η-{}-> V ⊗ V* -{}-f ⊗ id-{}-> V ⊗ V* ≅ V* ⊗ V -{}-ε-{}-> k, 'the trace is a map rather than a number') and 266-272; Section 3, lines 426-432 (tr\_⟨N⟩(tr\_M(φ)) : I → I); the two outer traces in Figure fig:commuting\_traces (II-main\_umbra\_diagram.tex: B1 → D1 → H1 → I1 → K1 is coevaluation, tr\_M(φ) ⊗ id, γ, evaluation; B1 → D4 → H5 → I4 → K1 is coevaluation, id ⊗ tr\_N(φ), γ, evaluation). General definition: Ponto–Shulman, literature/ponto-shulman-shadows-traces-bicategories/src/traces\_bicat.tex line 287 (def:twisted-comm-trace), which cites [DP80] \textit{Lean module.} \texttt{Cattrace.Monoidal.Trace}.}
+\end{definition}
+
+\begin{definition}[Dual pair of 1-cells in a bicategory (paper: Definition 2.9)]
+  \label{def_dual_pair}
+  \lean{CategoryTheory.Bicategory.Adjunction}
+  \mathlibok
+  Let B be a bicategory, C and D 0-cells, and M ∈ B(C, D) a 1-cell (so for N ∈ B(D, C), M ⊙ N ∈ B(C, C) and N ⊙ M ∈ B(D, D)). M is right dualizable if there are a 1-cell N ∈ B(D, C) and 2-cells η : U\_C → M ⊙ N (coevaluation) and ε : N ⊙ M → U\_D (evaluation) satisfying the two triangle identities: (T1) l\_B⁻¹ ; (η ⊙ id\_M) ; a\_B ; (id\_M ⊙ ε) ; r\_B = id\_M : M → M, i.e. the composite M ≅ U\_C ⊙ M → (M ⊙ N) ⊙ M ≅ M ⊙ (N ⊙ M) → M ⊙ U\_D ≅ M is the identity of M; (T2) r\_B⁻¹ ; (id\_N ⊙ η) ; a\_B⁻¹ ; (ε ⊙ id\_N) ; l\_B = id\_N : N → N, i.e. the composite N ≅ N ⊙ U\_C → N ⊙ (M ⊙ N) ≅ (N ⊙ M) ⊙ N → U\_D ⊙ N ≅ N is the identity of N. Then (M, N) (with the chosen η, ε) is a dual pair, N is right dual to M, N is left dualizable, and M is its left dual. The paper says only 'such that the triangle identities hold' (line 292); (T1)-(T2) are those identities with the associator and unitors of B written out, the standard form (May–Sigurdsson, whom the paper cites for the definition, line 285).
+
+Composition is written f ; g = 'f then g'. ⊙ is the horizontal composition of B, B(C, D) × B(D, E) → B(C, E), U\_A the unit 1-cell of A, a\_B the associator (X ⊙ Y) ⊙ Z → X ⊙ (Y ⊙ Z), l\_B : U ⊙ X → X and r\_B : X ⊙ U → X the unitors of B. Edge case: for every 0-cell A, (U\_A, U\_A) with η = l\_B⁻¹ = r\_B⁻¹ : U\_A → U\_A ⊙ U\_A and ε = l\_B = r\_B : U\_A ⊙ U\_A → U\_A is a dual pair (Mathlib \texttt{Bicategory.Adjunction.id}). Caveat on the paper's Remark (lines 296-298) that in the bicategory of categories right duals are left adjoints: it depends on how that example regards functors as 1-cells and is not part of the definition; under the identification below, which follows the typing of Definition 2.9 alone, the right dualizable 1-cell M is Mathlib's left adjoint.
+
+  {\small \textit{Source.} Campbell-Ponto: Definition 2.9 (unlabeled), lines 287-294, Section 2.2 'Bicategorical duality'; attribution to [may\_sigurdson] line 285; Remark lines 296-298. PDF Section 2.2. \textit{Lean.} Mathlib, \texttt{CategoryTheory.Bicategory.Adjunction}.}
+\end{definition}
+
+\begin{definition}[Shadow (paper: Definition 2.12)]
+  \label{def_shadow}
+  \lean{Cattrace.ShadowStructure}
+  \leanok
+  A shadow on a bicategory B valued in a category T consists of a functor ⟨−⟩ : B(R, R) → T for every 0-cell R of B, together with isomorphisms θ = θ\_\{M,N\} : ⟨M ⊙ N⟩ → ⟨N ⊙ M⟩ for all 0-cells R, S and M ∈ B(R, S), N ∈ B(S, R), natural in M and N, such that: (i) for M ∈ B(R, S), N ∈ B(S, T'), P ∈ B(T', R), the two composites ⟨(M ⊙ N) ⊙ P⟩ -{}-θ\_\{M ⊙ N, P\}-{}-> ⟨P ⊙ (M ⊙ N)⟩ -{}-⟨a⟩-{}-> ⟨(P ⊙ M) ⊙ N⟩ and ⟨(M ⊙ N) ⊙ P⟩ -{}-⟨a⟩-{}-> ⟨M ⊙ (N ⊙ P)⟩ -{}-θ\_\{M, N ⊙ P\}-{}-> ⟨(N ⊙ P) ⊙ M⟩ -{}-⟨a⟩-{}-> ⟨N ⊙ (P ⊙ M)⟩ -{}-θ\_\{N, P ⊙ M\}-{}-> ⟨(P ⊙ M) ⊙ N⟩ agree, where a denotes the associator 2-cells of B; (ii) for M ∈ B(C, C), ⟨l⟩ ∘ θ\_\{M, U\_C\} = ⟨r⟩ : ⟨M ⊙ U\_C⟩ → ⟨M⟩ and ⟨r⟩ ∘ θ\_\{U\_C, M\} = ⟨l⟩ : ⟨U\_C ⊙ M⟩ → ⟨M⟩, where l : U\_C ⊙ M → M and r : M ⊙ U\_C → M are the unitor 2-cells. (In the PDF the shadow is written with doubled brackets; GOAL.md writes it ⟨−⟩.)
+
+  {\small \textit{Source.} Campbell-Ponto: Definition 2.12 (defn\_shadow), Section 2.2, lines 310-331 (the two diagrams are the axioms (i) and (ii)); also Ponto–Shulman, literature/ponto-shulman-shadows-traces-bicategories/src/traces\_bicat.tex line 1111 (def:shadow) \textit{Lean module.} \texttt{Cattrace.Bicategory.Shadow}.}
+\end{definition}
+
+\begin{definition}[Euler characteristic of a dualizable 1-cell (paper: Definition 2.13)]
+  \label{def_euler_characteristic}
+  \lean{Cattrace.ShadowStructure.eulerChar}
+  \leanok
+  \uses{def_shadow, def_dual_pair}
+  Let B be a bicategory with a shadow ⟨−⟩ valued in a category T (Definition 2.12), with shadow isomorphisms θ\_\{M,N\} : ⟨M ⊙ N⟩ → ⟨N ⊙ M⟩. Let M ∈ B(A, B') be right dualizable with a chosen right dual N ∈ B(B', A), so that (M, N) is a dual pair with coevaluation η : U\_A → M ⊙ N and evaluation ε : N ⊙ M → U\_B' (Definition 2.9). The Euler characteristic of M (with respect to this dual pair) is the map of T χ(M) : ⟨U\_A⟩ -{}-⟨η⟩-{}-> ⟨M ⊙ N⟩ -{}-θ\_\{M,N\}-{}-> ⟨N ⊙ M⟩ -{}-⟨ε⟩-{}-> ⟨U\_B'⟩, written in diagrammatic order (first ⟨η⟩, then θ, then ⟨ε⟩). For an endomorphism 1-cell M ∈ B(A, A) it is an endomorphism χ(M) : ⟨U\_A⟩ → ⟨U\_A⟩ of the shadow of the unit, which is how Lemma 4.11 uses it. When the bicategory carries several shadows (the two shadows ⟨−⟩ and ⟨⟨−⟩⟩ of an umbra, Definition 5.3), χ(M) is formed for one of them; GOAL.md and Lemma 4.11 take the first shadow ⟨−⟩. The paper's Example 2.15 (lines 356-358), that χ(M) is the twisted trace with respect to M of the unit isomorphism U\_A ⊙ M → M ⊙ U\_B', is a statement about this definition, not part of it.
+
+Edge cases: for M = U\_A with the dual pair (U\_A, U\_A) of mathlib\_identity\_adjunction, χ(U\_A) = ⟨r\_U\textasciicircum{}\{-1\}⟩ ; θ\_\{U,U\} ; ⟨r\_U⟩ = ⟨r\_U\textasciicircum{}\{-1\}⟩ ; ⟨l\_U⟩ = id\_\{⟨U\_A⟩\} by the unit axiom of a shadow and l\_U = r\_U; Ponto–Shulman note (line 1398) that the trace, hence χ(M), does not depend on the choice of N, η, ε. Notation: ⊙ is horizontal composition (M ⊙ N = M then N, Mathlib's M ≫ N), U\_A the unit 1-cell; f ; g = f then g.
+
+  {\small \textit{Source.} Campbell-Ponto: Definition 2.13 (unlabeled), Section 2.2 'Bicategorical duality', lines 335-340 ('The Euler characteristic of a (right) dualizable 1-cell M ∈ B(A, B) is the map ⟨U\_A⟩ → ⟨M ⊙ N⟩ ≅ ⟨N ⊙ M⟩ → ⟨U\_B⟩'); Example 2.15, lines 356-358. Also Ponto–Shulman, literature/ponto-shulman-shadows-traces-bicategories/src/traces\_bicat.tex lines 1378-1400 (Definition 5.1 of the PDF: the bicategorical trace; with Q = U\_R and P = U\_S 'we obtain the trace of an endomorphism', and χ(M) is the trace of id\_M) and 1497-1500 (Euler characteristic of a module, Hattori–Stallings). \textit{Lean module.} \texttt{Cattrace.Bicategory.EulerCharacteristic}.}
+\end{definition}
+
+\begin{definition}[Twisted trace (paper: Definition 2.14)]
+  \label{def_twisted_trace}
+  \lean{Cattrace.ShadowStructure.twistedTrace}
+  \leanok
+  \uses{def_shadow, def_dual_pair}
+  Let B be a bicategory with a shadow ⟨−⟩ valued in a category T (Definition 2.12), M ∈ B(A, B') right dualizable with a right dual N ∈ B(B', A), so that (M, N) is a dual pair with η : U\_A → M ⊙ N, ε : N ⊙ M → U\_B' (Definition 2.9), P ∈ B(A, A), Q ∈ B(B', B'), and φ : P ⊙ M → M ⊙ Q a 2-cell. The twisted trace of φ with respect to M is the map tr\_M(φ) : ⟨P⟩ → ⟨Q⟩ of T given by the composite ⟨P⟩ ≅ ⟨P ⊙ U\_A⟩ -{}-⟨id\_P ⊙ η⟩-{}-> ⟨P ⊙ M ⊙ N⟩ -{}-⟨φ ⊙ id\_N⟩-{}-> ⟨M ⊙ Q ⊙ N⟩ -{}-θ\_\{M ⊙ Q, N\}-{}-> ⟨N ⊙ M ⊙ Q⟩ -{}-⟨ε ⊙ id\_Q⟩-{}-> ⟨U\_B' ⊙ Q⟩ ≅ ⟨Q⟩, where the isomorphisms at the ends are ⟨−⟩ applied to the unitors of B and the associators of B are suppressed as in the paper. For an endomorphism 1-cell M ∈ B(A, A) and P = Q ∈ B(A, A), tr\_M(φ) is an endomorphism of ⟨P⟩: Theorems 5.5 and 1.1 use it with M := Y right dualizable, P = Q := X and φ : X ⊙ Y → Y ⊙ X, giving tr\_Y(φ) : ⟨⟨X⟩⟩ → ⟨⟨X⟩⟩ for the second shadow ⟨⟨−⟩⟩ of the umbra.
+
+  {\small \textit{Source.} Campbell-Ponto: Definition 2.14 (defn:twisted\_trace), Section 2.2, lines 344-350; the same trace in Ponto–Shulman, literature/ponto-shulman-shadows-traces-bicategories/src/traces\_bicat.tex line 1378 (Section 4) \textit{Lean module.} \texttt{Cattrace.Bicategory.TwistedTrace}.}
+\end{definition}
+
+\begin{definition}[Twisted trace with respect to a left dualizable 1-cell]
+  \label{def_twisted_trace_left_dual}
+  \lean{Cattrace.ShadowStructure.twistedTraceLeft}
+  \leanok
+  \uses{def_shadow, def_dual_pair}
+  The left-dual counterpart of Definition 2.14 (the paper, line 353: 'There is a corresponding construction for twisted endomorphisms of N'; GOAL.md: 'Definition 2.14 and its left-dual counterpart'). Let B be a bicategory with a shadow ⟨−⟩ valued in a category T, N ∈ B(B', A) left dualizable with a left dual M ∈ B(A, B'), so that (M, N) is a dual pair with η : U\_A → M ⊙ N, ε : N ⊙ M → U\_B' (Definition 2.9), P ∈ B(A, A), Q ∈ B(B', B'), and φ : N ⊙ P → Q ⊙ N a 2-cell. The twisted trace of φ with respect to N is the map tr\_N(φ) : ⟨P⟩ → ⟨Q⟩ of T given by the composite ⟨P⟩ ≅ ⟨U\_A ⊙ P⟩ -{}-⟨η ⊙ id\_P⟩-{}-> ⟨M ⊙ N ⊙ P⟩ -{}-⟨id\_M ⊙ φ⟩-{}-> ⟨M ⊙ Q ⊙ N⟩ -{}-θ\_\{M, Q ⊙ N\}-{}-> ⟨Q ⊙ N ⊙ M⟩ -{}-⟨id\_Q ⊙ ε⟩-{}-> ⟨Q ⊙ U\_B'⟩ ≅ ⟨Q⟩ (isomorphisms at the ends: ⟨−⟩ of the unitors; associators suppressed). Theorems 5.5 and 1.1 use it with N := X left dualizable in B(A, A) with left dual X* (dual pair (X*, X), η\_X : U\_A → X* ⊙ X, ε\_X : X ⊙ X* → U\_A), P = Q := Y and φ : X ⊙ Y → Y ⊙ X, giving tr\_X(φ) : ⟨Y⟩ ≅ ⟨U\_A ⊙ Y⟩ → ⟨X* ⊙ X ⊙ Y⟩ → ⟨X* ⊙ Y ⊙ X⟩ → ⟨Y ⊙ X ⊙ X*⟩ → ⟨Y ⊙ U\_A⟩ ≅ ⟨Y⟩, which is the left column of the diagram of Figure fig:commuting\_traces (⟨η\_M ⊙ id⟩, ⟨id ⊙ φ⟩, θ, ⟨id ⊙ ε\_M⟩).
+
+  {\small \textit{Source.} Campbell-Ponto: line 353 after Definition 2.14 ('There is a corresponding construction for twisted endomorphisms of N'); its explicit form is read off the proof diagram of Theorem 5.5, literature/iterated\_traces-src/II-main\_umbra\_diagram.tex, nodes D1 → E1 → F1 → G1 → H1 (dashed arrow tr\_M(φ) ⊗ id) \textit{Lean module.} \texttt{Cattrace.Bicategory.TwistedTraceLeftDual}.}
+\end{definition}
+
+\begin{definition}[Mate (paper: Definition 2.18)]
+  \label{def_mate}
+  \lean{CategoryTheory.Bicategory.mateEquiv}
+  \mathlibok
+  Let B be a bicategory, M ∈ B(A, B) right dualizable with right dual N ∈ B(B, A), η : U\_A → M ⊙ N, ε : N ⊙ M → U\_B (Definition 2.9), P ∈ B(A, A), Q ∈ B(B, B), and f : P ⊙ M → M ⊙ Q a 2-cell (a twisted endomorphism of M). The mate of f is the 2-cell f* : N ⊙ P → Q ⊙ N defined as the composite N ⊙ P ≅ (N ⊙ P) ⊙ U\_A →(id ⊙ η) N ⊙ P ⊙ M ⊙ N →(id\_N ⊙ f ⊙ id\_N) N ⊙ M ⊙ Q ⊙ N →(ε ⊙ id) U\_B ⊙ (Q ⊙ N) ≅ Q ⊙ N (associators and unitors suppressed as in the paper).
+
+  {\small \textit{Source.} Campbell-Ponto: Definition 2.18 (defn:mate), Section 2.2, lines 387-392; PDF p.6. The general form, for two dual pairs (M, M*), (N, N*) and f : Q ⊙ M → N ⊙ P, is [PS13] Section 6, literature/ponto-shulman-shadows-traces-bicategories/src/traces\_bicat.tex lines 1317-1322 (PDF p.16) \textit{Lean.} Mathlib, \texttt{CategoryTheory.Bicategory.mateEquiv}.}
+\end{definition}
+
+\begin{proposition}[The trace of a 2-cell and of its mate agree (paper: Proposition 2.19)]
+  \label{prop_trace_with_dual}
+  \lean{Cattrace.ShadowStructure.twistedTrace_eq_twistedTraceLeft_mate}
+  \leanok
+  \uses{def_shadow, def_dual_pair, def_twisted_trace, def_twisted_trace_left_dual, def_mate}
+  \textbf{In the paper.} Proposition 2.19 [PS13, 7.6]: Let f : P ⊙ M → M ⊙ Q be a twisted endomorphism where M is right dualizable. Then tr(f) = tr(f*). [PS13] Proposition 7.6: If M is right dualizable and f : Q ⊙ M → M ⊙ P is any 2-cell, then tr(f) = tr(f*) (their Q, P are the paper's P, Q; their tr(f*) is 'the analogous notion of trace for the left dualizable object M*', line 1966).
+
+  \textbf{As formalized.} Let B be a bicategory with a shadow (⟨−⟩, θ) valued in a category T (Definition 2.12, def\_shadow). Let A and B be 0-cells (the paper's letters; B also names the bicategory), M ∈ B(A, B) right dualizable with a chosen right dual N ∈ B(B, A), i.e. (M, N) is a dual pair with η : U\_A → M ⊙ N and ε : N ⊙ M → U\_B satisfying the triangle identities (Definition 2.9, def\_dual\_pair), P ∈ B(A, A), Q ∈ B(B, B), and f : P ⊙ M → M ⊙ Q a 2-cell (a twisted endomorphism of M). Let f* : N ⊙ P → Q ⊙ N be the mate of f with respect to (η, ε) (Definition 2.18, def\_mate: (id\_N ⊙ η) ; (id\_N ⊙ f ⊙ id\_N) ; (ε ⊙ id\_\{Q⊙N\}) with the unitors and associators of B inserted). Then tr\_M(f) = tr\_N(f*) as morphisms ⟨P⟩ → ⟨Q⟩ of T, where both traces are formed with the same shadow ⟨−⟩ and the same η, ε: tr\_M(f) is the twisted trace of f with respect to the right dualizable M (Definition 2.14, def\_twisted\_trace), the composite ⟨P⟩ →⟨r\_P\textasciicircum{}\{-1\}⟩ ⟨P ⊙ U\_A⟩ →⟨P ◁ η⟩ ⟨P ⊙ (M ⊙ N)⟩ →⟨a\textasciicircum{}\{-1\}\_\{P,M,N\}⟩ ⟨(P ⊙ M) ⊙ N⟩ →⟨f ▷ N⟩ ⟨(M ⊙ Q) ⊙ N⟩ →θ\_\{M⊙Q, N\} ⟨N ⊙ (M ⊙ Q)⟩ →⟨a\textasciicircum{}\{-1\}\_\{N,M,Q\}⟩ ⟨(N ⊙ M) ⊙ Q⟩ →⟨ε ▷ Q⟩ ⟨U\_B ⊙ Q⟩ →⟨l\_Q⟩ ⟨Q⟩ (the right form: the coevaluation enters on the right of P and the evaluation leaves on the left of Q); and tr\_N(f*) is the twisted trace of f* with respect to the left dualizable N, whose left dual is M (the left-dual counterpart of Definition 2.14, def\_twisted\_trace\_left\_dual), the composite ⟨P⟩ →⟨l\_P\textasciicircum{}\{-1\}⟩ ⟨U\_A ⊙ P⟩ →⟨η ▷ P⟩ ⟨(M ⊙ N) ⊙ P⟩ →⟨a\_\{M,N,P\}⟩ ⟨M ⊙ (N ⊙ P)⟩ →⟨M ◁ f*⟩ ⟨M ⊙ (Q ⊙ N)⟩ →θ\_\{M, Q⊙N\} ⟨(Q ⊙ N) ⊙ M⟩ →⟨a\_\{Q,N,M\}⟩ ⟨Q ⊙ (N ⊙ M)⟩ →⟨Q ◁ ε⟩ ⟨Q ⊙ U\_B⟩ →⟨r\_Q⟩ ⟨Q⟩ (the left form: the coevaluation enters on the left of P and the evaluation leaves on the right of Q).
+
+The paper writes both as tr(f) = tr(f*) with associators and unitors suppressed; [PS13] calls the trace independent of the choice of (N, η, ε), but the statement here fixes one choice and uses it for f*, tr\_M(f) and tr\_N(f*). Conventions as in def\_dual\_pair: composition f ; g is diagrammatic (f then g); ⊙ is horizontal composition in diagrammatic order (X ∈ B(R, S), Y ∈ B(S, T) give X ⊙ Y ∈ B(R, T), Mathlib's X ≫ Y); X ◁ φ = id\_X ⊙ φ and φ ▷ Y = φ ⊙ id\_Y (Mathlib's whiskerings); a\_\{X,Y,Z\} : (X ⊙ Y) ⊙ Z → X ⊙ (Y ⊙ Z), l\_X : U ⊙ X → X, r\_X : X ⊙ U → X the associator and unitors of B; θ\_\{X,Y\} : ⟨X ⊙ Y⟩ → ⟨Y ⊙ X⟩ the shadow isomorphism.
+
+  {\small \textit{Source.} Campbell-Ponto: Proposition 2.19 (trace\_with\_dual), Section 2.2, lines 394-397, cited from [PS13, 7.6]; PDF p.6. Source of the proof: [PS13] Proposition 7.6 (thm:tr-dual), literature/ponto-shulman-shadows-traces-bicategories/src/traces\_bicat.tex lines 1965-2021 (statement lines 1968-1971, proof by the string diagram of Figure fig:trmate 'The trace of a mate', lines 1975-2021); PDF literature/ponto-shulman-shadows-traces-bicategories/0910.1306.pdf p.25 \textit{Lean module.} \texttt{Cattrace.Bicategory.TraceWithDual}.}
+\end{proposition}
+\begin{proof}
+  \leanok
+  The steps follow the cited source.
+  \begin{enumerate}
+    \item Unfold tr\_M(f). By Definition 2.14 (def\_twisted\_trace) for the dual pair (M, N), with the associators of B inserted where the typing requires (as in ps\_bicat\_7\_4, step 1), tr\_M(f) : ⟨P⟩ → ⟨Q⟩ is the composite in T ⟨r\_P\textasciicircum{}\{-1\}⟩ ; ⟨P ◁ η⟩ ; ⟨a\textasciicircum{}\{-1\}\_\{P,M,N\}⟩ ; ⟨f ▷ N⟩ ; θ\_\{M⊙Q, N\} ; ⟨a\textasciicircum{}\{-1\}\_\{N,M,Q\}⟩ ; ⟨ε ▷ Q⟩ ; ⟨l\_Q⟩ through ⟨P⟩, ⟨P ⊙ U\_A⟩, ⟨P ⊙ (M ⊙ N)⟩, ⟨(P ⊙ M) ⊙ N⟩, ⟨(M ⊙ Q) ⊙ N⟩, ⟨N ⊙ (M ⊙ Q)⟩, ⟨(N ⊙ M) ⊙ Q⟩, ⟨U\_B ⊙ Q⟩, ⟨Q⟩. The first four and the last three maps are the functors ⟨−⟩ : B(A, A) → T and ⟨−⟩ : B(B, B) → T applied to 2-cells of B; θ\_\{M⊙Q, N\} : ⟨(M ⊙ Q) ⊙ N⟩ → ⟨N ⊙ (M ⊙ Q)⟩ is the shadow isomorphism for M ⊙ Q ∈ B(A, B), N ∈ B(B, A).
+    \item Unfold tr\_N(f*). N is left dualizable with left dual M: the same dual pair (M, N) with the same η, ε (Definition 2.9). By def\_twisted\_trace\_left\_dual with ψ := f* : N ⊙ P → Q ⊙ N, where f* is the mate of Definition 2.18 (def\_mate) formed with the same η and ε, tr\_N(f*) : ⟨P⟩ → ⟨Q⟩ is the composite ⟨l\_P\textasciicircum{}\{-1\}⟩ ; ⟨η ▷ P⟩ ; ⟨a\_\{M,N,P\}⟩ ; ⟨M ◁ f*⟩ ; θ\_\{M, Q⊙N\} ; ⟨a\_\{Q,N,M\}⟩ ; ⟨Q ◁ ε⟩ ; ⟨r\_Q⟩ through ⟨P⟩, ⟨U\_A ⊙ P⟩, ⟨(M ⊙ N) ⊙ P⟩, ⟨M ⊙ (N ⊙ P)⟩, ⟨M ⊙ (Q ⊙ N)⟩, ⟨(Q ⊙ N) ⊙ M⟩, ⟨Q ⊙ (N ⊙ M)⟩, ⟨Q ⊙ U\_B⟩, ⟨Q⟩, with θ\_\{M, Q⊙N\} : ⟨M ⊙ (Q ⊙ N)⟩ → ⟨(Q ⊙ N) ⊙ M⟩ the shadow isomorphism for M ∈ B(A, B), Q ⊙ N ∈ B(B, A).
+    \item The mate against the coevaluation (the left half of [PS13]'s Figure fig:trmate: the M-string running from the mate's coevaluation is pulled straight). Put α := l\_P\textasciicircum{}\{-1\} ; (η ▷ P) ; a\_\{M,N,P\} ; (M ◁ f*) : P → M ⊙ (Q ⊙ N) and β := r\_P\textasciicircum{}\{-1\} ; (P ◁ η) ; a\textasciicircum{}\{-1\}\_\{P,M,N\} ; (f ▷ N) ; a\_\{M,Q,N\} : P → M ⊙ (Q ⊙ N), 2-cells of B(A, A). Then α = β: this is mathlib\_mate\_unit\_pasting for the dual pair (M, N), f and its mate f* (in Mathlib, mateEquiv\_eq\_iff adj adj f \_ unfolded with Adjunction.homEquiv₁\_symm\_apply and Adjunction.homEquiv₂\_apply; its content is one interchange of η with β and the triangle identity (T1), written out in the leaf's note).
+    \item Shadows of α and β. ⟨−⟩ : B(A, A) → T is a functor, so (step 2) ⟨l\_P\textasciicircum{}\{-1\}⟩ ; ⟨η ▷ P⟩ ; ⟨a\_\{M,N,P\}⟩ ; ⟨M ◁ f*⟩ = ⟨α⟩, and (step 1) ⟨r\_P\textasciicircum{}\{-1\}⟩ ; ⟨P ◁ η⟩ ; ⟨a\textasciicircum{}\{-1\}\_\{P,M,N\}⟩ ; ⟨f ▷ N⟩ = ⟨β⟩ ; ⟨a\textasciicircum{}\{-1\}\_\{M,Q,N\}⟩, because a\_\{M,Q,N\} is an isomorphism of B(A, A) and ⟨a\_\{M,Q,N\}⟩ ; ⟨a\textasciicircum{}\{-1\}\_\{M,Q,N\}⟩ = ⟨a\_\{M,Q,N\} ; a\textasciicircum{}\{-1\}\_\{M,Q,N\}⟩ = ⟨id⟩ = id. By step 3, ⟨α⟩ = ⟨β⟩. Hence tr\_N(f*) = ⟨β⟩ ; θ\_\{M, Q⊙N\} ; ⟨a\_\{Q,N,M\}⟩ ; ⟨Q ◁ ε⟩ ; ⟨r\_Q⟩ and tr\_M(f) = ⟨β⟩ ; ⟨a\textasciicircum{}\{-1\}\_\{M,Q,N\}⟩ ; θ\_\{M⊙Q, N\} ; ⟨a\textasciicircum{}\{-1\}\_\{N,M,Q\}⟩ ; ⟨ε ▷ Q⟩ ; ⟨l\_Q⟩, both ⟨P⟩ → ⟨M ⊙ (Q ⊙ N)⟩ → ⟨Q⟩.
+    \item Contracting N ⊙ M on either side of Q (the right half of Figure fig:trmate). By lem\_shadow\_contract\_either\_side with R := A, S := B, the 1-cells M, N, Q and e := ε : N ⊙ M → U\_B: θ\_\{M, Q⊙N\} ; ⟨a\_\{Q,N,M\}⟩ ; ⟨Q ◁ ε⟩ ; ⟨r\_Q⟩ = ⟨a\textasciicircum{}\{-1\}\_\{M,Q,N\}⟩ ; θ\_\{M⊙Q, N\} ; ⟨a\textasciicircum{}\{-1\}\_\{N,M,Q\}⟩ ; ⟨ε ▷ Q⟩ ; ⟨l\_Q⟩ as morphisms ⟨M ⊙ (Q ⊙ N)⟩ → ⟨Q⟩ of T (its proof: the hexagon axiom (i) of the shadow with (M, Q, N), the naturality of θ\_\{Q,−\} at ε, and the unit axiom (ii) θ\_\{Q, U\_B\} ; ⟨l\_Q⟩ = ⟨r\_Q⟩).
+    \item Conclusion. Precomposing the identity of step 5 with ⟨β⟩ : ⟨P⟩ → ⟨M ⊙ (Q ⊙ N)⟩ and using the two expressions of step 4 (associativity of composition in T): tr\_N(f*) = ⟨β⟩ ; (left side of step 5) = ⟨β⟩ ; (right side of step 5) = tr\_M(f). This is the claim tr\_M(f) = tr\_N(f*).
+  \end{enumerate}
+
+  {\small The proof also uses 1 further node of the project's dependency graph that this blueprint does not show: \texttt{lem\_shadow\_contract\_either\_side}.}
+\end{proof}
+
+\begin{lemma}[The trace with respect to a unit 1-cell (Ponto-Shulman, Proposition 7.4)]
+  \label{ps_bicat_7_4}
+  \lean{Cattrace.ShadowStructure.twistedTrace_adjunctionId}
+  \leanok
+  \uses{def_shadow, def_twisted_trace, def_dual_pair}
+  Let B be a bicategory with a shadow ⟨−⟩ valued in a category T (Definition 2.12), R a 0-cell, P, Q ∈ B(R, R) and f : P ⊙ U\_R → U\_R ⊙ Q a 2-cell. Form the twisted trace of f with respect to the unit U\_R (Definition 2.14 with M := U\_R, N := U\_R and the dual pair (U\_R, U\_R) of mathlib\_identity\_adjunction, η\_U = r\_\{U\_R\}\textasciicircum{}\{-1\}, ε\_U = r\_\{U\_R\}): tr\_\{U\_R\}(f) : ⟨P⟩ → ⟨Q⟩. Then tr\_\{U\_R\}(f) = ⟨r\_P\textasciicircum{}\{-1\} ; f ; l\_Q⟩, the shadow functor applied to the 2-cell P -{}-r\_P\textasciicircum{}\{-1\}-{}-> P ⊙ U\_R -{}-f-{}-> U\_R ⊙ Q -{}-l\_Q-{}-> Q, i.e. to f with the unit isomorphisms of B absorbed. Ponto–Shulman write this as tr(f) = ⟨f⟩, suppressing the unit isomorphisms, in their letters f : Q ⊙ U\_R → U\_R ⊙ P (their Q, P are this node's P, Q, after Definition 2.14 of the paper). Composition is written diagrammatically, f ; g = f then g; ⊙ is horizontal composition, a, l, r the associator and unitors of B.
+
+  {\small \textit{Source.} Ponto-Shulman, Shadows and traces in bicategories: Proposition 7.4 (thm:tr-unit), Section 7 'Properties of trace in bicategories with shadows', lines 1871-1877 of traces\_bicat.tex; PDF literature/ponto-shulman-shadows-traces-bicategories/0910.1306.pdf pages 23-24 (arXiv v3, 7 Nov 2012). Cited by the paper as [PS13, 7.4] at line 639 (\textbackslash{}cite[7.4]\{ps:bicat\}); the numbering of this arXiv version agrees with the paper's citations [7.5] (Theorem 2.16 = thm:tr-vfunc) and [7.6] (Proposition 2.19 = thm:tr-dual). \textit{Lean module.} \texttt{Cattrace.Bicategory.TwistedTraceUnit}.}
+\end{lemma}
+\begin{proof}
+  \leanok
+  The steps were written during the project.
+  \begin{enumerate}
+    \item Unfold Definition 2.14 with M = N = U\_R, the dual pair (U\_R, U\_R) with η\_U = r\_U\textasciicircum{}\{-1\} : U\_R → U\_R ⊙ U\_R and ε\_U = r\_U : U\_R ⊙ U\_R → U\_R, P and Q, and the associators of B inserted where the typing requires: tr\_\{U\_R\}(f) is the composite ⟨P⟩ -{}-⟨r\_P\textasciicircum{}\{-1\}⟩-{}-> ⟨P ⊙ U⟩ -{}-⟨id\_P ⊙ η\_U⟩-{}-> ⟨P ⊙ (U ⊙ U)⟩ -{}-⟨a\textasciicircum{}\{-1\}⟩-{}-> ⟨(P ⊙ U) ⊙ U⟩ -{}-⟨f ⊙ id\_U⟩-{}-> ⟨(U ⊙ Q) ⊙ U⟩ -{}-θ\_\{U ⊙ Q, U\}-{}-> ⟨U ⊙ (U ⊙ Q)⟩ -{}-⟨a\textasciicircum{}\{-1\}⟩-{}-> ⟨(U ⊙ U) ⊙ Q⟩ -{}-⟨ε\_U ⊙ id\_Q⟩-{}-> ⟨U ⊙ Q⟩ -{}-⟨l\_Q⟩-{}-> ⟨Q⟩ (U := U\_R).
+    \item The first two inner 2-cells compose to the inverse right unitor of P ⊙ U: (id\_P ⊙ η\_U) ; a\textasciicircum{}\{-1\} = (id\_P ⊙ r\_U\textasciicircum{}\{-1\}) ; a\textasciicircum{}\{-1\} = r\_\{P ⊙ U\}\textasciicircum{}\{-1\} : P ⊙ U → (P ⊙ U) ⊙ U, because r\_\{P ⊙ U\} = a\_\{P,U,U\} ; (id\_P ⊙ r\_U) (the unit coherence of a bicategory, Mathlib \texttt{Bicategory.rightUnitor\_comp}: (ρ\_ (f ≫ g)).hom = (α\_ f g (𝟙 c)).hom ≫ f ◁ (ρ\_ g).hom).
+    \item The last two inner 2-cells compose to the left unitor of U ⊙ Q: a\textasciicircum{}\{-1\} ; (ε\_U ⊙ id\_Q) = a\textasciicircum{}\{-1\} ; (r\_U ⊙ id\_Q) = a\textasciicircum{}\{-1\} ; (l\_U ⊙ id\_Q) = l\_\{U ⊙ Q\} : U ⊙ (U ⊙ Q) → U ⊙ Q, because l\_U = r\_U for the unit 1-cell (Mathlib \texttt{Bicategory.unitors\_equal}) and l\_\{U ⊙ Q\} = a\_\{U,U,Q\}\textasciicircum{}\{-1\} ; (l\_U ⊙ id\_Q) (Mathlib \texttt{Bicategory.leftUnitor\_comp}: (λ\_ (f ≫ g)).hom = (α\_ (𝟙 a) f g).inv ≫ (λ\_ f).hom ▷ g).
+    \item By the unit axiom (ii) of a shadow applied to the 1-cell U ⊙ Q ∈ B(R, R): θ\_\{U ⊙ Q, U\} ; ⟨l\_\{U ⊙ Q\}⟩ = ⟨r\_\{U ⊙ Q\}⟩ : ⟨(U ⊙ Q) ⊙ U⟩ → ⟨U ⊙ Q⟩. With the previous step, θ\_\{U ⊙ Q, U\} ; ⟨a\textasciicircum{}\{-1\}⟩ ; ⟨ε\_U ⊙ id\_Q⟩ = ⟨r\_\{U ⊙ Q\}⟩.
+    \item So far tr\_\{U\_R\}(f) = ⟨r\_P\textasciicircum{}\{-1\}⟩ ; ⟨r\_\{P ⊙ U\}\textasciicircum{}\{-1\}⟩ ; ⟨f ⊙ id\_U⟩ ; ⟨r\_\{U ⊙ Q\}⟩ ; ⟨l\_Q⟩. By naturality of the right unitor in the 2-cell f : P ⊙ U → U ⊙ Q (Mathlib \texttt{Bicategory.rightUnitor\_naturality}: (f ▷ U) ; r\_\{U ⊙ Q\} = r\_\{P ⊙ U\} ; f), r\_\{P ⊙ U\}\textasciicircum{}\{-1\} ; (f ⊙ id\_U) ; r\_\{U ⊙ Q\} = f, and ⟨−⟩ is a functor, so the middle three maps compose to ⟨f⟩.
+    \item Hence tr\_\{U\_R\}(f) = ⟨r\_P\textasciicircum{}\{-1\}⟩ ; ⟨f⟩ ; ⟨l\_Q⟩ = ⟨r\_P\textasciicircum{}\{-1\} ; f ; l\_Q⟩ by functoriality of ⟨−⟩, which is the claim.
+  \end{enumerate}
+\end{proof}
+
+\begin{lemma}[Two 2-cells out of, or into, a unit 1-cell interchange]
+  \label{lem_unit_cell_interchange}
+  \lean{CategoryTheory.Bicategory.unitCells_interchange, CategoryTheory.Bicategory.counitCells_interchange}
+  \leanok
+  Let B be a bicategory; composition in diagrammatic order (f ⊙ g = 'f then g', Mathlib f ≫ g; α ; β = 'α then β'), U\_a the unit 1-cell of a 0-cell a, a\_\{x,y,z\} : (x ⊙ y) ⊙ z ⇒ x ⊙ (y ⊙ z), l\_x : U ⊙ x ⇒ x, r\_x : x ⊙ U ⇒ x the associator and unitors, x ◁ η and η ▷ y the whiskerings.
+
+Statement (one conjunction, two identities): FOR ALL 1-cells f : a → b, g : b → a, h : a → c, k : c → a and 2-cells η₁ : U\_a ⇒ f ⊙ g, η₂ : U\_a ⇒ h ⊙ k, as 2-cells U\_a ⇒ f ⊙ ((g ⊙ h) ⊙ k), η₂ ; (l\_h⁻¹ ▷ k) ; ((η₁ ▷ h) ▷ k) ; (a\_\{f,g,h\} ▷ k) ; a\_\{f, g ⊙ h, k\} = η₁ ; (f ◁ r\_g⁻¹) ; (f ◁ (g ◁ η₂)) ; (f ◁ a\_\{g,h,k\}⁻¹) (two 2-cells out of the unit 1-cell interchange; Lean unitCells\_interchange), AND for all 1-cells f : b → a, g : a → b, h : c → a, k : a → c and 2-cells ε₁ : k ⊙ h ⇒ U\_a, ε₂ : g ⊙ f ⇒ U\_a, as 2-cells (k ⊙ (h ⊙ g)) ⊙ f ⇒ U\_a, a\_\{k, h ⊙ g, f\} ; (k ◁ a\_\{h,g,f\}) ; (k ◁ (h ◁ ε₂)) ; (k ◁ r\_h) ; ε₁ = (a\_\{k,h,g\}⁻¹ ▷ f) ; ((ε₁ ▷ g) ▷ f) ; (l\_g ▷ f) ; ε₂ (two 2-cells into the unit 1-cell interchange; Lean counitCells\_interchange). In Theorem 5.5 (thm\_main\_umbra, steps 8 and 12) the two identities are used with f = *M, g = M, h = N, k = N*, η₁ = η\_M, η₂ = η\_N, ε₁ = ε\_N, ε₂ = ε\_M, all 1-cells in B(A, A): the two regions of Figure 5.6 whose vertices are ⟨⟨U\_A⟩, ⟨⟨N ⊙ N*⟩, ⟨⟨*M ⊙ M⟩, ⟨⟨*M ⊙ M ⊙ N ⊙ N*⟩ and ⟨N* ⊙ N ⊙ M ⊙ *M⟩⟩, ⟨N* ⊙ N⟩⟩, ⟨M ⊙ *M⟩⟩, ⟨U\_A⟩⟩, which the paper's text does not single out (it says 'the remaining small squares commute by naturality of the penumbra structure maps'; these two commute by the interchange law of B instead).
+
+  {\small \textit{Source.} Campbell-Ponto: implicit in the proof of Theorem 5.5 (thm:main\_umbra), lines 942-951, and Figure 5.6 (fig:commuting\_traces, II-main\_umbra\_diagram.tex): the two regions named above; the statement is a general fact about bicategories (the interchange law whisker\_exchange conjugated by coherence isomorphisms), not stated in the paper or in Mathlib \textit{Lean module.} \texttt{Cattrace.Bicategory.UnitInterchange}.}
+\end{lemma}
+\begin{proof}
+  \leanok
+  The steps were written during the project.
+  \begin{enumerate}
+    \item First identity (unitCells\_interchange): Both sides are 2-cells U\_a ⇒ f ⊙ ((g ⊙ h) ⊙ k). Rewrite the left side as l\_\{U\_a\}⁻¹ ; (U\_a ◁ η₂) ; (η₁ ▷ (h ⊙ k)) ; a\_\{f,g,h ⊙ k\} ; (f ◁ a\_\{g,h,k\}⁻¹): the two sides contain the same 2-cells η₂, η₁ in the same order and differ only by structural 2-cells (unitors, associators, whiskerings by units), which agree by naturality of l and a (η₂ = l\_\{U\_a\}⁻¹ ; (U\_a ◁ η₂) ; l\_\{h ⊙ k\}, (η₁ ▷ h) ▷ k = a\_\{U\_a,h,k\} ; (η₁ ▷ (h ⊙ k)) ; a\_\{f ⊙ g,h,k\}⁻¹) and by coherence for bicategories (Mathlib's \texttt{bicategory} tactic).
+    \item First identity (unitCells\_interchange): By the interchange law whisker\_exchange with the 2-cells η₁ : U\_a ⇒ f ⊙ g and η₂ : U\_a ⇒ h ⊙ k, (U\_a ◁ η₂) ; (η₁ ▷ (h ⊙ k)) = (η₁ ▷ U\_a) ; ((f ⊙ g) ◁ η₂).
+    \item First identity (unitCells\_interchange): The result l\_\{U\_a\}⁻¹ ; (η₁ ▷ U\_a) ; ((f ⊙ g) ◁ η₂) ; a\_\{f,g,h ⊙ k\} ; (f ◁ a\_\{g,h,k\}⁻¹) equals the right side η₁ ; (f ◁ r\_g⁻¹) ; (f ◁ (g ◁ η₂)) ; (f ◁ a\_\{g,h,k\}⁻¹): same 2-cells η₁, η₂ in the same order; the structural parts agree by naturality of r and a (η₁ = r\_\{U\_a\}⁻¹ ; (η₁ ▷ U\_a) ; r\_\{f ⊙ g\}, (f ⊙ g) ◁ η₂ = a\_\{f,g,U\_a\}⁻¹ ; (f ◁ (g ◁ η₂)) ; a\_\{f,g,h ⊙ k\}), by l\_\{U\_a\} = r\_\{U\_a\} (Mathlib unitors\_equal) and by coherence (\texttt{bicategory}).
+    \item Second identity (counitCells\_interchange): the mirror image: rewrite the left side as a\_\{k,h ⊙ g,f\} ; (k ◁ a\_\{h,g,f\}) ; a\_\{k,h,g ⊙ f\}⁻¹ ; ((k ⊙ h) ◁ ε₂) ; (ε₁ ▷ U\_a) ; l\_\{U\_a\} (same 2-cells ε₂, ε₁ in the same order, structural parts by naturality of r, a and coherence); apply whisker\_exchange to ε₁ : k ⊙ h ⇒ U\_a and ε₂ : g ⊙ f ⇒ U\_a, ((k ⊙ h) ◁ ε₂) ; (ε₁ ▷ U\_a) = (ε₁ ▷ (g ⊙ f)) ; (U\_a ◁ ε₂); the result equals the right side (a\_\{k,h,g\}⁻¹ ▷ f) ; ((ε₁ ▷ g) ▷ f) ; (l\_g ▷ f) ; ε₂ by naturality of l, a, l\_\{U\_a\} = r\_\{U\_a\} and coherence.
+  \end{enumerate}
+\end{proof}

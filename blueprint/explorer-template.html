@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iterated traces in Lean · dependency explorer</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f7f8fa; --fg:#202630; --paper:#fff; --muted:#59616d; --line:#dbe0e7; --edge:#98a0ad; --accent:#2855ad; --blocked:#b13c36; --body:#246953; --stated:#386aa4; --leaf:#504e82; --planned:#72767e; }
+  @media(prefers-color-scheme:dark) { :root { --bg:#171b21; --fg:#e1e6ed; --paper:#20262e; --muted:#b0bac8; --line:#3b4553; --edge:#7d899a; --accent:#9ebcff; --blocked:#f39c97; --body:#8bceb5; --stated:#9abbeb; --leaf:#b7b2ef; --planned:#b3b9c2; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  header, main { max-width:1600px; margin:auto; padding:22px 28px; }
+  header { padding-bottom:12px; }
+  h1 { font-size:26px; font-weight:600; margin:0 0 4px; }
+  h2 { font-size:17px; font-weight:600; margin:0 0 12px; }
+  h3 { font-size:14px; margin:18px 0 7px; }
+  p { margin:5px 0 12px; }
+  .muted { color:var(--muted); }
+  #summary { display:flex; gap:22px; flex-wrap:wrap; margin:16px 0 4px; }
+  #summary b { font-size:20px; font-variant-numeric:tabular-nums; margin-right:5px; }
+  .toolbar { display:flex; align-items:end; gap:12px; flex-wrap:wrap; margin-bottom:15px; }
+  label { display:grid; gap:5px; color:var(--muted); }
+  input,select,button { font:inherit; color:var(--fg); background:var(--paper); border:1px solid var(--line); border-radius:6px; min-height:36px; padding:6px 10px; }
+  button { cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button[aria-pressed="true"] { background:var(--fg); color:var(--bg); }
+  select { max-width:100%; }
+  #root-select { width:325px; }
+  #search { width:260px; }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 350px; gap:20px; align-items:start; }
+  .graph-wrap { border:1px solid var(--line); border-radius:8px; background:var(--paper); overflow:auto; height:65vh; min-height:380px; }
+  #graph { display:block; }
+  .graph-node { cursor:pointer; }
+  .graph-node rect { fill:var(--paper); stroke:var(--line); stroke-width:1.2; }
+  .graph-node.selected rect, .graph-node:focus rect { stroke:var(--accent); stroke-width:2.5; }
+  .graph-node text { fill:var(--fg); font:12px system-ui,sans-serif; pointer-events:none; }
+  .graph-node .node-state { fill:var(--muted); font-size:11px; }
+  .graph-edge { fill:none; stroke:var(--edge); stroke-width:1; opacity:.5; }
+  .graph-edge.proof { stroke-dasharray:5 4; }
+  .graph-edge.active { stroke:var(--accent); opacity:1; stroke-width:1.8; }
+  .column-label { fill:var(--muted); font:12px system-ui,sans-serif; }
+  .legend { display:flex; gap:8px 18px; flex-wrap:wrap; margin:12px 0; color:var(--muted); font-size:12px; }
+  .legend span { display:inline-flex; gap:6px; align-items:center; }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--planned); display:inline-block; flex-shrink:0; }
+  .dot.blocked { background:var(--blocked); }
+  .dot.body { background:var(--body); }
+  .dot.stated { background:var(--stated); }
+  .dot.mathlib { background:var(--leaf); }
+  .dot.combined { background:var(--planned); }
+  aside { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:20px; overflow-wrap:anywhere; }
+  #detail-id { font-family:ui-monospace,monospace; font-size:14px; }
+  .state { color:var(--muted); display:flex; gap:7px; align-items:center; margin:10px 0; }
+  .links { display:flex; flex-wrap:wrap; gap:6px; }
+  .links button { text-align:left; font-size:12px; min-height:30px; overflow-wrap:anywhere; }
+  .links button.statement { border-left:3px solid var(--stated); }
+  .links button.proof { border-left:3px dashed var(--muted); }
+  ol { padding-left:20px; }
+  li { margin:8px 0; }
+  a { color:var(--accent); }
+  code { font:12px/1.5 ui-monospace,monospace; overflow-wrap:anywhere; }
+  #blueprint article { border-bottom:1px solid var(--line); padding:18px 0; }
+  #blueprint article:first-child { padding-top:0; }
+  #blueprint article h2 button { text-align:left; font-weight:600; overflow-wrap:anywhere; }
+  #notice { padding:12px 0; font-size:12px; }
+  details { margin-top:12px; }
+  [hidden] { display:none !important; }
+  @media(max-width:1000px) { .layout { grid-template-columns:minmax(0,1fr); } aside { max-width:100%; } }
+  @media(max-width:520px) { header,main { padding:16px; } .toolbar>label { width:100%; } #root-select,#search { width:100%; } .graph-wrap { height:55vh; } }
+</style>
+<header>
+  <h1>Iterated traces in Lean <span id="project" hidden></span></h1>
+  <p class="muted">Dependency explorer for the formalization of Campbell–Ponto, <em>Iterated traces in 2-categories and Lefschetz theorems</em> · targets on the left, prerequisites on the right</p>
+  <div id="summary"></div>
+  <p id="timestamp" class="muted"></p>
+</header>
+<main>
+  <div class="toolbar">
+    <label>Target or focused node<select id="root-select"></select></label>
+    <label>Dependency depth<select id="depth"><option value="1">Direct dependencies</option><option value="2">Two steps</option><option value="99">Full closure</option></select></label>
+    <label>Find a node<input id="search" list="node-list" placeholder="Node id or text"><datalist id="node-list"></datalist></label>
+    <button id="inspect">Inspect</button>
+    <button id="graph-mode" aria-pressed="true">Graph</button>
+    <button id="blueprint-mode" aria-pressed="false">Blueprint</button>
+  </div>
+  <div class="layout">
+    <section aria-label="Dependency view">
+      <p id="view-summary" class="muted" aria-live="polite"></p>
+      <div id="graph-panel">
+        <div class="toolbar"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit">Fit width</button><button id="actual">Actual size</button><span class="muted">Scroll to explore · select a node for details</span></div>
+        <div class="graph-wrap"><svg id="graph" role="group" aria-label="Recorded statement and proof dependencies"></svg></div>
+      </div>
+      <div id="blueprint" hidden></div>
+      <div class="legend" id="legend"></div>
+      <p class="muted">Solid arrows: needed to state a result. Dashed arrows: used in its recorded proof.</p>
+      <p id="notice" class="muted">This page shows the project's dependency graph of statements: the 751 nodes that the nine targets depend on, with the statements and proofs in words that were written during the project. “Formalized” means that the node's Lean module is in this repository; every module in it is free of <code>sorry</code>. “Mathlib” marks a notion or fact taken from Mathlib. “Not used by the Lean proofs” and “Cited, not formalized” mark nodes that a proof in words cites but that the Lean proofs do not rely on: their Lean modules, where they exist, are not among the modules the targets import, and are not in this repository. The arrows are the dependencies the project recorded; they can differ from the imports of the Lean modules.</p>
+      <details hidden><summary>Snapshot notes</summary><p><code id="regenerate"></code></p><ul id="warnings"></ul></details>
+    </section>
+    <aside id="detail" aria-label="Selected node" aria-live="polite"></aside>
+  </div>
+</main>
+<script id="snapshot" type="application/json">__SHEAF_SNAPSHOT__</script>
+<script>
+  "use strict";
+  const data = JSON.parse(document.getElementById('snapshot').textContent);
+  const nodes = new Map(data.nodes.map(n => [n.id,n]));
+  const labels = {body:'Formalized (statement and proof)',stated:'Formalized (definition)',mathlib:'Mathlib',planned:'Not used by the Lean proofs',combined:'Conjunction of two nodes',blocked:'Cited, not formalized'};
+  const colors = {blocked:'--blocked',body:'--body',stated:'--stated',mathlib:'--leaf',planned:'--planned',combined:'--planned'};
+  const out = new Map(data.nodes.map(n=>[n.id,[]]));
+  const incoming = new Map(data.nodes.map(n=>[n.id,[]]));
+  for (const edge of data.edges) { out.get(edge.from)?.push(edge); incoming.get(edge.to)?.push(edge); }
+  const $ = id => document.getElementById(id);
+  function el(tag,text,cls) { const e=document.createElement(tag); if(text!==undefined)e.textContent=text; if(cls)e.className=cls; return e; }
+  function dot(status) { return el('span',undefined,'dot '+status); }
+  function option(value,text) { const e=el('option',text);e.value=value;return e; }
+  function textValue(value) { return typeof value==='string'?value:JSON.stringify(value,null,2); }
+  const targets=data.nodes.filter(n=>n.target);
+  $('project').textContent=' / '+data.project;
+  $('timestamp').textContent='Generated '+new Date(data.generated).toLocaleString();
+  $('regenerate').textContent='python3 docs/render_dag.py '+data.project;
+  for (const [value,label] of [[data.nodes.length,'nodes'],[targets.length,'targets'],[(data.counts.body||0)+(data.counts.stated||0),'formalized in this repository'],[data.counts.mathlib||0,'from Mathlib']]) {
+    const span=el('span');span.append(el('b',value),document.createTextNode(label));$('summary').append(span);
+  }
+  $('root-select').append(option('*','All targets'));
+  for(const n of targets.sort((a,b)=>a.id.localeCompare(b.id)))$('root-select').append(option(n.id,n.id));
+  for(const n of data.nodes)$('node-list').append(option(n.id,n.id));
+  for(const [key,label] of Object.entries(labels)){const item=el('span');item.append(dot(key),document.createTextNode(label));$('legend').append(item);}
+  for(const note of data.warnings)$('warnings').append(el('li',note));
+  $('warnings').append(el('li',data.merged+' merged records are omitted; their dependencies resolve to surviving nodes.'));
+  let root=targets.find(n=>n.id==='thm_main_bzn')?.id||targets[0]?.id||data.nodes[0].id;
+  let selected=root, scale=1, graphWidth=1, graphHeight=1, visible=[], positions=new Map();
+  let mode='graph';
+  function setRoot(id) {
+    root=id;
+    if(!Array.from($('root-select').options).some(o=>o.value===id))$('root-select').append(option(id,id));
+    $('root-select').value=id;
+    selected=id==='*'?targets[0]?.id||data.nodes[0].id:id;
+    draw();showDetails(selected);
+  }
+  function nodeButton(id,type) {
+    const button=el('button',id,type);button.type='button';button.addEventListener('click',()=>select(id));return button;
+  }
+  function showDetails(id) {
+    const n=nodes.get(id);if(!n)return;
+    const panel=$('detail');panel.replaceChildren();
+    panel.append(el('h2',n.id));panel.firstChild.id='detail-id';
+    const status=el('p',undefined,'state');status.append(dot(n.status),document.createTextNode(labels[n.status]));panel.append(status);
+    if(n.target)panel.append(el('p','One of the nine targets','muted'));
+    if(n.owner)panel.append(el('p','Claim: '+n.owner+(n.claimedSince?' · since '+n.claimedSince:'')));
+    if(n.blocked)panel.append(el('p',textValue(n.blocked)));
+    panel.append(el('h3','Statement'),el('p',textValue(n.statement)));
+    if(n.module){panel.append(el('h3','Lean mapping'),el('p',n.module),el('code',textValue(n.declaration)));}
+    if(n.proofNote)panel.append(el('p',textValue(n.proofNote),'muted'));
+    if(n.source){panel.append(el('h3','Source'),el('p',textValue(n.source)));}
+    panel.append(el('h3','Recorded dependencies'));
+    const links=el('div',undefined,'links');
+    for(const edge of out.get(id)||[])links.append(nodeButton(edge.to,edge.type));
+    if(!links.childElementCount)links.append(el('p','No recorded dependencies.','muted'));
+    panel.append(links);
+    if(n.proof?.length){const disclosure=el('details');disclosure.append(el('summary','Recorded proof steps'));const list=el('ol');
+      if(Array.isArray(n.proof)){for(const step of n.proof)list.append(el('li',typeof step==='string'?step:textValue(step.step||step)));}else list.append(el('li',textValue(n.proof)));
+      disclosure.append(list);panel.append(disclosure);
+    }
+    const focus=el('button','Focus this node’s dependencies');focus.addEventListener('click',()=>setRoot(id));panel.append(el('h3','Explore'),focus);
+    const source=el('a',n.module?'Open the Lean module':'');source.href=n.link;panel.append(el('p'),source);
+  }
+  function select(id){selected=id;showDetails(id);highlight();}
+  function highlight(){
+    for(const group of $('graph').querySelectorAll('.graph-node'))group.classList.toggle('selected',group.dataset.id===selected);
+    for(const path of $('graph').querySelectorAll('.graph-edge'))path.classList.toggle('active',path.dataset.from===selected||path.dataset.to===selected);
+  }
+  function svgEl(name,attrs={},text){const e=document.createElementNS('http://www.w3.org/2000/svg',name);for(const [key,value] of Object.entries(attrs))e.setAttribute(key,value);if(text!==undefined)e.textContent=text;return e;}
+  function resize(){ $('graph').style.width=(graphWidth*scale)+'px';$('graph').style.height=(graphHeight*scale)+'px'; }
+  function draw(){
+    const starts=root==='*'?targets.map(n=>n.id):[root];
+    const depth=Number($('depth').value), levels=new Map(starts.map(id=>[id,0])), queue=[...starts];
+    for(let i=0;i<queue.length;i++){const id=queue[i],level=levels.get(id);if(level>=depth)continue;for(const edge of out.get(id)||[]){if(!levels.has(edge.to)){levels.set(edge.to,level+1);queue.push(edge.to);}}}
+    visible=Array.from(levels.keys());
+    const groups=[];for(const [id,level] of levels){(groups[level]??=[]).push(id);}
+    for(const group of groups)group.sort((a,b)=>(nodes.get(a).status==='blocked'?-1:0)-(nodes.get(b).status==='blocked'?-1:0)||a.localeCompare(b));
+    const width=250,height=72,gapX=90,gapY=22,pad=24;
+    graphWidth=pad*2+groups.length*(width+gapX)-gapX;
+    graphHeight=Math.max(240,Math.max(...groups.map(g=>g.length))*(height+gapY)+50);
+    positions=new Map();
+    groups.forEach((group,level)=>group.forEach((id,index)=>positions.set(id,{x:pad+level*(width+gapX),y:44+index*(height+gapY)})));
+    const svg=$('graph');svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${graphWidth} ${graphHeight}`);
+    const defs=svgEl('defs'),marker=svgEl('marker',{id:'arrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto'});
+    marker.append(svgEl('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'var(--edge)'}));defs.append(marker);svg.append(defs);
+    const visibleEdges=data.edges.filter(e=>levels.has(e.from)&&levels.has(e.to));
+    for(const edge of visibleEdges){const a=positions.get(edge.from),b=positions.get(edge.to),x1=a.x+width,y1=a.y+height/2,x2=b.x,y2=b.y+height/2;
+      const path=svgEl('path',{d:`M${x1},${y1} C${x1+45},${y1} ${x2-45},${y2} ${x2},${y2}`,class:'graph-edge '+edge.type,'marker-end':'url(#arrow)'});path.dataset.from=edge.from;path.dataset.to=edge.to;svg.append(path);
+    }
+    groups.forEach((_,i)=>svg.append(svgEl('text',{x:pad+i*(width+gapX),y:23,class:'column-label'},i===0?'Focused targets / result':'Dependency distance '+i)));
+    for(const id of visible){const n=nodes.get(id),p=positions.get(id),g=svgEl('g',{transform:`translate(${p.x},${p.y})`,class:'graph-node',tabindex:0,role:'button','aria-label':id+'; '+labels[n.status]});g.dataset.id=id;
+      g.append(svgEl('title',{},id+' · '+labels[n.status]+(n.owner?' · '+n.owner:'')),svgEl('rect',{width,height,rx:6}),svgEl('circle',{cx:13,cy:16,r:4,fill:`var(${colors[n.status]})`}));
+      const parts=id.replaceAll('_',' ').match(/.{1,32}(?:\s|$)|\S.{0,31}/g)||[id];
+      g.append(svgEl('text',{x:24,y:20},parts[0]?.trim()));if(parts.length>1)g.append(svgEl('text',{x:12,y:38},parts[1].trim()+(parts.length>2?'…':'')));
+      g.append(svgEl('text',{x:12,y:58,class:'node-state'},labels[n.status]+(n.owner?' · '+n.owner:'')));
+      g.addEventListener('click',()=>select(id));g.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select(id);}});svg.append(g);
+    }
+    $('view-summary').textContent=visible.length+' nodes · '+visibleEdges.length+' links in this view · '+visible.filter(id=>nodes.get(id).status==='blocked').length+' blocked';
+    resize();highlight();drawBlueprint();
+  }
+  function drawBlueprint(){
+    const panel=$('blueprint');panel.replaceChildren();
+    for(const id of visible){const n=nodes.get(id),article=el('article'),heading=el('h2');heading.append(nodeButton(id));article.append(heading);
+      const state=el('p',undefined,'state');state.append(dot(n.status),document.createTextNode(labels[n.status]+(n.owner?' · '+n.owner:'')));article.append(state,el('p',textValue(n.statement)));
+      if(n.blocked)article.append(el('p',textValue(n.blocked)));
+      const links=el('div',undefined,'links');for(const edge of out.get(id)||[])links.append(nodeButton(edge.to,edge.type));article.append(links);panel.append(article);
+    }
+  }
+  $('root-select').addEventListener('change',()=>setRoot($('root-select').value));
+  $('depth').addEventListener('change',draw);
+  function inspect(){const query=$('search').value.trim().toLowerCase();if(!query)return;const match=nodes.get($('search').value)||data.nodes.find(n=>(n.id+' '+textValue(n.statement)+' '+n.owner).toLowerCase().includes(query));if(match){setRoot(match.id);}else{$('view-summary').textContent='No node matches “'+$('search').value+'”.';}}
+  $('inspect').addEventListener('click',inspect);$('search').addEventListener('keydown',e=>{if(e.key==='Enter')inspect();});
+  for(const name of ['graph','blueprint'])$(name+'-mode').addEventListener('click',()=>{mode=name;$('graph-panel').hidden=mode!=='graph';$('blueprint').hidden=mode!=='blueprint';$('graph-mode').setAttribute('aria-pressed',String(mode==='graph'));$('blueprint-mode').setAttribute('aria-pressed',String(mode==='blueprint'));});
+  $('zoom-in').addEventListener('click',()=>{scale=Math.min(2.5,scale*1.2);resize();});
+  $('zoom-out').addEventListener('click',()=>{scale=Math.max(.15,scale/1.2);resize();});
+  $('fit').addEventListener('click',()=>{scale=Math.min(1,document.querySelector('.graph-wrap').clientWidth/graphWidth);resize();});
+  $('actual').addEventListener('click',()=>{scale=1;resize();});
+  setRoot(root);
+</script>
+</html>

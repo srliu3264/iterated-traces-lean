@@ -1,0 +1,362 @@
+{
+ "Cattrace.OneDualizableData": [
+  "Cattrace/Bicategory/Monoidal/Dualizable.lean",
+  100
+ ],
+ "Cattrace.OneDualizableDataWeak": [
+  "Cattrace/Bicategory/Monoidal/DualizableWeak.lean",
+  91
+ ],
+ "Cattrace.TwoDualizableData": [
+  "Cattrace/Bicategory/Monoidal/TwoDualizable.lean",
+  95
+ ],
+ "Cattrace.TwoDualizableDataWeak": [
+  "Cattrace/Bicategory/Monoidal/TwoDualizableWeak.lean",
+  108
+ ],
+ "Cattrace.TwoDualizableData.threeFoldTwistingMap": [
+  "Cattrace/Paper/ThreeFoldTwistingMap.lean",
+  46
+ ],
+ "Cattrace.Bimod.baseChangeLeft": [
+  "Cattrace/Bicategory/Bimod/BaseChange.lean",
+  78
+ ],
+ "Cattrace.Bimod.externalTensor": [
+  "Cattrace/Bicategory/Bimod/ExternalTensor.lean",
+  176
+ ],
+ "Cattrace.Bimod.restrict": [
+  "Cattrace/Bicategory/Bimod/Restrict.lean",
+  170
+ ],
+ "Cattrace.BraidedMonoidalBicategoryWeak": [
+  "Cattrace/Bicategory/Monoidal/Weak/Braided.lean",
+  258
+ ],
+ "Cattrace.DoubleCategory.Companion": [
+  "Cattrace/DoubleCategory/Companion.lean",
+  54
+ ],
+ "Cattrace.DoubleCategory.induced": [
+  "Cattrace/DoubleCategory/Induced.lean",
+  352
+ ],
+ "Cattrace.ShadowStructure.eulerChar": [
+  "Cattrace/Bicategory/EulerCharacteristic.lean",
+  77
+ ],
+ "Cattrace.DoubleCategory.Fibrant": [
+  "Cattrace/DoubleCategory/Fibrant.lean",
+  45
+ ],
+ "Cattrace.DoubleCategory.Horizontal": [
+  "Cattrace/DoubleCategory/Horizontal.lean",
+  89
+ ],
+ "Cattrace.Bimod.modAlgDoubleCategory": [
+  "Cattrace/Bicategory/Bimod/ModAlgDoubleCategory.lean",
+  130
+ ],
+ "Cattrace.MonoidalBicategory": [
+  "Cattrace/Bicategory/Monoidal/Basic.lean",
+  123
+ ],
+ "Cattrace.MonoidalBicategoryWeak": [
+  "Cattrace/Bicategory/Monoidal/Weak/Basic.lean",
+  39
+ ],
+ "Cattrace.Morita": [
+  "Cattrace/Bicategory/Morita.lean",
+  176
+ ],
+ "Cattrace.Penumbra": [
+  "Cattrace/Paper/Penumbra.lean",
+  97
+ ],
+ "Cattrace.penumbraDualPair": [
+  "Cattrace/Paper/PenumbraDualPair.lean",
+  283
+ ],
+ "Cattrace.TwoDualizableData.sh": [
+  "Cattrace/Paper/PenumbraFunctorsB.lean",
+  68
+ ],
+ "Cattrace.TwoDualizableData.lambdaDsh": [
+  "Cattrace/Paper/PenumbraMapsB.lean",
+  118
+ ],
+ "Cattrace.ShadowStructure": [
+  "Cattrace/Bicategory/Shadow.lean",
+  59
+ ],
+ "Cattrace.ShadowDatum.shadowFunctor": [
+  "Cattrace/Paper/ShadowEitherSide.lean",
+  280
+ ],
+ "Cattrace.ShadowDatum.thetaLower": [
+  "Cattrace/Bicategory/Monoidal/ShadowIsomorphism.lean",
+  163
+ ],
+ "Cattrace.ShadowDatum.thetaUpper": [
+  "Cattrace/Bicategory/Monoidal/ShadowIsomorphismUpper.lean",
+  76
+ ],
+ "Cattrace.ShadowDatum.gammaLower": [
+  "Cattrace/Bicategory/Monoidal/ShadowRearrangement.lean",
+  550
+ ],
+ "Cattrace.ShadowDatum.gammaUpper": [
+  "Cattrace/Bicategory/Monoidal/ShadowRearrangementUpper.lean",
+  509
+ ],
+ "Cattrace.SyllepticMonoidalBicategoryWeak": [
+  "Cattrace/Bicategory/Monoidal/Weak/Sylleptic.lean",
+  153
+ ],
+ "Cattrace.SymmetricMonoidalBicategory": [
+  "Cattrace/Bicategory/Monoidal/Symmetric.lean",
+  94
+ ],
+ "Cattrace.SymmetricMonoidalBicategoryWeak": [
+  "Cattrace/Bicategory/Monoidal/Weak/Symmetric.lean",
+  27
+ ],
+ "Cattrace.SymmetricMonoidalDoubleCategory": [
+  "Cattrace/DoubleCategory/SymmetricMonoidal.lean",
+  78
+ ],
+ "CategoryTheory.ExactPairing.trace": [
+  "Cattrace/Monoidal/Trace.lean",
+  55
+ ],
+ "Cattrace.TwoDualizableData.triangleStar": [
+  "Cattrace/Bicategory/Monoidal/TriangleStar.lean",
+  91
+ ],
+ "Cattrace.ShadowStructure.twistedTrace": [
+  "Cattrace/Bicategory/TwistedTrace.lean",
+  69
+ ],
+ "Cattrace.ShadowStructure.twistedTraceLeft": [
+  "Cattrace/Bicategory/TwistedTraceLeftDual.lean",
+  74
+ ],
+ "Cattrace.Umbra": [
+  "Cattrace/Paper/Umbra.lean",
+  51
+ ],
+ "Cattrace.EndMonoidal.unitEndSymmetricCategory": [
+  "Cattrace/Bicategory/Monoidal/UnitEndomorphismCategory.lean",
+  140
+ ],
+ "Cattrace.EndMonoidal.unitEndSymmetricCategoryWeak": [
+  "Cattrace/Bicategory/Monoidal/UnitEndomorphismCategoryWeak.lean",
+  null
+ ],
+ "Cattrace.DoubleCategory.Fibrant.induced": [
+  "Cattrace/DoubleCategory/InducedFibrant.lean",
+  128
+ ],
+ "Cattrace.TwoDualizableData.dshShadowStructure": [
+  "Cattrace/Paper/DualShadow.lean",
+  83
+ ],
+ "Cattrace.TwoDualizableData.dshShadowStructure_weak": [
+  "Cattrace/Paper/DualShadowWeak.lean",
+  130
+ ],
+ "Cattrace.TwoDualizableData.dualTriangleCompare": [
+  "Cattrace/Bicategory/Monoidal/DualTriangleCompare.lean",
+  168
+ ],
+ "Cattrace.TwoDualizableData.leftComposite_eq_threeFoldTwistingMap": [
+  "Cattrace/Paper/LeftCompositeEqThreeFoldTwisting.lean",
+  131
+ ],
+ "Cattrace.Bimod.modAlgDoubleCategorySymmetricMonoidal": [
+  "Cattrace/Bicategory/Bimod/ModAlgSymmetricMonoidal.lean",
+  1058
+ ],
+ "Cattrace.Bimod.modDoubleCategoryFibrant": [
+  "Cattrace/Bicategory/Bimod/ModFibrant.lean",
+  159
+ ],
+ "Cattrace.Bimod.modDoubleCategorySymmetricMonoidal": [
+  "Cattrace/Bicategory/Bimod/ModSymmetricMonoidal.lean",
+  1300
+ ],
+ "Cattrace.Bimod.inverseMonoidal": [
+  "Cattrace/Bicategory/Bimod/InverseMonoidal.lean",
+  308
+ ],
+ "Cattrace.TwoDualizableData.associativity_sh_B": [
+  "Cattrace/Paper/PenumbraB/P1.lean",
+  309
+ ],
+ "Cattrace.TwoDualizableData.associativity_dsh": [
+  "Cattrace/Paper/PenumbraB_P2.lean",
+  250
+ ],
+ "Cattrace.TwoDualizableData.associativity_csh": [
+  "Cattrace/Paper/PenumbraB_P3.lean",
+  281
+ ],
+ "Cattrace.PenumbraFunctorsB.associativity_esh": [
+  "Cattrace/Paper/PenumbraBP4.lean",
+  358
+ ],
+ "Cattrace.PenumbraFunctorsB.left_unitality_sh": [
+  "Cattrace/Paper/PenumbraBP5.lean",
+  112
+ ],
+ "Cattrace.PenumbraFunctorsB.right_unitality_dsh": [
+  "Cattrace/Paper/PenumbraBP6.lean",
+  72
+ ],
+ "Cattrace.PenumbraFunctorsB.right_unitality_sh": [
+  "Cattrace/Paper/PenumbraBP7.lean",
+  208
+ ],
+ "Cattrace.PenumbraFunctorsB.left_unitality_dsh": [
+  "Cattrace/Paper/PenumbraBP8.lean",
+  139
+ ],
+ "Cattrace.penumbra_dualPair": [
+  "Cattrace/Targets/PenumbraDual.lean",
+  123
+ ],
+ "Cattrace.PenumbraFunctorsB.lambda_dsh_natural_left": [
+  "Cattrace/Paper/PenumbraMapsBNatural.lean",
+  567
+ ],
+ "Cattrace.PenumbraFunctorsB.lambda_dsh_natural_right": [
+  "Cattrace/Paper/PenumbraMapsBNatural.lean",
+  583
+ ],
+ "Cattrace.PenumbraFunctorsB.kappa_dsh_natural_left": [
+  "Cattrace/Paper/PenumbraMapsBNatural.lean",
+  602
+ ],
+ "Cattrace.PenumbraFunctorsB.kappa_dsh_natural_right": [
+  "Cattrace/Paper/PenumbraMapsBNatural.lean",
+  618
+ ],
+ "Cattrace.PenumbraFunctorsB.lambda_esh_natural_left": [
+  "Cattrace/Paper/PenumbraMapsBNatural.lean",
+  638
+ ],
+ "Cattrace.PenumbraFunctorsB.lambda_esh_natural_right": [
+  "Cattrace/Paper/PenumbraMapsBNatural.lean",
+  653
+ ],
+ "Cattrace.PenumbraFunctorsB.kappa_csh_natural_left": [
+  "Cattrace/Paper/PenumbraMapsBNatural.lean",
+  670
+ ],
+ "Cattrace.PenumbraFunctorsB.kappa_csh_natural_right": [
+  "Cattrace/Paper/PenumbraMapsBNatural.lean",
+  687
+ ],
+ "Cattrace.PenumbraFunctorsB.lambda_sh_natural_left": [
+  "Cattrace/Paper/PenumbraMapsBNatural.lean",
+  706
+ ],
+ "Cattrace.PenumbraFunctorsB.lambda_sh_natural_right": [
+  "Cattrace/Paper/PenumbraMapsBNatural.lean",
+  720
+ ],
+ "Cattrace.PenumbraFunctorsB.kappa_sh_natural_left": [
+  "Cattrace/Paper/PenumbraMapsBNatural.lean",
+  737
+ ],
+ "Cattrace.PenumbraFunctorsB.kappa_sh_natural_right": [
+  "Cattrace/Paper/PenumbraMapsBNatural.lean",
+  754
+ ],
+ "Cattrace.TwoDualizableData.rightComposite_eq_threeFoldTwistingMap": [
+  "Cattrace/Paper/RightCompositeEqThreeFoldTwisting.lean",
+  141
+ ],
+ "Cattrace.ShadowDatum.shadowStructure": [
+  "Cattrace/Paper/ShadowEitherSideShadow.lean",
+  124
+ ],
+ "Cattrace.TwoDualizableData.triangleStar_inverse": [
+  "Cattrace/Bicategory/Monoidal/TriangleStarInvertible.lean",
+  103
+ ],
+ "Cattrace.UmbraOfSymmetricMonoidal.big_square": [
+  "Cattrace/Paper/UmbraOfSymmetricMonoidalData.lean",
+  180
+ ],
+ "Cattrace.UmbraOfSymmetricMonoidal.big_square_weak": [
+  "Cattrace/Paper/UmbraSquareBWeak.lean",
+  148
+ ],
+ "CategoryTheory.Bicategory.unitCells_interchange": [
+  "Cattrace/Bicategory/UnitInterchange.lean",
+  55
+ ],
+ "CategoryTheory.Bicategory.counitCells_interchange": [
+  "Cattrace/Bicategory/UnitInterchange.lean",
+  81
+ ],
+ "Cattrace.MonoidalBicategory.unitEndSymmetry_symmetry_weak": [
+  "Cattrace/Bicategory/Monoidal/UnitEndomorphismSymmetricWeak.lean",
+  258
+ ],
+ "Cattrace.shadowOfSymmetricMonoidal": [
+  "Cattrace/Targets/ShadowOfSymmetricMonoidal.lean",
+  99
+ ],
+ "Cattrace.shadowOfSymmetricMonoidal_weak": [
+  "Cattrace/Paper/ShadowOfSymmetricMonoidalWeak.lean",
+  167
+ ],
+ "Cattrace.ShadowStructure.twistedTrace_eq_twistedTraceLeft_mate": [
+  "Cattrace/Bicategory/TraceWithDual.lean",
+  127
+ ],
+ "Cattrace.ShadowStructure.twistedTrace_adjunctionId": [
+  "Cattrace/Bicategory/TwistedTraceUnit.lean",
+  65
+ ],
+ "Cattrace.DoubleCategory.Horizontal.symmetricMonoidalBicategoryWeak": [
+  "Cattrace/DoubleCategory/ShulmanSymmetric.lean",
+  3322
+ ],
+ "Cattrace.eulerChar_shadow_eq_trace_eulerChar": [
+  "Cattrace/Targets/EulerCharShadow.lean",
+  134
+ ],
+ "Cattrace.iteratedTrace_comm": [
+  "Cattrace/Targets/MainTheorem.lean",
+  106
+ ],
+ "Cattrace.iteratedTrace_comm_weak": [
+  "Cattrace/Targets/MainTheoremWeak.lean",
+  135
+ ],
+ "Cattrace.umbra_iteratedTrace_comm": [
+  "Cattrace/Targets/MainUmbra.lean",
+  193
+ ],
+ "Cattrace.lefschetzReciprocity": [
+  "Cattrace/Targets/LefschetzReciprocity.lean",
+  161
+ ],
+ "Cattrace.umbraOfSymmetricMonoidal": [
+  "Cattrace/Targets/MonoidalToUmbra.lean",
+  106
+ ],
+ "Cattrace.UmbraOfSymmetricMonoidal.umbra_weak": [
+  "Cattrace/Paper/MonoidalToUmbraWeak.lean",
+  170
+ ],
+ "Cattrace.moritaSymmetricMonoidal": [
+  "Cattrace/Targets/MoritaSymmetricMonoidal.lean",
+  116
+ ]
+}

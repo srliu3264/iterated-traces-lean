@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The shadow of a symmetric monoidal bicategory</title>
+<link rel="next" href="chap-toumbra.html" title="From a symmetric monoidal bicategory to an umbra" />
+<link rel="prev" href="chap-monoidal.html" title="Symmetric monoidal bicategories and dualizable 0-cells" />
+<link rel="up" href="index.html" title="Iterated traces in 2-categories: a Lean blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Iterated traces in 2-categories: a Lean blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref"></span> <span class="toc_entry">About this blueprint</span></a>
+ </li>
+<li class="">
+  <a href="chap-duality.html"><span class="toc_ref">1</span> <span class="toc_entry">Duality and traces</span></a>
+ </li>
+<li class="">
+  <a href="chap-umbra.html"><span class="toc_ref">2</span> <span class="toc_entry">Penumbras and umbras</span></a>
+ </li>
+<li class="">
+  <a href="chap-monoidal.html"><span class="toc_ref">3</span> <span class="toc_entry">Symmetric monoidal bicategories and dualizable 0-cells</span></a>
+ </li>
+<li class=" active current">
+  <a href="chap-shadow.html"><span class="toc_ref">4</span> <span class="toc_entry">The shadow of a symmetric monoidal bicategory</span></a>
+ </li>
+<li class="">
+  <a href="chap-toumbra.html"><span class="toc_ref">5</span> <span class="toc_entry">From a symmetric monoidal bicategory to an umbra</span></a>
+ </li>
+<li class="">
+  <a href="chap-main.html"><span class="toc_ref">6</span> <span class="toc_entry">The main theorem and its consequences</span></a>
+ </li>
+<li class="">
+  <a href="chap-morita.html"><span class="toc_ref">7</span> <span class="toc_entry">The Morita bicategory</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="chap:shadow">4 The shadow of a symmetric monoidal bicategory</h1>
+
+<p>Proposition 6.11 of the paper: if every 0-cell is 1-dualizable, the composite of the coevaluation, M tensored with a unit, the braiding and the evaluation is a shadow with values in B(I, I). The construction is made once for either of two mirror-image sides, because Theorem 6.18 needs a second shadow built from the other side. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def_shadow_functor_either_side">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">4.1</span>
+    <span class="definition_thmtitle">The shadow functor of a dualizable 0-cell</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-shadow.html#def_shadow_functor_either_side">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory">Definition 3.6</a></li>
+          
+          <li><a href="chap-monoidal.html#def_monoidal_bicategory">Definition 3.5</a></li>
+          
+          <li><a href="chap-monoidal.html#def_1_dualizable">Definition 3.7</a></li>
+          
+          <li><a href="chap-toumbra.html#def_triangle_star">Definition 5.1</a></li>
+          
+          <li><a href="chap-monoidal.html#def_braided_monoidal_bicategory_weak">Definition 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Paper/ShadowEitherSide.lean#L280" class="lean_decl">Cattrace.ShadowDatum.shadowFunctor</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    SETTING AND CONVENTIONS (shared by the nodes *_either_side). B is a symmetric monoidal bicategory (Definitions 6.3, 6.10; def_symmetric_monoidal_bicategory, def_monoidal_bicategory), with tensor ⊗, unit 0-cell I, associator a_{X,Y,Z} : (X ⊗ Y) ⊗ Z → X ⊗ (Y ⊗ Z), unit adjoint equivalences L_X : I ⊗ X → X, R_X : X ⊗ I → X with chosen adjoint inverses L_X^{-1}, R_X^{-1}, braiding b_{X,Y} : X ⊗ Y → Y ⊗ X, Stay’s modifications π, λ, μ, ρ, the hexagon modifications R, S and the syllepsis ν. Composition is diagrammatic: f ⊙ g is ’f then g’ (Mathlib f ≫ g), α ; β is ’α then β’, X ◁ β and α ▷ Y the whiskerings, U_X the unit 1-cell, a°, l°, r° the associator and unitors of B for ⊙. Composites of 1-cells written without brackets are bracketed from the right, Lean’s default: x ⊙ y ⊙ z := x ⊙ (y ⊙ z) (agreed for all of Section 6, as in def_penumbra_functors_B). χ_{(f,g),(f’,g’)} : (f ⊙ f’) ⊗ (g ⊙ g’) ≅ (f ⊗ g) ⊙ (f’ ⊗ g’) is the tensorator (Mathlib ⊗.mapComp) and ι_{X,Y} : U_X ⊗ U_Y ≅ U_{X ⊗ Y} the unit constraint (⊗.mapId); for a pseudonatural transformation σ (L, R, a, b) and a 1-cell f, σ_f denotes its invertible pseudonaturality 2-cell (for b: b_{(f,g)} : (f ⊗ g) ⊙ b_{X’,Y’} ≅ b_{X,Y} ⊙ (g ⊗ f), Mathlib StrongTrans.naturality). </p>
+<p>SIDE. A side is s ∈ {lower, upper}. A ONE-SIDED DUALIZABILITY DATUM OF SIDE s for a 0-cell A is (A’, C’, E’, △) with: lower: C’ ∈ B(I, A ⊗ A’), E’ ∈ B(A’ ⊗ A, I), T := L_A^{-1} ⊙ (C’ ⊗ U_A) ⊙ a_{A,A’,A} ⊙ (U_A ⊗ E’) ⊙ R_A ∈ B(A, A); upper: C’ ∈ B(I, A’ ⊗ A), E’ ∈ B(A ⊗ A’, I), T := R_A^{-1} ⊙ (U_A ⊗ C’) ⊙ a^{-1}_{A,A’,A} ⊙ (E’ ⊗ U_A) ⊙ L_A ∈ B(A, A); in both cases △ : U_A ⇒ T an invertible 2-cell (the triangle 2-cell on U_A) and △’ : U_{A’} ⇒ T’ the second triangle 2-cell on U_{A’}, typed in the paragraph SECOND TRIANGLE 2-CELL below. T is the triangle 1-cell of the datum. Examples: a 1-dualizability datum (A^∨, C, E, △_A, △_{A^∨}) of def_1_dualizable is a lower datum (A^∨, C, E, △_A, △_{A^∨}); for a 2-dualizable A, def_triangle_star gives the upper datum (A*, E*_A, C*_A, △*_A, △*’) with △*’ the mirror 2-cell on U_{A*} of the typing below, which lem_dual_shadow’s note constructs from I_C, C_E and △_{A*}^{-1}. </p>
+<p>MIRROR DICTIONARY: the upper case of every statement below is the lower case with the order of all tensor factors reversed and, correspondingly, a ↔ a^{-1} (arguments reversed), L ↔ R, L^{-1} ↔ R^{-1}, λ ↔ ρ, μ ↔ μ (reindexed), b_{X,Y} ↔ b_{Y,X}, the hexagon modifications R ↔ S, and each pseudonaturality 2-cell replaced by that of its mirror; a statement ’of side s’ is the pair of the two mirror-image statements, and a proof ’of side s’ is written once in this notation and read twice. DEFINITION. Let (A’, C’, E’, △) be a one-sided dualizability datum of side s for A. The shadow functor of the datum is Sh_A : B(A, A) → B(I, I), lower: Sh_A(M) := C’ ⊙ (M ⊗ U_{A’}) ⊙ b_{A,A’} ⊙ E’ (bracketed C’ ⊙ ((M ⊗ U_{A’}) ⊙ (b_{A,A’} ⊙ E’)), Lean’s C ≫ ((M ⊗ U) ≫ (b ≫ E)); this is the composite of Proposition 6.11, ’C, then M ⊗ U, then E with the symmetry where the circuit crosses’, PDF p. 20), on a 2-cell α : M ⇒ M’ the whiskering C’ ◁ ((α ⊗ 1_{U_{A’}}) ▷ b_{A,A’} ▷ E’); upper: Sh_A(M) := C’ ⊙ b_{A’,A} ⊙ (M ⊗ U_{A’}) ⊙ E’ (bracketed C’ ⊙ (b_{A’,A} ⊙ ((M ⊗ U_{A’}) ⊙ E’)), Lean’s E* ≫ (b ≫ ((M ⊗ U) ≫ C*)); the braiding BEFORE M, as Figure 6.26(B) of the PDF draws the second shadow ⟨⟨M⟩⟩ = E* ⊙ b ⊙ (M ⊗ U_{A*}) ⊙ C* of Theorem 6.18, def_penumbra_functors_B), on α the whiskering (C’ ⊙ b_{A’,A}) ◁ ((α ⊗ 1_{U_{A’}}) ▷ E’). </p>
+<p>Note that in the upper case this is not the exact mirror of the lower case, which would be C’ ⊙ (U_{A’} ⊗ M) ⊙ b_{A’,A} ⊙ E’ (M on the upper strand, braiding after it); the two upper forms are naturally isomorphic by the pseudonaturality 2-cell b_{(U_{A’},M)} : (U_{A’} ⊗ M) ⊙ b_{A’,A} ≅ b_{A’,A} ⊙ (M ⊗ U_{A’}) whiskered by C’ and E’ (natural in M by lem_braiding_naturality_2cell_natural); the mirror proofs are transported along it. FUNCTORIALITY: Sh_A is the composite of the functor M ↦ (M, U_{A’}) : B(A, A) → (B × B)((A, A’), (A, A’)) (mathlib_product_bicategory), the hom-functor of the pseudofunctor ⊗ (mathlib_pseudofunctor, PrelaxFunctor.mapFunctor), and the pre- and post-composition functors by the fixed 1-cells C’, b, E’ (mathlib_whiskering_functor: Bicategory.precomp, postcomp), so it preserves identities and composition. SECOND TRIANGLE 2-CELL (added 2026-10-25, route (i) for the unit axiom): a one-sided dualizability datum of side s is (A’, C’, E’, △, △’) where, in addition to △ : U_A ⇒ T on U_A, △’ : U_{A’} ⇒ T’ is an invertible 2-cell on U_{A’} with the following typing. lower: △’ : U_{A’} ⇒ T’ with T’ := R_{A’}^{-1} ⊙ (U_{A’} ⊗ C’) ⊙ a^{-1}_{A’,A,A’} ⊙ (E’ ⊗ U_{A’}) ⊙ L_{A’} : A’ → A’ ⊗ I → A’ ⊗ (A ⊗ A’) → (A’ ⊗ A) ⊗ A’ → I ⊗ A’ → A’ (Definition 6.4’s △_{A*}, as def_1_dualizable writes it, with the associator placed where the typing requires). upper: △’ : U_{A’} ⇒ T’ with T’ := L_{A’}^{-1} ⊙ (C’ ⊗ U_{A’}) ⊙ a_{A’,A,A’} ⊙ (U_{A’} ⊗ E’) ⊙ R_{A’} : A’ → I ⊗ A’ → (A’ ⊗ A) ⊗ A’ → A’ ⊗ (A ⊗ A’) → A’ ⊗ I → A’ (the mirror word: C’ ∈ B(I, A’ ⊗ A) inserted below the strand A’, E’ ∈ B(A ⊗ A’, I) consuming C’’s A and the strand). </p>
+<p>T’ is the triangle 1-cell of A’. The functors Sh_A, the rearrangement γ and the shadow isomorphism θ do not use △’; it is used only in the proof of the identity (ZZ) of lem_shadow_triangle_rotation (the unit axiom), and there only to know that a cusp on U_{A’} exists: the proof replaces it by the unique cusp coherent with △ (pstragowski_thm_strictification_for_dual_pairs). The lower datum is literally Definition 6.4’s data (A*, C, E, △_A, △_{A*}). </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: proof of Proposition 6.11, lines 1090-1106 (’the shadow of M is the following bicategorical composition’, tikz with C, M, the crossing and E); PDF p. 20. Upper side: proof of Theorem 6.18, lines 1244-1257 and Figure 6.26(B) of the PDF (the second shadow ⟨⟨M⟩⟩). <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Paper.ShadowEitherSide</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_shadow_rearrangement_either_side">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">4.2</span>
+    <span class="definition_thmtitle">The rearrangement isomorphism</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-shadow.html#def_shadow_rearrangement_either_side">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/ShadowRearrangement.lean#L550" class="lean_decl">Cattrace.ShadowDatum.gammaLower</a></li>
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/ShadowRearrangementUpper.lean#L509" class="lean_decl">Cattrace.ShadowDatum.gammaUpper</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   BOTH SIDES: the conjunction of def_shadow_rearrangement_either_side_lower (s = lower, the paper’s side; G3’s Lean module) and def_shadow_rearrangement_either_side_upper (s = upper, the mirrored construction conjugated by β). Former statement, for reference: SETTING AND CONVENTIONS (shared by the nodes *_either_side). B is a symmetric monoidal bicategory (Definitions 6.3, 6.10; def_symmetric_monoidal_bicategory, def_monoidal_bicategory), with tensor ⊗, unit 0-cell I, associator a_{X,Y,Z} : (X ⊗ Y) ⊗ Z → X ⊗ (Y ⊗ Z), unit adjoint equivalences L_X : I ⊗ X → X, R_X : X ⊗ I → X with chosen adjoint inverses L_X^{-1}, R_X^{-1}, braiding b_{X,Y} : X ⊗ Y → Y ⊗ X, Stay’s modifications π, λ, μ, ρ, the hexagon modifications R, S and the syllepsis ν. Composition is diagrammatic: f ⊙ g is ’f then g’ (Mathlib f ≫ g), α ; β is ’α then β’, X ◁ β and α ▷ Y the whiskerings, U_X the unit 1-cell, a°, l°, r° the associator and unitors of B for ⊙. </p>
+<p>Composites of 1-cells written without brackets are bracketed from the right, Lean’s default: x ⊙ y ⊙ z := x ⊙ (y ⊙ z) (agreed for all of Section 6, as in def_penumbra_functors_B). χ_{(f,g),(f’,g’)} : (f ⊙ f’) ⊗ (g ⊙ g’) ≅ (f ⊗ g) ⊙ (f’ ⊗ g’) is the tensorator (Mathlib ⊗.mapComp) and ι_{X,Y} : U_X ⊗ U_Y ≅ U_{X ⊗ Y} the unit constraint (⊗.mapId); for a pseudonatural transformation σ (L, R, a, b) and a 1-cell f, σ_f denotes its invertible pseudonaturality 2-cell (for b: b_{(f,g)} : (f ⊗ g) ⊙ b_{X’,Y’} ≅ b_{X,Y} ⊙ (g ⊗ f), Mathlib StrongTrans.naturality). SIDE. A side is s ∈ {lower, upper}. A ONE-SIDED DUALIZABILITY DATUM OF SIDE s for a 0-cell A is (A’, C’, E’, △) with: lower: C’ ∈ B(I, A ⊗ A’), E’ ∈ B(A’ ⊗ A, I), T := L_A^{-1} ⊙ (C’ ⊗ U_A) ⊙ a_{A,A’,A} ⊙ (U_A ⊗ E’) ⊙ R_A ∈ B(A, A); upper: C’ ∈ B(I, A’ ⊗ A), E’ ∈ B(A ⊗ A’, I), T := R_A^{-1} ⊙ (U_A ⊗ C’) ⊙ a^{-1}_{A,A’,A} ⊙ (E’ ⊗ U_A) ⊙ L_A ∈ B(A, A); in both cases △ : U_A ⇒ T an invertible 2-cell (the triangle 2-cell on U_A; no 2-cell on U_{A’} is part of the datum). </p>
+<p>T is the triangle 1-cell of the datum. Examples: a 1-dualizability datum (A^∨, C, E, △_A, △_{A^∨}) of def_1_dualizable gives the lower datum (A^∨, C, E, △_A); for a 2-dualizable A, def_triangle_star gives the upper datum (A*, E*_A, C*_A, △*_A). MIRROR DICTIONARY: the upper case of every statement below is the lower case with the order of all tensor factors reversed and, correspondingly, a ↔ a^{-1} (arguments reversed), L ↔ R, L^{-1} ↔ R^{-1}, λ ↔ ρ, μ ↔ μ (reindexed), b_{X,Y} ↔ b_{Y,X}, the hexagon modifications R ↔ S, and each pseudonaturality 2-cell replaced by that of its mirror; a statement ’of side s’ is the pair of the two mirror-image statements, and a proof ’of side s’ is written once in this notation and read twice. DEFINITION (the paper’s unlabeled isomorphism γ : Z3 ↔ Y3 of Figure 6.13, PDF p. 21, made explicit). Fix one-sided dualizability data of the same side s for two 0-cells R, S: (R’, C’_R, E’_R, △_R) with triangle 1-cell T_R and (S’, C’_S, E’_S, △_S) with T_S, and let M ∈ B(R, S), N ∈ B(S, R). </p>
+<p>Write 1 := U_{R’}, 1’ := U_{S’}, Sh for the shadow functors of def_shadow_functor_either_side. The rearrangement isomorphism is an invertible 2-cell γ_{M,N} : Sh_R(M ⊙ (T_S ⊙ N)) ⇒ Sh_S(N ⊙ (T_R ⊙ M)) in B(I, I) (lower side: from C’_R ⊙ ((M ⊙ (T_S ⊙ N)) ⊗ 1) ⊙ b_{R,R’} ⊙ E’_R, the node Z3 of the figure read with the tensorator inserted, to C’_S ⊙ ((N ⊙ (T_R ⊙ M)) ⊗ 1’) ⊙ b_{S,S’} ⊙ E’_S, the node Y3), defined as the composite γ_{M,N} := κ_{R,S}(M,N) ; σ_{R,S}(M,N) ; κ_{S,R}(N,M)^{-1} of the following three invertible 2-cells (lower side; the upper side by the mirror dictionary, after transporting Sh along b_{(U,M)} as in def_shadow_functor_either_side). (N) The necklace 1-cell Φ_{R,S}(M,N) := L_I^{-1} ⊙ (C’_S ⊗ C’_R) ⊙ ((N ⊗ 1’) ⊗ (M ⊗ 1)) ⊙ P_{R,S} ⊙ (E’_R ⊗ E’_S) ⊙ L_I ∈ B(I, I), where P_{R,S} : (R ⊗ S’) ⊗ (S ⊗ R’) → (R’ ⊗ R) ⊗ (S’ ⊗ S) is the coherence 1-cell a^{-1}_{R⊗S’,S,R’} ⊙ b_{(R⊗S’)⊗S, R’} ⊙ a^{-1}_{R’,R⊗S’,S} ⊙ (a^{-1}_{R’,R,S’} ⊗ U_S) ⊙ a_{R’⊗R,S’,S} (it moves the last tensor factor R’ to the front, so that E’_R meets (R’, R) and E’_S meets (S’, S)). </p>
+<p>In strands: C’_S emits S below S’, C’_R emits R below R’; N acts on S and M on R; E’_R consumes R’ and N’s output R, E’_S consumes S’ and M’s output S. (K) The opening κ_{R,S}(M,N) : Sh_R(M ⊙ (T_S ⊙ N)) ⇒ Φ_{R,S}(M,N) is the composite, in this order, of: (k1) the tensorator and unit constraints splitting (M ⊙ (T_S ⊙ N)) ⊗ 1 into (M ⊗ 1) ⊙ (T_S ⊗ 1) ⊙ (N ⊗ 1), and T_S ⊗ 1 into (L_S^{-1} ⊗ 1) ⊙ ((C’_S ⊗ U_S) ⊗ 1) ⊙ (a ⊗ 1) ⊙ ((U_S ⊗ E’_S) ⊗ 1) ⊙ (R_S ⊗ 1), i.e. the 2-cells φ^{-1} of lem_tensor_interchange_unit_strand_assoc (χ with 1 ⊙ 1 ≅ 1 by l°_1); (k2) moving C’_S to the front: the pseudonaturality 2-cell L_{(M)} of L (so (M ⊗ 1) ⊙ (L_S^{-1} ⊗ 1) ≅ (L_R^{-1} ⊗ 1) ⊙ ((U_I ⊗ M) ⊗ 1)), the tensorator rewriting ((U_I ⊗ M) ⊗ 1) ⊙ ((C’_S ⊗ U_S) ⊗ 1) ≅ ((C’_S ⊗ U_R) ⊗ 1) ⊙ ((U_{S⊗S’} ⊗ M) ⊗ 1), Stay’s λ identifying L_R^{-1} ⊗ 1 with a ⊙ L_{R⊗R’}^{-1} up to a, the pseudonaturality 2-cell L_{(C’_R)} giving C’_R ⊙ L^{-1}_{R⊗R’} ≅ L_I^{-1} ⊙ (U_I ⊗ C’_R), and the tensorator (U_I ⊗ C’_R) ⊙ (C’_S ⊗ U_{R⊗R’}) ≅ C’_S ⊗ C’_R, with the associators a rebracketing ((S ⊗ S’) ⊗ R) ⊗ R’ to (S ⊗ S’) ⊗ (R ⊗ R’); (k3) moving N before E’_S: the tensorator (interchange of N ⊗ 1’ acting on the first factor with (U_S ⊗ E’_S) ⊙ R_S acting on the others), and the tensorator merging (U_{S⊗S’} ⊗ (M ⊗ 1)) ⊙ ((N ⊗ 1’) ⊗ U_{S⊗R’}) into (N ⊗ 1’) ⊗ (M ⊗ 1); (k4) moving E’_R to the end: the pseudonaturality 2-cell R_{(N)} of R, the pseudonaturality 2-cell b_{(f, 1)} of b at f := (U_S ⊗ E’_S) ⊙ R_S (so (f ⊗ 1) ⊙ b_{R,R’} ≅ b_{S⊗(S’⊗S), R’} ⊙ (1 ⊗ f)), Stay’s ρ identifying U_{R’} ⊗ R_S with R_{R’⊗S}-type unitors up to a, the pseudonaturality 2-cell R_{(E’_R)} (so R ⊙ E’_R ≅ (E’_R ⊗ U_I) ⊙ R_I), the tensorator (U ⊗ E’_S) ⊙ (E’_R ⊗ U_I) ≅ E’_R ⊗ E’_S, and the 2-cell R_I ≅ L_I of lem_unit_equivalences_agree; (k5) the associators a and their pseudonaturality 2-cells a_{(f)} assembling the braidings and rebracketings met in (k2)-(k4) into the single 1-cell P_{R,S} (every rebracketing is by a or a^{-1}, every 2-cell between two composites of a’s by the pentagonator π and its consequences, mathlib-style: a fixed choice, independence by the coherence of def_monoidal_bicategory). (S) The swap σ_{R,S}(M,N) : Φ_{R,S}(M,N) ⇒ Φ_{S,R}(N,M) is the composite of: (s1) L_I^{-1} ⊙ (C’_S ⊗ C’_R) ≅ L_I^{-1} ⊙ b_{I,I} ⊙ (C’_S ⊗ C’_R) ≅ L_I^{-1} ⊙ (C’_R ⊗ C’_S) ⊙ b_{R⊗R’,S⊗S’} by lem_braiding_unit (L_I^{-1} ⊙ b_{I,I} ≅ L_I^{-1}) and the pseudonaturality 2-cell b_{(C’_R, C’_S)}^{-1}; (s2) b_{R⊗R’,S⊗S’} ⊙ ((N ⊗ 1’) ⊗ (M ⊗ 1)) ≅ ((M ⊗ 1) ⊗ (N ⊗ 1’)) ⊙ b_{S⊗R’,R⊗S’} by the pseudonaturality 2-cell b_{((M⊗1),(N⊗1’))}^{-1}; (s3) b_{S⊗R’,R⊗S’} ⊙ P_{R,S} ≅ P_{S,R} ⊙ b_{S’⊗S,R’⊗R} by lem_cyclic_shift_braiding_compat; (s4) b_{S’⊗S,R’⊗R} ⊙ (E’_R ⊗ E’_S) ≅ (E’_S ⊗ E’_R) ⊙ b_{I,I} by b_{(E’_S,E’_R)} and b_{I,I} ⊙ L_I ≅ L_I by lem_braiding_unit. </p>
+<p>The composite κ_{R,S}(M,N) ; σ_{R,S}(M,N) ; κ_{S,R}(N,M)^{-1} has source Sh_R(M ⊙ (T_S ⊙ N)) and target Sh_S(N ⊙ (T_R ⊙ M)) and is invertible, every factor being invertible. The interchange 2-cells that Figure 6.13 suppresses (splitting (M ⊙ T_S ⊙ N) ⊗ 1 into three factors) are the step (k1) and its inverse in κ_{S,R}(N,M)^{-1}, so Z3 and Y3 of the figure, read with the boxes separate, are the 1-cells after (k1). </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: proof of Proposition 6.11, Figure fig:shadow_isomorphism (II-shadow_isomorphism.tex, the arrow labelled γ between the nodes Z3 and Y3; PDF Figure 6.13, p. 21) and line 1111 (’All regions in these diagram commute by the naturality of the monoidal symmetry map and the unit maps’). The decomposition κ ; σ ; κ^{-1} and the necklace Φ are the agent’s; the paper only labels the arrow.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_shadow_isomorphism_either_side">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">4.3</span>
+    <span class="definition_thmtitle">The shadow isomorphism, both sides</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-shadow.html#def_shadow_isomorphism_either_side">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-shadow.html#def_shadow_isomorphism_either_side_lower">Definition 4.4</a></li>
+          
+          <li><a href="chap-shadow.html#def_shadow_isomorphism_either_side_upper">Definition 4.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/ShadowIsomorphism.lean#L163" class="lean_decl">Cattrace.ShadowDatum.thetaLower</a></li>
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/ShadowIsomorphismUpper.lean#L76" class="lean_decl">Cattrace.ShadowDatum.thetaUpper</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    BOTH SIDES: the conjunction of def_shadow_isomorphism_either_side_lower (s = lower, the paper’s side) and def_shadow_isomorphism_either_side_upper (s = upper, the side of the second shadow of Theorem 6.18). Former statement, for reference: Setting, conventions, sides and the mirror dictionary: as in def_shadow_functor_either_side (B a symmetric monoidal bicategory; a one-sided dualizability datum of side s for a 0-cell A is (A’, C’, E’, △ : U_A ⇒ T) with T = L_A^{-1} ⊙ (C’ ⊗ U_A) ⊙ a ⊙ (U_A ⊗ E’) ⊙ R_A on the lower side and T = R_A^{-1} ⊙ (U_A ⊗ C’) ⊙ a^{-1} ⊙ (E’ ⊗ U_A) ⊙ L_A on the upper side; Sh_A : B(A, A) → B(I, I) its shadow functor, Sh_A(M) = C’ ⊙ (M ⊗ U_{A’}) ⊙ b_{A,A’} ⊙ E’ (lower) or C’ ⊙ b_{A’,A} ⊙ (M ⊗ U_{A’}) ⊙ E’ (upper); composition diagrammatic, f ⊙ g = ’f then g’, α ; β = ’α then β’, l°, r°, a° the unitors and associator of B for ⊙). DEFINITION (Figure fig:shadow_isomorphism, PDF Figure 6.13: Z2 →△ Z3 ↔γ Y3 →△^{-1} X5). </p>
+<p>Fix one-sided dualizability data of side s for every 0-cell (for A: (A’, C’_A, E’_A, △_A), triangle 1-cell T_A). For 0-cells R, S and 1-cells M ∈ B(R, S), N ∈ B(S, R), the shadow isomorphism is the 2-cell θ_{M,N} : Sh_R(M ⊙ N) ⇒ Sh_S(N ⊙ M) of B(I, I) defined as the composite of three invertible 2-cells: (θ1) Sh_R applied to the 2-cell M ◁ (l°_N^{-1} ; (△_S ▷ N)) : M ⊙ N ⇒ M ⊙ (U_S ⊙ N) ⇒ M ⊙ (T_S ⊙ N) of B(R, R) (the insertion of the triangle of S between M and N: Z2 → Z3 in the figure, where △ is drawn as the arrow and the interchange 2-cells are suppressed); (θ2) the rearrangement γ_{M,N} : Sh_R(M ⊙ (T_S ⊙ N)) ⇒ Sh_S(N ⊙ (T_R ⊙ M)) of def_shadow_rearrangement_either_side (Z3 ↔ Y3); (θ3) Sh_S applied to N ◁ ((△_R^{-1} ▷ M) ; l°_M) : N ⊙ (T_R ⊙ M) ⇒ N ⊙ (U_R ⊙ M) ⇒ N ⊙ M of B(S, S) (the removal of the triangle of R: Y3 → X5). θ_{M,N} is invertible, each factor being so (△ invertible by the datum, γ by its definition, Sh of an invertible 2-cell by functoriality). </p>
+<p>Remark on the bracketing: the figure’s Z3 is drawn with the three boxes M, T_S, N separate on the strand, i.e. after the tensorator step (k1) of γ; the paper’s description of θ as ’interchange ; △ ; rearrangement ; △^{-1} ; interchange’ (lem_dual_shadow, step 4) is the same composite with (k1) and its inverse displayed. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: proof of Proposition 6.11, line 1107 (’The shadow isomorphism is defined in fig:shadow_isomorphism’) and Figure fig:shadow_isomorphism (II-shadow_isomorphism.tex: nodes Z2 = C ⊙ (M ⊙ N ⊗ U) ⊙ b ⊙ E, Z3 with the S-triangle inserted after M, Y3 with the R-triangle inserted after N inside the S-loop, X5 = ⟨N ⊙ M⟩; arrows △, γ, △^{-1}); PDF Figure 6.13, p. 21.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_shadow_isomorphism_either_side_lower">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">4.4</span>
+    <span class="definition_thmtitle">The shadow isomorphism, lower side</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-shadow.html#def_shadow_isomorphism_either_side_lower">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-shadow.html#def_shadow_functor_either_side">Definition 4.1</a></li>
+          
+          <li><a href="chap-shadow.html#def_shadow_rearrangement_either_side">Definition 4.2</a></li>
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory">Definition 3.6</a></li>
+          
+          <li><a href="chap-monoidal.html#def_braided_monoidal_bicategory_weak">Definition 3.2</a></li>
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory_weak">Definition 3.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/ShadowIsomorphism.lean#L163" class="lean_decl">Cattrace.ShadowDatum.thetaLower</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    LOWER SIDE (s = lower) of def_shadow_isomorphism_either_side (the paper’s side: Proposition 6.11 as written, Sh_A(M) = C’_A ⊙ (M ⊗ U_{A’}) ⊙ b_{A,A’} ⊙ E’_A, the rearrangement γ = Cattrace.ShadowDatum.gammaLower and the shadow isomorphism θ = Cattrace.ShadowDatum.thetaLower, the lower halves of def_shadow_rearrangement_either_side and def_shadow_isomorphism_either_side; the mirror dictionary is not used). Setting, conventions, sides and the mirror dictionary: as in def_shadow_functor_either_side (B a symmetric monoidal bicategory; a one-sided dualizability datum of side s for a 0-cell A is (A’, C’, E’, △ : U_A ⇒ T) with T = L_A^{-1} ⊙ (C’ ⊗ U_A) ⊙ a ⊙ (U_A ⊗ E’) ⊙ R_A on the lower side and T = R_A^{-1} ⊙ (U_A ⊗ C’) ⊙ a^{-1} ⊙ (E’ ⊗ U_A) ⊙ L_A on the upper side; Sh_A : B(A, A) → B(I, I) its shadow functor, Sh_A(M) = C’ ⊙ (M ⊗ U_{A’}) ⊙ b_{A,A’} ⊙ E’ (lower) or C’ ⊙ b_{A’,A} ⊙ (M ⊗ U_{A’}) ⊙ E’ (upper); composition diagrammatic, f ⊙ g = ’f then g’, α ; β = ’α then β’, l°, r°, a° the unitors and associator of B for ⊙). </p>
+<p>DEFINITION (Figure fig:shadow_isomorphism, PDF Figure 6.13: Z2 →△ Z3 ↔γ Y3 →△^{-1} X5). Fix one-sided dualizability data of side s for every 0-cell (for A: (A’, C’_A, E’_A, △_A), triangle 1-cell T_A). For 0-cells R, S and 1-cells M ∈ B(R, S), N ∈ B(S, R), the shadow isomorphism is the 2-cell θ_{M,N} : Sh_R(M ⊙ N) ⇒ Sh_S(N ⊙ M) of B(I, I) defined as the composite of three invertible 2-cells: (θ1) Sh_R applied to the 2-cell M ◁ (l°_N^{-1} ; (△_S ▷ N)) : M ⊙ N ⇒ M ⊙ (U_S ⊙ N) ⇒ M ⊙ (T_S ⊙ N) of B(R, R) (the insertion of the triangle of S between M and N: Z2 → Z3 in the figure, where △ is drawn as the arrow and the interchange 2-cells are suppressed); (θ2) the rearrangement γ_{M,N} : Sh_R(M ⊙ (T_S ⊙ N)) ⇒ Sh_S(N ⊙ (T_R ⊙ M)) of def_shadow_rearrangement_either_side (Z3 ↔ Y3); (θ3) Sh_S applied to N ◁ ((△_R^{-1} ▷ M) ; l°_M) : N ⊙ (T_R ⊙ M) ⇒ N ⊙ (U_R ⊙ M) ⇒ N ⊙ M of B(S, S) (the removal of the triangle of R: Y3 → X5). θ_{M,N} is invertible, each factor being so (△ invertible by the datum, γ by its definition, Sh of an invertible 2-cell by functoriality). </p>
+<p>Remark on the bracketing: the figure’s Z3 is drawn with the three boxes M, T_S, N separate on the strand, i.e. after the tensorator step (k1) of γ; the paper’s description of θ as ’interchange ; △ ; rearrangement ; △^{-1} ; interchange’ (lem_dual_shadow, step 4) is the same composite with (k1) and its inverse displayed. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: proof of Proposition 6.11, line 1107 (’The shadow isomorphism is defined in fig:shadow_isomorphism’) and Figure fig:shadow_isomorphism (II-shadow_isomorphism.tex: nodes Z2 = C ⊙ (M ⊙ N ⊗ U) ⊙ b ⊙ E, Z3 with the S-triangle inserted after M, Y3 with the R-triangle inserted after N inside the S-loop, X5 = ⟨N ⊙ M⟩; arrows △, γ, △^{-1}); PDF Figure 6.13, p. 21. <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.ShadowIsomorphism</span>.</small> </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def_shadow_isomorphism_either_side_upper">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">4.5</span>
+    <span class="definition_thmtitle">The shadow isomorphism, upper side</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-shadow.html#def_shadow_isomorphism_either_side_upper">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-shadow.html#def_shadow_functor_either_side">Definition 4.1</a></li>
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory_weak">Definition 3.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Bicategory/Monoidal/ShadowIsomorphismUpper.lean#L76" class="lean_decl">Cattrace.ShadowDatum.thetaUpper</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    UPPER SIDE (s = upper) of def_shadow_isomorphism_either_side. Setting and conventions as in def_shadow_functor_either_side with s = upper: upper one-sided dualizability data (A’, C’_A, E’_A, △_A, △’_A) chosen for every 0-cell (C’_A ∈ B(I, A’ ⊗ A), E’_A ∈ B(A ⊗ A’, I)), T_A = R_A^{-1} ⊙ (U_A ⊗ C’_A) ⊙ a^{-1} ⊙ (E’_A ⊗ U_A) ⊙ L_A, the upper shadow functor Sh_A(M) = C’_A ⊙ b_{A’,A} ⊙ (M ⊗ U_{A’}) ⊙ E’_A, the transport β : Sh°_A ≅ Sh_A of def_shadow_functor_upper_transport, and the upper rearrangement γ^{up} and upper shadow isomorphism θ^{up} (the upper halves of def_shadow_rearrangement_either_side and def_shadow_isomorphism_either_side, built on the mirror functor Sh° by the mirror dictionary of def_shadow_functor_either_side with Θ^{mir} of lem_cyclic_shift_braiding_compat_mirror in place of Θ, then conjugated by β). DEFINITION (Figure fig:shadow_isomorphism, PDF Figure 6.13: Z2 →△ Z3 ↔γ Y3 →△^{-1} X5). </p>
+<p>Fix one-sided dualizability data of side s for every 0-cell (for A: (A’, C’_A, E’_A, △_A), triangle 1-cell T_A). For 0-cells R, S and 1-cells M ∈ B(R, S), N ∈ B(S, R), the shadow isomorphism is the 2-cell θ_{M,N} : Sh_R(M ⊙ N) ⇒ Sh_S(N ⊙ M) of B(I, I) defined as the composite of three invertible 2-cells: (θ1) Sh_R applied to the 2-cell M ◁ (l°_N^{-1} ; (△_S ▷ N)) : M ⊙ N ⇒ M ⊙ (U_S ⊙ N) ⇒ M ⊙ (T_S ⊙ N) of B(R, R) (the insertion of the triangle of S between M and N: Z2 → Z3 in the figure, where △ is drawn as the arrow and the interchange 2-cells are suppressed); (θ2) the rearrangement γ_{M,N} : Sh_R(M ⊙ (T_S ⊙ N)) ⇒ Sh_S(N ⊙ (T_R ⊙ M)) of def_shadow_rearrangement_either_side (Z3 ↔ Y3); (θ3) Sh_S applied to N ◁ ((△_R^{-1} ▷ M) ; l°_M) : N ⊙ (T_R ⊙ M) ⇒ N ⊙ (U_R ⊙ M) ⇒ N ⊙ M of B(S, S) (the removal of the triangle of R: Y3 → X5). θ_{M,N} is invertible, each factor being so (△ invertible by the datum, γ by its definition, Sh of an invertible 2-cell by functoriality). </p>
+<p>Remark on the bracketing: the figure’s Z3 is drawn with the three boxes M, T_S, N separate on the strand, i.e. after the tensorator step (k1) of γ; the paper’s description of θ as ’interchange ; △ ; rearrangement ; △^{-1} ; interchange’ (lem_dual_shadow, step 4) is the same composite with (k1) and its inverse displayed. DEFINITION of the upper shadow isomorphism: θ^{up}_{M,N} : Sh_R(M ⊙ N) ⇒ Sh_S(N ⊙ M) := Sh_R(M ◁ (l°_N^{-1} ; (△_S ▷ N))) ; γ^{up}_{M,N} ; Sh_S(N ◁ ((△_R^{-1} ▷ M) ; l°_M)) with the upper functor Sh, the upper triangle 1-cells T and the upper rearrangement γ^{up} (def_shadow_rearrangement_either_side_upper); equivalently β_{M⊙N}^{-1} ; θ°_{M,N} ; β_{N⊙M} for the mirror isomorphism θ° on Sh°. In Lean: G3’s thetaInsert and thetaRemove are already stated for either side (Cattrace.Bicategory.Monoidal.ShadowIsomorphism); thetaUpper := thetaInsert ≪≫ gammaUpper ≪≫ thetaRemove once gammaUpper exists. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: proof of Proposition 6.11, line 1107 (’The shadow isomorphism is defined in fig:shadow_isomorphism’) and Figure fig:shadow_isomorphism (II-shadow_isomorphism.tex: nodes Z2 = C ⊙ (M ⊙ N ⊗ U) ⊙ b ⊙ E, Z3 with the S-triangle inserted after M, Y3 with the R-triangle inserted after N inside the S-loop, X5 = ⟨N ⊙ M⟩; arrows △, γ, △^{-1}); PDF Figure 6.13, p. 21. <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Bicategory.Monoidal.ShadowIsomorphismUpper</span>.</small> </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-definition" id="lem_shadow_either_side_lower">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.6</span>
+    <span class="lemma_thmtitle">The shadow axioms, lower side</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-shadow.html#lem_shadow_either_side_lower">#</a>
+    
+    <a class="icon proof" href="chap-shadow.html#a0000000013"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-shadow.html#def_shadow_functor_either_side">Definition 4.1</a></li>
+          
+          <li><a href="chap-shadow.html#def_shadow_isomorphism_either_side_lower">Definition 4.4</a></li>
+          
+          <li><a href="chap-duality.html#def_shadow">Definition 1.4</a></li>
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory">Definition 3.6</a></li>
+          
+          <li><a href="chap-monoidal.html#def_1_dualizable">Definition 3.7</a></li>
+          
+          <li><a href="chap-monoidal.html#def_unit_endomorphism_category">Definition 3.11</a></li>
+          
+          <li><a href="chap-shadow.html#def_shadow_rearrangement_either_side">Definition 4.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Paper/ShadowEitherSideShadow.lean#L124" class="lean_decl">Cattrace.ShadowDatum.shadowStructure</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>    <b class="bfseries">In the paper.</b> Proposition 6.11 (line 1085): if B is a symmetric monoidal bicategory and all 0-cells of B are 1-dualizable, B has a shadow that takes values in the category B(I, I). Theorem 6.18’s proof (lines 1244-1257): ’Then Proposition 6.11 implies there is a second shadow defined on B(A, A) as the bicategorical composition’ E*, b, M ⊗ U, C*. </p>
+<p><b class="bfseries">As formalized.</b> LOWER SIDE (s = lower) of lem_shadow_either_side (the paper’s side: Sh_A(M) = C’_A ⊙ (M ⊗ U_{A’}) ⊙ b_{A,A’} ⊙ E’_A, γ = Cattrace.ShadowDatum.gammaLower, θ = Cattrace.ShadowDatum.thetaLower, the lower nodes def_shadow_rearrangement_either_side (lower half) and def_shadow_isomorphism_either_side_lower; the mirror dictionary is not used). Setting, conventions, sides and the mirror dictionary: as in def_shadow_functor_either_side (B a symmetric monoidal bicategory; a one-sided dualizability datum of side s for a 0-cell A is (A’, C’, E’, △ : U_A ⇒ T, △’ : U_{A’} ⇒ T’) with T = L_A^{-1} ⊙ (C’ ⊗ U_A) ⊙ a ⊙ (U_A ⊗ E’) ⊙ R_A on the lower side and T = R_A^{-1} ⊙ (U_A ⊗ C’) ⊙ a^{-1} ⊙ (E’ ⊗ U_A) ⊙ L_A on the upper side; Sh_A : B(A, A) → B(I, I) its shadow functor, Sh_A(M) = C’ ⊙ (M ⊗ U_{A’}) ⊙ b_{A,A’} ⊙ E’ (lower) or C’ ⊙ b_{A’,A} ⊙ (M ⊗ U_{A’}) ⊙ E’ (upper); composition diagrammatic, f ⊙ g = ’f then g’, α ; β = ’α then β’, l°, r°, a° the unitors and associator of B for ⊙). </p>
+<p>STATEMENT (Proposition 6.11 for one-sided data, either side). Let s be a side and let a one-sided dualizability datum of side s, (A’, C’_A, E’_A, △_A, △’_A), be chosen for every 0-cell A of B; the second triangle 2-cell △’_A : U_{A’} ⇒ T’_A is typed as follows: lower: △’ : U_{A’} ⇒ T’ with T’ := R_{A’}^{-1} ⊙ (U_{A’} ⊗ C’) ⊙ a^{-1}_{A’,A,A’} ⊙ (E’ ⊗ U_{A’}) ⊙ L_{A’} : A’ → A’ ⊗ I → A’ ⊗ (A ⊗ A’) → (A’ ⊗ A) ⊗ A’ → I ⊗ A’ → A’ (Definition 6.4’s △_{A*}, as def_1_dualizable writes it, with the associator placed where the typing requires); upper: △’ : U_{A’} ⇒ T’ with T’ := L_{A’}^{-1} ⊙ (C’ ⊗ U_{A’}) ⊙ a_{A’,A,A’} ⊙ (U_{A’} ⊗ E’) ⊙ R_{A’} : A’ → I ⊗ A’ → (A’ ⊗ A) ⊗ A’ → A’ ⊗ (A ⊗ A’) → A’ ⊗ I → A’ (the mirror word: C’ ∈ B(I, A’ ⊗ A) inserted below the strand A’, E’ ∈ B(A ⊗ A’, I) consuming C’’s A and the strand). Sh, γ and θ do not use △’_A; only the proof of the unit axiom does (lem_shadow_triangle_rotation, through pstragowski_thm_strictification_for_dual_pairs). </p>
+<p>Then the functors Sh_A : B(A, A) → B(I, I) of def_shadow_functor_either_side, one for each 0-cell A, together with the isomorphisms θ_{M,N} : Sh_R(M ⊙ N) → Sh_S(N ⊙ M) of def_shadow_isomorphism_either_side for all 0-cells R, S and M ∈ B(R, S), N ∈ B(S, R), form a shadow on B valued in the category B(I, I) (Definition 2.12, def_shadow; the category is the hom-category of mathlib_bicategory, def_unit_endomorphism_category (a)): (N) θ is natural in M and N: for 2-cells α : M ⇒ M’ in B(R, S) and β : N ⇒ N’ in B(S, R), Sh_R(α ⊙ β) ; θ_{M’,N’} = θ_{M,N} ; Sh_S(β ⊙ α), where α ⊙ β := (α ▷ N) ; (M’ ◁ β); (H) the hexagon (axiom (i) of def_shadow): for M ∈ B(R, S), N ∈ B(S, P), Q ∈ B(P, R), θ_{M⊙N,Q} ; Sh_P(a°^{-1}_{Q,M,N}) = Sh_R(a°_{M,N,Q}) ; θ_{M,N⊙Q} ; Sh_S(a°_{N,Q,M}) ; θ_{N,Q⊙M} as 2-cells Sh_R((M ⊙ N) ⊙ Q) ⇒ Sh_P((Q ⊙ M) ⊙ N); (U) the unit triangles (axiom (ii)): for M ∈ B(A, A), θ_{M,U_A} ; Sh_A(l°_M) = Sh_A(r°_M) as 2-cells Sh_A(M ⊙ U_A) ⇒ Sh_A(M), and θ_{U_A,M} ; Sh_A(r°_M) = Sh_A(l°_M) as 2-cells Sh_A(U_A ⊙ M) ⇒ Sh_A(M). </p>
+<p>INSTANCES: (lower) with the lower data (A^∨, C, E, △_A, △_{A^∨}), literally the 1-dualizability data of def_1_dualizable for every 0-cell, this is Proposition 6.11 exactly: Sh_A(M) = C ⊙ (M ⊗ U_{A^∨}) ⊙ b_{A,A^∨} ⊙ E is the paper’s shadow and θ the isomorphism of Figure 6.13 (prop_shadow); (upper) with the upper data (A*, E*_A, C*_A, △*_A, △*’_A) (def_triangle_star and the mirror 2-cell of lem_dual_shadow’s note) for 2-dualizable 0-cells, Sh_A(M) = E*_A ⊙ b_{A*,A} ⊙ (M ⊗ U_{A*}) ⊙ C*_A is the second shadow ⟨⟨−⟩⟩ of Theorem 6.18 (def_penumbra_functors_B) and θ its shadow isomorphism θ’ (lem_dual_shadow), the identification of the functors being the identity. INSTANCE: with the 1-dualizability data (A^∨, C, E, △_A, △_{A^∨}) of def_1_dualizable for every 0-cell this is Proposition 6.11 exactly (prop_shadow). </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Proposition 6.11 (prop:shadow) and its proof, lines 1085-1111, with Figures fig:shadow_isomorphism, fig:shadow_isomorphism_assoc, fig:shadow_isomorphism_unit (II-shadow_isomorphism*.tex; PDF Figures 6.13-6.15, p. 21); the upper side: proof of Theorem 6.18, lines 1244-1257 and PDF Figure 6.26(B). The two-sided form of the statement is the agent’s, agreed between the leads of G1 and G4 on 2026-10-25 so that lem_dual_shadow does not repeat the proof. <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Paper.ShadowEitherSideShadow</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000013">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The steps follow the cited source. </p>
+<ol class="enumerate">
+  <li><p>Data and functors. For every 0-cell A the chosen datum (A’, C’_A, E’_A, △_A, △’_A) of side s gives the triangle 1-cell T_A and the functor Sh_A : B(A, A) → B(I, I) of def_shadow_functor_either_side; it is a functor as the composite of the hom-functor of ⊗ with the pre- and post-composition functors by C’_A, b, E’_A. </p>
+</li>
+  <li><p>The isomorphisms. For M ∈ B(R, S), N ∈ B(S, R), θ_{M,N} : Sh_R(M ⊙ N) → Sh_S(N ⊙ M) is the composite Sh_R(M ◁ (l°^{-1} ; △_S ▷ N)) ; γ_{M,N} ; Sh_S(N ◁ (△_R^{-1} ▷ M ; l°)) of def_shadow_isomorphism_either_side_lower (Figure 6.13: △, γ, △^{-1}); it is an isomorphism of B(I, I), each factor being invertible (△ by the datum, γ by def_shadow_rearrangement_either_side, Sh of an isomorphism by functoriality). </p>
+</li>
+  <li><p>(N) θ is natural in M and N: lem_shadow_either_side_natural_lower. </p>
+</li>
+  <li><p>(H) the hexagon of def_shadow (i): lem_shadow_either_side_assoc_lower (Figure 6.14). </p>
+</li>
+  <li><p>(U) the two unit triangles of def_shadow (ii): lem_shadow_either_side_unit_lower (Figure 6.15) and lem_shadow_either_side_unit_left. </p>
+</li>
+  <li><p>Lower side: steps 1-5 are the data and axioms of a shadow on B valued in the category B(I, I) (def_shadow), the hom-category of the bicategory B at I (mathlib_bicategory; it is the underlying category of G4’s symmetric monoidal category def_unit_endomorphism_category (a)). </p>
+</li>
+  <li><p>Instance. A 1-dualizability datum (A^∨, C, E, △_A, △_{A^∨}) for every 0-cell (def_1_dualizable) is literally a lower datum; Sh_A and θ are then the paper’s shadow and shadow isomorphism (prop_shadow). (The upper instance, def_triangle_star’s data, is lem_shadow_either_side_upper.) </p>
+</li>
+</ol>
+<p><small class="small">The proof also uses 4 further nodes of the project’s dependency graph that this blueprint does not show: <span class="ttfamily">lem_shadow_either_side_natural_lower</span>, <span class="ttfamily">lem_shadow_either_side_assoc_lower</span>, <span class="ttfamily">lem_shadow_either_side_unit_lower</span>, <span class="ttfamily">lem_shadow_either_side_unit_left</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-definition" id="prop_shadow">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">4.7</span>
+    <span class="proposition_thmtitle">The shadow of a symmetric monoidal bicategory (paper: Proposition 6.11)</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-shadow.html#prop_shadow">#</a>
+    
+    <a class="icon proof" href="chap-shadow.html#a0000000014"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory">Definition 3.6</a></li>
+          
+          <li><a href="chap-monoidal.html#def_monoidal_bicategory">Definition 3.5</a></li>
+          
+          <li><a href="chap-monoidal.html#def_1_dualizable">Definition 3.7</a></li>
+          
+          <li><a href="chap-duality.html#def_shadow">Definition 1.4</a></li>
+          
+          <li><a href="chap-shadow.html#def_shadow_functor_either_side">Definition 4.1</a></li>
+          
+          <li><a href="chap-shadow.html#def_shadow_isomorphism_either_side_lower">Definition 4.4</a></li>
+          
+          <li><a href="chap-shadow.html#def_shadow_isomorphism_either_side">Definition 4.3</a></li>
+          
+          <li><a href="chap-shadow.html#def_shadow_rearrangement_either_side">Definition 4.2</a></li>
+          
+          <li><a href="chap-shadow.html#lem_shadow_either_side_lower">Lemma 4.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/ShadowOfSymmetricMonoidal.lean#L99" class="lean_decl">Cattrace.shadowOfSymmetricMonoidal</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    <b class="bfseries">In the paper.</b> If B is a symmetric monoidal bicategory and all 0-cells of B are 1-dualizable, B has a shadow that takes values in the category B(I,I). </p>
+<p><b class="bfseries">As formalized.</b> Let B be a symmetric monoidal bicategory (Definitions 6.3, 6.10) all of whose 0-cells are 1-dualizable (Definition 6.4: each A has a dual A* with 1-cells C : I → A ⊗ A* and E : A* ⊗ A → I satisfying the triangle identities up to invertible 2-cells). Then B has a shadow (Definition 2.12) valued in the category B(I, I): for M ∈ B(A, A), the shadow ⟨M⟩ is the bicategorical composite of C, M ⊗ U_{A*} and E (I → A ⊗ A* → A ⊗ A* → I, up to the symmetry), with the shadow isomorphism ⟨M ⊙ N⟩ ≅ ⟨N ⊙ M⟩ of Figure 10, satisfying the coherence axioms of a shadow. The 1-dualizability of the 0-cells is a choice of data: for every 0-cell A a dual A*, 1-cells C_A ∈ B(I, A ⊗ A*), E_A ∈ B(A* ⊗ A, I) and the two invertible triangle 2-cells of Definition 6.4 (def_1_dualizable); the shadow depends on this choice, and the statement quantifies it: for every such choice, the functors ⟨−⟩_A : B(A, A) → B(I, I), ⟨M⟩_A = C_A ⊙ (M ⊗ U_{A*}) ⊙ b_{A,A*} ⊙ E_A (composition in diagrammatic order, M ⊙ N = ’M then N’; ⊙-composites bracketed from the right, Lean’s default: ⟨M⟩_A = C_A ≫ ((M ⊗ U_{A*}) ≫ (b_{A,A*} ≫ E_A)); the associator of ⊗ is not needed in this composite and the one of ⊙ is fixed by the bracketing), on 2-cells by whiskering, with the isomorphisms θ_{M,N} : ⟨M ⊙ N⟩_A → ⟨N ⊙ M⟩_B of Figure 6.13 (PDF numbering; Figure 10 of GOAL.md), form a shadow on B valued in the hom-category B(I, I). </p>
+<p>The construction (functors and shadow isomorphism) uses only the first triangle 2-cell △_A : U_A ⇒ L_A^{-1} ⊙ (C_A ⊗ U_A) ⊙ a ⊙ (U_A ⊗ E_A) ⊙ R_A; the second, △_{A*}, is used in the proof of the unit axiom (lem_shadow_triangle_rotation). </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Proposition 6.11 (prop:shadow), Section 6 ’Monoidal bicategories to umbras’, line 1085; proof lines 1090-1210 with Figure 10 (the shadow isomorphism) <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Targets.ShadowOfSymmetricMonoidal</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000014">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The steps follow the cited source. </p>
+<ol class="enumerate">
+  <li><p>Fix the hypotheses: B a symmetric monoidal bicategory (def_symmetric_monoidal_bicategory) and, for every 0-cell A, a 1-dualizability datum (A*, C_A, E_A, △_A, △_{A*}) (def_1_dualizable). This is, for every A, literally a one-sided dualizability datum of the lower side, (A*, C_A, E_A, △_A, △_{A*}), in the sense of def_shadow_functor_either_side (△_{A*} : U_{A*} ⇒ R_{A*}^{-1} ⊙ (U_{A*} ⊗ C_A) ⊙ a^{-1} ⊙ (E_A ⊗ U_{A*}) ⊙ L_{A*} is its △’): C_A ∈ B(I, A ⊗ A*), E_A ∈ B(A* ⊗ A, I), △_A : U_A ⇒ T_A = L_A^{-1} ⊙ (C_A ⊗ U_A) ⊙ a ⊙ (U_A ⊗ E_A) ⊙ R_A. </p>
+</li>
+  <li><p>The shadow functor. For M ∈ B(A, A), the paper’s composite ’C, then M ⊗ U, then E with the symmetry where the circuit crosses’ (the tikz after line 1091: C_1 at the left, M on the lower strand A, the crossing, E_x at the right) is Sh_A(M) = C_A ⊙ (M ⊗ U_{A*}) ⊙ b_{A,A*} ⊙ E_A, the lower shadow functor of def_shadow_functor_either_side for the datum of step 1; it is a functor B(A, A) → B(I, I). </p>
+</li>
+  <li><p>The shadow isomorphism. For M ∈ B(A, B), N ∈ B(B, A), the composite of Figure 6.13 (Z2 →△ Z3 ↔γ Y3 →△^{-1} X5: insert the triangle of B after M, rearrange, remove the triangle of A before M) is θ_{M,N} of def_shadow_isomorphism_either_side for the lower side, with γ the explicit rearrangement of def_shadow_rearrangement_either_side. </p>
+</li>
+  <li><p>Apply lem_shadow_either_side with s = lower to the data of step 1: the functors Sh_A of step 2 with the isomorphisms θ of step 3 satisfy naturality, the hexagon and the unit triangles, i.e. form a shadow on B valued in B(I, I) in the sense of Definition 2.12 (def_shadow). This is the proposition. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-definition" id="prop_shadow_weak">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">4.8</span>
+    <span class="proposition_thmtitle">The paper’s Proposition 6.11, fully weak form</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="chap-shadow.html#prop_shadow_weak">#</a>
+    
+    <a class="icon proof" href="chap-shadow.html#a0000000015"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="chap-monoidal.html#def_symmetric_monoidal_bicategory_weak">Definition 3.4</a></li>
+          
+          <li><a href="chap-monoidal.html#def_monoidal_bicategory_weak">Definition 3.1</a></li>
+          
+          <li><a href="chap-monoidal.html#def_1_dualizable_weak">Definition 3.8</a></li>
+          
+          <li><a href="chap-duality.html#def_shadow">Definition 1.4</a></li>
+          
+          <li><a href="chap-monoidal.html#def_unit_endomorphism_category_weak">Definition 3.12</a></li>
+          
+          <li><a href="chap-shadow.html#def_shadow_functor_either_side">Definition 4.1</a></li>
+          
+          <li><a href="chap-shadow.html#def_shadow_isomorphism_either_side_lower">Definition 4.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Paper/ShadowOfSymmetricMonoidalWeak.lean#L167" class="lean_decl">Cattrace.shadowOfSymmetricMonoidal_weak</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    Setting: B is a symmetric monoidal bicategory in the FULLY WEAK sense of Definitions 6.3 and 6.10 (Stay’s definitions as the paper recalls them, no strictness: def_symmetric_monoidal_bicategory_weak, def_monoidal_bicategory_weak), with tensor ⊗ : B × B → B a pseudofunctor with tensorator χ_{(M,N),(M’,N’)} : (M ⊙ M’) ⊗ (N ⊙ N’) ≅ (M ⊗ N) ⊙ (M’ ⊗ N’) (Mathlib’s mapComp direction; the paper’s interchange 2-cell is χ^{-1}) and unit constraint ι_{X,Y} : U_X ⊗ U_Y ≅ U_{X ⊗ Y}, unit 0-cell I, associator and unitor pseudonatural adjoint equivalences a, L, R with chosen adjoint inverses a^{-1}, L^{-1}, R^{-1} and their units, counits and pseudonaturality 2-cells, the modifications π, λ, μ, ρ, the braiding pseudonatural adjoint equivalence b_{X,Y} : X ⊗ Y → Y ⊗ X with its pseudonaturality 2-cells b_{(f,g)}, the hexagon modifications R, S and the syllepsis ν_{X,Y} : b_{X,Y} ⊙ b_{Y,X} ⇒ U_{X ⊗ Y}; EVERY one of these constraints is a genuine (non-identity) cell here, where the quasistrict nodes of the ruling of 2026-10-30 have a cast. 1-cells and 2-cells compose in diagrammatic order (M ⊙ N = ’M then N’, Mathlib M ≫ N; α ; β = ’α then β’), U_X is the unit 1-cell, a°, l°, r° the associator and unitors of B for ⊙ (coherent by Mathlib’s bicategory coherence, mathlib_bicategory_coherence). </p>
+<p>Where the paper suppresses associativity and unit 1-cells of ⊗ (’We will also suppress associativity and unit 1-cells’, line 1048) and the tensorator (’by naturality’), the corresponding genuine cells are inserted where the typing requires, in the places fixed by the quasistrict nodes named below, whose Lean definitions are written over the structure’s data without any normalization field. CLAIM (Proposition 6.11 for weak B): if every 0-cell of B is 1-dualizable in the weak sense (def_1_dualizable_weak), with chosen data (A*, C_A, E_A, △_A, △_{A*}) for every A, then B has a shadow (Definition 2.12, def_shadow) valued in the category B(I, I) (def_unit_endomorphism_category_weak): the functors ⟨−⟩_A : B(A, A) → B(I, I), ⟨M⟩_A = C_A ⊙ (M ⊗ U_{A*}) ⊙ b_{A,A*} ⊙ E_A (composites bracketed from the right; no associator of ⊗ occurs in this word, whose 0-cells are I, A ⊗ A*, A* ⊗ A, I), on 2-cells by whiskering, with the shadow isomorphisms θ_{M,N} : ⟨M ⊙ N⟩_R → ⟨N ⊙ M⟩_S of Figure fig:shadow_isomorphism (PDF 6.13; GOAL.md’s Figure 10) — insertion of the triangle 2-cell △_S between M and N, the rearrangement γ moving the loop through the braiding (pseudonaturality of b, the tensorator χ, the unit constraint ι, the unitors of ⊗ and their pseudonaturality cells, all genuine here), removal of △_R^{-1} — the composites fixed in def_shadow_isomorphism_either_side_lower and def_shadow_rearrangement_either_side read over the weak structure, satisfy (N) naturality in M and N, (H) the hexagon (i) and (U) the two unit triangles (ii) of def_shadow. </p>
+<p>This is prop_shadow with the weak hypothesis: the same functors and the same θ (their Lean definitions, Cattrace.ShadowDatum.shadowFunctor and thetaLower, are over the structure’s data), now with the coherence cells of a, L, R, χ, ι, ν, R, S genuine. </p>
+<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Proposition 6.11 (prop:shadow), Section 6, line 1085; proof lines 1090-1111 with Figures fig:shadow_isomorphism, fig:shadow_isomorphism_assoc, fig:shadow_isomorphism_unit (PDF 6.13-6.15), ’All regions in these diagrams commute by the naturality of the monoidal symmetry map and the unit maps’ (line 1111); read with the fully weak Definitions 6.3 and 6.10 <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Paper.ShadowOfSymmetricMonoidalWeak</span>.</small> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000015">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The steps follow the cited source. </p>
+<ol class="enumerate">
+  <li><p>Fix the hypotheses: B a symmetric monoidal bicategory in the fully weak sense (def_symmetric_monoidal_bicategory_weak, def_monoidal_bicategory_weak) and, for every 0-cell A, a 1-dualizability datum (A*, C_A, E_A, △_A, △_{A*}) of def_1_dualizable_weak, with the genuine L_A^{-1}, a_{A,A*,A}, R_A inside T_A = L_A^{-1} ⊙ (C_A ⊗ U_A) ⊙ a ⊙ (U_A ⊗ E_A) ⊙ R_A and a^{-1}_{A*,A,A*}, R_{A*}^{-1}, L_{A*} inside T_{A*}. This is, for every A, literally a one-sided dualizability datum of the lower side in the sense of def_shadow_functor_either_side (△_{A*} is its △’), which carries over to the weak class (its Lean Cattrace.ShadowDatum is over MonoidalBicategoryStruct; OneDualizableData.toShadowDatum is field for field). </p>
+</li>
+  <li><p>The shadow functor. For M ∈ B(A, A), the paper’s composite ’C, then M ⊗ U, then E with the symmetry where the circuit crosses’ (the tikz after line 1091) is Sh_A(M) = C_A ⊙ (M ⊗ U_{A*}) ⊙ b_{A,A*} ⊙ E_A, the lower shadow functor of def_shadow_functor_either_side for the datum of step 1, read over the weak structure (Cattrace.ShadowDatum.shadowFunctor over BraidedMonoidalBicategoryStruct: a composite of Mathlib functors, functorial for every B); no associator of ⊗ occurs in this word, so nothing is suppressed in it. </p>
+</li>
+  <li><p>The shadow isomorphism. For M ∈ B(A, B’), N ∈ B(B’, A), the composite of Figure 6.13 (Z2 →△ Z3 ↔γ Y3 →△^{-1} X5: insert the triangle of B’ after M, rearrange, remove the triangle of A before M) is θ_{M,N} of def_shadow_isomorphism_either_side_lower for the lower side, with γ the explicit rearrangement κ ; σ ; κ^{-1} of def_shadow_rearrangement_either_side_lower, both read over the weak structure: the cells (k1)-(k5), (s1)-(s4) — the tensorator χ, the unit constraint ι, the pseudonaturality 2-cells of L, R, a, b, Stay’s λ, ρ, the associators assembling P_{R,S} (fixed choice; any two agree by the pentagonator and (A1) — here NOT by a cast), the braid-unit cells (lem_braiding_unit_weak), υ_I (lem_unit_equivalences_agree) and Θ (lem_cyclic_shift_braiding_compat, built from S, R, π, b at a and two ν’s) — are all genuine; their Lean (gammaLower, thetaLower) is cast-free and carries over by re-typeclassing. </p>
+</li>
+  <li><p>Apply lem_shadow_either_side_lower_weak (the lower side of lem_shadow_either_side_weak, Proposition 6.11 for one-sided data over the weak class) to the data of step 1: the functors Sh_A of step 2 with the isomorphisms θ of step 3 satisfy (N) naturality — lem_shadow_either_side_natural_lower, which carries over —, (H) the hexagon — lem_shadow_either_side_assoc_lower_weak, whose only non-naturality content is the three-block residue lem_three_block_cyclic_shift_compat_weak — and (U) the unit triangles — lem_shadow_either_side_unit_left_lower_weak from the hexagon and naturality alone, lem_shadow_either_side_unit_lower_weak through the involutivity of θ (lem_shadow_isomorphism_involutive_lower_weak, lem_necklace_swap_involutive_lower_weak), whose only non-naturality inputs are the structure-only identity lem_cyclic_shift_braiding_syllepsis_compat and lem_syllepsis_unit_unit_weak (re-plan of 2026-11-12; no cusp on U_{A’} and no strictification theorem are needed) —, i.e. form a shadow on B valued in B(I, I) in the sense of Definition 2.12 (def_shadow; the hom-category of mathlib_bicategory, the underlying category of def_unit_endomorphism_category_weak). </p>
+<p>This is the proposition for weak B. </p>
+</li>
+</ol>
+<p><small class="small">The proof also uses 6 further nodes of the project’s dependency graph that this blueprint does not show: <span class="ttfamily">def_shadow_rearrangement_either_side_lower</span>, <span class="ttfamily">lem_braiding_unit</span>, <span class="ttfamily">lem_unit_equivalences_agree</span>, <span class="ttfamily">lem_cyclic_shift_braiding_compat</span>, <span class="ttfamily">lem_shadow_either_side_lower_weak</span>, <span class="ttfamily">lem_shadow_either_side_weak</span>.</small> </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="chap-monoidal.html" title="Symmetric monoidal bicategories and dualizable 0-cells"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Iterated traces in 2-categories: a Lean blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="chap-toumbra.html" title="From a symmetric monoidal bicategory to an umbra"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -1,0 +1,644 @@
+% Compile with LuaLaTeX:  latexmk -lualatex iterated-traces-lean.tex
+% Fonts used for Lean code: Noto Sans Mono, with Noto Sans Math and DejaVu Sans as fallbacks.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+
+\directlua{luaotfload.add_fallback("leanfallback", {"NotoSansMath-Regular:mode=harf;", "DejaVuSans:mode=harf;"})}
+\setmonofont{Noto Sans Mono}[Scale=0.8, RawFeature={fallback=leanfallback}]
+
+% -------------------------------------------------------------- the three things to edit
+\newcommand{\paperauthor}{Shurui Liu\\\href{mailto:srliu@stanford.edu}{\texttt{srliu@stanford.edu}} \and Xinwen Zhu\\\href{mailto:zhuxw@stanford.edu}{\texttt{zhuxw@stanford.edu}}}
+\newcommand{\repo}{https://github.com/srliu3264/iterated-traces-lean}
+\newcommand{\companion}{https://github.com/srliu3264/cattrace-umbra}
+% ---------------------------------------------------------------------------------------
+
+% a Lean name or a path, linked to the file in the repository
+\newcommand{\src}[2]{\href{\repo/blob/main/#1}{\texttt{#2}}}
+
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\T}{\mathbf{T}}
+\newcommand{\od}{\odot}
+\newcommand{\sh}[1]{\langle #1\rangle}
+\newcommand{\dsh}[1]{\langle\!\langle #1\rangle\!\rangle}
+\newcommand{\csh}[1]{\langle\!\langle #1\rangle}
+\newcommand{\esh}[1]{\langle #1\rangle\!\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\mathrm{id}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+\title{A Lean 4 formalization of iterated traces in 2-categories}
+\author{\paperauthor}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe a Lean~4 formalization, built on Mathlib, of the main results of Campbell and
+Ponto's paper \emph{Iterated traces in 2-categories and Lefschetz theorems}. The main theorem
+says that in a symmetric monoidal bicategory whose 0-cells are 2-dualizable, the two iterated
+traces of a 2-cell $\phi\colon X\od Y\to Y\od X$ agree. It is proved both for quasistrict and
+for fully weak symmetric monoidal bicategories, together with its abstract form for umbras, the
+constructions it rests on, two consequences of Lefschetz type, and the symmetric monoidal
+structure of the Morita bicategory. The Lean code, 13{,}335 files and about 4.2 million lines,
+was written by AI agents; no Lean was written by a person. This note says what was formalized,
+where the formal statements differ from the paper's wording, how the library was checked, and
+what has not been checked. The code is at \url{\repo}.
+\end{abstract}
+
+\section{Introduction}
+
+Campbell and Ponto \cite{CP} show that several theorems of Lefschetz type, which compare the
+dimension or trace of one invariant with the trace of another, follow from one statement about
+bicategories. They present it as a generalization of the main result of Ben-Zvi and
+Nadler~\cite{BZN}.
+
+\begin{theorem}[{\cite[Theorem 1.1]{CP}}]\label{thm:main}
+Let $X$, $Y$ be endomorphism 1-cells in a symmetric monoidal bicategory $\B$ in which all
+0-cells are 2-dualizable. If $\phi\colon X\od Y\to Y\od X$ is a 2-cell and the traces of $\phi$
+with respect to $X$ and $Y$ are defined, then
+$\tr_X(\tr_Y(\phi))=\tr_Y(\tr_X(\phi))$.
+\end{theorem}
+
+The proof in \cite{CP} has two parts. Section~5 introduces an abstract structure on a
+bicategory, an \emph{umbra}, and proves the theorem for any umbra (Theorem~5.5). Section~6 shows
+that a symmetric monoidal bicategory with 2-dualizable 0-cells carries an umbra
+(Theorem~6.18). The second part is argued with circuit and surface diagrams.
+
+This note describes a formalization of both parts in Lean~4 \cite{Lean4} on top of Mathlib
+\cite{Mathlib}. Table~\ref{tab:targets} lists the nine statements that were its targets. All
+nine are proved, with no \texttt{sorry} and from the axioms \texttt{propext},
+\texttt{Quot.sound} and \texttt{Classical.choice} only.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llp{4.4cm}l@{}}
+\toprule
+In \cite{CP} & Lean declaration & Statement & Setting\\
+\midrule
+Lemma 5.2 & \src{Cattrace/Targets/PenumbraDual.lean}{penumbra\_dualPair} & a penumbra preserves dual pairs & any bicategory\\
+Theorem 5.5 & \src{Cattrace/Targets/MainUmbra.lean}{umbra\_iteratedTrace\_comm} & iterated traces commute for an umbra & any bicategory\\
+Proposition 6.11 & \src{Cattrace/Targets/ShadowOfSymmetricMonoidal.lean}{shadowOfSymmetricMonoidal} & the shadow with values in $\B(I,I)$ & quasistrict\\
+Theorem 6.18 & \src{Cattrace/Targets/MonoidalToUmbra.lean}{umbraOfSymmetricMonoidal} & $\B$ carries an umbra & quasistrict\\
+Theorem 1.1 & \src{Cattrace/Targets/MainTheorem.lean}{iteratedTrace\_comm} & iterated traces commute & quasistrict\\
+Lemma 4.11 & \src{Cattrace/Targets/EulerCharShadow.lean}{eulerChar\_shadow\_eq\_trace\_eulerChar} & $\chi(\sh{M})=\tr(\chi(M))$ & quasistrict\\
+Theorem 4.16 & \src{Cattrace/Targets/LefschetzReciprocity.lean}{lefschetzReciprocity} & Lefschetz reciprocity & quasistrict\\
+text after Def.\ 6.3 & \src{Cattrace/Targets/MoritaSymmetricMonoidal.lean}{moritaSymmetricMonoidal} & the Morita bicategory is symmetric monoidal & fully weak\\
+Theorem 1.1 & \src{Cattrace/Targets/MainTheoremWeak.lean}{iteratedTrace\_comm\_weak} & iterated traces commute & fully weak\\
+\bottomrule
+\end{tabular}
+\caption{The nine targets. All Lean names are in the namespace \texttt{Cattrace}; each links to
+its file.}\label{tab:targets}
+\end{table}
+
+Three things about the result should be said at once.
+
+\emph{Two meanings of ``symmetric monoidal bicategory''.} The paper cites the fully weak
+definition, due to Stay \cite{Stay}, but writes its proofs with associativity and unit
+constraints suppressed. The formalization first proved the results of Section~6 for
+\emph{quasistrict} symmetric monoidal bicategories, in the sense of
+Schommer-Pries~\cite{SP}, and then proved the main theorem again for fully weak ones. The two
+notions are explained in Section~\ref{sec:smb}. No theorem relating them is formalized.
+
+\emph{Size.} The library has 13{,}335 files and about 4.2 million lines. The definitions and the
+statements are short. Almost all of the bulk is the proof of Theorem~6.18, where equations
+between long composites of structural 2-cells are proved step by step, largely by generated
+code (Section~\ref{sec:proofs}).
+
+\emph{Who wrote it, and what was checked.} The Lean code was written by AI agents. A person
+chose the paper and the targets and decided questions of scope and of reading. The library was
+checked by Lean and by Lean's Comparator against a file of statements. The statements were
+compared with the paper by agents, not by a mathematician. Sections~\ref{sec:checking}
+and~\ref{sec:production} give the details, and Section~\ref{sec:limits} lists what is missing.
+
+\paragraph{Where things are.} The repository is \url{\repo}. The nine statements are in
+\src{Challenge.lean}{Challenge.lean}. A blueprint with the statements and proofs in words, and
+a dependency graph, is under \src{docs/blueprint/index.html}{docs/blueprint/}. The file
+\src{VERIFICATION.md}{VERIFICATION.md} records what was checked.
+
+\section{The mathematics}\label{sec:math}
+
+This section restates the definitions and results that were formalized, in the notation of
+\cite{CP}, and names the Lean declaration for each. Numbers such as ``Definition~2.12'' refer to
+the arXiv version of~\cite{CP}.
+
+\subsection{Bicategories and dual pairs}
+
+Let $\B$ be a bicategory. For 0-cells $A$, $B$ we write $\B(A,B)$ for the category of 1-cells
+from $A$ to $B$ and 2-cells between them. Composition of 1-cells is written in diagrammatic
+order: for $M\in\B(A,B)$ and $N\in\B(B,C)$, the composite $M\od N\in\B(A,C)$ is ``first $M$,
+then $N$''. The unit 1-cell of $A$ is $U_A$. Mathlib's \texttt{Bicategory} uses the same
+order: $\B(A,B)$ is \texttt{A ⟶ B}, $M\od N$ is \texttt{M ≫ N}, and $U_A$ is \texttt{𝟙 A}.
+
+\begin{definition}[{\cite[Definition 2.9]{CP}}]
+A \emph{dual pair} $(M,N)$ consists of 1-cells $M\in\B(A,B)$, $N\in\B(B,A)$ and 2-cells
+$\eta\colon U_A\to M\od N$ and $\epsilon\colon N\od M\to U_B$ that satisfy the two triangle
+identities. Then $M$ is \emph{right dualizable} with right dual $N$, and $N$ is \emph{left
+dualizable} with left dual $M$.
+\end{definition}
+
+In Lean a dual pair $(M,N)$ is an adjunction \texttt{M ⊣ N} in the bicategory, from Mathlib.
+Dual pairs of objects in a monoidal category (Definition~2.1 of~\cite{CP}) are Mathlib's
+\texttt{ExactPairing}. If $(X,Y)$ is a dual pair of objects of a symmetric monoidal category,
+with $\eta\colon I\to X\otimes Y$ and $\epsilon\colon Y\otimes X\to I$, the \emph{trace} of
+$f\colon X\to X$ is the endomorphism of the unit
+\[
+\tr(f)\colon\; I\xrightarrow{\;\eta\;}X\otimes Y\xrightarrow{\;f\otimes\id\;}X\otimes Y
+\xrightarrow{\;\gamma\;}Y\otimes X\xrightarrow{\;\epsilon\;}I ,
+\]
+where $\gamma$ is the symmetry
+(\src{Cattrace/Monoidal/Trace.lean}{ExactPairing.trace}).
+
+\subsection{Shadows and twisted traces}
+
+\begin{definition}[{\cite[Definition 2.12]{CP}}]
+A \emph{shadow} on $\B$ with values in a category $\T$ consists of functors
+$\sh{-}\colon\B(R,R)\to\T$, one for each 0-cell $R$, and isomorphisms
+$\theta\colon\sh{M\od N}\to\sh{N\od M}$ for $M\in\B(R,S)$ and $N\in\B(S,R)$, natural in $M$ and
+$N$, such that a hexagon relating $\theta$ to the associator and two triangles relating it to
+the unitors commute.
+\end{definition}
+
+A shadow is a trace-like functor: it is defined only on endomorphism 1-cells and is cyclic up to
+the isomorphism $\theta$. Hochschild homology of bimodules is the example the paper has in
+mind. In Lean the structure on a given family of functors is
+\src{Cattrace/Bicategory/Shadow.lean}{ShadowStructure}.
+
+\begin{definition}[{\cite[Definition 2.14]{CP}}]
+Let $(M,N)$ be a dual pair with $M\in\B(A,B)$, and let $\phi\colon P\od M\to M\od Q$ be a
+2-cell, with $P\in\B(A,A)$ and $Q\in\B(B,B)$. The \emph{twisted trace} of $\phi$ with respect
+to $M$ is the composite
+\[
+\tr_M(\phi)\colon\;\sh{P}\cong\sh{P\od U_A}\xrightarrow{\eta}\sh{P\od M\od N}
+\xrightarrow{\phi}\sh{M\od Q\od N}\overset{\theta}{\cong}\sh{N\od M\od Q}
+\xrightarrow{\epsilon}\sh{U_B\od Q}\cong\sh{Q}.
+\]
+\end{definition}
+
+The paper adds that there is a corresponding construction for a left dualizable 1-cell. For a
+2-cell $\phi\colon N\od P\to Q\od N$ it is
+\[
+\tr_N(\phi)\colon\;\sh{P}\cong\sh{U_A\od P}\xrightarrow{\eta}\sh{M\od N\od P}
+\xrightarrow{\phi}\sh{M\od Q\od N}\overset{\theta}{\cong}\sh{Q\od N\od M}
+\xrightarrow{\epsilon}\sh{Q\od U_B}\cong\sh{Q}.
+\]
+The two are \src{Cattrace/Bicategory/TwistedTrace.lean}{twistedTrace} and
+\src{Cattrace/Bicategory/TwistedTraceLeftDual.lean}{twistedTraceLeft}. The \emph{Euler
+characteristic} of a right dualizable $M$ (Definition~2.13) is the map
+$\chi(M)\colon\sh{U_A}\to\sh{M\od N}\cong\sh{N\od M}\to\sh{U_B}$
+(\src{Cattrace/Bicategory/EulerCharacteristic.lean}{eulerChar}).
+
+\subsection{Penumbras and umbras}\label{sec:umbra}
+
+\begin{definition}[{\cite[Definition 5.1]{CP}}]
+A \emph{penumbra} on $\B$ with values in a monoidal category $(\T,\otimes,I)$ consists of four
+functors
+\[
+\sh{-},\quad\dsh{-},\quad\csh{-},\quad\esh{-}\;\colon\;\B(A,A)\to\T
+\]
+for every 0-cell $A$, natural maps
+\begin{align*}
+\dsh{M}\otimes\csh{N}&\to\dsh{M\od N}, & \dsh{M\od N}&\to\esh{M}\otimes\dsh{N},\\
+\dsh{M}\otimes\sh{N}&\to\esh{M\od N}, & \csh{M\od N}&\to\sh{M}\otimes\dsh{N},\\
+\csh{M}\otimes\sh{N}&\to\sh{M\od N}, & \sh{M\od N}&\to\sh{M}\otimes\esh{N},
+\end{align*}
+and maps $I\to\csh{U_A}$ and $\esh{U_A}\to I$, such that eight squares commute: four express
+associativity and four express unitality.
+\end{definition}
+
+The Lean structure is \src{Cattrace/Paper/Penumbra.lean}{Penumbra}. We write the four functors as
+the formalization's documentation does. The PDF of \cite{CP} draws $\sh{M}$, $\dsh{M}$,
+$\csh{M}$ and $\esh{M}$ with doubled brackets, as $\langle M\rangle$, $\rangle M\langle$,
+$\langle M\langle$ and $\rangle M\rangle$ respectively.
+
+The point of the definition is the following lemma, which the paper compares with the fact that
+monoidal functors preserve dual pairs.
+
+\begin{lemma}[{\cite[Lemma 5.2]{CP}}]
+If $(N,M)$ is a dual pair in $\B(A,A)$ and a penumbra is given, then $(\sh{N},\dsh{M})$ is a dual
+pair in $\T$, with coevaluation $I\to\csh{U_A}\to\csh{N\od M}\to\sh{N}\otimes\dsh{M}$ and
+evaluation $\dsh{M}\otimes\sh{N}\to\esh{M\od N}\to\esh{U_A}\to I$.
+\end{lemma}
+
+\begin{definition}[{\cite[Definition 5.3]{CP}}]
+An \emph{umbra} is a penumbra with values in a symmetric monoidal category such that $\sh{-}$
+and $\dsh{-}$ are shadows, and such that for all $M,N,P\in\B(A,A)$ the two composites
+\begin{align*}
+&\csh{(M\od N)\od P}\to\sh{M\od N}\otimes\dsh{P}\xrightarrow{\theta\otimes\id}\sh{N\od M}\otimes\dsh{P}\\
+&\qquad\xrightarrow{\gamma}\dsh{P}\otimes\sh{N\od M}\to\esh{P\od(N\od M)},\\[4pt]
+&\csh{M\od(N\od P)}\to\sh{M}\otimes\dsh{N\od P}\xrightarrow{\id\otimes\theta}\sh{M}\otimes\dsh{P\od N}\\
+&\qquad\xrightarrow{\gamma}\dsh{P\od N}\otimes\sh{M}\to\esh{(P\od N)\od M}
+\end{align*}
+agree, once their sources and targets are identified by the associator of $\B$.
+\end{definition}
+
+The Lean structure is \src{Cattrace/Paper/Umbra.lean}{Umbra}; the last condition is its field
+\texttt{big\_square}.
+
+\begin{theorem}[{\cite[Theorem 5.5]{CP}}]\label{thm:umbra}
+Let an umbra on $\B$ be given, let $M\in\B(A,A)$ be left dualizable and $N\in\B(A,A)$ right
+dualizable, and let $\phi\colon M\od N\to N\od M$ be a 2-cell. Then
+\[
+\tr\bigl(\sh{N}\xrightarrow{\tr_M(\phi)}\sh{N}\bigr)
+=\tr\bigl(\dsh{M}\xrightarrow{\tr_N(\phi)}\dsh{M}\bigr).
+\]
+\end{theorem}
+
+The outer traces exist by Lemma~5.2: $\sh{N}$ is dualizable with dual $\dsh{N^*}$, and
+$\dsh{M}$ is the dual of $\sh{{}^*\!M}$. Note that the two sides live in different shadows.
+
+\subsection{Symmetric monoidal bicategories: fully weak and quasistrict}\label{sec:smb}
+
+A \emph{monoidal bicategory} in the sense the paper cites from Stay~\cite{Stay} has a tensor
+product $\otimes\colon\B\times\B\to\B$ that is a pseudofunctor, a unit 0-cell $I$, and
+associativity and unit constraints that are adjoint equivalences, pseudonatural in their
+arguments. These are related by invertible 2-cells, the pentagonator and three 2-unitors, which
+satisfy five equations. A \emph{symmetric} monoidal bicategory has in addition a braiding
+$b\colon A\otimes B\to B\otimes A$, also an adjoint equivalence, with invertible 2-cells $R$
+and $S$ filling the two hexagons, subject to four equations, and a syllepsis
+$\nu\colon b\od b\cong\id$ subject to three more. Nothing is required to hold on the nose. We
+call this the \emph{fully weak} notion. In Lean it is the class
+\src{Cattrace/Bicategory/Monoidal/Weak/Symmetric.lean}{SymmetricMonoidalBicategoryWeak}, the
+last of a chain of classes under
+\src{Cattrace/Bicategory/Monoidal/Weak}{Cattrace/Bicategory/Monoidal/Weak/}.
+
+A \emph{quasistrict} symmetric monoidal bicategory, in the sense of
+Schommer-Pries~\cite{SP}, is one in which almost all of that structure is an identity: $\B$ is a
+strict 2-category; the tensor product is strictly associative and unital, so that the
+associator, the unitors, the pentagonator and the 2-unitors are identities; the 2-cells $R$,
+$S$ and the syllepsis are identities, so that $b\od b=\id$; and the braiding with the unit
+0-cell is the identity. What remains are the interchange 2-cells of the tensor product and the
+pseudonaturality 2-cells of the braiding. In Lean it is the class
+\src{Cattrace/Bicategory/Monoidal/Symmetric.lean}{SymmetricMonoidalBicategory}, which extends
+the fully weak class by propositions saying that the structure is trivial.
+
+Every quasistrict symmetric monoidal bicategory is a fully weak one; this is part of the Lean
+definition. The converse fails: the Morita bicategory of Section~\ref{sec:morita} is not
+quasistrict. That every fully weak symmetric monoidal bicategory is \emph{equivalent} to a
+quasistrict one is a coherence theorem. It is not formalized here, and the formalization does
+not use it.
+
+\subsection{Dualizable 0-cells and the umbra of a symmetric monoidal bicategory}
+
+Let $\B$ be a symmetric monoidal bicategory, in either sense.
+
+\begin{definition}[{\cite[Definitions 6.4 and 6.16]{CP}}]
+A 0-cell $A$ is \emph{1-dualizable} if there are a 0-cell $A^*$, 1-cells
+$C\in\B(I,A\otimes A^*)$ and $E\in\B(A^*\otimes A,I)$, and invertible 2-cells
+\[
+U_A\Rightarrow (C\otimes U_A)\od(U_A\otimes E),\qquad
+U_{A^*}\Rightarrow (U_{A^*}\otimes C)\od(E\otimes U_{A^*}),
+\]
+where the composites on the right include the unit and associativity constraints needed to
+make them endomorphisms of $A$ and of $A^*$. It is \emph{2-dualizable} if moreover $C$ and $E$
+are right dualizable, with right duals $C^*$ and $E^*$.
+\end{definition}
+
+In Lean these are data, not properties:
+\src{Cattrace/Bicategory/Monoidal/Dualizable.lean}{OneDualizableData} and
+\src{Cattrace/Bicategory/Monoidal/TwoDualizable.lean}{TwoDualizableData}. The paper lists four
+equivalent conditions for 2-dualizability; the formalization uses the one just stated and does
+not prove the equivalence.
+
+The category $\B(I,I)$ is symmetric monoidal under composition. For $M\in\B(A,A)$ put
+\begin{align*}
+\sh{M}&=C\od(M\otimes U_{A^*})\od b_{A,A^*}\od E, &
+\dsh{M}&=E^*\od b_{A^*,A}\od(M\otimes U_{A^*})\od C^*,\\
+\csh{M}&=C\od(M\otimes U_{A^*})\od C^*, &
+\esh{M}&=E^*\od(U_{A^*}\otimes M)\od E .
+\end{align*}
+These are objects of $\B(I,I)$
+(\src{Cattrace/Paper/PenumbraFunctorsB.lean}{PenumbraFunctorsB}).
+
+\begin{proposition}[{\cite[Proposition 6.11]{CP}}]
+If every 0-cell of $\B$ is 1-dualizable, then $\sh{-}$ is a shadow on $\B$ with values in
+$\B(I,I)$.
+\end{proposition}
+
+\begin{theorem}[{\cite[Theorem 6.18]{CP}}]\label{thm:toumbra}
+If every 0-cell of $\B$ is 2-dualizable, then the four functors above, with structure maps
+built from the units and counits of the dual pairs $(C,C^*)$ and $(E,E^*)$, form an umbra on
+$\B$ with values in $\B(I,I)$.
+\end{theorem}
+
+Theorem~\ref{thm:main} is Theorem~\ref{thm:umbra} applied to this umbra. Two consequences in
+Section~4 of \cite{CP} need nothing beyond it and results of Ponto and Shulman~\cite{PS}, and
+were formalized as well.
+
+\begin{lemma}[{\cite[Lemma 4.11]{CP}}]
+If $M\in\B(A,A)$ is right dualizable, then $\chi(\sh{M})=\tr\bigl(\chi(M)\colon\sh{U_A}\to\sh{U_A}\bigr)$,
+where on the left $\chi$ is the trace of the identity of the dualizable object $\sh{M}$.
+\end{lemma}
+
+\begin{theorem}[{\cite[Theorem 4.16]{CP}}, Lefschetz reciprocity]
+Let $(M,N)$ be a dual pair in $\B(A,A)$, let $Q\in\B(A,A)$ be left dualizable, and let
+$f\colon Q\od M\to M\od Q$. Then
+$\tr\bigl(\tr_Q(f)\colon\sh{M}\to\sh{M}\bigr)=\tr\bigl(\tr_N(f^*)\colon\dsh{Q}\to\dsh{Q}\bigr)$,
+where $f^*\colon N\od Q\to Q\od N$ is the mate of $f$.
+\end{theorem}
+
+\subsection{The Morita bicategory}\label{sec:morita}
+
+For a commutative ring $k$, the Morita bicategory has $k$-algebras as 0-cells, bimodules on
+which $k$ acts centrally as 1-cells, and bimodule maps as 2-cells; composition is the tensor
+product over the middle algebra. The paper uses it as its guiding example and states that it is
+monoidal under the tensor product. The formalization proves that it is a symmetric monoidal
+bicategory in the fully weak sense
+(\src{Cattrace/Targets/MoritaSymmetricMonoidal.lean}{moritaSymmetricMonoidal}). The proof
+follows Shulman~\cite{Shulman}: the bicategory is the horizontal bicategory of a double
+category of algebras, algebra homomorphisms and bimodules, that double category is fibrant and
+symmetric monoidal, and the horizontal bicategory of a fibrant symmetric monoidal double
+category is a symmetric monoidal bicategory \cite[Theorem 5.1]{Shulman}. That theorem is
+formalized in \src{Cattrace/DoubleCategory/ShulmanSymmetric.lean}{ShulmanSymmetric.lean}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm and 9mm, every node/.style={draw, rounded corners=2pt, font=\small, inner sep=3pt}, >={Stealth[length=2mm]}]
+\node (l52) {Lemma 5.2};
+\node (t55) [right=of l52] {Theorem 5.5};
+\node (p611) [below=of l52] {Proposition 6.11};
+\node (t618) [right=of p611] {Theorem 6.18};
+\node (t11) [right=14mm of t55] {Theorem 1.1};
+\node (l411) [right=of t11] {Lemma 4.11};
+\node (t416) [below=of l411] {Theorem 4.16};
+\node (t618w) [below=of t618] {Theorem 6.18, weak};
+\node (t11w) [right=of t618w] {Theorem 1.1, weak};
+\node (sh) [below=of p611] {Shulman, Thm.\ 5.1};
+\node (mor) [below=of sh] {Morita};
+\draw[->] (l52) -- (t55);
+\draw[->] (p611) -- (t618);
+\draw[->] (t55) -- (t11);
+\draw[->] (t618) -- (t11);
+\draw[->] (t11) -- (l411);
+\draw[->] (t11) -- (t416);
+\draw[->] (t618w) -- (t11w);
+\draw[->] (t55) to[bend left=18] (t11w);
+\draw[->] (sh) -- (mor);
+\end{tikzpicture}
+\caption{How the targets depend on each other. An arrow means ``is used in the proof of''.
+Theorem~6.18 for fully weak bicategories is not a target but is proved on the way.}
+\label{fig:targets}
+\end{figure}
+
+\section{The formal statements}\label{sec:statements}
+
+The nine statements are collected in \src{Challenge.lean}{Challenge.lean}, with \texttt{sorry}
+in place of each proof. Here is the abstract theorem, Theorem~\ref{thm:umbra}:
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=3mm]
+theorem Cattrace.umbra_iteratedTrace_comm (U : Umbra B T) {A : B}
+    {M N Mstar Nstar : A ⟶ A}
+    (adjM : Mstar ⊣ M) (adjN : N ⊣ Nstar) (φ : M ≫ N ⟶ N ≫ M) :
+    (penumbraDualPair U.toPenumbra adjN).trace
+        (U.shShadow.twistedTraceLeft adjM φ) =
+      (penumbraDualPair U.toPenumbra adjM).traceDual
+        (U.dshShadow.twistedTrace adjN φ)
+\end{Verbatim}
+
+\noindent and the main theorem in its fully weak form:
+
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=3mm]
+variable {B : Type u} [Bicategory.{w, v} B] [SymmetricMonoidalBicategoryWeak B]
+
+theorem Cattrace.iteratedTrace_comm_weak (data : ∀ A : B, TwoDualizableDataWeak A)
+    {A : B} {X Y Xstar Ystar : A ⟶ A}
+    (adjX : Xstar ⊣ X) (adjY : Y ⊣ Ystar) (φ : X ≫ Y ⟶ Y ≫ X) :
+    (penumbraDualPair (umbra_weak data).toPenumbra adjY).trace
+        ((shShadowStructure_weak data).twistedTraceLeft adjX φ) =
+      (penumbraDualPair (umbra_weak data).toPenumbra adjX).traceDual
+        ((dshShadowStructure_weak data).twistedTrace adjY φ)
+\end{Verbatim}
+
+\noindent The quasistrict form is \texttt{Cattrace.iteratedTrace\_comm}. It is the same
+statement with the class\\ \texttt{SymmetricMonoidalBicategory}, the data
+\texttt{TwoDualizableData}, the umbra \texttt{umbra}, and the shadow structures without the
+suffix. These statements read as follows.
+\begin{itemize}
+\item \texttt{data} chooses 2-dualizability data $(A^*,C,E,\dots,C^*,E^*)$ for every 0-cell.
+\item \texttt{adjX : Xstar ⊣ X} says that $X$ is left dualizable, with left dual
+  \texttt{Xstar}; \texttt{adjY : Y ⊣ Ystar} says that $Y$ is right dualizable.
+\item \texttt{umbra\_weak data} is the umbra of Theorem~\ref{thm:toumbra}. Its two shadow
+  structures are\\ \texttt{shShadowStructure\_weak data} and
+  \texttt{dshShadowStructure\_weak data}.
+\item \texttt{twistedTraceLeft adjX φ} is $\tr_X(\phi)\colon\sh{Y}\to\sh{Y}$, and
+  \texttt{twistedTrace adjY φ} is $\tr_Y(\phi)\colon\dsh{X}\to\dsh{X}$.
+\item \texttt{penumbraDualPair \dots\ adjY} is the dual pair $(\sh{Y},\dsh{Y^*})$ of Lemma~5.2,
+  and \texttt{.trace} takes the trace of an endomorphism of its first member;
+  \texttt{penumbraDualPair \dots\ adjX} is the dual pair $(\sh{{}^*\!X},\dsh{X})$, and
+  \texttt{.traceDual} takes the trace of an endomorphism of its second member.
+\end{itemize}
+So the statement is $\tr(\tr_X(\phi)\colon\sh{Y}\to\sh{Y})=\tr(\tr_Y(\phi)\colon\dsh{X}\to\dsh{X})$,
+an equation between endomorphisms of the unit of $\B(I,I)$.
+
+\section{Where the formal statements differ from the paper's wording}\label{sec:fidelity}
+
+The following were decided during the project, in most cases by the person who directed it.
+
+\begin{enumerate}
+\item \emph{Quasistrict and fully weak.} Proposition~6.11, Theorem~6.18, Lemma~4.11 and
+  Theorem~4.16 are targets in the quasistrict setting only. Theorem~1.1 is a target in both.
+\item \emph{``The traces are defined''} in Theorem~1.1 is read as: $X$ is left dualizable and
+  $Y$ is right dualizable.
+\item \emph{Two shadows.} The paper writes $\tr_X(\tr_Y(\phi))=\tr_Y(\tr_X(\phi))$. As in the
+  paper's proof through Theorem~5.5, one side is a trace in $\sh{-}$ and the other in
+  $\dsh{-}$.
+\item \emph{Theorem 4.16.} The paper states the right-hand side with $\sh{Q}$; its proof gives
+  $\dsh{Q}$, and the Lean statement follows the proof. The paper's hypothesis ``monoidal
+  bicategory'' is read as ``symmetric monoidal bicategory'', which the proof needs.
+\item \emph{Chosen data.} Dualizability of 0-cells and of 1-cells is given as data, and the
+  shadows and traces depend on the choice. The theorems hold for every choice.
+\item \emph{Suppressed coherence.} The associators and unitors that the paper suppresses are
+  written out, in the axioms of a shadow, in the twisted traces, in the squares of a penumbra
+  and of an umbra, and in the triangle 2-cells of a dualizable 0-cell.
+\item \emph{The left-dual twisted trace}, which the paper mentions without writing it, is
+  defined as the left column of the diagram in the paper's proof of Theorem~5.5.
+\item \emph{The Morita bicategory} is the non-derived one. The statement about it is a
+  definition, an instance of the class, together with a theorem identifying it with the
+  structure that Shulman's theorem gives.
+\end{enumerate}
+
+\section{The proofs}\label{sec:proofs}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrp{7.4cm}@{}}
+\toprule
+Directory & Files & Lines & Content\\
+\midrule
+\texttt{Targets/} & 9 & 1{,}454 & the nine target theorems\\
+\texttt{Monoidal/} & 9 & 1{,}915 & traces and dual pairs in monoidal categories\\
+\texttt{Combinatorics/} & 3 & 1{,}705 & Matsumoto's theorem for the symmetric group; galleries of linear extensions\\
+\texttt{DoubleCategory/} & 47 & 22{,}083 & double categories; Shulman's Theorem 5.1\\
+\texttt{Paper/} & 5{,}420 & 1{,}301{,}536 & penumbras, umbras, the two shadows, the squares of Theorem 6.18\\
+\texttt{Bicategory/} & 7{,}847 & 2{,}848{,}007 & shadows, twisted traces; monoidal bicategories, weak and quasistrict; dualizable 0-cells; bimodules\\
+\midrule
+Total & 13{,}335 & 4{,}176{,}700 & \\
+\bottomrule
+\end{tabular}
+\caption{The library by directory (all under \texttt{Cattrace/}).}\label{tab:size}
+\end{table}
+
+\paragraph{Section 5 of the paper.} Lemma~5.2 and Theorem~5.5 are proved as in the paper. Each
+triangle identity of Lemma~5.2 is the boundary of a diagram whose regions are squares of the
+penumbra, naturality squares, and a triangle identity of the given dual pair. The proof of
+Theorem~5.5 is the paper's diagram: naturality of two structure maps and of the symmetry moves
+everything next to the central square, which is the square of the umbra. Two regions that the
+paper's text does not single out are proved as a lemma about bicategories: two 2-cells out of a
+unit 1-cell, or into one, can be applied in either order up to coherence
+(\src{Cattrace/Bicategory/UnitInterchange.lean}{UnitInterchange.lean}). The ten files involved
+have about 1{,}500 lines.
+
+\paragraph{Section 6 of the paper.} The proof of Theorem~6.18 follows the paper's plan. The
+shadow isomorphism $\theta$ of Proposition~6.11 is defined by inserting a triangle 2-cell,
+rearranging, and removing a triangle 2-cell. From the dual pairs $(C,C^*)$ and $(E,E^*)$ one
+builds a second pair of triangle 2-cells, shows them invertible, and obtains the second shadow
+$\dsh{-}$ by the mirror image of the same construction. The eight squares of a penumbra hold
+because each compares two ways of applying 2-cells at disjoint places, or is a triangle
+identity. The square of an umbra is proved by showing that each of its two sides equals a third
+map, the paper's ``3-fold twisting map''.
+
+In the paper these steps are diagrams with the remark that their regions commute by naturality.
+In Lean each is an equation between composites of structural 2-cells of a monoidal bicategory,
+often with dozens of factors, and this is where the size of the library comes from. Much of it
+was generated: the agents wrote programs that take a description of such a composite as a word
+in a small vocabulary of moves and emit Lean modules in which every step is a definition or a
+lemma that Lean checks. Nothing is proved by search at generation time. These modules are not
+meant to be read.
+
+\paragraph{Coherence.} The paper's diagrams rearrange 1-cells that sit on different strands of a
+tensor product, and tacitly use that the result does not depend on the order of the
+rearrangement. No general coherence theorem for symmetric monoidal bicategories is formalized.
+For the quasistrict case the library proves a statement of its own for the configurations that
+occur: two sequences of swaps of independent adjacent 1-cells with the same start and end give
+the same 2-cell (\texttt{sigma\_gallery\_coherence}). Its combinatorial half is Matsumoto's
+theorem and Tits' solution of the word problem for the symmetric group \cite{Matsumoto,Tits},
+formalized in \src{Cattrace/Combinatorics}{Cattrace/Combinatorics/}.
+
+\paragraph{The fully weak form.} Theorem~\ref{thm:main} for fully weak bicategories is not
+deduced from the quasistrict form. Constructions and lemmas that use no strictness are stated
+over the fully weak classes from the start. Where the quasistrict proof relies on a structural
+2-cell being an identity, the proof is redone with that 2-cell written explicitly, and the
+square of the umbra is then proved by comparing normal forms of its two sides.
+
+\paragraph{The dependency graph.} Before any Lean was written, the agents recorded each
+definition and statement as a node of a dependency graph, with its statement and proof in
+words. The nine targets depend on 751 nodes: 133 definitions and 618 statements. Of these, 51
+are notions or facts taken from Mathlib. Of the proofs in words, 68 follow a cited source and
+556 were written by the agents. The graph is in \src{blueprint/dag.json}{blueprint/dag.json}, and the blueprint shows
+its top two levels.
+
+\section{What was checked}\label{sec:checking}
+
+\begin{itemize}
+\item \emph{By the project.} On its last library commit the project built the whole library
+  and ran Lean's Comparator \cite{Comparator} on the nine statements. Comparator exports the
+  statements from \texttt{Challenge.lean} and from the library, checks that they agree, checks
+  that the proofs use no axiom beyond the three named above, and replays the proofs through
+  Lean's kernel. It accepted, after about five hours and with at most 33~GB of memory. The run
+  was made without Comparator's sandbox, which the build machine could not provide, and with
+  Lean's own kernel only.
+\item \emph{For the public repository.} The repository contains exactly the 13{,}335 modules
+  that the nine targets import. Each file was compared with the project's commit by its Git
+  hash; all are identical. A script that needs no Lean confirms that no module contains
+  \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or an axiom declaration. Two of the
+  nine targets (the Morita statement and Proposition~6.11, 438 modules) were built from the
+  repository on a laptop. The whole repository has not been rebuilt.
+\item \emph{Lemma 5.2 and Theorem 5.5 separately.} A small companion repository
+  (\url{\companion}) holds the ten modules these two results need, ported to Lean's module system, with a statement file that
+  imports only Mathlib. There Comparator accepted the proofs in its sandbox, with Lean's
+  kernel and four independent kernels. This is the part of the work prepared for the Palomar
+  registry of machine-checked proofs, whose rules require a statement file that depends on
+  Mathlib alone and limit the size of a repository.
+\item \emph{The statements against the paper.} Each target statement was compared with the
+  paper by an agent that had not written it, definition by definition down to Mathlib, and
+  compared again when a definition changed
+  (\src{docs/statement-review.md}{docs/statement-review.md}). No mathematician has done this.
+\end{itemize}
+
+\section{How it was produced}\label{sec:production}
+
+The work was done between 24 October and 3 December 2026 by Claude Code sessions running the
+models Claude Fable~5.1 and, from 2 December, Claude Fable~5.2, organised by a set of written
+role contracts: one session built and merged, four lead sessions distributed work to up to
+thirty-two worker agents and reviewed what came back. The work went through three stages: the
+dependency graph of statements with proofs in words, the Lean statements, and the Lean proofs.
+
+A person chose the paper and the targets, and made the decisions listed in
+Section~\ref{sec:fidelity}. Three of them shaped the result. On 30 October the symmetric
+monoidal bicategories of Section~6 were fixed as quasistrict. On 11 November two targets were
+added, the fully weak main theorem and the Morita bicategory, because the quasistrict theorem
+does not apply to the paper's own guiding example. And when the first methods for
+Theorem~6.18 failed, the agents were told to re-plan its proof from the paper instead of
+reducing the scope; the coherence statement of Section~\ref{sec:proofs} came out of that. No
+Lean was written by a person. The cost of the run was not tracked.
+\src{docs/production.md}{docs/production.md} gives a timeline.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item No mathematician has reviewed the definitions or the statements. The formal statements
+  are long once the definitions are unfolded: the project counted 111 library modules on which
+  the meaning of the ten declarations of \texttt{Challenge.lean} depends.
+\item The main theorem is not applied to any example. In particular it is not proved that the
+  0-cells of the Morita bicategory are 2-dualizable.
+\item The relation between the quasistrict and the fully weak notion is not formalized.
+  Proposition~6.11, Theorem~6.18, Lemma~4.11 and Theorem~4.16 are stated as targets only for
+  quasistrict bicategories, although fully weak forms of the first two are proved on the way
+  to the fully weak main theorem.
+\item The library is too large to rebuild casually, and it has not been rebuilt outside the
+  machine on which it was made. A sandboxed Comparator run on all nine statements is still to
+  be done.
+\item Most of the proof of Theorem~6.18 is generated code, which was not written to be read or
+  reused. The definitions, on the other hand, are ordinary Lean and could be the starting
+  point for monoidal bicategories in a library.
+\item The sections of the paper on dg-categories, spectra and 2-characters are not touched.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{BZN} D. Ben-Zvi and D. Nadler, \emph{Secondary traces}, arXiv:1305.7177.
+\bibitem{CP} J. A. Campbell and K. Ponto, \emph{Iterated traces in 2-categories and Lefschetz
+  theorems}, Algebr. Geom. Topol. 22 (2022), 815--879, arXiv:1908.07497.
+\bibitem{Comparator} \emph{Comparator}, a tool of the Lean project for checking a solution
+  against a challenge, \url{https://github.com/leanprover/comparator}.
+\bibitem{Lean4} L. de Moura and S. Ullrich, \emph{The Lean 4 theorem prover and programming
+  language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer,
+  2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings
+  of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020),
+  367--381.
+\bibitem{Matsumoto} H. Matsumoto, \emph{G\'en\'erateurs et relations des groupes de Weyl
+  g\'en\'eralis\'es}, C. R. Acad. Sci. Paris 258 (1964), 3419--3422.
+\bibitem{PS} K. Ponto and M. Shulman, \emph{Shadows and traces in bicategories},
+  J. Homotopy Relat. Struct. 8 (2013), 151--200, arXiv:0910.1306.
+\bibitem{SP} C. J. Schommer-Pries, \emph{The classification of two-dimensional extended
+  topological field theories}, Ph.D. thesis, University of California, Berkeley, 2009,
+  arXiv:1112.1000.
+\bibitem{Shulman} M. Shulman, \emph{Constructing symmetric monoidal bicategories},
+  arXiv:1004.0993.
+\bibitem{Stay} M. Stay, \emph{Compact closed bicategories}, Theory Appl. Categ. 31 (2016),
+  755--798, arXiv:1301.1053.
+\bibitem{Tits} J. Tits, \emph{Le probl\`eme des mots dans les groupes de Coxeter}, in:
+  Symposia Mathematica (INDAM, Rome, 1967/68), Vol. 1, Academic Press, 1969, 175--185.
+\end{thebibliography}
+
+\end{document}
