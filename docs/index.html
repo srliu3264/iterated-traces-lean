@@ -4,29 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iterated traces in 2-categories, in Lean 4</title>
+<meta name="description" content="A Lean 4 formalization of the main results of Campbell and Ponto, Iterated traces in 2-categories and Lefschetz theorems.">
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, sans-serif; line-height: 1.55; max-width: 46rem; margin: 2.5rem auto; padding: 0 1.25rem; }
-  h1 { font-size: 1.7rem; line-height: 1.25; }
-  ul { padding-left: 1.2rem; }
-  li { margin: .55rem 0; }
-  .muted { color: #667; }
-  @media (prefers-color-scheme: dark) { .muted { color: #aab; } }
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfaf7; --paper: #ffffff; --fg: #1d2330; --muted: #5b6472; --line: #e2dfd7;
+    --accent: #1f4f8f; --accent-soft: #eaf0f8; --ok: #2c6e49; --ok-soft: #e6f2ea;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171c; --paper: #1c2027; --fg: #e4e7ec; --muted: #a3acb9; --line: #303641;
+      --accent: #9dbdf2; --accent-soft: #212b3b; --ok: #8fd0a8; --ok-soft: #1d2c24;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans); }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  main { max-width: 56rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
+
+  .eyebrow { font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 .9rem; }
+  h1 { font: 600 2.6rem/1.15 var(--serif); letter-spacing: -.01em; margin: 0 0 1rem; text-wrap: balance; }
+  .authors { margin: 0 0 1.6rem; color: var(--muted); }
+  .authors a { color: inherit; }
+  .lede { font-size: 1.12rem; max-width: 44rem; margin: 0 0 1.2rem; }
+  .status { display: inline-flex; align-items: center; gap: .5rem; margin: 0; padding: .3rem .8rem; border-radius: 99px;
+            background: var(--ok-soft); color: var(--ok); font-size: .9rem; font-weight: 500; }
+  .status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+
+  h2 { font: 600 1.45rem/1.3 var(--serif); margin: 3.2rem 0 1rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-top: 2.4rem; }
+  .card { display: flex; flex-direction: column; padding: 1.2rem 1.3rem 1.1rem; background: var(--paper); border: 1px solid var(--line);
+          border-radius: 10px; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+  .card:hover, .card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+  .card h3 { font: 600 1.15rem/1.3 var(--serif); margin: 0 0 .35rem; color: var(--accent); }
+  .card p { margin: 0 0 .9rem; color: var(--muted); font-size: .93rem; line-height: 1.5; }
+  .card .count { margin-top: auto; font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .card .count b { color: var(--fg); font-weight: 600; }
+
+  .links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+  .links a { display: inline-block; padding: .4rem .9rem; border: 1px solid var(--line); border-radius: 99px;
+             text-decoration: none; font-size: .93rem; background: var(--paper); }
+  .links a:hover, .links a:focus-visible { border-color: var(--accent); }
+
+  .theorem { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+             border-radius: 0 10px 10px 0; padding: 1.1rem 1.4rem; font: 1.06rem/1.6 var(--serif); }
+  .theorem b { font-family: var(--sans); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: .3rem; }
+  .theorem p { margin: 0; }
+  code { font: .88em var(--mono); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+  table { border-collapse: collapse; width: 100%; min-width: 46rem; font-size: .93rem; }
+  th, td { text-align: left; padding: .65rem .9rem; vertical-align: top; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  td:first-child { white-space: nowrap; font-weight: 500; }
+  td a { font: .86em var(--mono); white-space: nowrap; }
+  .tag { display: inline-block; white-space: nowrap; padding: .08rem .55rem; border-radius: 99px; font-size: .78rem; background: var(--accent-soft); color: var(--accent); }
+
+  .note { margin-top: 3rem; padding: 1rem 1.2rem; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: .93rem; }
+  .note p { margin: 0; }
+  footer { max-width: 56rem; margin: 0 auto; padding: 0 1.5rem 3rem; color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 560px) { main { padding-top: 2.5rem; } h1 { font-size: 2rem; } }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
 </head>
 <body>
-<h1>Iterated traces in 2-categories, in Lean 4</h1>
-<p>A Lean 4 formalization of the main results of J. A. Campbell and K. Ponto,
-<em>Iterated traces in 2-categories and Lefschetz theorems</em>
-(<a href="https://arxiv.org/abs/1908.07497">arXiv:1908.07497</a>).</p>
-<ul>
-  <li><a href="blueprint/index.html">Blueprint</a>: the nine targets and what they use directly, with statements, proofs in words and links to the Lean code.</li>
-  <li><a href="blueprint/dep_graph_document.html">Dependency graph</a> of the blueprint.</li>
-  <li><a href="dag-explorer.html">Graph explorer</a>: all 751 nodes that the targets depend on.</li>
-  <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/paper/iterated-traces-lean.pdf">Paper</a> about the formalization.</li>
-  <li><a href="https://github.com/srliu3264/iterated-traces-lean">Repository</a> with the Lean code.</li>
-</ul>
-<p class="muted">The Lean code was written by AI agents. The statements and proofs in words shown on these pages
-were written by the agents as well and have not been checked by a mathematician.</p>
+<main>
+  <p class="eyebrow">A Lean 4 formalization</p>
+  <h1>Iterated traces in 2-categories</h1>
+  <p class="authors"><a href="mailto:srliu@stanford.edu">Shurui Liu</a> and <a href="mailto:zhuxw@stanford.edu">Xinwen Zhu</a></p>
+  <p class="lede">The main results of J. A. Campbell and K. Ponto,
+  <em>Iterated traces in 2-categories and Lefschetz theorems</em>
+  (<a href="https://arxiv.org/abs/1908.07497">arXiv:1908.07497</a>), proved in Lean 4 on top of Mathlib.</p>
+  <p class="status">All nine target statements proved, with no <code>sorry</code></p>
+
+  <div class="cards">
+    <a class="card" href="blueprint/index.html">
+      <h3>Blueprint</h3>
+      <p>The nine targets and what they use directly: statements, proofs in words, and a link from each to its Lean declaration.</p>
+      <span class="count"><b>81</b> definitions and statements · <b>7</b> chapters</span>
+    </a>
+    <a class="card" href="blueprint/dep_graph_document.html">
+      <h3>Dependency graph</h3>
+      <p>How the definitions and statements of the blueprint depend on each other. Click a node to read it.</p>
+      <span class="count"><b>81</b> nodes, all formalized</span>
+    </a>
+    <a class="card" href="dag-explorer.html">
+      <h3>Graph explorer</h3>
+      <p>Everything the targets depend on. Pick a target and a depth, and click a node to read its statement and proof.</p>
+      <span class="count"><b>751</b> nodes</span>
+    </a>
+  </div>
+
+  <ul class="links">
+    <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/paper/iterated-traces-lean.pdf">Paper about the formalization</a></li>
+    <li><a href="https://github.com/srliu3264/iterated-traces-lean">Lean code on GitHub</a></li>
+    <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Challenge.lean">The nine statements in Lean</a></li>
+    <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/VERIFICATION.md">How it was checked</a></li>
+  </ul>
+
+  <h2>The main theorem</h2>
+  <div class="theorem">
+    <b>Theorem 1.1 of the paper</b>
+    <p>In a symmetric monoidal bicategory whose objects are 2-dualizable, the two ways of taking an
+    iterated trace of a 2-cell <code>φ : X ⊙ Y → Y ⊙ X</code> agree: the trace of
+    <code>tr_X(φ)</code> equals the trace of <code>tr_Y(φ)</code>.</p>
+  </div>
+
+  <h2>What is proved</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Paper</th><th>Statement</th><th>Lean declaration</th><th>Setting</th></tr></thead>
+    <tbody>
+      <tr><td>Lemma 5.2</td><td>A penumbra sends a dual pair of 1-cells to a dual pair of objects.</td>
+          <td><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/PenumbraDual.lean">penumbra_dualPair</a></td><td><span class="tag">any bicategory</span></td></tr>
+      <tr><td>Theorem 5.5</td><td>For an umbra, the two iterated traces of <code>φ : M ⊙ N → N ⊙ M</code> agree.</td>
+          <td><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/MainUmbra.lean">umbra_iteratedTrace_comm</a></td><td><span class="tag">any bicategory</span></td></tr>
+      <tr><td>Proposition 6.11</td><td>If all 0-cells are 1-dualizable, the bicategory carries a shadow with values in <code>B(I, I)</code>.</td>
+          <td><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/ShadowOfSymmetricMonoidal.lean">shadowOfSymmetricMonoidal</a></td><td><span class="tag">quasistrict</span></td></tr>
+      <tr><td>Theorem 6.18</td><td>If all 0-cells are 2-dualizable, the bicategory carries an umbra with values in <code>B(I, I)</code>.</td>
+          <td><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/MonoidalToUmbra.lean">umbraOfSymmetricMonoidal</a></td><td><span class="tag">quasistrict</span></td></tr>
+      <tr><td>Theorem 1.1</td><td>If all 0-cells are 2-dualizable, the two iterated traces of <code>φ : X ⊙ Y → Y ⊙ X</code> agree.</td>
+          <td><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/MainTheorem.lean">iteratedTrace_comm</a></td><td><span class="tag">quasistrict</span></td></tr>
+      <tr><td>Lemma 4.11</td><td>The Euler characteristic of the shadow of <code>M</code> is the trace of the Euler characteristic of <code>M</code>.</td>
+          <td><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/EulerCharShadow.lean">eulerChar_shadow_eq_trace_eulerChar</a></td><td><span class="tag">quasistrict</span></td></tr>
+      <tr><td>Theorem 4.16</td><td>Lefschetz reciprocity: <code>tr(tr_Q(f)) = tr(tr_N(f*))</code>, where <code>f*</code> is the mate of <code>f</code>.</td>
+          <td><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/LefschetzReciprocity.lean">lefschetzReciprocity</a></td><td><span class="tag">quasistrict</span></td></tr>
+      <tr><td>After Def. 6.3</td><td>For a commutative ring <code>k</code>, algebras, bimodules and bimodule maps form a symmetric monoidal bicategory.</td>
+          <td><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/MoritaSymmetricMonoidal.lean">moritaSymmetricMonoidal</a></td><td><span class="tag">fully weak</span></td></tr>
+      <tr><td>Theorem 1.1</td><td>The main theorem again, for fully weak symmetric monoidal bicategories.</td>
+          <td><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Cattrace/Targets/MainTheoremWeak.lean">iteratedTrace_comm_weak</a></td><td><span class="tag">fully weak</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <p>The Lean code was written by AI agents. The statements and proofs in words shown on these pages were
+    written by the agents as well and have not been checked by a mathematician. What has been checked, by Lean,
+    is the Lean code they point to.</p>
+  </div>
+</main>
+<footer>
+  Source: J. A. Campbell and K. Ponto, <em>Iterated traces in 2-categories and Lefschetz theorems</em>,
+  Algebr. Geom. Topol. 22 (2022) 815–879.
+</footer>
 </body>
 </html>

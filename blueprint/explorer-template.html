@@ -15,6 +15,9 @@
   h3 { font-size:14px; margin:18px 0 7px; }
   p { margin:5px 0 12px; }
   .muted { color:var(--muted); }
+  .crumbs { margin:0 0 10px; }
+  .crumbs a { color:var(--accent); text-decoration:none; }
+  .crumbs a:hover { text-decoration:underline; }
   #summary { display:flex; gap:22px; flex-wrap:wrap; margin:16px 0 4px; }
   #summary b { font-size:20px; font-variant-numeric:tabular-nums; margin-right:5px; }
   .toolbar { display:flex; align-items:end; gap:12px; flex-wrap:wrap; margin-bottom:15px; }
@@ -67,6 +70,7 @@
   @media(max-width:520px) { header,main { padding:16px; } .toolbar>label { width:100%; } #root-select,#search { width:100%; } .graph-wrap { height:55vh; } }
 </style>
 <header>
+  <p class="crumbs"><a href="index.html">← Project home</a> · <a href="blueprint/index.html">Blueprint</a></p>
   <h1>Iterated traces in Lean <span id="project" hidden></span></h1>
   <p class="muted">Dependency explorer for the formalization of Campbell–Ponto, <em>Iterated traces in 2-categories and Lefschetz theorems</em> · targets on the left, prerequisites on the right</p>
   <div id="summary"></div>

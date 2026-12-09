@@ -24,3 +24,18 @@ div.proof_content {
 	border-left: .08rem solid grey;
 }
 
+
+/* The link back to the project's home page, which postprocess.py puts in every header. */
+header a.project-home,
+header a.project-home:visited {
+	color: inherit;
+	text-decoration: none;
+	font-size: .9rem;
+	white-space: nowrap;
+	margin: 0 1rem 0 .25rem;
+	align-self: center;
+}
+
+header a.project-home:hover {
+	text-decoration: underline;
+}
