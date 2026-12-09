@@ -1,0 +1,92 @@
+Let $\mathbb{D}$ be a symmetric monoidal double category
+(Definition~\ref{def_symmetric_monoidal_double_category}) that is fibrant
+(Definition~\ref{def_fibrant_double_category}), with chosen companions $\hat{f}$ and conjoints
+$\check{f}$ of its vertical arrows. Then the horizontal bicategory $\mathcal{H}(\mathbb{D})$
+(Definition~\ref{def_horizontal_bicategory}) is a fully weak symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory_weak}), with the following structure.
+\begin{enumerate}
+\item[(i)] The tensor product
+  $\otimes \colon \mathcal{H}(\mathbb{D}) \times \mathcal{H}(\mathbb{D}) \to \mathcal{H}(\mathbb{D})$
+  is the tensor product of $\mathbb{D}$ on objects, on horizontal 1-cells and on globular squares.
+  Its tensorator is the inverse $\chi = x^{-1}$ of the interchange isomorphism and its unit
+  constraint is the inverse $\iota = u^{-1}$ of the unit constraint of $\mathbb{D}$; the
+  pseudofunctor axioms are conditions (4a)--(4c) of [Sh, Definition 2.9]. The unit 0-cell is the
+  unit $I$ of $\mathbb{D}_0$.
+\item[(ii)] The associator $a_{A,B,C} \colon (A \otimes B) \otimes C \to A \otimes (B \otimes C)$ is
+  the companion of the associator of $\mathbb{D}_0$, a vertical isomorphism, and its adjoint
+  inverse is the conjoint; the unit and counit of the adjoint equivalence are those of
+  [Sh, Lemma 3.21], and the pseudonaturality 2-cells are those of [Sh, Theorem 4.6], built from
+  the companion squares. The unitors $L$ and $R$ are, in the same way, the companions of the
+  unitors of $\mathbb{D}_0$.
+\item[(iii)] The pentagonator $\pi$ and the 2-unitors $\lambda$, $\mu$, $\rho$ are the canonical
+  isomorphisms $\theta$ of [Sh, Lemma 3.8] between two companions of one vertical isomorphism:
+  the two sides of the pentagon, respectively of a unit triangle, of $\mathbb{D}_0$.
+\item[(iv)] The braiding $b_{A,B} \colon A \otimes B \to B \otimes A$ is the companion of the
+  braiding $\gamma_{A,B}$ of $\mathbb{D}_0$, with its conjoint as adjoint inverse, and the
+  modifications $R$ and $S$ are the isomorphisms $\theta$ for the two hexagons of $\mathbb{D}_0$.
+\item[(v)] The syllepsis $\nu_{A,B} \colon b_{A,B} \odot b_{B,A} \Rightarrow U_{A \otimes B}$ is the
+  isomorphism $\theta$ between two companions of $\mathrm{id}_{A \otimes B}$, which exists because
+  $\gamma_{B,A} \circ \gamma_{A,B} = \mathrm{id}$ in $\mathbb{D}_0$.
+\end{enumerate}
+
+This is [Sh, Theorem 5.1], which [CP] quotes for the underlying bicategory of a fibrant symmetric
+monoidal double category. In [Sh] the conclusion is stated for Gurski's definition of a monoidal
+bicategory and McCrudden's definitions of braided, sylleptic and symmetric ones; the definitions of
+[St] used here list the same data and the same axioms, and the statement is made for them
+directly.
+%%PROOF
+The idea of [Sh] is that every structure 1-cell of $\mathcal{H}(\mathbb{D})$ is a companion or a
+conjoint of a structure isomorphism of $\mathbb{D}_0$, that every structure 2-cell is the canonical
+isomorphism $\theta \colon \hat{f} \cong \hat{f}'$ between two companions of one vertical arrow
+[Sh, Lemma 3.8], and that each axiom equates two such isomorphisms, which are unique.
+
+We read $\mathbb{D}$ as a pseudomonoid in the 2-category of double categories: a double functor
+$\otimes \colon \mathbb{D} \times \mathbb{D} \to \mathbb{D}$ with constraints $x$ and $u$, the
+object $I$, and invertible transformations $a$, $l$, $r$, $\gamma$ satisfying the pentagon, the
+three unit equations, the two hexagons and the symmetry equation as equations between
+transformations. Since $\mathcal{H}$ preserves products, $\otimes$ induces the pseudofunctor of
+(i), and the pseudofunctors that are the sources and targets of the associator, unitors and
+braiding are the images under $\mathcal{H}$ of the corresponding composite double functors. By
+[Sh, Theorem 4.6], an invertible transformation $\alpha$ of double functors induces a
+pseudonatural adjoint equivalence $\hat{\alpha} \dashv \check{\alpha}$ whose components are the
+chosen companions and conjoints of the components of $\alpha$, with unit and counit those of
+[Sh, Lemma 3.21]; applied to $a$, $l$, $r$ and $\gamma$ this gives (ii) and the braiding of (iv).
+
+For (iii), the two sides of the pentagon in $\mathcal{H}(\mathbb{D})$ are composites of tensor
+products of components of $\hat{a}$. By [Sh, Lemmas 3.13 and 3.17] a composite $\hat{f} \odot
+\hat{g}$ is a companion of $g \circ f$ and a tensor product $\hat{f} \otimes \hat{g}$ is a
+companion of $f \otimes g$, so both sides are companions of the two sides of the pentagon of
+$\mathbb{D}_0$, which are equal; $\pi$ is the isomorphism $\theta$ between them, and it is a
+modification by [Sh, Lemma 4.8]. In the same way $\lambda$, $\mu$ and $\rho$ are the isomorphisms
+$\theta$ for the three unit equations
+$l_A \otimes \mathrm{id}_B = l_{A \otimes B} \circ a_{I,A,B}$,
+$r_A \otimes \mathrm{id}_B = (\mathrm{id}_A \otimes l_B) \circ a_{A,I,B}$ and
+$r_{A \otimes B} = (\mathrm{id}_A \otimes r_B) \circ a_{A,B,I}$ of $\mathbb{D}_0$, oriented as in
+Definition~\ref{def_monoidal_bicategory_weak}. The modifications $R$ and $S$ of
+Definition~\ref{def_braided_monoidal_bicategory_weak} are the isomorphisms $\theta$ for the two
+hexagon equations of $\mathbb{D}_0$; here the conjoint of $a$ is used as a companion of $a^{-1}$.
+The syllepsis of Definition~\ref{def_sylleptic_monoidal_bicategory_weak} is the isomorphism
+$\theta$ for the equation $\gamma_{B,A} \circ \gamma_{A,B} = \mathrm{id}_{A \otimes B}$: its source
+$b_{A,B} \odot b_{B,A}$ and its target $U_{A \otimes B}$ are both companions of
+$\mathrm{id}_{A \otimes B}$.
+
+It remains to verify the axioms. Every 2-cell that occurs in them is an isomorphism $\theta$
+between the companion structures that its source and target carry by construction. This holds for
+the components of $\pi$, $\lambda$, $\mu$, $\rho$, $R$, $S$, $\nu$ by definition; for the
+pseudonaturality 2-cells of $\hat{a}$, $\hat{l}$, $\hat{r}$, $\hat{\gamma}$ at companion 1-cells by
+[Sh, Lemma 4.10]; for the corresponding cells of the adjoint inverses, the units and counits of
+the adjoint equivalences, and the variations and reversals of $\pi$, $R$, $S$ that appear in the
+axioms, by the description of conjoints of isomorphisms as companions of the inverses; for the
+tensorator $\chi$ at companions, the unit constraint $\iota$ and the tensor products of such
+2-cells, by [Sh, Lemma 3.19]; and for the associators and unitors of $\odot$ between companions by
+[Sh, Lemma 3.15]. Whiskerings and vertical composites of isomorphisms $\theta$ are again
+isomorphisms $\theta$ [Sh, Lemmas 3.14 and 3.11]. Hence each side of each axiom is an isomorphism
+$\theta$ between the same two companions of a single vertical isomorphism of $\mathbb{D}_0$, and
+the two sides agree by uniqueness. The vertical isomorphism is the unique constraint
+$(((A \otimes B) \otimes C) \otimes D) \otimes E \cong A \otimes (B \otimes (C \otimes (D \otimes E)))$
+for the associahedron axiom, the associator composed with unitors for the four unit axioms, a
+composite of braidings and associators for the braided axioms (the two shuffle axioms, the
+$(2,2)$ axiom and the Breen axiom) and for the two syllepsis axioms, and
+$\gamma_{A,B} = \gamma_{A,B} \circ \gamma_{B,A} \circ \gamma_{A,B}$ for the symmetry axiom of
+Definition~\ref{def_symmetric_monoidal_bicategory_weak}. The axioms are thus verified directly in
+the form of [St], and no translation from McCrudden's formulation is needed.

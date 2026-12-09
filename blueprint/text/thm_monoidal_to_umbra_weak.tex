@@ -1,0 +1,89 @@
+Let $\mathcal{B}$ be a fully weak symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory_weak}) in which every 0-cell is 2-dualizable
+(Definition~\ref{def_2_dualizable_weak}). For every 0-cell $A$ choose a dual $A^{*}$, 1-cells
+$C \in \mathcal{B}(I, A \otimes A^{*})$ and $E \in \mathcal{B}(A^{*} \otimes A, I)$ with invertible
+triangle 2-cells $\triangle_A$ and $\triangle_{A^{*}}$
+(Definition~\ref{def_1_dualizable_weak}), a right dual $(C^{*}, I_C, P_C)$ of $C$ and a right dual
+$(E^{*}, C_E, L_E)$ of $E$ (Definition~\ref{def_dual_pair}). Then the following data form an umbra
+on $\mathcal{B}$ (Definition~\ref{def_umbra}) valued in the symmetric monoidal category
+$(\mathcal{B}(I, I), \odot, U_I, \gamma)$ of
+Definition~\ref{def_unit_endomorphism_category_weak}.
+\begin{enumerate}
+\item The four functors $\mathcal{B}(A, A) \to \mathcal{B}(I, I)$ of
+  Definition~\ref{def_penumbra_functors_B}:
+  \begin{align*}
+    \langle M \rangle &= C \odot (M \otimes U_{A^{*}}) \odot b_{A,A^{*}} \odot E, &
+    \langle\!\langle M \rangle\!\rangle &= E^{*} \odot b_{A^{*},A} \odot (M \otimes U_{A^{*}}) \odot C^{*}, \\
+    \langle\!\langle M \rangle &= C \odot (M \otimes U_{A^{*}}) \odot C^{*}, &
+    \langle M \rangle\!\rangle &= E^{*} \odot (U_{A^{*}} \otimes M) \odot E .
+  \end{align*}
+\item The structure maps of Definition~\ref{def_penumbra_maps_B}, formed with the constraint
+  cells of the fully weak structure: $\lambda_{\mathrm{dsh}}$, $\lambda_{\mathrm{esh}}$,
+  $\lambda_{\mathrm{sh}}$ given by the evaluation $P_C$ on the adjacent pair $C^{*} \odot C$;
+  $\kappa_{\mathrm{dsh}}$, $\kappa_{\mathrm{csh}}$, $\kappa_{\mathrm{sh}}$ given by the coevaluation
+  $C_E$; $\iota_{\mathrm{csh}}$ given by $I_C$; and $\iota_{\mathrm{esh}}$ given by $L_E$; each
+  composed with the tensorator $\chi$ (which splits $(M \odot N) \otimes U_{A^{*}}$ into
+  $(M \otimes U_{A^{*}}) \odot (N \otimes U_{A^{*}})$), the unit constraint $\iota$ of $\otimes$,
+  the inverse syllepsis $\nu^{-1}$ (which inserts $b_{A,A^{*}} \odot b_{A^{*},A}$) and the unitors
+  of $\mathcal{B}$.
+\item The shadow isomorphism $\theta$ of $\langle - \rangle$
+  (Proposition~\ref{prop_shadow_weak}) and the shadow isomorphism $\theta'$ of
+  $\langle\!\langle - \rangle\!\rangle$ (Lemma~\ref{lem_dual_shadow_weak}).
+\end{enumerate}
+That is: the six binary structure maps are natural in each variable and the structure maps
+satisfy the penumbra axioms (P1)--(P8) of Definition~\ref{def_penumbra}; the functors
+$\langle - \rangle$ with $\theta$ and $\langle\!\langle - \rangle\!\rangle$ with $\theta'$ are
+shadows (Definition~\ref{def_shadow}); and the umbra square of Definition~\ref{def_umbra} commutes
+for $\theta$, $\theta'$ and the symmetry $\gamma$.
+
+This is Theorem~\ref{thm_monoidal_to_umbra}, that is [CP, Theorem 6.18], in the fully weak
+setting: the data are given by the same formulas, and every coherence constraint that [CP]
+suppresses is an arbitrary invertible cell subject to the axioms, inserted where the typing
+requires.
+%%PROOF
+The proof follows that of Theorem~\ref{thm_monoidal_to_umbra} step by step, with the fully weak
+form of each ingredient.
+
+\emph{The two shadows.} The triangle 2-cell $\triangle^{*}_A \colon U_A \Rightarrow
+R_A^{-1} \odot (U_A \otimes E^{*}) \odot a^{-1} \odot (C^{*} \otimes U_A) \odot L_A$ of
+Definition~\ref{def_triangle_star} is formed as before (insert $C \odot C^{*}$ by $I_C$, insert
+$E \odot E^{*}$ by $C_E$, collapse $C$ and $E$ by $\triangle_A^{-1}$), now with the cells of $a$,
+$L$, $R$, the tensorator and the unit constraint of $\otimes$ written out; similarly for
+$\triangle^{*}_{A^{*}}$. It is invertible by Lemma~\ref{lem_triangle_star_invertible}, whose proof
+presents $\triangle^{*}_A$ and its inverse as conjugates of $\triangle_A^{-1}$ and $\triangle_A$
+along a dual pair and uses only the interchange law, the naturality of the unitors and the
+calculus of mates, so it applies in the fully weak setting. The functor $\langle - \rangle$ with
+$\theta$ is a shadow by Proposition~\ref{prop_shadow_weak}, and
+$\langle\!\langle - \rangle\!\rangle$ with $\theta'$, which is built from $\triangle^{*}_A$ as
+$\theta$ is from $\triangle_A$ (Definitions~\ref{def_shadow_isomorphism_either_side_lower}
+and~\ref{def_shadow_isomorphism_either_side_upper}), is a shadow by
+Lemma~\ref{lem_dual_shadow_weak}.
+
+\emph{The penumbra.} The four assignments of Definition~\ref{def_penumbra_functors_B} are
+functors because whiskering and $\otimes$ are functorial on 2-cells; the words involve only the
+0-cells $I$, $A \otimes A^{*}$ and $A^{*} \otimes A$, so no associator or unitor of $\otimes$
+occurs in them. The structure maps are the composites of
+Definition~\ref{def_penumbra_maps_B}, in which $\chi$, $\iota$, $\nu$ and the unitors appear as
+named cells. The six binary maps are natural: $P_C$ and $C_E$ act on factors disjoint from those
+carrying the 2-cells in $M$ and $N$, and $\chi$, $\iota$, $\nu$, the pseudonaturality 2-cells of
+$b$ and the unitors are natural in their arguments (Lemma~\ref{lem_penumbra_maps_B_natural}). In
+the associativity squares (P1)--(P4) the two paths apply $P_C$ or $C_E$ at two disjoint places in
+the two orders, and agree by the interchange law; the tensorators of the two bracketings are
+related by the associativity axiom of the pseudofunctor $\otimes$, the braiding cells by the
+identity expressing a pseudonaturality 2-cell of $b$ as the conjugate, by the syllepsis, of the
+inverse of the opposite one, and the syllepsis insertions by the agreement of the two sides on
+which the syllepsis can be inserted
+(Lemmas~\ref{lem_penumbra_B_P1}, \ref{lem_penumbra_B_P2}, \ref{lem_penumbra_B_P3},
+\ref{lem_penumbra_B_P4}). The unit squares (P5)--(P8) are the triangle identities of the dual
+pairs $(C, C^{*})$ and $(E, E^{*})$, combined with the unit axioms of the pseudofunctor $\otimes$
+and, for (P7) and (P8), the unit axiom of the pseudonatural transformation $b$
+(Lemmas~\ref{lem_penumbra_B_P5}, \ref{lem_penumbra_B_P6}, \ref{lem_penumbra_B_P7},
+\ref{lem_penumbra_B_P8}). The proofs of these lemmas use only the axioms of the fully weak
+structure and the coherence theorem for bicategories, so they apply here. Hence the four functors
+and the structure maps form a penumbra on $\mathcal{B}$ valued in $\mathcal{B}(I, I)$
+(Definition~\ref{def_penumbra}).
+
+\emph{The umbra.} The category $\mathcal{B}(I, I)$ is symmetric monoidal with the symmetry
+$\gamma$ (Lemma~\ref{lem_unit_endomorphism_symmetric_monoidal_weak}), and the two shadows are
+those of the first step; this is condition (1) of Definition~\ref{def_umbra}. Condition (2), the
+umbra square, is Lemma~\ref{lem_umbra_square_B_weak}.

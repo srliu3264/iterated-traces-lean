@@ -1,0 +1,124 @@
+Let $A$ be a $2$-dualizable $0$-cell of a symmetric monoidal bicategory $\mathcal{B}$, with the
+chosen data and the four functors of Definition~\ref{def_penumbra_functors_B}. We define the
+structure maps of a penumbra (Definition~\ref{def_penumbra}) valued in the monoidal category
+$(\mathcal{B}(I, I), \odot, U_I)$ of Definition~\ref{def_unit_endomorphism_category}.
+
+\emph{Notation.} Write $U = U_{A^{*}}$, and for $f \in \mathcal{B}(A, A)$ put
+\[
+  X_f = f \otimes U \in \mathcal{B}(A \otimes A^{*}, A \otimes A^{*}), \qquad
+  Y_f = U \otimes f \in \mathcal{B}(A^{*} \otimes A, A^{*} \otimes A).
+\]
+Write $b = b_{A, A^{*}} \colon A \otimes A^{*} \to A^{*} \otimes A$ and
+$b' = b_{A^{*}, A} \colon A^{*} \otimes A \to A \otimes A^{*}$ for the braidings, and
+$1 = U_{A \otimes A^{*}}$, $1' = U_{A^{*} \otimes A}$. Thus
+$\langle f \rangle = C \odot X_f \odot b \odot E$,
+$\langle\!\langle f \rangle\!\rangle = E^{*} \odot b' \odot X_f \odot C^{*}$,
+$\langle\!\langle f \rangle = C \odot X_f \odot C^{*}$ and
+$\langle f \rangle\!\rangle = E^{*} \odot Y_f \odot E$. Besides the $2$-cells $I_C$, $P_C$, $C_E$,
+$L_E$ of the dual pairs $(C, C^{*})$ and $(E, E^{*})$ we use the following structure $2$-cells of
+$\mathcal{B}$.
+\begin{itemize}
+\item The composition constraint
+  $\chi \colon (f \odot g) \otimes (U \odot U) \Rightarrow X_f \odot X_g$ of the pseudofunctor
+  $\otimes$, and the \emph{merging} $2$-cell
+  \[
+    \varphi_{f, g} \colon X_f \odot X_g \xrightarrow{\ \chi^{-1}\ } (f \odot g) \otimes (U \odot U)
+    \xrightarrow{\ \mathrm{id} \otimes \mathfrak{l}_U\ } X_{f \odot g},
+  \]
+  with inverse $\varphi_{f, g}^{-1} \colon X_{f \odot g} \Rightarrow X_f \odot X_g$.
+\item The unit constraints $\iota_{A, A^{*}} \colon U_A \otimes U \Rightarrow 1$ and
+  $\iota_{A^{*}, A} \colon U \otimes U_A \Rightarrow 1'$ of $\otimes$.
+\item The pseudonaturality $2$-cells of the braiding,
+  $b_{(f, g)} \colon (f \otimes g) \odot b_{X', Y'} \Rightarrow b_{X, Y} \odot (g \otimes f)$ for
+  $f \colon X \to X'$ and $g \colon Y \to Y'$; in particular
+  $b_{(g, U)} \colon X_g \odot b \Rightarrow b \odot Y_g$ and
+  $b_{(U, f)} \colon Y_f \odot b' \Rightarrow b' \odot X_f$. We write
+  \[
+    \beta_f = b_{(U, f)}^{-1} \colon b' \odot X_f \Rightarrow Y_f \odot b' .
+  \]
+\item The components $\nu_{A, A^{*}} \colon b \odot b' \Rightarrow 1$ and
+  $\nu_{A^{*}, A} \colon b' \odot b \Rightarrow 1'$ of the syllepsis.
+\end{itemize}
+A $1$-cell $I \to I$ is written below as a list of factors, and a $2$-cell labelling an arrow acts
+on a block of consecutive factors of the source, whiskered by the identities of the other factors.
+Different bracketings of a list are identified by the coherence isomorphisms of $\mathcal{B}$, so
+each chain below determines a single $2$-cell of $\mathcal{B}(I, I)$.
+
+\emph{The maps.} For $f, g \in \mathcal{B}(A, A)$ the six binary structure maps and the two unit
+maps are the following composites. We refer to the $k$-th arrow of the chain in item (E) as step
+(E$k$), and similarly for the other items.
+\begin{enumerate}
+\item[(E)] $\lambda_{\mathrm{dsh}}(f, g) \colon \langle\!\langle f \rangle\!\rangle \odot
+  \langle\!\langle g \rangle \Rightarrow \langle\!\langle f \odot g \rangle\!\rangle$ is
+  \begin{align*}
+    E^{*} \odot b' \odot X_f \odot C^{*} \odot C \odot X_g \odot C^{*}
+    &\xrightarrow{\ P_C\ } E^{*} \odot b' \odot X_f \odot 1 \odot X_g \odot C^{*} \\
+    &\xrightarrow{\ \mathfrak{l}_{X_g \odot C^{*}}\ } E^{*} \odot b' \odot X_f \odot X_g \odot C^{*} \\
+    &\xrightarrow{\ \varphi_{f, g}\ } E^{*} \odot b' \odot X_{f \odot g} \odot C^{*} .
+  \end{align*}
+\item[(I)] $\lambda_{\mathrm{sh}}(f, g) \colon \langle\!\langle f \rangle \odot \langle g \rangle
+  \Rightarrow \langle f \odot g \rangle$ is
+  \begin{align*}
+    C \odot X_f \odot C^{*} \odot C \odot X_g \odot b \odot E
+    &\xrightarrow{\ P_C\ } C \odot X_f \odot 1 \odot X_g \odot b \odot E \\
+    &\xrightarrow{\ \mathfrak{l}_{X_g \odot b \odot E}\ } C \odot X_f \odot X_g \odot b \odot E \\
+    &\xrightarrow{\ \varphi_{f, g}\ } C \odot X_{f \odot g} \odot b \odot E .
+  \end{align*}
+\item[(G)] $\lambda_{\mathrm{esh}}(f, g) \colon \langle\!\langle f \rangle\!\rangle \odot
+  \langle g \rangle \Rightarrow \langle f \odot g \rangle\!\rangle$ is
+  \begin{align*}
+    E^{*} \odot b' \odot X_f \odot C^{*} \odot C \odot X_g \odot b \odot E
+    &\xrightarrow{\ P_C\ } E^{*} \odot b' \odot X_f \odot 1 \odot X_g \odot b \odot E \\
+    &\xrightarrow{\ \mathfrak{l}_{X_g \odot b \odot E}\ } E^{*} \odot b' \odot X_f \odot X_g \odot b \odot E \\
+    &\xrightarrow{\ \varphi_{f, g}\ } E^{*} \odot b' \odot X_{f \odot g} \odot b \odot E \\
+    &\xrightarrow{\ \beta_{f \odot g}\ } E^{*} \odot Y_{f \odot g} \odot b' \odot b \odot E \\
+    &\xrightarrow{\ \nu_{A^{*}, A}\ } E^{*} \odot Y_{f \odot g} \odot 1' \odot E \\
+    &\xrightarrow{\ \mathfrak{l}_E\ } E^{*} \odot Y_{f \odot g} \odot E .
+  \end{align*}
+\item[(F)] $\kappa_{\mathrm{dsh}}(f, g) \colon \langle\!\langle f \odot g \rangle\!\rangle
+  \Rightarrow \langle f \rangle\!\rangle \odot \langle\!\langle g \rangle\!\rangle$ is
+  \begin{align*}
+    E^{*} \odot b' \odot X_{f \odot g} \odot C^{*}
+    &\xrightarrow{\ \varphi_{f, g}^{-1}\ } E^{*} \odot b' \odot X_f \odot X_g \odot C^{*} \\
+    &\xrightarrow{\ \beta_f\ } E^{*} \odot Y_f \odot b' \odot X_g \odot C^{*} \\
+    &\xrightarrow{\ \mathfrak{l}_{b'}^{-1}\ } E^{*} \odot Y_f \odot 1' \odot b' \odot X_g \odot C^{*} \\
+    &\xrightarrow{\ C_E\ } E^{*} \odot Y_f \odot E \odot E^{*} \odot b' \odot X_g \odot C^{*} .
+  \end{align*}
+\item[(H)] $\kappa_{\mathrm{csh}}(f, g) \colon \langle\!\langle f \odot g \rangle \Rightarrow
+  \langle f \rangle \odot \langle\!\langle g \rangle\!\rangle$ is
+  \begin{align*}
+    C \odot X_{f \odot g} \odot C^{*}
+    &\xrightarrow{\ \varphi_{f, g}^{-1}\ } C \odot X_f \odot X_g \odot C^{*} \\
+    &\xrightarrow{\ \mathfrak{l}_{X_g}^{-1}\ } C \odot X_f \odot 1 \odot X_g \odot C^{*} \\
+    &\xrightarrow{\ \nu_{A, A^{*}}^{-1}\ } C \odot X_f \odot b \odot b' \odot X_g \odot C^{*} \\
+    &\xrightarrow{\ \mathfrak{r}_b^{-1}\ } C \odot X_f \odot b \odot 1' \odot b' \odot X_g \odot C^{*} \\
+    &\xrightarrow{\ C_E\ } C \odot X_f \odot b \odot E \odot E^{*} \odot b' \odot X_g \odot C^{*} .
+  \end{align*}
+\item[(J)] $\kappa_{\mathrm{sh}}(f, g) \colon \langle f \odot g \rangle \Rightarrow
+  \langle f \rangle \odot \langle g \rangle\!\rangle$ is
+  \begin{align*}
+    C \odot X_{f \odot g} \odot b \odot E
+    &\xrightarrow{\ \varphi_{f, g}^{-1}\ } C \odot X_f \odot X_g \odot b \odot E \\
+    &\xrightarrow{\ b_{(g, U)}\ } C \odot X_f \odot b \odot Y_g \odot E \\
+    &\xrightarrow{\ \mathfrak{r}_b^{-1}\ } C \odot X_f \odot b \odot 1' \odot Y_g \odot E \\
+    &\xrightarrow{\ C_E\ } C \odot X_f \odot b \odot E \odot E^{*} \odot Y_g \odot E .
+  \end{align*}
+\item[(K)] $\iota_{\mathrm{csh}} \colon U_I \Rightarrow \langle\!\langle U_A \rangle$ is
+  \[
+    U_I \xrightarrow{\ I_C\ } C \odot C^{*} \xrightarrow{\ \mathfrak{r}_C^{-1}\ }
+    C \odot 1 \odot C^{*} \xrightarrow{\ \iota_{A, A^{*}}^{-1}\ } C \odot (U_A \otimes U) \odot C^{*} .
+  \]
+\item[(L)] $\iota_{\mathrm{esh}} \colon \langle U_A \rangle\!\rangle \Rightarrow U_I$ is
+  \[
+    E^{*} \odot (U \otimes U_A) \odot E \xrightarrow{\ \iota_{A^{*}, A}\ } E^{*} \odot 1' \odot E
+    \xrightarrow{\ \mathfrak{l}_E\ } E^{*} \odot E \xrightarrow{\ L_E\ } U_I .
+  \]
+\end{enumerate}
+The maps $\lambda$ and $\iota_{\mathrm{csh}}$ are built from the evaluation $P_C$ and the
+coevaluation $I_C$ of $(C, C^{*})$, and the maps $\kappa$ and $\iota_{\mathrm{esh}}$ from the
+coevaluation $C_E$ and the evaluation $L_E$ of $(E, E^{*})$. The syllepsis enters only
+$\kappa_{\mathrm{csh}}$ and $\lambda_{\mathrm{esh}}$, the pseudonaturality of the braiding only
+$\kappa_{\mathrm{dsh}}$, $\lambda_{\mathrm{esh}}$ and $\kappa_{\mathrm{sh}}$, and the unit
+constraints of $\otimes$ only the two unit maps; the symmetry axiom of $\mathcal{B}$ is not used.
+The same formulas are used when $\mathcal{B}$ is fully weak
+(Definition~\ref{def_symmetric_monoidal_bicategory_weak}).

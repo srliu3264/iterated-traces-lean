@@ -1,0 +1,109 @@
+Let $(\langle {-} \rangle, \langle\!\langle {-} \rangle\!\rangle, \langle\!\langle {-} \rangle, \langle {-} \rangle\!\rangle)$ be an umbra on a bicategory $\mathcal{B}$ valued in a symmetric
+monoidal category $(\mathcal{T}, \otimes, \mathbf{1})$ with symmetry $\gamma$ (Definition~\ref{def_umbra}). Let $A$
+be a 0-cell and let $M, N \in \mathcal{B}(A, A)$ be 1-cells such that $M$ is left dualizable and $N$ is
+right dualizable in $\mathcal{B}(A, A)$: there are dual pairs $({}^{*}M, M)$ and $(N, N^{*})$ of 1-cells in
+$\mathcal{B}(A, A)$ (Definition~\ref{def_dual_pair}), with coevaluations and evaluations
+\[
+  \eta_M \colon U_A \Rightarrow {}^{*}M \odot M , \quad \varepsilon_M \colon M \odot {}^{*}M \Rightarrow U_A , \quad
+  \eta_N \colon U_A \Rightarrow N \odot N^{*} , \quad \varepsilon_N \colon N^{*} \odot N \Rightarrow U_A .
+\]
+Let $\varphi \colon M \odot N \Rightarrow N \odot M$ be a 2-cell. Then
+\[
+  \operatorname{tr}\bigl( \operatorname{tr}_M(\varphi) \colon \langle N \rangle \to \langle N \rangle \bigr)
+  = \operatorname{tr}\bigl( \operatorname{tr}_N(\varphi) \colon \langle\!\langle M \rangle\!\rangle \to \langle\!\langle M \rangle\!\rangle \bigr)
+\]
+as endomorphisms of $\mathbf{1}$ in $\mathcal{T}$, for every choice of the two dual pairs. Here the terms have
+the following meaning.
+\begin{itemize}
+\item $\operatorname{tr}_M(\varphi)$ is the twisted trace of $\varphi$ with respect to the left dualizable
+1-cell $M$ (Definition~\ref{def_twisted_trace_left_dual}, for the dual pair $({}^{*}M, M)$ and
+$P = Q = N$), formed with the shadow $\langle {-} \rangle$.
+\item $\operatorname{tr}_N(\varphi)$ is the twisted trace of $\varphi$ with respect to the right dualizable
+1-cell $N$ (Definition~\ref{def_twisted_trace}, for the dual pair $(N, N^{*})$ and $P = Q = M$),
+formed with the shadow $\langle\!\langle {-} \rangle\!\rangle$.
+\item The outer traces are traces in $\mathcal{T}$ (Definition~\ref{def_symmetric_monoidal_trace}) with
+respect to the dual pairs of Definition~\ref{def_penumbra_dual_pair}. On the left it is the trace
+of an endomorphism of the first member of the dual pair $(\langle N \rangle, \langle\!\langle N^{*} \rangle\!\rangle)$ associated with
+$(N, N^{*})$. On the right it is the trace of an endomorphism of the second member of the dual
+pair $(\langle {}^{*}M \rangle, \langle\!\langle M \rangle\!\rangle)$ associated with $({}^{*}M, M)$.
+\end{itemize}
+%%PROOF
+The proof is the diagram chase of [CP, Theorem 5.5]. Both sides are brought to a common shape, in
+which a 2-cell out of $U_A$ under $\langle\!\langle {-} \rangle$ is followed by the two legs of the umbra square and by a
+2-cell into $U_A$ under $\langle {-} \rangle\!\rangle$; the three parts are then compared separately.
+
+By Definitions~\ref{def_symmetric_monoidal_trace} and~\ref{def_penumbra_dual_pair}, the left-hand
+side is the composite
+\begin{align*}
+  \mathbf{1} &\xrightarrow{\iota_{\mathrm{csh}}} \langle\!\langle U_A \rangle \xrightarrow{\langle\!\langle \eta_N \rangle} \langle\!\langle N \odot N^{*} \rangle \xrightarrow{\kappa_{\mathrm{csh}}} \langle N \rangle \otimes \langle\!\langle N^{*} \rangle\!\rangle
+    \xrightarrow{\operatorname{tr}_M(\varphi) \otimes \mathrm{id}} \langle N \rangle \otimes \langle\!\langle N^{*} \rangle\!\rangle \\
+  &\xrightarrow{\gamma} \langle\!\langle N^{*} \rangle\!\rangle \otimes \langle N \rangle \xrightarrow{\lambda_{\mathrm{esh}}} \langle N^{*} \odot N \rangle\!\rangle \xrightarrow{\langle \varepsilon_N \rangle\!\rangle} \langle U_A \rangle\!\rangle \xrightarrow{\iota_{\mathrm{esh}}} \mathbf{1} ,
+\end{align*}
+and the right-hand side is the composite
+\begin{align*}
+  \mathbf{1} &\xrightarrow{\iota_{\mathrm{csh}}} \langle\!\langle U_A \rangle \xrightarrow{\langle\!\langle \eta_M \rangle} \langle\!\langle {}^{*}M \odot M \rangle \xrightarrow{\kappa_{\mathrm{csh}}} \langle {}^{*}M \rangle \otimes \langle\!\langle M \rangle\!\rangle
+    \xrightarrow{\mathrm{id} \otimes \operatorname{tr}_N(\varphi)} \langle {}^{*}M \rangle \otimes \langle\!\langle M \rangle\!\rangle \\
+  &\xrightarrow{\gamma} \langle\!\langle M \rangle\!\rangle \otimes \langle {}^{*}M \rangle \xrightarrow{\lambda_{\mathrm{esh}}} \langle M \odot {}^{*}M \rangle\!\rangle \xrightarrow{\langle \varepsilon_M \rangle\!\rangle} \langle U_A \rangle\!\rangle \xrightarrow{\iota_{\mathrm{esh}}} \mathbf{1} .
+\end{align*}
+By functoriality of $\otimes$, the morphism $\operatorname{tr}_M(\varphi) \otimes \mathrm{id}$ is the composite of the eight
+morphisms that define $\operatorname{tr}_M(\varphi)$, each tensored with the identity of $\langle\!\langle N^{*} \rangle\!\rangle$, and
+similarly for $\mathrm{id} \otimes \operatorname{tr}_N(\varphi)$. The seven of them that are images of 2-cells of
+$\mathcal{B}(A, A)$ are moved away from the shadow isomorphism: the four before $\theta$ are moved to the
+front by the naturality of $\kappa_{\mathrm{csh}}$, and the three after $\theta$ are moved to the end by the
+naturality of $\gamma$ and of $\lambda_{\mathrm{esh}}$. On the left-hand side this uses naturality in the first
+variable of $\kappa_{\mathrm{csh}}$ and in the second variable of $\lambda_{\mathrm{esh}}$; on the right-hand side the two
+variables are exchanged. The result is that the left-hand side equals
+\[
+  \mathbf{1} \xrightarrow{\iota_{\mathrm{csh}}} \langle\!\langle U_A \rangle \xrightarrow{\langle\!\langle \beta_1 \rangle} \langle\!\langle ({}^{*}M \odot (N \odot M)) \odot N^{*} \rangle \xrightarrow{s_1}
+  \langle N^{*} \odot ((N \odot M) \odot {}^{*}M) \rangle\!\rangle \xrightarrow{\langle \tau_1 \rangle\!\rangle} \langle U_A \rangle\!\rangle \xrightarrow{\iota_{\mathrm{esh}}} \mathbf{1}
+\]
+and the right-hand side equals
+\[
+  \mathbf{1} \xrightarrow{\iota_{\mathrm{csh}}} \langle\!\langle U_A \rangle \xrightarrow{\langle\!\langle \beta_2 \rangle} \langle\!\langle {}^{*}M \odot ((N \odot M) \odot N^{*}) \rangle \xrightarrow{s_2}
+  \langle (N^{*} \odot (N \odot M)) \odot {}^{*}M \rangle\!\rangle \xrightarrow{\langle \tau_2 \rangle\!\rangle} \langle U_A \rangle\!\rangle \xrightarrow{\iota_{\mathrm{esh}}} \mathbf{1} ,
+\]
+where $s_1$ and $s_2$ are the composites
+\begin{align*}
+  s_1 &\colon \langle\!\langle ({}^{*}M \odot (N \odot M)) \odot N^{*} \rangle \xrightarrow{\kappa_{\mathrm{csh}}} \langle {}^{*}M \odot (N \odot M) \rangle \otimes \langle\!\langle N^{*} \rangle\!\rangle
+     \xrightarrow{\theta \otimes \mathrm{id}} \langle (N \odot M) \odot {}^{*}M \rangle \otimes \langle\!\langle N^{*} \rangle\!\rangle \\
+   &\qquad \xrightarrow{\gamma} \langle\!\langle N^{*} \rangle\!\rangle \otimes \langle (N \odot M) \odot {}^{*}M \rangle \xrightarrow{\lambda_{\mathrm{esh}}} \langle N^{*} \odot ((N \odot M) \odot {}^{*}M) \rangle\!\rangle , \\
+  s_2 &\colon \langle\!\langle {}^{*}M \odot ((N \odot M) \odot N^{*}) \rangle \xrightarrow{\kappa_{\mathrm{csh}}} \langle {}^{*}M \rangle \otimes \langle\!\langle (N \odot M) \odot N^{*} \rangle\!\rangle
+     \xrightarrow{\mathrm{id} \otimes \theta} \langle {}^{*}M \rangle \otimes \langle\!\langle N^{*} \odot (N \odot M) \rangle\!\rangle \\
+   &\qquad \xrightarrow{\gamma} \langle\!\langle N^{*} \odot (N \odot M) \rangle\!\rangle \otimes \langle {}^{*}M \rangle \xrightarrow{\lambda_{\mathrm{esh}}} \langle (N^{*} \odot (N \odot M)) \odot {}^{*}M \rangle\!\rangle ,
+\end{align*}
+and $\beta_1$, $\beta_2$, $\tau_1$, $\tau_2$ are the following 2-cells of $\mathcal{B}(A, A)$:
+\begin{align*}
+  \beta_1 &\colon U_A \xrightarrow{\eta_N} N \odot N^{*} \xrightarrow{\mathfrak{l}^{-1} \odot N^{*}} (U_A \odot N) \odot N^{*}
+     \xrightarrow{(\eta_M \odot N) \odot N^{*}} (({}^{*}M \odot M) \odot N) \odot N^{*} \\
+   &\qquad \xrightarrow{\mathfrak{a} \odot N^{*}} ({}^{*}M \odot (M \odot N)) \odot N^{*}
+     \xrightarrow{({}^{*}M \odot \varphi) \odot N^{*}} ({}^{*}M \odot (N \odot M)) \odot N^{*} , \\
+  \beta_2 &\colon U_A \xrightarrow{\eta_M} {}^{*}M \odot M \xrightarrow{{}^{*}M \odot \mathfrak{r}^{-1}} {}^{*}M \odot (M \odot U_A)
+     \xrightarrow{{}^{*}M \odot (M \odot \eta_N)} {}^{*}M \odot (M \odot (N \odot N^{*})) \\
+   &\qquad \xrightarrow{{}^{*}M \odot \mathfrak{a}^{-1}} {}^{*}M \odot ((M \odot N) \odot N^{*})
+     \xrightarrow{{}^{*}M \odot (\varphi \odot N^{*})} {}^{*}M \odot ((N \odot M) \odot N^{*}) , \\
+  \tau_1 &\colon N^{*} \odot ((N \odot M) \odot {}^{*}M) \xrightarrow{N^{*} \odot \mathfrak{a}} N^{*} \odot (N \odot (M \odot {}^{*}M))
+     \xrightarrow{N^{*} \odot (N \odot \varepsilon_M)} N^{*} \odot (N \odot U_A) \\
+   &\qquad \xrightarrow{N^{*} \odot \mathfrak{r}} N^{*} \odot N \xrightarrow{\varepsilon_N} U_A , \\
+  \tau_2 &\colon (N^{*} \odot (N \odot M)) \odot {}^{*}M \xrightarrow{\mathfrak{a}^{-1} \odot {}^{*}M} ((N^{*} \odot N) \odot M) \odot {}^{*}M
+     \xrightarrow{(\varepsilon_N \odot M) \odot {}^{*}M} (U_A \odot M) \odot {}^{*}M \\
+   &\qquad \xrightarrow{\mathfrak{l} \odot {}^{*}M} M \odot {}^{*}M \xrightarrow{\varepsilon_M} U_A .
+\end{align*}
+
+Three identities now give the theorem. First, $\beta_2$ equals the composite of $\beta_1$ and the
+associator $\mathfrak{a} \colon ({}^{*}M \odot (N \odot M)) \odot N^{*} \Rightarrow {}^{*}M \odot ((N \odot M) \odot N^{*})$. Indeed,
+by naturality of the associator, $({}^{*}M \odot \varphi) \odot N^{*}$ followed by $\mathfrak{a}$ equals
+$\mathfrak{a} \colon ({}^{*}M \odot (M \odot N)) \odot N^{*} \Rightarrow {}^{*}M \odot ((M \odot N) \odot N^{*})$ followed by
+${}^{*}M \odot (\varphi \odot N^{*})$, and what remains is the first identity of Lemma~\ref{lem_unit_cell_interchange} for the 1-cells
+${}^{*}M$, $M$, $N$, $N^{*}$ and the 2-cells $\eta_M$, $\eta_N$. Second, the umbra square
+(Definition~\ref{def_umbra}) for the triple $({}^{*}M, N \odot M, N^{*})$ states that $s_1$ equals the
+composite
+\[
+  \langle\!\langle ({}^{*}M \odot (N \odot M)) \odot N^{*} \rangle \xrightarrow{\langle\!\langle \mathfrak{a} \rangle} \langle\!\langle {}^{*}M \odot ((N \odot M) \odot N^{*}) \rangle \xrightarrow{s_2}
+  \langle (N^{*} \odot (N \odot M)) \odot {}^{*}M \rangle\!\rangle \xrightarrow{\langle \mathfrak{a} \rangle\!\rangle} \langle N^{*} \odot ((N \odot M) \odot {}^{*}M) \rangle\!\rangle .
+\]
+Third, $\tau_2$ equals the composite of the associator
+$\mathfrak{a} \colon (N^{*} \odot (N \odot M)) \odot {}^{*}M \Rightarrow N^{*} \odot ((N \odot M) \odot {}^{*}M)$ and $\tau_1$; this is the
+second identity of Lemma~\ref{lem_unit_cell_interchange} for the 1-cells ${}^{*}M$, $M$, $N$, $N^{*}$
+and the 2-cells $\varepsilon_N$, $\varepsilon_M$. Substituting the second identity into the expression for the
+left-hand side and using the functoriality of $\langle\!\langle {-} \rangle$ and $\langle {-} \rangle\!\rangle$ together with the first and the
+third identity, we obtain the expression for the right-hand side.

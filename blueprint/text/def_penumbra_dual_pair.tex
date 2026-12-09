@@ -1,0 +1,15 @@
+Let $\mathcal{B}$ be a bicategory with a penumbra valued in a monoidal category $(\mathcal{T}, \otimes, \mathbf{1})$
+(Definition~\ref{def_penumbra}), let $A$ be a 0-cell, and let $(N, M)$ be a dual pair of 1-cells
+in $\mathcal{B}(A, A)$ with coevaluation $\eta_N \colon U_A \Rightarrow N \odot M$ and evaluation
+$\varepsilon_N \colon M \odot N \Rightarrow U_A$ (Definition~\ref{def_dual_pair}). The \emph{dual pair
+$(\langle N \rangle, \langle\!\langle M \rangle\!\rangle)$ associated with} $(N, M)$ is the pair of objects $\langle N \rangle$ and $\langle\!\langle M \rangle\!\rangle$ of $\mathcal{T}$
+together with the coevaluation
+\[
+  \mathbf{1} \xrightarrow{\iota_{\mathrm{csh}}} \langle\!\langle U_A \rangle \xrightarrow{\langle\!\langle \eta_N \rangle} \langle\!\langle N \odot M \rangle \xrightarrow{\kappa_{\mathrm{csh}}} \langle N \rangle \otimes \langle\!\langle M \rangle\!\rangle
+\]
+and the evaluation
+\[
+  \langle\!\langle M \rangle\!\rangle \otimes \langle N \rangle \xrightarrow{\lambda_{\mathrm{esh}}} \langle M \odot N \rangle\!\rangle \xrightarrow{\langle \varepsilon_N \rangle\!\rangle} \langle U_A \rangle\!\rangle \xrightarrow{\iota_{\mathrm{esh}}} \mathbf{1} .
+\]
+These two morphisms satisfy the two identities of Definition~\ref{def_symm_mon_duality}, by
+Lemma~\ref{lem_penumbra_dual}, so that $(\langle N \rangle, \langle\!\langle M \rangle\!\rangle)$ is a dual pair in $\mathcal{T}$.

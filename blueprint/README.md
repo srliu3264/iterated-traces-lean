@@ -13,24 +13,26 @@ This directory holds the sources of two web pages about the formalization. Both 
 `dag.json` is an export of the dependency graph of statements that the project built before it
 wrote any Lean: one node per definition or statement, with the statement in words, the place in
 the source it comes from, what it depends on, and the proof as a list of steps. The nodes were
-written by AI agents during the project. The export keeps the 751 nodes that the nine targets
-depend on, and for each of them only the fields named above and the name of its Lean module and
-declarations.
+written by AI agents during the project, as working notes. The export keeps the 751 nodes that
+the nine targets depend on. The graph explorer shows these notes as they are.
 
-`generate.py` turns the top two levels of that graph into LaTeX for
-[leanblueprint](https://github.com/PatrickMassot/leanblueprint). It copies statements and proof
-steps without rewording them. It adds LaTeX escaping, paragraph breaks, the titles, and a short
-text at the head of each chapter.
+The blueprint shows the top two levels of that graph, 81 nodes. Their statements and proofs were
+rewritten from the working notes as mathematical exposition, with AI assistance, one file per
+node in `text/`. A file holds the statement in LaTeX and, after a line `%%PROOF`, the proof.
+`generate.py` puts each text into its environment and adds the label, the Lean declaration and
+the dependencies from `dag.json`, the titles, the introduction and a short text at the head of
+each chapter. A node without a file in `text/` is shown with the text of its working note.
 
-No mathematician has checked the text of the nodes. What has been checked, by Lean, is the Lean
-code the nodes point to.
+No mathematician has checked the text. The proofs are sketches. What has been checked, by Lean,
+is the Lean code the nodes point to.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `dag.json` | The exported graph (751 nodes). |
-| `generate.py` | Writes `src/content.tex`, `src/chapters/*.tex` and `lean_index.json`. |
+| `text/` | The statement and proof of each of the 81 nodes of the blueprint, in LaTeX. Edit these to change the wording. |
+| `generate.py` | Writes `src/content.tex`, `src/chapters/*.tex` and `lean_index.json` from `dag.json` and `text/`. |
 | `src/` | The leanblueprint sources: `web.tex`, `plastex.cfg`, macros and style files. |
 | `postprocess.py` | Points the "Lean" links of the built pages at the source lines in this repository, since the project has no generated API documentation. |
 | `make_explorer.py`, `explorer-template.html` | Build the graph explorer. |

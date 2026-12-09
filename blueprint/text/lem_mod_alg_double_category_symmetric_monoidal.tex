@@ -1,0 +1,57 @@
+Let $k$ be a commutative ring. The double category $\mathbb{M}\mathrm{od}_{\mathrm{alg}}(k)$
+(Definition~\ref{def_mod_alg_double_category}) is a symmetric monoidal double category
+(Definition~\ref{def_symmetric_monoidal_double_category}) with the following structure.
+\begin{enumerate}
+\item On objects and vertical arrows, the symmetric monoidal structure of the category of
+  $k$-algebras: the tensor product $A \otimes_k B$, with unit $k$ and the canonical associativity,
+  unit and commutativity isomorphisms.
+\item For horizontal 1-cells $M \colon A \nrightarrow B$ and $N \colon A' \nrightarrow B'$, the
+  tensor product $M \otimes N$ is the external tensor product $M \boxtimes N$
+  (Definition~\ref{def_bimod_external_tensor}), a $(GA \otimes GA', GB \otimes GB')$-bimodule,
+  restricted (Definition~\ref{def_bimod_restrict}) along the inverses of the monoidal constraints
+  $\mu_{A,A'}$ and $\mu_{B,B'}$ of the functor $G$ of
+  Lemma~\ref{lem_mon_module_equivalence_algebra_monoidal}. It is the $k$-module $M \otimes_k N$
+  with $(a \otimes a')(m \otimes n)(b \otimes b') = a m b \otimes a' n b'$, a bimodule over
+  $A \otimes_k A'$ and $B \otimes_k B'$. On squares, $\alpha \otimes \beta$ is
+  $\alpha \otimes_k \beta$.
+\item The associator, the unitors and the braiding of $\mathbb{D}_1$ are those of
+  $\mathbb{M}\mathrm{od}(\mathrm{Mod}_k)$
+  (Lemma~\ref{lem_mod_double_category_symmetric_monoidal}), read as squares over the images under
+  $G$ of the corresponding isomorphisms of $k$-algebras.
+\item The interchange
+  \[
+    x \colon (M_1 \otimes_k N_1) \otimes_{B \otimes_k B'} (M_2 \otimes_k N_2) \cong
+    (M_1 \otimes_B M_2) \otimes_k (N_1 \otimes_{B'} N_2)
+  \]
+  and the unit constraint $u \colon U_{A \otimes_k A'} \cong U_A \otimes_k U_{A'}$ are those of
+  $\mathbb{M}\mathrm{od}(\mathrm{Mod}_k)$, read over the restricted bimodules.
+\end{enumerate}
+Thus the tensor product of $\mathbb{M}\mathrm{od}_{\mathrm{alg}}(k)$ is $\otimes_k$ on $k$-algebras
+and on bimodules, with unit $k$. For rings this is [Sh, Example 2.10].
+%%PROOF
+Each of the conditions (1)--(10) of [Sh, Definition 2.9] for
+$\mathbb{M}\mathrm{od}_{\mathrm{alg}}(k)$ is the corresponding condition for
+$\mathbb{M}\mathrm{od}(\mathrm{Mod}_k)$, established in
+Lemma~\ref{lem_mod_double_category_symmetric_monoidal}. Indeed, each is an equation between
+squares, that is, between equivariant $k$-linear maps, and a square is determined by its boundary
+and its underlying map. The underlying maps are not changed by restriction along the
+isomorphisms $\mu$, whose underlying maps are identities, and the boundaries, which are the
+images under $G$ of the constraints of $\mathrm{Alg}_k$, have the same underlying linear maps as
+the constraints of $\mathrm{Mon}(\mathrm{Mod}_k)$
+(Lemma~\ref{lem_mon_module_equivalence_algebra_monoidal}).
+
+In more detail, the tensor product of squares $\alpha$ over $(f, g)$ and $\beta$ over $(f', g')$
+is the square of $\mathbb{M}\mathrm{od}(\mathrm{Mod}_k)$ with underlying map
+$\alpha \otimes_k \beta$; it lies over $(G(f \otimes f'), G(g \otimes g'))$ because
+$G(f \otimes f')$ has underlying map $f \otimes f'$ and the restricted actions are the external
+ones (Definition~\ref{def_bimod_restrict}). Its functoriality is that of $\boxtimes$. The
+associator square of $\mathbb{M}\mathrm{od}(\mathrm{Mod}_k)$, which lies over the associators of
+$\mathrm{Mon}(\mathrm{Mod}_k)$, is a square over the images under $G$ of the associators of
+$\mathrm{Alg}_k$, since equivariance is an equation between underlying maps; the same holds for
+the unitors and the braiding, and these squares are invertible with the same inverses. Their
+naturality, the pentagon, the triangle, the hexagons and the symmetry are the equations of
+$\mathbb{M}\mathrm{od}(\mathrm{Mod}_k)$. Finally, the tensor product over the middle algebra of
+two restricted bimodules is the coequalizer of the same parallel pair as before restriction, so
+the globular isomorphisms $x$ and $u$ of $\mathbb{M}\mathrm{od}(\mathrm{Mod}_k)$ are globular
+isomorphisms between the restricted bimodules, and the conditions relating them to the
+constraints of $\otimes$ and of $\odot$ are again those of $\mathbb{M}\mathrm{od}(\mathrm{Mod}_k)$.

@@ -1,0 +1,144 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory}) in which every 0-cell is 2-dualizable
+(Definition~\ref{def_2_dualizable}), and let
+$\bigl(\langle - \rangle, \langle\!\langle - \rangle\!\rangle, \langle\!\langle - \rangle, \langle - \rangle\!\rangle\bigr)$
+be the umbra on $\mathcal{B}$ of Theorem~\ref{thm_monoidal_to_umbra}, with values in the
+symmetric monoidal category $\mathcal{B}(I, I)$; in particular $\langle - \rangle$ and
+$\langle\!\langle - \rangle\!\rangle$ are shadows on $\mathcal{B}$. Let $A$ be a 0-cell, let
+$(M, N)$ be a dual pair of 1-cells $M, N \colon A \to A$ (Definition~\ref{def_dual_pair}), with
+coevaluation $\eta \colon U_A \Rightarrow M \odot N$ and evaluation
+$\varepsilon \colon N \odot M \Rightarrow U_A$, let $Q \colon A \to A$ be left dualizable with a
+chosen left dual ${}^{*}Q$, with $\eta_Q \colon U_A \Rightarrow {}^{*}Q \odot Q$ and
+$\varepsilon_Q \colon Q \odot {}^{*}Q \Rightarrow U_A$, and let
+$f \colon Q \odot M \Rightarrow M \odot Q$ be a 2-cell. Let
+$f^{*} \colon N \odot Q \Rightarrow Q \odot N$ be the mate of $f$ (Definition~\ref{def_mate}),
+that is, with associators and unitors suppressed, the composite
+\[
+  N \odot Q \xrightarrow{\mathrm{id} \odot \eta} N \odot Q \odot M \odot N
+  \xrightarrow{\mathrm{id}_N \odot f \odot \mathrm{id}_N} N \odot M \odot Q \odot N
+  \xrightarrow{\varepsilon \odot \mathrm{id}} Q \odot N .
+\]
+Then
+\[
+  \operatorname{tr}\bigl( \langle M \rangle \xrightarrow{\operatorname{tr}_Q(f)} \langle M \rangle \bigr)
+  =
+  \operatorname{tr}\bigl( \langle\!\langle Q \rangle\!\rangle \xrightarrow{\operatorname{tr}_N(f^{*})} \langle\!\langle Q \rangle\!\rangle \bigr)
+\]
+as endomorphisms of the unit object $U_I$ of $\mathcal{B}(I, I)$.
+
+Here $\operatorname{tr}_Q(f)$ is the twisted trace of $f$ with respect to the left dualizable
+1-cell $Q$ (Definition~\ref{def_twisted_trace_left_dual}), formed with the shadow
+$\langle - \rangle$:
+\[
+  \langle M \rangle \cong \langle U_A \odot M \rangle
+  \xrightarrow{\langle \eta_Q \odot \mathrm{id} \rangle} \langle {}^{*}Q \odot Q \odot M \rangle
+  \xrightarrow{\langle \mathrm{id} \odot f \rangle} \langle {}^{*}Q \odot M \odot Q \rangle
+  \xrightarrow{\theta} \langle M \odot Q \odot {}^{*}Q \rangle
+  \xrightarrow{\langle \mathrm{id} \odot \varepsilon_Q \rangle} \langle M \odot U_A \rangle
+  \cong \langle M \rangle .
+\]
+Similarly $\operatorname{tr}_N(f^{*})$ is the twisted trace of $f^{*}$ with respect to the left
+dualizable 1-cell $N$, whose left dual is $M$ (Definition~\ref{def_twisted_trace_left_dual}),
+formed with the shadow $\langle\!\langle - \rangle\!\rangle$:
+\[
+  \langle\!\langle Q \rangle\!\rangle \cong \langle\!\langle U_A \odot Q \rangle\!\rangle
+  \xrightarrow{\langle\!\langle \eta \odot \mathrm{id} \rangle\!\rangle} \langle\!\langle M \odot N \odot Q \rangle\!\rangle
+  \xrightarrow{\langle\!\langle \mathrm{id} \odot f^{*} \rangle\!\rangle} \langle\!\langle M \odot Q \odot N \rangle\!\rangle
+  \xrightarrow{\theta} \langle\!\langle Q \odot N \odot M \rangle\!\rangle
+  \xrightarrow{\langle\!\langle \mathrm{id} \odot \varepsilon \rangle\!\rangle} \langle\!\langle Q \odot U_A \rangle\!\rangle
+  \cong \langle\!\langle Q \rangle\!\rangle .
+\]
+The outer traces are traces in the symmetric monoidal category $\mathcal{B}(I, I)$
+(Definition~\ref{def_symmetric_monoidal_trace}), whose product, unit and symmetry we write
+$\otimes$, $\mathbf{1}$ and $\gamma$, with respect to the dual pairs of
+Lemma~\ref{lem_penumbra_dual}. The dual pair $(M, N)$ gives the dual pair
+$\bigl(\langle M \rangle, \langle\!\langle N \rangle\!\rangle\bigr)$ with coevaluation
+$\eta' \colon \mathbf{1} \to \langle M \rangle \otimes \langle\!\langle N \rangle\!\rangle$ and
+evaluation
+$\varepsilon' \colon \langle\!\langle N \rangle\!\rangle \otimes \langle M \rangle \to \mathbf{1}$,
+and for $g \colon \langle M \rangle \to \langle M \rangle$ we set
+$\operatorname{tr}(g) = \varepsilon' \circ \gamma \circ (g \otimes \mathrm{id}) \circ \eta'$.
+The dual pair $({}^{*}Q, Q)$ gives the dual pair
+$\bigl(\langle {}^{*}Q \rangle, \langle\!\langle Q \rangle\!\rangle\bigr)$ with coevaluation
+$\eta'' \colon \mathbf{1} \to \langle {}^{*}Q \rangle \otimes \langle\!\langle Q \rangle\!\rangle$
+and evaluation
+$\varepsilon'' \colon \langle\!\langle Q \rangle\!\rangle \otimes \langle {}^{*}Q \rangle \to \mathbf{1}$,
+and for $h \colon \langle\!\langle Q \rangle\!\rangle \to \langle\!\langle Q \rangle\!\rangle$ we
+set
+$\operatorname{tr}(h) = \varepsilon'' \circ \gamma \circ (\mathrm{id} \otimes h) \circ \eta''$.
+
+This is [CP, Theorem 4.16]. There both sides are written with the shadow $\langle - \rangle$;
+the right-hand side is formed here with the second shadow
+$\langle\!\langle - \rangle\!\rangle$, as Theorem~\ref{thm_main_bzn} provides it.
+%%PROOF
+The identity follows from Theorem~\ref{thm_main_bzn}, which exchanges the trace with respect to
+$Q$ for the trace with respect to $M$, and Proposition~\ref{prop_trace_with_dual}, which
+replaces the trace of $f$ with respect to $M$ by the trace of its mate with respect to $N$.
+
+By Theorem~\ref{thm_monoidal_to_umbra}, $\mathcal{B}$ carries the stated umbra
+(Definition~\ref{def_umbra}) valued in $\mathcal{T} = \mathcal{B}(I, I)$, and both
+$\langle - \rangle$ and $\langle\!\langle - \rangle\!\rangle$ are shadows
+(Definition~\ref{def_shadow}), so twisted traces may be formed with either. Since $(M, N)$ is a
+dual pair, $M$ is right dualizable with right dual $N$, and $N$ is left dualizable with left
+dual $M$.
+
+Both sides are defined. On the left, Lemma~\ref{lem_penumbra_dual} applied to $(M, N)$ makes
+$\bigl(\langle M \rangle, \langle\!\langle N \rangle\!\rangle\bigr)$ a dual pair in
+$\mathcal{T}$ (Definition~\ref{def_symm_mon_duality}), so $\langle M \rangle$ is dualizable and
+$\operatorname{tr}(\operatorname{tr}_Q(f))$ is its trace. On the right,
+Lemma~\ref{lem_penumbra_dual} applied to $({}^{*}Q, Q)$ makes
+$\bigl(\langle {}^{*}Q \rangle, \langle\!\langle Q \rangle\!\rangle\bigr)$ a dual pair. Since
+$\mathcal{T}$ is symmetric,
+$\bigl(\langle\!\langle Q \rangle\!\rangle, \langle {}^{*}Q \rangle\bigr)$ is again a dual pair,
+with coevaluation $\gamma \circ \eta''$ and evaluation $\varepsilon'' \circ \gamma$; its triangle
+identities follow from those of $(\eta'', \varepsilon'')$ by naturality of $\gamma$ and
+$\gamma \circ \gamma = \mathrm{id}$. Thus $\langle\!\langle Q \rangle\!\rangle$ is dualizable
+with dual $\langle {}^{*}Q \rangle$, and the trace of an endomorphism $h$ of it is
+\[
+  (\varepsilon'' \circ \gamma) \circ \gamma \circ (h \otimes \mathrm{id}) \circ (\gamma \circ \eta'')
+  = \varepsilon'' \circ (h \otimes \mathrm{id}) \circ \gamma \circ \eta''
+  = \varepsilon'' \circ \gamma \circ (\mathrm{id} \otimes h) \circ \eta'',
+\]
+by $\gamma \circ \gamma = \mathrm{id}$ and the naturality
+$\gamma \circ (\mathrm{id} \otimes h) = (h \otimes \mathrm{id}) \circ \gamma$. This is the
+formula of the statement.
+
+Now apply Theorem~\ref{thm_main_bzn} with $X = Q$, which is left dualizable, $Y = M$, which is
+right dualizable, and $\varphi = f \colon X \odot Y \Rightarrow Y \odot X$. It gives
+\[
+  \operatorname{tr}\bigl( \langle M \rangle \xrightarrow{\operatorname{tr}_Q(f)} \langle M \rangle \bigr)
+  =
+  \operatorname{tr}\bigl( \langle\!\langle Q \rangle\!\rangle \xrightarrow{\operatorname{tr}_M(f)} \langle\!\langle Q \rangle\!\rangle \bigr),
+\]
+where $\operatorname{tr}_M(f)$ is the twisted trace of $f$ with respect to the right dualizable
+1-cell $M$ (Definition~\ref{def_twisted_trace}), formed with the shadow
+$\langle\!\langle - \rangle\!\rangle$:
+\[
+  \langle\!\langle Q \rangle\!\rangle \cong \langle\!\langle Q \odot U_A \rangle\!\rangle
+  \xrightarrow{\langle\!\langle \mathrm{id} \odot \eta \rangle\!\rangle} \langle\!\langle Q \odot M \odot N \rangle\!\rangle
+  \xrightarrow{\langle\!\langle f \odot \mathrm{id} \rangle\!\rangle} \langle\!\langle M \odot Q \odot N \rangle\!\rangle
+  \xrightarrow{\theta} \langle\!\langle N \odot M \odot Q \rangle\!\rangle
+  \xrightarrow{\langle\!\langle \varepsilon \odot \mathrm{id} \rangle\!\rangle} \langle\!\langle U_A \odot Q \rangle\!\rangle
+  \cong \langle\!\langle Q \rangle\!\rangle ,
+\]
+and the outer traces are taken with the dual pairs
+$\bigl(\langle M \rangle, \langle\!\langle N \rangle\!\rangle\bigr)$ and
+$\bigl(\langle {}^{*}Q \rangle, \langle\!\langle Q \rangle\!\rangle\bigr)$ above. Note that the
+trace with respect to the right dualizable $M$ lands in the second shadow
+$\langle\!\langle Q \rangle\!\rangle$ of the left dualizable $Q$, and it is
+$\langle\!\langle Q \rangle\!\rangle$ that the preceding paragraph shows to be dualizable in
+$\mathcal{T}$.
+
+Next apply Proposition~\ref{prop_trace_with_dual} to the bicategory $\mathcal{B}$ with the
+shadow $\langle\!\langle - \rangle\!\rangle$, the right dualizable 1-cell $M$ with right dual
+$N$ and the data $(\eta, \varepsilon)$, and the twisted endomorphism
+$f \colon Q \odot M \Rightarrow M \odot Q$. It gives
+$\operatorname{tr}_M(f) = \operatorname{tr}_N(f^{*})$ as morphisms
+$\langle\!\langle Q \rangle\!\rangle \to \langle\!\langle Q \rangle\!\rangle$ of $\mathcal{T}$,
+where $f^{*}$ is the mate of $f$ and $\operatorname{tr}_N(f^{*})$ is the twisted trace with
+respect to the left dualizable $N$ of the statement; compare [PS, Proposition 7.6].
+
+Finally, for a fixed dual pair the trace in $\mathcal{T}$ depends only on the endomorphism, so
+the last equality gives
+$\operatorname{tr}(\operatorname{tr}_M(f)) = \operatorname{tr}(\operatorname{tr}_N(f^{*}))$.
+Combined with the equation obtained from Theorem~\ref{thm_main_bzn}, this proves the claim.

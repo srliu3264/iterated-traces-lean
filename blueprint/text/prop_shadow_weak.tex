@@ -1,0 +1,61 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory in the fully weak sense
+(Definitions~\ref{def_monoidal_bicategory_weak} and~\ref{def_symmetric_monoidal_bicategory_weak}),
+and suppose that every 0-cell $A$ of $\mathcal{B}$ is 1-dualizable
+(Definition~\ref{def_1_dualizable_weak}), with chosen data
+$(A^{*}, C_A, E_A, \triangle_A, \triangle_{A^{*}})$. Then $\mathcal{B}$ has a shadow
+(Definition~\ref{def_shadow}) with values in the category $\mathcal{B}(I, I)$
+(Definition~\ref{def_unit_endomorphism_category_weak}). Precisely, the functors
+$\langle - \rangle_A \colon \mathcal{B}(A, A) \to \mathcal{B}(I, I)$ given on 1-cells by
+\[
+  \langle M \rangle_A = C_A \odot \bigl( (M \otimes U_{A^{*}}) \odot (b_{A,A^{*}} \odot E_A) \bigr)
+\]
+and on 2-cells by whiskering, together with the shadow isomorphisms
+$\theta_{M,N} \colon \langle M \odot N \rangle_A \to \langle N \odot M \rangle_B$ of
+Definition~\ref{def_shadow_isomorphism_either_side_lower}, read with the structure cells of the
+fully weak $\mathcal{B}$, are natural in $M$ and $N$ and satisfy the hexagon axiom and the two
+unit axioms of a shadow.
+
+This is [CP, Proposition 6.11] with no strictness assumed. The functors and the isomorphisms
+$\theta$ are given by the same composites as in the quasistrict setting; here the tensorator
+$\chi$, the unit constraint $\iota$, the equivalences $a$, $L$, $R$ and their pseudonaturality
+2-cells, and the modifications $\pi$, $\lambda$, $\mu$, $\rho$, $R$, $S$ and $\nu$ are all
+genuine cells. Where [CP] suppresses the associativity and unit 1-cells of $\otimes$ and the
+interchange 2-cells, the corresponding cells are inserted where the typing requires. No
+associator of $\otimes$ occurs in $\langle M \rangle_A$, whose successive 0-cells are $I$,
+$A \otimes A^{*}$, $A \otimes A^{*}$, $A^{*} \otimes A$ and $I$.
+%%PROOF
+The argument is that of the quasistrict case, carried out with every coherence cell present.
+For every 0-cell $A$ the datum $(A^{*}, C_A, E_A, \triangle_A, \triangle_{A^{*}})$, whose
+triangle 1-cell
+$T_A = L_A^{-1} \odot (C_A \otimes U_A) \odot a \odot (U_A \otimes E_A) \odot R_A$ now contains
+the genuine equivalences $L_A^{-1}$, $a_{A,A^{*},A}$ and $R_A$, is a lower one-sided
+dualizability datum in the sense of Definition~\ref{def_shadow_functor_either_side}, with
+$\triangle_{A^{*}}$ as its second triangle 2-cell. Its lower shadow functor is
+$\operatorname{Sh}_A(M) = C_A \odot (M \otimes U_{A^{*}}) \odot b_{A,A^{*}} \odot E_A$, the
+composite of [CP, proof of Proposition 6.11]; it is a composite of functors, and since no
+associator of $\otimes$ occurs in it, nothing is suppressed.
+
+For $M \colon A \to B$ and $N \colon B \to A$, the shadow isomorphism $\theta_{M,N}$ is the
+composite that inserts the triangle $\triangle_B$ after $M$, applies the rearrangement
+isomorphism $\gamma_{M,N}$, and removes the triangle $\triangle_A$. The rearrangement is the
+composite of the opening, the swap and the inverse opening through the necklace. All of its
+constituents are genuine cells of $\mathcal{B}$: the tensorator and the unit constraint, the
+pseudonaturality 2-cells of $L$, $R$, $a$ and $b$, the modifications $\lambda$ and $\rho$, the
+associators assembling the cyclic shift $P$ (a fixed choice, any two choices agreeing by the
+pentagonator and its axiom), the isomorphisms $L_I^{-1} \odot b_{I,I} \cong L_I^{-1}$ and
+$b_{I,I} \odot L_I \cong L_I$, the isomorphism $R_I \cong L_I$, and the 2-cell $\Theta$
+comparing the cyclic shift with the braiding, which is built from $S$, $R$, $\pi$, the
+pseudonaturality of $b$ at an associator, and two instances of the syllepsis $\nu$.
+
+It remains to verify the axioms for these data. Naturality of $\theta$ holds as in the
+quasistrict case. The hexagon reduces, by naturality, to a single identity expressing the
+compatibility of the cyclic shift of three blocks with the braiding. The unit triangle for
+$\theta_{U_A, M}$ follows from the hexagon and naturality alone. The unit triangle for
+$\theta_{M, U_A}$ is deduced from it through the involutivity of $\theta$, which in turn follows
+from the involutivity of the swap of the necklace; apart from naturality, the latter rests on
+the compatibility of $\Theta$ with the syllepsis and on the value of the syllepsis at the unit
+0-cell. In particular this argument uses neither a triangle 2-cell on $U_{A^{*}}$ nor a
+strictification theorem for dual pairs. Hence the functors $\operatorname{Sh}_A$ with the
+isomorphisms $\theta$ form a shadow on $\mathcal{B}$ valued in the hom-category
+$\mathcal{B}(I, I)$, the underlying category of the symmetric monoidal category of
+Definition~\ref{def_unit_endomorphism_category_weak}.

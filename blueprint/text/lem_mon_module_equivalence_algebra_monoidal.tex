@@ -1,0 +1,52 @@
+Let $k$ be a commutative ring, $\mathrm{Mod}_k$ the symmetric monoidal category of $k$-modules,
+and $\mathrm{Alg}_k$ the category of $k$-algebras with its symmetric monoidal structure given by
+the tensor product $A \otimes_k B$, with unit $k$. Let
+\[
+  G \colon \mathrm{Alg}_k \to \mathrm{Mon}(\mathrm{Mod}_k)
+\]
+be the equivalence that sends a $k$-algebra $A$ to the $k$-module $A$ with its multiplication
+$A \otimes_k A \to A$ and its unit $k \to A$, and a homomorphism of algebras to its underlying
+linear map. Then $G$ is a strong symmetric monoidal functor to $\mathrm{Mon}(\mathrm{Mod}_k)$ with
+the tensor product of monoids (Definition~\ref{def_bimod_external_tensor}). Its constraints
+\[
+  \mu_{A,A'} \colon GA \otimes GA' \to G(A \otimes_k A'), \qquad
+  \varepsilon \colon I \to Gk
+\]
+are isomorphisms of monoids whose underlying linear maps are the identities of $A \otimes_k A'$
+and of $k$. Moreover $G$ sends the associator, the unitors and the symmetry of $\mathrm{Alg}_k$ to
+the homomorphisms of monoids whose underlying linear maps are the associator, the unitors and the
+symmetry of $\mathrm{Mod}_k$.
+
+Consequently, for a $(GA, GB)$-bimodule $M$ and a $(GA', GB')$-bimodule $N$, the restriction of
+the external tensor product $M \boxtimes N$ along $\mu^{-1}_{A,A'}$ and $\mu^{-1}_{B,B'}$
+(Definition~\ref{def_bimod_restrict}) is a bimodule over $G(A \otimes_k A')$ and
+$G(B \otimes_k B')$ with underlying module $M \otimes_k N$ and actions
+$(a \otimes a')(m \otimes n)(b \otimes b') = a m b \otimes a' n b'$.
+%%PROOF
+The monoids $G(A \otimes_k A')$ and $GA \otimes GA'$ have the same underlying module
+$A \otimes_k A'$, and $Gk$ and the unit monoid $I$ have the same underlying module $k$; we define
+$\mu_{A,A'}$ and $\varepsilon$ to be the identity maps. The multiplication of $GA \otimes GA'$
+sends $(a \otimes a') \otimes (b \otimes b')$ through the interchange $\tau$ to
+$(a \otimes b) \otimes (a' \otimes b')$ and then to $ab \otimes a'b'$, which is the product of
+$a \otimes a'$ and $b \otimes b'$ in the algebra $A \otimes_k A'$. Two linear maps out of a tensor
+product that agree on pure tensors are equal, so the two multiplications coincide; the units are
+both $1 \otimes 1$. Hence $\mu_{A,A'}$ is a homomorphism of monoids. Similarly the multiplication
+of $I$ is the unitor $k \otimes_k k \to k$, which is the multiplication of $k$, and its unit is the
+identity of $k$, so $\varepsilon$ is a homomorphism of monoids. Both are isomorphisms, their
+underlying maps being identities.
+
+The symmetric monoidal structure of $\mathrm{Alg}_k$ is induced from that of $\mathrm{Mod}_k$ along
+the forgetful functor, so its associator, unitors and symmetry have those of $\mathrm{Mod}_k$ as
+underlying linear maps, and $G$ does not change underlying maps. This gives the statement about
+the images of the constraints under $G$.
+
+The axioms of a strong symmetric monoidal functor, namely the naturality of $\mu$, its
+associativity, its left and right unitality with $\varepsilon$, and its compatibility with the
+symmetries, are equations between homomorphisms of monoids. A homomorphism of monoids is
+determined by its underlying linear map, and by the above both sides of each equation have
+underlying maps built in the same way from identities and the constraints of $\mathrm{Mod}_k$.
+
+For the consequence, restriction along isomorphisms whose underlying maps are identities leaves
+the underlying module $M \otimes_k N$ and the action maps of $M \boxtimes N$ unchanged, so the
+actions are those of the external tensor product, now read for elements of the algebras
+$A \otimes_k A'$ and $B \otimes_k B'$.

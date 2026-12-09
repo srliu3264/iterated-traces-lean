@@ -1,0 +1,138 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory}) in which every 0-cell is 2-dualizable
+(Definition~\ref{def_2_dualizable}), equipped with the umbra of
+Theorem~\ref{thm_monoidal_to_umbra} with values in the symmetric monoidal category
+$\mathcal{B}(I, I)$. Let $A$ be a 0-cell and let $M \colon A \to A$ be a right dualizable
+1-cell. Then
+\[
+  \chi\bigl(\langle M \rangle\bigr) =
+  \operatorname{tr}\bigl( \langle U_A \rangle \xrightarrow{\chi(M)} \langle U_A \rangle \bigr)
+\]
+in $\mathcal{B}(I, I)$: the Euler characteristic of the shadow of $M$, taken in the symmetric
+monoidal category $\mathcal{B}(I, I)$, equals the trace in $\mathcal{B}(I, I)$ of the Euler
+characteristic of $M$ (Definition~\ref{def_euler_characteristic}), which is an endomorphism of
+$\langle U_A \rangle$.
+
+Here, for a right dual $N$ of $M$, the Euler characteristic $\chi(M)$ is formed with the dual
+pair $(M, N)$ and the first shadow $\langle - \rangle$ of the umbra, the Euler characteristic
+$\chi(\langle M \rangle) = \operatorname{tr}(\mathrm{id}_{\langle M \rangle})$ is formed with
+respect to the dual pair $\bigl(\langle M \rangle, \langle\!\langle N \rangle\!\rangle\bigr)$
+that Lemma~\ref{lem_penumbra_dual} associates with the dual pair $(M, N)$, and the trace on the
+right is formed with respect to the dual pair
+$\bigl(\langle U_A \rangle, \langle\!\langle U_A \rangle\!\rangle\bigr)$ that it associates with
+the dual pair $(U_A, U_A)$ whose coevaluation is $\mathfrak{r}_{U_A}^{-1}$ and whose evaluation is
+$\mathfrak{r}_{U_A}$. This is [CP, Lemma 4.11].
+%%PROOF
+We apply Theorem~\ref{thm_main_bzn} to a unit isomorphism and identify the two sides.
+
+Let $\mathcal{T} = \mathcal{B}(I, I)$; both $\langle - \rangle$ and
+$\langle\!\langle - \rangle\!\rangle$ are shadows on $\mathcal{B}$ valued in $\mathcal{T}$
+(Definitions~\ref{def_umbra} and~\ref{def_shadow}), and we write $\theta$ for the shadow
+isomorphisms of both. Choose a right dual $N \colon A \to A$ of $M$ with coevaluation
+$\eta \colon U_A \Rightarrow M \odot N$ and evaluation
+$\varepsilon \colon N \odot M \Rightarrow U_A$, so that $(M, N)$ is a dual pair
+(Definition~\ref{def_dual_pair}) and $N$ is left dualizable with left dual $M$. Write $U$ for
+$U_A$. The unit is self-dual: $(U, U)$ is a dual pair with coevaluation
+$\mathfrak{r}_U^{-1} \colon U \Rightarrow U \odot U$ and evaluation
+$\mathfrak{r}_U \colon U \odot U \Rightarrow U$, and all twisted traces with respect to $U$
+below use this dual pair. By Lemma~\ref{lem_penumbra_dual},
+$\bigl(\langle M \rangle, \langle\!\langle N \rangle\!\rangle\bigr)$ is a dual pair in
+$\mathcal{T}$ (Definition~\ref{def_symm_mon_duality}), with coevaluation $c_M$ and evaluation
+$e_M$, and so is $\bigl(\langle U \rangle, \langle\!\langle U \rangle\!\rangle\bigr)$.
+
+Let $j \colon N \odot U \Rightarrow U \odot N$ be the composite
+$N \odot U \xrightarrow{\mathfrak{r}_N} N \xrightarrow{\mathfrak{l}_N^{-1}} U \odot N$.
+Theorem~\ref{thm_main_bzn}, applied with $X = N$ (left dualizable, with left dual $M$), $Y = U$
+(right dualizable, with right dual $U$) and $\varphi = j$, gives
+\[
+  \operatorname{tr}\bigl( \langle U \rangle \xrightarrow{\operatorname{tr}_N(j)} \langle U \rangle \bigr)
+  =
+  \operatorname{tr}\bigl( \langle\!\langle N \rangle\!\rangle \xrightarrow{\operatorname{tr}_U(j)} \langle\!\langle N \rangle\!\rangle \bigr),
+\]
+where $\operatorname{tr}_N(j)$ is the twisted trace with respect to the left dualizable $N$ for
+the shadow $\langle - \rangle$ (Definition~\ref{def_twisted_trace_left_dual}),
+$\operatorname{tr}_U(j)$ is the twisted trace with respect to $U$ for the shadow
+$\langle\!\langle - \rangle\!\rangle$ (Definition~\ref{def_twisted_trace}), the outer trace on
+the left is taken with respect to
+$\bigl(\langle U \rangle, \langle\!\langle U \rangle\!\rangle\bigr)$, and the outer trace on the
+right is the trace of an endomorphism of the second member of
+$\bigl(\langle M \rangle, \langle\!\langle N \rangle\!\rangle\bigr)$
+(Definition~\ref{def_symmetric_monoidal_trace}). In [CP] the theorem is applied instead to the
+unit isomorphism $U \odot M \Rightarrow M \odot U$ with $X = U$ and $Y = M$; the argument below
+is the mirror image of the one given there, with the order of composition reversed and
+$\mathfrak{l}$ and $\mathfrak{r}$ exchanged.
+
+\emph{The right-hand side.} By Lemma~\ref{ps_bicat_7_4} for the shadow
+$\langle\!\langle - \rangle\!\rangle$, the twisted trace of $j$ with respect to the unit is
+\[
+  \operatorname{tr}_U(j) =
+  \langle\!\langle \mathfrak{l}_N \circ j \circ \mathfrak{r}_N^{-1} \rangle\!\rangle =
+  \langle\!\langle \mathrm{id}_N \rangle\!\rangle = \mathrm{id}_{\langle\!\langle N \rangle\!\rangle},
+\]
+by the definition of $j$ and functoriality. Its trace is the composite
+\[
+  \mathbf{1} \xrightarrow{c_M} \langle M \rangle \otimes \langle\!\langle N \rangle\!\rangle
+  \xrightarrow{\gamma} \langle\!\langle N \rangle\!\rangle \otimes \langle M \rangle
+  \xrightarrow{e_M} \mathbf{1},
+\]
+since $\mathrm{id} \otimes \mathrm{id} = \mathrm{id}$; here $\mathbf{1} = U_I$ and $\gamma$ is
+the symmetry of $\mathcal{T}$. For the same reason this composite is the trace of
+$\mathrm{id}_{\langle M \rangle}$ with respect to the same dual pair, which is
+$\chi(\langle M \rangle)$ by definition. So the right-hand side is $\chi(\langle M \rangle)$.
+
+\emph{The left-hand side.} We claim that $\operatorname{tr}_N(j) = \chi(M)$. With the associators
+of $\mathcal{B}$ inserted, $\operatorname{tr}_N(j)$ is the composite
+\begin{align*}
+  \langle U \rangle
+  &\xrightarrow{\langle \mathfrak{l}_U^{-1} \rangle} \langle U \odot U \rangle
+  \xrightarrow{\langle \eta \odot U \rangle} \langle (M \odot N) \odot U \rangle
+  \xrightarrow{\langle \mathfrak{a} \rangle} \langle M \odot (N \odot U) \rangle
+  \xrightarrow{\langle M \odot j \rangle} \langle M \odot (U \odot N) \rangle \\
+  &\xrightarrow{\theta_{M, U \odot N}} \langle (U \odot N) \odot M \rangle
+  \xrightarrow{\langle \mathfrak{a} \rangle} \langle U \odot (N \odot M) \rangle
+  \xrightarrow{\langle U \odot \varepsilon \rangle} \langle U \odot U \rangle
+  \xrightarrow{\langle \mathfrak{r}_U \rangle} \langle U \rangle,
+\end{align*}
+while $\chi(M)$ is
+$\langle U \rangle \xrightarrow{\langle \eta \rangle} \langle M \odot N \rangle \xrightarrow{\theta_{M,N}} \langle N \odot M \rangle \xrightarrow{\langle \varepsilon \rangle} \langle U \rangle$.
+We compare the part of the first composite between the two copies of $\langle U \odot U \rangle$
+with $\chi(M)$ by a ladder of four squares whose vertical maps are
+$\langle \mathfrak{r}_U \rangle$, $\langle \mathfrak{r}_{M \odot N} \rangle$,
+$\langle M \odot \mathfrak{l}_N \rangle$, $\langle \mathfrak{l}_N \odot M \rangle$ and
+$\langle \mathfrak{l}_U \rangle$. Since $\langle - \rangle$ is a functor, the first, second and
+fourth squares commute because of the following identities of 2-cells of $\mathcal{B}$, and the
+third is an identity in $\mathcal{T}$.
+\begin{enumerate}
+\item $\mathfrak{r}_{M \odot N} \circ (\eta \odot U) = \eta \circ \mathfrak{r}_U$ as 2-cells
+$U \odot U \Rightarrow M \odot N$, by naturality of the right unitor.
+\item The composite
+$(M \odot N) \odot U \xrightarrow{\mathfrak{a}} M \odot (N \odot U) \xrightarrow{M \odot j} M \odot (U \odot N) \xrightarrow{M \odot \mathfrak{l}_N} M \odot N$
+equals $\mathfrak{r}_{M \odot N}$: indeed $\mathfrak{l}_N \circ j = \mathfrak{r}_N$ by the
+definition of $j$, whiskering is functorial, and
+$\mathfrak{r}_{M \odot N} = (M \odot \mathfrak{r}_N) \circ \mathfrak{a}_{M,N,U}$ by the unit
+coherence of a bicategory.
+\item $\theta_{M,N} \circ \langle M \odot \mathfrak{l}_N \rangle = \langle \mathfrak{l}_N \odot M \rangle \circ \theta_{M, U \odot N}$
+as maps $\langle M \odot (U \odot N) \rangle \to \langle N \odot M \rangle$, by naturality of the
+shadow isomorphism in its second variable.
+\item The composite
+$(U \odot N) \odot M \xrightarrow{\mathfrak{a}} U \odot (N \odot M) \xrightarrow{U \odot \varepsilon} U \odot U \xrightarrow{\mathfrak{l}_U} U$
+equals
+$(U \odot N) \odot M \xrightarrow{\mathfrak{l}_N \odot M} N \odot M \xrightarrow{\varepsilon} U$,
+by naturality of the left unitor,
+$\mathfrak{l}_U \circ (U \odot \varepsilon) = \varepsilon \circ \mathfrak{l}_{N \odot M}$, and
+the unit coherence
+$\mathfrak{l}_{N \odot M} = (\mathfrak{l}_N \odot M) \circ \mathfrak{a}^{-1}_{U,N,M}$.
+\end{enumerate}
+Hence the middle part of $\operatorname{tr}_N(j)$ followed by $\langle \mathfrak{l}_U \rangle$
+equals $\langle \mathfrak{r}_U \rangle$ followed by $\chi(M)$. Since
+$\mathfrak{l}_U = \mathfrak{r}_U$ for the unit 1-cell, we may replace the final
+$\langle \mathfrak{r}_U \rangle$ of $\operatorname{tr}_N(j)$ by $\langle \mathfrak{l}_U \rangle$,
+and obtain
+$\operatorname{tr}_N(j) = \chi(M) \circ \langle \mathfrak{r}_U \rangle \circ \langle \mathfrak{l}_U^{-1} \rangle = \chi(M)$,
+using $\mathfrak{l}_U = \mathfrak{r}_U$ once more and the functoriality of $\langle - \rangle$.
+
+Combining the two sides, the equation given by Theorem~\ref{thm_main_bzn} reads
+$\operatorname{tr}\bigl(\chi(M) \colon \langle U \rangle \to \langle U \rangle\bigr) = \chi(\langle M \rangle)$,
+with the trace taken with respect to
+$\bigl(\langle U \rangle, \langle\!\langle U \rangle\!\rangle\bigr)$ and the Euler characteristic
+with respect to $\bigl(\langle M \rangle, \langle\!\langle N \rangle\!\rangle\bigr)$.

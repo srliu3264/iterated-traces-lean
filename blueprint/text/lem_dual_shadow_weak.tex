@@ -1,0 +1,77 @@
+Let $\mathcal{B}$ be a fully weak symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory_weak}) in which every $0$-cell $A$ is
+$2$-dualizable (Definition~\ref{def_2_dualizable_weak}), with chosen data: a dual $A^{*}$, $1$-cells
+$C_A \colon I \to A \otimes A^{*}$ and $E_A \colon A^{*} \otimes A \to I$, the invertible triangle
+$2$-cells $\triangle_A$ and $\triangle_{A^{*}}$ of Definition~\ref{def_1_dualizable_weak}, and dual
+pairs (Definition~\ref{def_dual_pair}) $(C_A, C^{*}_A)$ and $(E_A, E^{*}_A)$. Let
+\[
+  \triangle^{*}_A \colon U_A \Rightarrow
+  R_A^{-1} \odot (U_A \otimes E^{*}_A) \odot a^{-1}_{A, A^{*}, A} \odot (C^{*}_A \otimes U_A) \odot L_A
+\]
+and its mirror image $\triangle^{*}_{A^{*}}$ be the dual triangle $2$-cells of
+Definition~\ref{def_triangle_star}, formed with the structure cells of the fully weak
+$\mathcal{B}$. For $M \in \mathcal{B}(A, A)$ put
+\[
+  \langle\!\langle M \rangle\!\rangle = E^{*}_A \odot b_{A^{*}, A} \odot (M \otimes U_{A^{*}}) \odot C^{*}_A,
+\]
+bracketed from the right as in Definition~\ref{def_penumbra_functors_B} and extended to $2$-cells
+by whiskering, and let $\theta'$ be the upper shadow isomorphism of
+Definition~\ref{def_shadow_isomorphism_either_side_upper} for the upper one-sided dualizability
+data $(A^{*}, E^{*}_A, C^{*}_A, \triangle^{*}_A, \triangle^{*}_{A^{*}})$
+(Definition~\ref{def_shadow_functor_either_side}); it is built from $\triangle^{*}$ as the shadow
+isomorphism of Proposition~\ref{prop_shadow_weak} is built from $\triangle$. Then the functors
+$\langle\!\langle - \rangle\!\rangle \colon \mathcal{B}(A, A) \to \mathcal{B}(I, I)$ with the
+isomorphisms $\theta'_{M, N} \colon \langle\!\langle M \odot N \rangle\!\rangle \to
+\langle\!\langle N \odot M \rangle\!\rangle$ form a shadow (Definition~\ref{def_shadow}) on
+$\mathcal{B}$ valued in the category $\mathcal{B}(I, I)$ of
+Definition~\ref{def_unit_endomorphism_category_weak}: $\theta'$ is natural and satisfies the
+associativity axiom and the unit axiom.
+
+This is the second shadow of [CP, proof of Theorem 6.18], and the fully weak form of
+Lemma~\ref{lem_dual_shadow}.
+%%PROOF
+The proof follows that of Lemma~\ref{lem_dual_shadow}; the difference is that the associator, the
+unit equivalences, the constraints of $\otimes$ and the syllepsis, wherever they occur, are now
+arbitrary structure cells in the sense of Definitions~\ref{def_monoidal_bicategory_weak}
+and~\ref{def_sylleptic_monoidal_bicategory_weak}.
+
+\emph{The data.} The construction of Definition~\ref{def_triangle_star} uses only the dual pairs
+$(C_A, C^{*}_A)$ and $(E_A, E^{*}_A)$, the pseudofunctoriality of $\otimes$, the units and counits
+of the adjoint equivalences $a$, $L$, $R$, and $\triangle_A^{-1}$, $\triangle_{A^{*}}^{-1}$; it
+therefore applies verbatim, the $1$-cells $T^{*}_A$ and $T^{*\prime}_{A^{*}}$ now containing the
+factors $a^{\pm 1}$, $L^{\pm 1}$, $R^{\pm 1}$ of the weak structure. The $2$-cells
+$\triangle^{*}_A$ and $\triangle^{*}_{A^{*}}$ are invertible by the argument of
+Lemma~\ref{lem_triangle_star_invertible}, which uses only the triangle identities of the five
+composed dual pairs, the interchange law and the unitors of $\mathcal{B}$. As in
+Lemma~\ref{lem_dual_shadow}, the targets of $\triangle^{*}_A$ and $\triangle^{*}_{A^{*}}$ are
+exactly the triangle $1$-cells required of an upper one-sided dualizability datum with coevaluation
+$E^{*}_A$ and evaluation $C^{*}_A$.
+
+\emph{The general construction.} The upper form of [CP, Proposition 6.11] over a fully weak
+$\mathcal{B}$ asserts that, for upper one-sided dualizability data chosen for every $0$-cell, the
+upper shadow functors with the upper shadow isomorphisms form a shadow valued in
+$\mathcal{B}(I, I)$; Proposition~\ref{prop_shadow_weak} is the corresponding lower form. We apply
+it to the data above. The upper shadow functor sends $M$ to
+$E^{*}_A \odot (b_{A^{*}, A} \odot ((M \otimes U_{A^{*}}) \odot C^{*}_A))$. In this composite the
+target of every factor is the source of the next, so no associativity or unit $1$-cell of
+$\otimes$ occurs, and the functor is equal to $\langle\!\langle - \rangle\!\rangle$ as defined in
+the statement. Hence $\theta'$ is the upper shadow isomorphism itself, and naturality, the
+associativity axiom and the unit axiom hold by the general result.
+
+\emph{Where the weak structure enters.} In $\theta'$ the insertion of $\triangle^{*}_S$ and the
+removal of $\triangle^{*}_R$ involve the weak structure only through the $1$-cells $T^{*}_S$ and
+$T^{*}_R$. The rearrangement isomorphism is a composite of composition and unit constraints of
+$\otimes$, pseudonaturality $2$-cells of $b$, $L$, $R$ and $a$, the modifications $\pi$,
+$\lambda$, $\rho$, the hexagon modifications $R$, $S$, and two components of the syllepsis; each of
+these is a datum of the fully weak structure, so the definition is unchanged. Naturality of
+$\theta'$ holds for general reasons: every constituent is natural in $M$ and $N$, or independent
+of them and commuting with them by the interchange law. The associativity axiom reduces, as in the
+quasistrict setting, to a cocycle identity for the rearrangement isomorphisms; over a fully weak
+$\mathcal{B}$ this is an identity between composites of braidings, hexagon modifications,
+pseudonaturality cells and components of the syllepsis, in which the three transported swaps
+compose only up to full twists $b \odot b$ of two blocks of strands that the syllepsis cancels.
+The unit axiom rests on carrying the triangle $2$-cell around the loop through the crossing
+$b_{A^{*}, A}$, which uses the swallowtail equations of a coherent dual pair; these are available
+after replacing $\triangle^{*}_{A^{*}}$ by the unique cusp on $U_{A^{*}}$ coherent with
+$\triangle^{*}_A$, whose existence and uniqueness is the theorem of [Ps] on the strictification of
+dual pairs, applied here in a fully weak monoidal bicategory.

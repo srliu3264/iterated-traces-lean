@@ -1,0 +1,72 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory}) in which every $0$-cell $A$ is $2$-dualizable
+(Definition~\ref{def_2_dualizable}), with chosen data
+$A^{*}$, $C_A$, $E_A$, $\triangle_A$, $\triangle_{A^{*}}$, $(C_A, C^{*}_A)$, $(E_A, E^{*}_A)$ as in
+Definition~\ref{def_penumbra_functors_B}, and let $\triangle^{*}_A \colon U_A \Rightarrow T^{*}_A$
+and $\triangle^{*}_{A^{*}} \colon U_{A^{*}} \Rightarrow T^{*\prime}_{A^{*}}$ be the dual triangle
+$2$-cells of Definition~\ref{def_triangle_star}. Then the functors
+\[
+  \langle\!\langle - \rangle\!\rangle \colon \mathcal{B}(A, A) \to \mathcal{B}(I, I), \qquad
+  \langle\!\langle M \rangle\!\rangle = E^{*}_A \odot b_{A^{*}, A} \odot (M \otimes U_{A^{*}}) \odot C^{*}_A,
+\]
+of Definition~\ref{def_penumbra_functors_B}, one for every $0$-cell $A$, together with the
+isomorphisms $\theta'_{M, N}$ defined below, form a shadow (Definition~\ref{def_shadow}) on
+$\mathcal{B}$ valued in the category $\mathcal{B}(I, I)$ of
+Definition~\ref{def_unit_endomorphism_category}: $\theta'$ is natural in $M$ and $N$ and satisfies
+the associativity axiom and the unit axiom.
+
+For $M \in \mathcal{B}(R, S)$ and $N \in \mathcal{B}(S, R)$ the isomorphism
+$\theta'_{M, N} \colon \langle\!\langle M \odot N \rangle\!\rangle \to
+\langle\!\langle N \odot M \rangle\!\rangle$ is the composite
+\[
+  \langle\!\langle M \odot N \rangle\!\rangle \longrightarrow
+  \langle\!\langle M \odot (T^{*}_S \odot N) \rangle\!\rangle
+  \xrightarrow{\ \gamma_{M, N}\ }
+  \langle\!\langle N \odot (T^{*}_R \odot M) \rangle\!\rangle \longrightarrow
+  \langle\!\langle N \odot M \rangle\!\rangle ,
+\]
+in which the first map is $\langle\!\langle - \rangle\!\rangle$ applied to
+$M \odot N \xrightarrow{M \odot \mathfrak{l}_N^{-1}} M \odot (U_S \odot N)
+\xrightarrow{M \odot (\triangle^{*}_S \odot N)} M \odot (T^{*}_S \odot N)$, the second is the
+rearrangement isomorphism of Definition~\ref{def_shadow_rearrangement_either_side} for the upper
+side, and the third is $\langle\!\langle - \rangle\!\rangle$ applied to
+$N \odot (T^{*}_R \odot M) \xrightarrow{N \odot ((\triangle^{*}_R)^{-1} \odot M)}
+N \odot (U_R \odot M) \xrightarrow{N \odot \mathfrak{l}_M} N \odot M$. In other words, $\theta'$ is
+the shadow isomorphism of Definition~\ref{def_shadow_isomorphism_either_side} for the upper
+one-sided dualizability data
+$(A^{*}, E^{*}_A, C^{*}_A, \triangle^{*}_A, \triangle^{*}_{A^{*}})$ of
+Definition~\ref{def_shadow_functor_either_side}, in which $E^{*}_A \colon I \to A^{*} \otimes A$
+plays the role of the coevaluation and $C^{*}_A \colon A \otimes A^{*} \to I$ that of the
+evaluation. Only $\triangle^{*}_A$ enters the functors and $\theta'$; the second triangle $2$-cell
+$\triangle^{*}_{A^{*}}$ is needed for the unit axiom alone.
+%%PROOF
+The statement is [CP, Proposition 6.11] applied to the duals, with the two tensor factors
+exchanged; this is how the second shadow is obtained in [CP, proof of Theorem 6.18]. The general
+form of that proposition for one-sided dualizability data of either side asserts that, given such
+data of the upper side for every $0$-cell, the shadow functors of
+Definition~\ref{def_shadow_functor_either_side} together with the shadow isomorphisms of
+Definition~\ref{def_shadow_isomorphism_either_side} form a shadow on $\mathcal{B}$ valued in
+$\mathcal{B}(I, I)$. It remains to see that the data above are of the required kind and that the
+resulting functors are the functors $\langle\!\langle - \rangle\!\rangle$.
+
+For the first point, the upper datum for $A$ consists of a $0$-cell $A'$, $1$-cells
+$C' \colon I \to A' \otimes A$ and $E' \colon A \otimes A' \to I$, and invertible $2$-cells from
+$U_A$ and $U_{A'}$ to the triangle $1$-cells
+\[
+  R_A^{-1} \odot (U_A \otimes C') \odot a^{-1}_{A, A', A} \odot (E' \otimes U_A) \odot L_A
+  \quad \text{and} \quad
+  L_{A'}^{-1} \odot (C' \otimes U_{A'}) \odot a_{A', A, A'} \odot (U_{A'} \otimes E') \odot R_{A'} .
+\]
+For $A' = A^{*}$, $C' = E^{*}_A$ and $E' = C^{*}_A$ these are exactly $T^{*}_A$ and
+$T^{*\prime}_{A^{*}}$, the targets of $\triangle^{*}_A$ and $\triangle^{*}_{A^{*}}$, and both
+$2$-cells are invertible by Lemma~\ref{lem_triangle_star_invertible}. Equivalently,
+$(A, E^{*}_A, C^{*}_A, \triangle^{*}_{A^{*}}, \triangle^{*}_A)$ is $1$-dualizability data for
+$A^{*}$ with dual $A$, read from the other $0$-cell.
+
+For the second point, the upper shadow functor of this datum sends $M$ to
+$E^{*}_A \odot (b_{A^{*}, A} \odot ((M \otimes U_{A^{*}}) \odot C^{*}_A))$, with the braiding before
+$M$, and a $2$-cell $\alpha$ to the whiskering of $\alpha \otimes \mathrm{id}_{U_{A^{*}}}$ by the
+same fixed $1$-cells. These are the same $1$-cells and $2$-cells, with the same bracketing, as in
+Definition~\ref{def_penumbra_functors_B}, so the two functors are equal and no identification is
+needed. The shadow isomorphism of the datum is then the composite $\theta'$ of the statement, and
+its naturality, the associativity axiom and the unit axiom are those given by the general result.

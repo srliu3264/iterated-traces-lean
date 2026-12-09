@@ -1,0 +1,61 @@
+Let $k$ be a commutative ring. The Morita bicategory $\mathrm{Morita}(k)$
+(Definition~\ref{def_morita_bicategory}) is a fully weak symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory_weak}). Its 0-cells are the $k$-algebras, its
+1-cells the bimodules on which $k$ acts centrally, and its 2-cells the bimodule maps; $\odot$ is
+the tensor product over the middle algebra, $U_A$ is $A$ as a bimodule over itself, and the tensor
+product $\otimes$ is $\otimes_k$ on algebras and on bimodules, with unit $k$.
+
+In [CP] the bicategory of rings and bimodules, the case $k = \mathbb{Z}$, is said to be monoidal
+under the tensor product over $\mathbb{Z}$ and serves as the guiding example; no proof is given
+there.
+%%PROOF
+The structure is obtained by applying [Sh, Theorem 5.1], in the form of
+Theorem~\ref{shulman_symmetric_5_1}, to the double category
+$\mathbb{M}\mathrm{od}_{\mathrm{alg}}(k)$ of $k$-algebras, homomorphisms of $k$-algebras, bimodules
+with central $k$-action and equivariant maps (Definition~\ref{def_mod_alg_double_category}), whose
+horizontal bicategory (Definition~\ref{def_horizontal_bicategory}) is $\mathrm{Morita}(k)$ by
+definition: its 2-cells, the globular squares, are the bimodule maps.
+
+First, $\mathbb{M}\mathrm{od}_{\mathrm{alg}}(k)$ is a symmetric monoidal double category
+(Definition~\ref{def_symmetric_monoidal_double_category}) by
+Lemma~\ref{lem_mod_alg_double_category_symmetric_monoidal}. On algebras the tensor product is
+$\otimes_k$, with unit $k$ and the canonical isomorphisms
+$(A \otimes B) \otimes C \cong A \otimes (B \otimes C)$, $k \otimes A \cong A$,
+$A \otimes k \cong A$ and $A \otimes B \cong B \otimes A$. On bimodules it is the external tensor
+product $M \otimes_k N$ (Definition~\ref{def_bimod_external_tensor}), restricted
+(Definition~\ref{def_bimod_restrict}) along the isomorphisms of monoids with identity underlying
+maps of Lemma~\ref{lem_mon_module_equivalence_algebra_monoidal}, so that it is a bimodule over the
+tensor product algebras. The interchange
+$x \colon (M_1 \otimes_k N_1) \otimes_{B \otimes B'} (M_2 \otimes_k N_2) \cong (M_1 \otimes_B M_2) \otimes_k (N_1 \otimes_{B'} N_2)$
+and the unit constraint, which identifies the regular bimodule of $A \otimes B$ with the tensor
+product of the regular bimodules, are those of the double category of bimodules in $k$-modules,
+whose conditions hold by Lemma~\ref{lem_mod_double_category_symmetric_monoidal}; the category of
+$k$-modules is symmetric monoidal with coequalizers preserved by $\otimes_k$ on either side, being
+monoidal closed.
+
+Second, $\mathbb{M}\mathrm{od}_{\mathrm{alg}}(k)$ is fibrant
+(Definition~\ref{def_fibrant_double_category}) by Lemma~\ref{lem_double_category_induced_fibrant}
+and Lemma~\ref{lem_mod_double_category_fibrant}: a homomorphism of $k$-algebras $f \colon A \to B$
+has the companion ${}_{f}B$, which is $B$ with the left action through $f$, and the conjoint
+$B_{f}$ (Definitions~\ref{def_companion} and~\ref{def_bimod_base_change}), the companion squares
+being the identity of $B$ and $f$ itself.
+
+Theorem~\ref{shulman_symmetric_5_1} now makes $\mathrm{Morita}(k)$ a fully weak symmetric monoidal
+bicategory, in the sense of Definitions~\ref{def_monoidal_bicategory_weak},
+\ref{def_braided_monoidal_bicategory_weak}, \ref{def_sylleptic_monoidal_bicategory_weak}
+and~\ref{def_symmetric_monoidal_bicategory_weak}. The tensor product is the pseudofunctor
+$\otimes_k$ on algebras, bimodules and bimodule maps, with tensorator and unit constraint the
+inverses of $x$ and $u$, and the unit is the algebra $k$. The associator $a_{A,B,C}$ is the
+base-change bimodule of the isomorphism of algebras
+$(A \otimes B) \otimes C \cong A \otimes (B \otimes C)$, with its conjoint as adjoint inverse; the
+unitors $L_A$ and $R_A$ are the base-change bimodules of $k \otimes A \cong A$ and
+$A \otimes k \cong A$; and the braiding $b_{A,B}$ is the base-change bimodule of the commutativity
+isomorphism $A \otimes B \cong B \otimes A$. The 2-cells $\pi$, $\lambda$, $\mu$, $\rho$, $R$, $S$
+and $\nu$ are the canonical isomorphisms between two companions of one isomorphism of algebras,
+and all axioms hold by the uniqueness of these isomorphisms.
+
+This is the structure named in the statement: $\otimes$ is $\otimes_k$ with unit $k$ because the
+tensor product of the horizontal bicategory is that of the double category, and $\odot$ and $U_A$
+are as stated by the definition of $\mathrm{Morita}(k)$. Nothing in it is strict: the associator is
+the base-change bimodule of an isomorphism of algebras, and $b_{A,B} \odot b_{B,A}$ is a bimodule
+isomorphic, but not equal, to $U_{A \otimes B}$, so the fully weak notion is the one that applies.

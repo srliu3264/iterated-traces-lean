@@ -1,0 +1,35 @@
+Let $(\mathcal{C}, \otimes, \mathbf{1})$ be a monoidal category. For a monoid $A$ in $\mathcal{C}$
+we write $m_A \colon A \otimes A \to A$ for its multiplication and $e_A \colon \mathbf{1} \to A$
+for its unit, and for an $(A, B)$-bimodule $M$ we write $\lambda_M \colon A \otimes M \to M$ and
+$\rho_M \colon M \otimes B \to M$ for its left and right actions. Given homomorphisms of monoids
+$u \colon A \to A_1$ and $v \colon B \to B_1$, an $(A, B)$-bimodule $M$ and an
+$(A_1, B_1)$-bimodule $N$, a morphism $\alpha \colon M \to N$ of $\mathcal{C}$ is
+\emph{equivariant over} $(u, v)$ if
+$\alpha \circ \lambda_M = \lambda_N \circ (u \otimes \alpha)$ and
+$\alpha \circ \rho_M = \rho_N \circ (\alpha \otimes v)$; a map of $(A, B)$-bimodules is a morphism
+equivariant over $(\mathrm{id}_A, \mathrm{id}_B)$.
+
+Let $f \colon A' \to A$ and $g \colon B' \to B$ be homomorphisms of monoids and $M$ an
+$(A, B)$-bimodule. The \emph{restriction} of $M$ along $f$ and $g$ is the $(A', B')$-bimodule
+${}_{f}M_{g}$ with the same underlying object as $M$ and the actions
+\[
+  A' \otimes M \xrightarrow{f \otimes \mathrm{id}} A \otimes M \xrightarrow{\lambda_M} M,
+  \qquad
+  M \otimes B' \xrightarrow{\mathrm{id} \otimes g} M \otimes B \xrightarrow{\rho_M} M.
+\]
+The bimodule axioms follow from those of $M$ and from the compatibility of $f$ and $g$ with units
+and multiplications. A map of $(A, B)$-bimodules $M \to N$ is also a map of $(A', B')$-bimodules
+${}_{f}M_{g} \to {}_{f}N_{g}$, so restriction is a functor from $(A, B)$-bimodules to
+$(A', B')$-bimodules that is the identity on underlying objects and morphisms; restriction along
+identities is the identity, and restriction along composites is the composite of the restrictions.
+More generally, let $\alpha \colon M \to N$ be equivariant over
+$(u \colon A \to A_1, v \colon B \to B_1)$, and let $f_1 \colon A_1' \to A_1$,
+$g_1 \colon B_1' \to B_1$, $u' \colon A' \to A_1'$ and $v' \colon B' \to B_1'$ be homomorphisms of
+monoids with $u \circ f = f_1 \circ u'$ and $v \circ g = g_1 \circ v'$. Then $\alpha$ is
+equivariant over $(u', v')$ as a morphism ${}_{f}M_{g} \to {}_{f_1}N_{g_1}$.
+
+When $\mathcal{C}$ is the category of modules over a commutative ring $k$, the restriction
+${}_{f}M_{g}$ is $M$ with $a' \cdot m \cdot b' = f(a')\, m\, g(b')$. In particular, restriction
+along isomorphisms of monoids whose underlying linear maps are identities (two monoid structures
+on one module) changes neither the underlying modules nor the underlying maps of equivariant
+morphisms, only the monoids over which they are bimodules.

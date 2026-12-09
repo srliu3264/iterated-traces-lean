@@ -1,0 +1,33 @@
+A \emph{symmetric monoidal bicategory}, in the fully weak sense and following [St], is a sylleptic
+monoidal bicategory $\mathcal{B}$ in the sense of
+Definition~\ref{def_sylleptic_monoidal_bicategory_weak}, with braiding $b$ and syllepsis $\nu$, such
+that for all 0-cells $A, B$ the composites
+\[
+  \begin{aligned}
+  &(b_{A,B} \odot b_{B,A}) \odot b_{A,B} \xrightarrow{\nu_{A,B} \odot b_{A,B}} U_{A \otimes B} \odot b_{A,B} \\
+  &\qquad \xrightarrow{\mathfrak{l}} b_{A,B}
+  \end{aligned}
+\]
+and
+\[
+  \begin{aligned}
+  &(b_{A,B} \odot b_{B,A}) \odot b_{A,B} \xrightarrow{\mathfrak{a}} b_{A,B} \odot (b_{B,A} \odot b_{A,B}) \\
+  &\qquad \xrightarrow{b_{A,B} \odot \nu_{B,A}} b_{A,B} \odot U_{B \otimes A} \xrightarrow{\mathfrak{r}} b_{A,B}
+  \end{aligned}
+\]
+are equal. Here $\nu_{A,B} \colon b_{A,B} \odot b_{B,A} \Rightarrow U_{A \otimes B}$ and
+$\nu_{B,A} \colon b_{B,A} \odot b_{A,B} \Rightarrow U_{B \otimes A}$ are components of the syllepsis, and both
+composites are 2-cells between 1-cells $A \otimes B \to B \otimes A$.
+
+Thus a symmetric monoidal bicategory consists of the data $(\mathcal{B}, \otimes, I, a, \pi, L, R, \lambda, \mu, \rho)$
+of Definition~\ref{def_monoidal_bicategory_weak} with its five axioms, the braiding $b$ and the
+hexagon modifications $R$, $S$ of Definition~\ref{def_braided_monoidal_bicategory_weak} with their
+four axioms, the syllepsis $\nu$ of Definition~\ref{def_sylleptic_monoidal_bicategory_weak} with its
+two axioms, and the equation above; nothing else is required and nothing is assumed strict.
+
+The equation is the symmetry axiom of [St], which equates the two pastings of the square with
+sides $b_{A,B}$, $b_{A,B}$, $b_{B,A}$, $b_{A,B}$ along its two diagonals $U_{A \otimes B}$ and
+$U_{B \otimes A}$, each from the three-edge path $b_{A,B} \odot b_{B,A} \odot b_{A,B}$ to the one-edge path
+$b_{A,B}$; it is the ``equation relating $\nu$ applied to $A \otimes B$ and $B \otimes A$'' of
+[CP, Definition 6.10]. Since $\nu$ is invertible, it is equivalent to the same equation with
+$\nu^{-1}$ in place of $\nu$ and the inverse unitors.

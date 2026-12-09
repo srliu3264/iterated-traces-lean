@@ -1,0 +1,22 @@
+Let $(\mathcal{C}, \otimes, \mathbf{1})$ be a monoidal category and $f \colon A \to B$ a
+homomorphism of monoids in $\mathcal{C}$. The \emph{base-change bimodules} of $f$ are the
+following two bimodules with underlying object $B$. The $(A, B)$-bimodule ${}_{f}B$ has left
+action
+\[
+  A \otimes B \xrightarrow{f \otimes \mathrm{id}} B \otimes B \xrightarrow{m_B} B
+\]
+and right action the multiplication $m_B$. Dually, the $(B, A)$-bimodule $B_{f}$ has left action
+$m_B$ and right action
+\[
+  B \otimes A \xrightarrow{\mathrm{id} \otimes f} B \otimes B \xrightarrow{m_B} B.
+\]
+The bimodule axioms are the unit and associativity laws of $B$ together with the compatibility of
+$f$ with units and multiplications. For $f = \mathrm{id}_A$ both are the regular bimodule $U_A$,
+that is, $A$ acting on itself by multiplication on both sides.
+
+When $\mathcal{C}$ is the category of modules over a commutative ring $k$ and $f$ is a
+homomorphism of $k$-algebras, ${}_{f}B$ is $B$ with $a \cdot b \cdot b' = f(a)\, b\, b'$. The
+bimodules ${}_{f}B$ and $B_{f}$ are the companion and the conjoint of $f$ in the double category of
+bimodules (Lemma~\ref{lem_mod_double_category_fibrant}); for the structure isomorphisms of the
+tensor product of $k$-algebras they are the structure 1-cells of the symmetric monoidal structure
+of the Morita bicategory (Theorem~\ref{thm_morita_symmetric_monoidal}).

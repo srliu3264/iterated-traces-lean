@@ -1,0 +1,38 @@
+Let $(\mathcal{C}, \otimes, \mathbf{1})$ be a braided monoidal category with braiding $\gamma$, and
+write
+\[
+  \tau_{X,Y,Z,W} \colon (X \otimes Y) \otimes (Z \otimes W) \to (X \otimes Z) \otimes (Y \otimes W)
+\]
+for the middle-four interchange built from the associator and $\gamma_{Y,Z}$. The monoids in
+$\mathcal{C}$ then form a monoidal category $\mathrm{Mon}(\mathcal{C})$, which is symmetric when
+$\mathcal{C}$ is: the tensor product $A \otimes A'$ of two monoids has multiplication
+\[
+  (A \otimes A') \otimes (A \otimes A') \xrightarrow{\tau} (A \otimes A) \otimes (A' \otimes A')
+  \xrightarrow{m_A \otimes m_{A'}} A \otimes A',
+\]
+and the unit is the trivial monoid on $\mathbf{1}$.
+
+Let $M$ be an $(A, B)$-bimodule and $N$ an $(A', B')$-bimodule in $\mathcal{C}$. The
+\emph{external tensor product} $M \boxtimes N$ is the $(A \otimes A', B \otimes B')$-bimodule with
+underlying object $M \otimes N$, left action
+\[
+  (A \otimes A') \otimes (M \otimes N) \xrightarrow{\tau} (A \otimes M) \otimes (A' \otimes N)
+  \xrightarrow{\lambda_M \otimes \lambda_N} M \otimes N
+\]
+and right action
+\[
+  (M \otimes N) \otimes (B \otimes B') \xrightarrow{\tau} (M \otimes B) \otimes (N \otimes B')
+  \xrightarrow{\rho_M \otimes \rho_N} M \otimes N.
+\]
+The bimodule axioms follow from those of $M$ and $N$ and the coherence of the braided monoidal
+category $\mathcal{C}$, by the computation that makes the tensor product of two monoids a monoid.
+For maps of bimodules $\alpha \colon M \to M'$ and $\beta \colon N \to N'$ we set
+$\alpha \boxtimes \beta = \alpha \otimes \beta$, which is a map of bimodules by the naturality of
+$\tau$. More generally, if $\alpha$ is equivariant over $(f, g)$ and $\beta$ is equivariant over
+$(f', g')$ in the sense of Definition~\ref{def_bimod_restrict}, then $\alpha \otimes \beta$ is
+equivariant over $(f \otimes f', g \otimes g')$.
+
+When $\mathcal{C}$ is the category of modules over a commutative ring $k$, the bimodule
+$M \boxtimes N$ is $M \otimes_k N$ with
+$(a \otimes a') \cdot (m \otimes n) = a m \otimes a' n$ and
+$(m \otimes n) \cdot (b \otimes b') = m b \otimes n b'$.

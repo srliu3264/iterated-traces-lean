@@ -34,7 +34,7 @@
 <nav class="toc">
 <ul class="sub-toc-0">
 <li class="">
-  <a href="sect0001.html"><span class="toc_ref"></span> <span class="toc_entry">About this blueprint</span></a>
+  <a href="sect0001.html"><span class="toc_ref"></span> <span class="toc_entry">Introduction</span></a>
  </li>
 <li class="">
   <a href="chap-duality.html"><span class="toc_ref">1</span> <span class="toc_entry">Duality and traces</span></a>
@@ -68,14 +68,14 @@
 <div class="main-text">
 <h1 id="chap:umbra">2 Penumbras and umbras</h1>
 
-<p>Section 5 of the paper. A penumbra is the structure that lets dual pairs of 1-cells be carried to dual pairs of objects (Lemma 5.2). An umbra is a penumbra in which two of the four families of functors are shadows that are compatible with the symmetry. Theorem 5.5 says that for an umbra the two iterated traces agree. Nothing in this chapter mentions monoidal bicategories. </p>
+<p>This chapter follows [CP, Section 5]. A penumbra is a structure on a bicategory that carries dual pairs of 1-cells to dual pairs of objects (Lemma&#160;<a href="chap-umbra.html#lem_penumbra_dual">2.3</a>). An umbra is a penumbra in which two of the four families of functors are shadows compatible with the symmetry. Theorem&#160;<a href="chap-umbra.html#thm_main_umbra">2.5</a> states that the two iterated traces agree for every umbra. Monoidal bicategories play no role in this chapter. </p>
 <div class="definition_thmwrapper theorem-style-definition" id="def_penumbra">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
     </span>
     <span class="definition_thmlabel">2.1</span>
-    <span class="definition_thmtitle">Penumbra (paper: Definition 5.1)</span>
+    <span class="definition_thmtitle">Penumbra [CP, Definition 5.1]</span>
     <div class="thm_header_extras">
 
     
@@ -109,10 +109,89 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>   Let B be a bicategory and (T, ⊗, I) a monoidal category. A penumbra on B valued in T consists of: (i) for every 0-cell A of B, four functors sh = ⟨−⟩, dsh = ⟨⟨−⟩⟩, csh = ⟨⟨−⟩, esh = ⟨−⟩⟩ : B(A, A) → T (defined on the endomorphism categories B(A, A) only); (ii) for every 0-cell A and all M, N ∈ B(A, A), six maps, each natural in (M, N) as a map between functors B(A, A) × B(A, A) → T: λ_dsh : ⟨⟨M⟩⟩ ⊗ ⟨⟨N⟩ → ⟨⟨M ⊙ N⟩⟩ (tex \rspl), κ_dsh : ⟨⟨M ⊙ N⟩⟩ → ⟨M⟩⟩ ⊗ ⟨⟨N⟩⟩ (tex \luspl), λ_esh : ⟨⟨M⟩⟩ ⊗ ⟨N⟩ → ⟨M ⊙ N⟩⟩ (tex \uspl), κ_csh : ⟨⟨M ⊙ N⟩ → ⟨M⟩ ⊗ ⟨⟨N⟩⟩ (tex \spl), λ_sh : ⟨⟨M⟩ ⊗ ⟨N⟩ → ⟨M ⊙ N⟩ (tex \lspl), κ_sh : ⟨M ⊙ N⟩ → ⟨M⟩ ⊗ ⟨N⟩⟩ (tex \ruspl); the λ’s merge two tensor factors into one bracket of a composite, the κ’s split one bracket of a composite into two tensor factors, and the subscript is the bracket type of the composite. Naturality means, for 2-cells f : M → M’ and g : N → N’ in B(A, A): (⟨⟨f⟩⟩ ⊗ ⟨⟨g⟩) ; λ_dsh = λ_dsh ; ⟨⟨f ⊙ g⟩⟩, κ_dsh ; (⟨f⟩⟩ ⊗ ⟨⟨g⟩⟩) = ⟨⟨f ⊙ g⟩⟩ ; κ_dsh, (⟨⟨f⟩⟩ ⊗ ⟨g⟩) ; λ_esh = λ_esh ; ⟨f ⊙ g⟩⟩, κ_csh ; (⟨f⟩ ⊗ ⟨⟨g⟩⟩) = ⟨⟨f ⊙ g⟩ ; κ_csh, (⟨⟨f⟩ ⊗ ⟨g⟩) ; λ_sh = λ_sh ; ⟨f ⊙ g⟩, κ_sh ; (⟨f⟩ ⊗ ⟨g⟩⟩) = ⟨f ⊙ g⟩ ; κ_sh; (iii) for every 0-cell A, two maps ι_csh : I → ⟨⟨U_A⟩ (tex \iunit) and ι_esh : ⟨U_A⟩⟩ → I (tex \ounit); such that for every 0-cell A and all M, N, P ∈ B(A, A) the following eight equations hold (the eight squares of the figure def:penumbra, lines 819-865, in reading order; the paper suppresses the associators of B and of T and writes the unitors as unlabeled arrows; the associators are inserted where the typing requires, and since they are isomorphisms, placing an associator on the other side of an equation gives an equivalent condition): (P1) (κ_csh ⊗ id_⟨P⟩) ; a_T ; (id_⟨M⟩ ⊗ λ_esh) = λ_sh ; ⟨a_B⟩ ; κ_sh : ⟨⟨M ⊙ N⟩ ⊗ ⟨P⟩ → ⟨M⟩ ⊗ ⟨N ⊙ P⟩⟩, with a_T : (⟨M⟩ ⊗ ⟨⟨N⟩⟩) ⊗ ⟨P⟩ → ⟨M⟩ ⊗ (⟨⟨N⟩⟩ ⊗ ⟨P⟩), a_B : (M ⊙ N) ⊙ P → M ⊙ (N ⊙ P), κ_csh at (M, N), λ_esh at (N, P), λ_sh at (M ⊙ N, P), κ_sh at (M, N ⊙ P). (P2) (id_⟨⟨M⟩⟩ ⊗ κ_csh) ; a_T⁻¹ ; (λ_esh ⊗ id_⟨⟨P⟩⟩) = λ_dsh ; ⟨⟨a_B⁻¹⟩⟩ ; κ_dsh : ⟨⟨M⟩⟩ ⊗ ⟨⟨N ⊙ P⟩ → ⟨M ⊙ N⟩⟩ ⊗ ⟨⟨P⟩⟩, with κ_csh at (N, P), λ_esh at (M, N), λ_dsh at (M, N ⊙ P), κ_dsh at (M ⊙ N, P). (P3) ⟨⟨a_B⟩ ; κ_csh ; (id_⟨M⟩ ⊗ κ_dsh) = κ_csh ; (κ_sh ⊗ id_⟨⟨P⟩⟩) ; a_T : ⟨⟨(M ⊙ N) ⊙ P⟩ → ⟨M⟩ ⊗ (⟨N⟩⟩ ⊗ ⟨⟨P⟩⟩), the first κ_csh at (M, N ⊙ P), the second at (M ⊙ N, P), κ_dsh at (N, P), κ_sh at (M, N). (P4) (λ_dsh ⊗ id_⟨M⟩) ; λ_esh = a_T ; (id_⟨⟨P⟩⟩ ⊗ λ_sh) ; λ_esh ; ⟨a_B⁻¹⟩⟩ : (⟨⟨P⟩⟩ ⊗ ⟨⟨N⟩) ⊗ ⟨M⟩ → ⟨(P ⊙ N) ⊙ M⟩⟩, with λ_dsh at (P, N), the first λ_esh at (P ⊙ N, M), λ_sh at (N, M), the second λ_esh at (P, N ⊙ M), a_B⁻¹ : P ⊙ (N ⊙ M) → (P ⊙ N) ⊙ M. (P5) (ι_csh ⊗ id_⟨M⟩) ; λ_sh ; ⟨l_B⟩ = l_T : I ⊗ ⟨M⟩ → ⟨M⟩, with λ_sh at (U_A, M) and l_B : U_A ⊙ M → M. (P6) (id_⟨⟨M⟩⟩ ⊗ ι_csh) ; λ_dsh ; ⟨⟨r_B⟩⟩ = r_T : ⟨⟨M⟩⟩ ⊗ I → ⟨⟨M⟩⟩, with λ_dsh at (M, U_A) and r_B : M ⊙ U_A → M. (P7) κ_sh ; (id_⟨M⟩ ⊗ ι_esh) ; r_T = ⟨r_B⟩ : ⟨M ⊙ U_A⟩ → ⟨M⟩, with κ_sh at (M, U_A). (P8) κ_dsh ; (ι_esh ⊗ id_⟨⟨M⟩⟩) ; l_T = ⟨⟨l_B⟩⟩ : ⟨⟨U_A ⊙ M⟩⟩ → ⟨⟨M⟩⟩, with κ_dsh at (U_A, M). (In the figure’s squares 7 and 8 the paper writes ⟨M⟩ ⊙ I and I ⊙ ⟨⟨M⟩⟩; these are objects of T, so ⊙ there is a typo for ⊗.) Notation (GOAL.md): the four functors of a penumbra are sh = ⟨−⟩, dsh = ⟨⟨−⟩⟩, csh = ⟨⟨−⟩, esh = ⟨−⟩⟩, named after the paper’s tex macros \sh, \dsh, \csh, \esh (in the PDF they are drawn ⟨M⟩, ⟩M⟨, ⟨M⟨, ⟩M⟩). </p>
-<p>Composition is written diagrammatically, f ; g = ’f then g’. In the bicategory B: ⊙ is horizontal composition, B(C,D) × B(D,E) → B(C,E), U_A the unit 1-cell, a_B the associator (M ⊙ N) ⊙ P → M ⊙ (N ⊙ P), l_B : U_A ⊙ M → M and r_B : M ⊙ U_A → M the unitors. In the monoidal category (T, ⊗, I): a_T the associator (X ⊗ Y) ⊗ Z → X ⊗ (Y ⊗ Z), l_T : I ⊗ X → X and r_T : X ⊗ I → X the unitors. Edge case: B the one-object bicategory of a monoidal category T itself (B(A, A) = T, ⊙ = ⊗, U_A = I), all four functors the identity of T, all six λ, κ the identity maps and ι_csh = ι_esh = id_I: (P1)-(P4) hold with a_T = a_B, and (P5)-(P8) hold with l_T = l_B, r_T = r_B, so this is a penumbra. Remark: the paper’s eight squares are exactly the lax (for the λ’s and ι_csh) and oplax (for the κ’s and ι_esh) monoidal-functor-like coherence conditions, which is why Lemma 5.2 is ’essentially the corresponding statement for monoidal functors’ (line 797). </p>
-<p>An umbra (def_umbra, Definition 5.3) is a penumbra valued in a symmetric monoidal category whose ⟨−⟩ and ⟨⟨−⟩⟩ are shadows and which satisfies one further square (eq:big_square). </p>
-<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 5.1 (unlabeled), lines 776-797, Section 5 ’Umbras and iterated traces’; its eight commuting squares in the figure def:penumbra, lines 819-865; the structure maps’ names in STY-text.sty lines 55-62. PDF Section 5, Definition 5.1 and Figure (the commuting squares for a penumbra). <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Paper.Penumbra</span>.</small> </p>
+  <p>   Let \(\mathcal{B}\) be a bicategory and \((\mathcal{T}, \otimes , \mathbf{1})\) a monoidal category. A <em>penumbra</em> on \(\mathcal{B}\) valued in \(\mathcal{T}\) consists of the following data. </p>
+<dl class="description">
+  <dt>(i)</dt>
+  <dd><p>For every 0-cell \(A\) of \(\mathcal{B}\), four functors </p>
+<div class="displaymath" id="a0000000037">
+  \[  \langle {-} \rangle , \quad \langle \! \langle {-} \rangle \! \rangle , \quad \langle \! \langle {-} \rangle , \quad \langle {-} \rangle \! \rangle \colon \mathcal{B}(A, A) \to \mathcal{T} .  \]
+</div>
+</dd>
+  <dt>(ii)</dt>
+  <dd><p>For every 0-cell \(A\) and all \(M, N \in \mathcal{B}(A, A)\), six morphisms of \(\mathcal{T}\), </p>
+<div class="displaymath" id="a0000000038">
+  \begin{align*}  \lambda _{\mathrm{dsh}} & \colon \langle \! \langle M \rangle \! \rangle \otimes \langle \! \langle N \rangle \to \langle \! \langle M \odot N \rangle \! \rangle , &  \kappa _{\mathrm{dsh}} & \colon \langle \! \langle M \odot N \rangle \! \rangle \to \langle M \rangle \! \rangle \otimes \langle \! \langle N \rangle \! \rangle , \\ \lambda _{\mathrm{esh}} & \colon \langle \! \langle M \rangle \! \rangle \otimes \langle N \rangle \to \langle M \odot N \rangle \! \rangle , &  \kappa _{\mathrm{csh}} & \colon \langle \! \langle M \odot N \rangle \to \langle M \rangle \otimes \langle \! \langle N \rangle \! \rangle , \\ \lambda _{\mathrm{sh}} & \colon \langle \! \langle M \rangle \otimes \langle N \rangle \to \langle M \odot N \rangle , &  \kappa _{\mathrm{sh}} & \colon \langle M \odot N \rangle \to \langle M \rangle \otimes \langle N \rangle \! \rangle , \end{align*}
+</div>
+<p> each natural in the pair \((M, N)\), as a transformation between functors \(\mathcal{B}(A, A) \times \mathcal{B}(A, A) \to \mathcal{T}\). </p>
+</dd>
+  <dt>(iii)</dt>
+  <dd><p>For every 0-cell \(A\), two morphisms of \(\mathcal{T}\), </p>
+<div class="displaymath" id="a0000000039">
+  \[  \iota _{\mathrm{csh}} \colon \mathbf{1} \to \langle \! \langle U_A \rangle , \qquad \iota _{\mathrm{esh}} \colon \langle U_A \rangle \! \rangle \to \mathbf{1} .  \]
+</div>
+</dd>
+</dl>
+<p> The subscripts \(\mathrm{sh}\), \(\mathrm{dsh}\), \(\mathrm{csh}\) and \(\mathrm{esh}\) stand for the functors \(\langle {-} \rangle \), \(\langle \! \langle {-} \rangle \! \rangle \), \(\langle \! \langle {-} \rangle \) and \(\langle {-} \rangle \! \rangle \) respectively. A map \(\lambda \) merges two tensor factors into one bracket of a composite, a map \(\kappa \) splits one bracket of a composite into two tensor factors, and the subscript records the bracket of the composite. When the 1-cells need to be named we say that the map is taken <em>at</em> \((M, N)\). </p>
+<p>These data are subject to the following eight conditions, for every 0-cell \(A\) and all \(M, N, P \in \mathcal{B}(A, A)\). Here \(a\), \(l\), \(r\) are the associator and the unitors of \(\mathcal{T}\). </p>
+<dl class="description">
+  <dt>(P1)</dt>
+  <dd><p>The composites </p>
+<div class="displaymath" id="a0000000040">
+  \[  \langle \! \langle M \odot N \rangle \otimes \langle P \rangle \xrightarrow {\kappa _{\mathrm{csh}} \otimes \mathrm{id}} (\langle M \rangle \otimes \langle \! \langle N \rangle \! \rangle ) \otimes \langle P \rangle \xrightarrow {a} \langle M \rangle \otimes (\langle \! \langle N \rangle \! \rangle \otimes \langle P \rangle ) \xrightarrow {\mathrm{id} \otimes \lambda _{\mathrm{esh}}} \langle M \rangle \otimes \langle N \odot P \rangle \! \rangle  \]
+</div>
+<p> and </p>
+<div class="displaymath" id="a0000000041">
+  \[  \langle \! \langle M \odot N \rangle \otimes \langle P \rangle \xrightarrow {\lambda _{\mathrm{sh}}} \langle (M \odot N) \odot P \rangle \xrightarrow {\langle \mathfrak {a} \rangle } \langle M \odot (N \odot P) \rangle \xrightarrow {\kappa _{\mathrm{sh}}} \langle M \rangle \otimes \langle N \odot P \rangle \! \rangle  \]
+</div>
+<p> are equal. </p>
+</dd>
+  <dt>(P2)</dt>
+  <dd><p>The composites </p>
+<div class="displaymath" id="a0000000042">
+  \[  \langle \! \langle M \rangle \! \rangle \otimes \langle \! \langle N \odot P \rangle \xrightarrow {\mathrm{id} \otimes \kappa _{\mathrm{csh}}} \langle \! \langle M \rangle \! \rangle \otimes (\langle N \rangle \otimes \langle \! \langle P \rangle \! \rangle ) \xrightarrow {a^{-1}} (\langle \! \langle M \rangle \! \rangle \otimes \langle N \rangle ) \otimes \langle \! \langle P \rangle \! \rangle \xrightarrow {\lambda _{\mathrm{esh}} \otimes \mathrm{id}} \langle M \odot N \rangle \! \rangle \otimes \langle \! \langle P \rangle \! \rangle  \]
+</div>
+<p> and </p>
+<div class="displaymath" id="a0000000043">
+  \[  \langle \! \langle M \rangle \! \rangle \otimes \langle \! \langle N \odot P \rangle \xrightarrow {\lambda _{\mathrm{dsh}}} \langle \! \langle M \odot (N \odot P) \rangle \! \rangle \xrightarrow {\langle \! \langle \mathfrak {a}^{-1} \rangle \! \rangle } \langle \! \langle (M \odot N) \odot P \rangle \! \rangle \xrightarrow {\kappa _{\mathrm{dsh}}} \langle M \odot N \rangle \! \rangle \otimes \langle \! \langle P \rangle \! \rangle  \]
+</div>
+<p> are equal. </p>
+</dd>
+  <dt>(P3)</dt>
+  <dd><p>The composites </p>
+<div class="displaymath" id="a0000000044">
+  \[  \langle \! \langle (M \odot N) \odot P \rangle \xrightarrow {\langle \! \langle \mathfrak {a} \rangle } \langle \! \langle M \odot (N \odot P) \rangle \xrightarrow {\kappa _{\mathrm{csh}}} \langle M \rangle \otimes \langle \! \langle N \odot P \rangle \! \rangle \xrightarrow {\mathrm{id} \otimes \kappa _{\mathrm{dsh}}} \langle M \rangle \otimes (\langle N \rangle \! \rangle \otimes \langle \! \langle P \rangle \! \rangle )  \]
+</div>
+<p> and </p>
+<div class="displaymath" id="a0000000045">
+  \[  \langle \! \langle (M \odot N) \odot P \rangle \xrightarrow {\kappa _{\mathrm{csh}}} \langle M \odot N \rangle \otimes \langle \! \langle P \rangle \! \rangle \xrightarrow {\kappa _{\mathrm{sh}} \otimes \mathrm{id}} (\langle M \rangle \otimes \langle N \rangle \! \rangle ) \otimes \langle \! \langle P \rangle \! \rangle \xrightarrow {a} \langle M \rangle \otimes (\langle N \rangle \! \rangle \otimes \langle \! \langle P \rangle \! \rangle )  \]
+</div>
+<p> are equal. </p>
+</dd>
+  <dt>(P4)</dt>
+  <dd><p>The composites </p>
+<div class="displaymath" id="a0000000046">
+  \[  (\langle \! \langle P \rangle \! \rangle \otimes \langle \! \langle N \rangle ) \otimes \langle M \rangle \xrightarrow {\lambda _{\mathrm{dsh}} \otimes \mathrm{id}} \langle \! \langle P \odot N \rangle \! \rangle \otimes \langle M \rangle \xrightarrow {\lambda _{\mathrm{esh}}} \langle (P \odot N) \odot M \rangle \! \rangle  \]
+</div>
+<p> and </p>
+<div class="displaymath" id="a0000000047">
+  \begin{align*}  (\langle \! \langle P \rangle \! \rangle \otimes \langle \! \langle N \rangle ) \otimes \langle M \rangle & \xrightarrow {a} \langle \! \langle P \rangle \! \rangle \otimes (\langle \! \langle N \rangle \otimes \langle M \rangle ) \xrightarrow {\mathrm{id} \otimes \lambda _{\mathrm{sh}}} \langle \! \langle P \rangle \! \rangle \otimes \langle N \odot M \rangle \\ & \xrightarrow {\lambda _{\mathrm{esh}}} \langle P \odot (N \odot M) \rangle \! \rangle \xrightarrow {\langle \mathfrak {a}^{-1} \rangle \! \rangle } \langle (P \odot N) \odot M \rangle \! \rangle \end{align*}
+</div>
+<p> are equal. </p>
+</dd>
+  <dt>(P5)</dt>
+  <dd><p>The composite \(\mathbf{1} \otimes \langle M \rangle \xrightarrow {\iota _{\mathrm{csh}} \otimes \mathrm{id}} \langle \! \langle U_A \rangle \otimes \langle M \rangle \xrightarrow {\lambda _{\mathrm{sh}}} \langle U_A \odot M \rangle \xrightarrow {\langle \mathfrak {l} \rangle } \langle M \rangle \) equals the left unitor \(l \colon \mathbf{1} \otimes \langle M \rangle \to \langle M \rangle \). </p>
+</dd>
+  <dt>(P6)</dt>
+  <dd><p>The composite \(\langle \! \langle M \rangle \! \rangle \otimes \mathbf{1} \xrightarrow {\mathrm{id} \otimes \iota _{\mathrm{csh}}} \langle \! \langle M \rangle \! \rangle \otimes \langle \! \langle U_A \rangle \xrightarrow {\lambda _{\mathrm{dsh}}} \langle \! \langle M \odot U_A \rangle \! \rangle \xrightarrow {\langle \! \langle \mathfrak {r} \rangle \! \rangle } \langle \! \langle M \rangle \! \rangle \) equals the right unitor \(r \colon \langle \! \langle M \rangle \! \rangle \otimes \mathbf{1} \to \langle \! \langle M \rangle \! \rangle \). </p>
+</dd>
+  <dt>(P7)</dt>
+  <dd><p>The composite \(\langle M \odot U_A \rangle \xrightarrow {\kappa _{\mathrm{sh}}} \langle M \rangle \otimes \langle U_A \rangle \! \rangle \xrightarrow {\mathrm{id} \otimes \iota _{\mathrm{esh}}} \langle M \rangle \otimes \mathbf{1} \xrightarrow {r} \langle M \rangle \) equals \(\langle \mathfrak {r} \rangle \colon \langle M \odot U_A \rangle \to \langle M \rangle \). </p>
+</dd>
+  <dt>(P8)</dt>
+  <dd><p>The composite \(\langle \! \langle U_A \odot M \rangle \! \rangle \xrightarrow {\kappa _{\mathrm{dsh}}} \langle U_A \rangle \! \rangle \otimes \langle \! \langle M \rangle \! \rangle \xrightarrow {\iota _{\mathrm{esh}} \otimes \mathrm{id}} \mathbf{1} \otimes \langle \! \langle M \rangle \! \rangle \xrightarrow {l} \langle \! \langle M \rangle \! \rangle \) equals \(\langle \! \langle \mathfrak {l} \rangle \! \rangle \colon \langle \! \langle U_A \odot M \rangle \! \rangle \to \langle \! \langle M \rangle \! \rangle \). </p>
+</dd>
+</dl>
+<p>In [CP, Definition 5.1] the associators of \(\mathcal{B}\) and of \(\mathcal{T}\) are suppressed; here they are inserted where the typing requires them. The eight conditions are analogues of the coherence conditions for a lax monoidal functor, for the maps \(\lambda \) and \(\iota _{\mathrm{csh}}\), and for an oplax monoidal functor, for the maps \(\kappa \) and \(\iota _{\mathrm{esh}}\). </p>
 
   </div>
 </div>
@@ -180,9 +259,15 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    Let B be a bicategory, (T, ⊗, I) a monoidal category, (⟨−⟩, ⟨⟨−⟩⟩, ⟨⟨−⟩, ⟨−⟩⟩) a penumbra on B valued in T (Definition 5.1, def_penumbra), A a 0-cell, and (N, M) a dual pair in B(A, A) with coevaluation η_N : U_A → N ⊙ M and evaluation ε_N : M ⊙ N → U_A (Definition 2.9, def_dual_pair). The dual pair (⟨N⟩, ⟨⟨M⟩⟩) of Lemma 5.2 is the pair of objects ⟨N⟩, ⟨⟨M⟩⟩ of T together with the coevaluation coev := ι_⟨⟨ ; ⟨⟨η_N⟩ ; κ_⟨⟨ : I → ⟨⟨U_A⟩ → ⟨⟨N ⊙ M⟩ → ⟨N⟩ ⊗ ⟨⟨M⟩⟩ and the evaluation ev := λ_⟩⟩ ; ⟨ε_N⟩⟩ ; ι_⟩⟩ : ⟨⟨M⟩⟩ ⊗ ⟨N⟩ → ⟨M ⊙ N⟩⟩ → ⟨U_A⟩⟩ → I (the two displays of the proof of Lemma 5.2; ι_⟨⟨, κ_⟨⟨, λ_⟩⟩, ι_⟩⟩ the structure maps iota_csh, kappa_csh, lambda_esh, iota_esh of the penumbra), regarded as a dual pair in T in the sense of Definition 2.1 (def_symm_mon_duality, Mathlib’s ExactPairing ⟨N⟩ ⟨⟨M⟩⟩): its data are the two composites, and the two duality identities (D1), (D2) that make them a dual pair are Lemma 5.2 (lem_penumbra_dual), stated as the named theorems dual_evaluation_coevaluation and dual_coevaluation_evaluation, which the definition refers to (AGENTS.md §5: no hollow definition). </p>
-<p>Theorem 5.5 takes its outer traces with respect to this pair, for the dual pairs (N, N*) and (*M, M). Composition is diagrammatic, f ; g = f then g; ⊙ is horizontal composition (M ⊙ N = M then N, Mathlib’s M ≫ N), U_A the unit 1-cell. </p>
-<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: proof of Lemma 5.2 (lem:penumbra_dual), lines 805-817: the two displays ’The coevaluation and evaluation for (⟨N⟩, ⟨⟨M⟩⟩) are the composites ...’ define the data; the two triangle diagrams of figure fig:penumbra_dual, lines 867-905, prove that they form a dual pair (Lemma 5.2). PDF Section 5 <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Paper.PenumbraDualPair</span>.</small> </p>
+  <p>    Let \(\mathcal{B}\) be a bicategory with a penumbra valued in a monoidal category \((\mathcal{T}, \otimes , \mathbf{1})\) (Definition&#160;<a href="chap-umbra.html#def_penumbra">2.1</a>), let \(A\) be a 0-cell, and let \((N, M)\) be a dual pair of 1-cells in \(\mathcal{B}(A, A)\) with coevaluation \(\eta _N \colon U_A \Rightarrow N \odot M\) and evaluation \(\varepsilon _N \colon M \odot N \Rightarrow U_A\) (Definition&#160;<a href="chap-duality.html#def_dual_pair">1.3</a>). The <em>dual pair \((\langle N \rangle , \langle \! \langle M \rangle \! \rangle )\) associated with</em> \((N, M)\) is the pair of objects \(\langle N \rangle \) and \(\langle \! \langle M \rangle \! \rangle \) of \(\mathcal{T}\) together with the coevaluation </p>
+<div class="displaymath" id="a0000000048">
+  \[  \mathbf{1} \xrightarrow {\iota _{\mathrm{csh}}} \langle \! \langle U_A \rangle \xrightarrow {\langle \! \langle \eta _N \rangle } \langle \! \langle N \odot M \rangle \xrightarrow {\kappa _{\mathrm{csh}}} \langle N \rangle \otimes \langle \! \langle M \rangle \! \rangle  \]
+</div>
+<p> and the evaluation </p>
+<div class="displaymath" id="a0000000049">
+  \[  \langle \! \langle M \rangle \! \rangle \otimes \langle N \rangle \xrightarrow {\lambda _{\mathrm{esh}}} \langle M \odot N \rangle \! \rangle \xrightarrow {\langle \varepsilon _N \rangle \! \rangle } \langle U_A \rangle \! \rangle \xrightarrow {\iota _{\mathrm{esh}}} \mathbf{1} .  \]
+</div>
+<p> These two morphisms satisfy the two identities of Definition&#160;<a href="chap-duality.html#def_symm_mon_duality">1.1</a>, by Lemma&#160;<a href="chap-umbra.html#lem_penumbra_dual">2.3</a>, so that \((\langle N \rangle , \langle \! \langle M \rangle \! \rangle )\) is a dual pair in \(\mathcal{T}\). </p>
 
   </div>
 </div>
@@ -192,7 +277,7 @@
     Lemma
     </span>
     <span class="lemma_thmlabel">2.3</span>
-    <span class="lemma_thmtitle">A penumbra preserves dual pairs (paper: Lemma 5.2)</span>
+    <span class="lemma_thmtitle">A penumbra preserves dual pairs [CP, Lemma 5.2]</span>
     <div class="thm_header_extras">
 
     
@@ -202,7 +287,7 @@
 
     <a class="icon proof" href="chap-umbra.html#lem_penumbra_dual">#</a>
     
-    <a class="icon proof" href="chap-umbra.html#a0000000010"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-umbra.html#a0000000050"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -253,14 +338,23 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>    <b class="bfseries">In the paper.</b> If (N,M) is a dual pair and (⟨−⟩,⟨⟨−⟩⟩,⟨⟨−⟩,⟨−⟩⟩) is a penumbra, then (⟨N⟩,⟨⟨M⟩⟩) is a dual pair in T. </p>
-<p><b class="bfseries">As formalized.</b> Let B be a bicategory, (T, ⊗, I) a monoidal category, and (⟨−⟩, ⟨⟨−⟩⟩, ⟨⟨−⟩, ⟨−⟩⟩) a penumbra on B valued in T (def_penumbra, Definition 5.1), with structure maps λ_dsh, κ_dsh, λ_esh, κ_csh, λ_sh, κ_sh, ι_csh, ι_esh as named there. Let A be a 0-cell of B and N, M ∈ B(A, A) two endomorphism 1-cells of A such that (N, M) is a dual pair (def_dual_pair, Definition 2.9, with its (M, N) := (N, M) and C = D = A): 2-cells η_N : U_A → N ⊙ M (coevaluation) and ε_N : M ⊙ N → U_A (evaluation) satisfying the triangle identities (T1) l_B⁻¹ ; (η_N ⊙ id_N) ; a_B ; (id_N ⊙ ε_N) ; r_B = id_N : N → N and (T2) r_B⁻¹ ; (id_M ⊙ η_N) ; a_B⁻¹ ; (ε_N ⊙ id_M) ; l_B = id_M : M → M (in Mathlib’s reading, an adjunction N ⊣ M with unit η_N and counit ε_N; N is right dualizable, M is left dualizable). Then (⟨N⟩, ⟨⟨M⟩⟩) is a dual pair in T (def_symm_mon_duality, for the monoidal category T; Mathlib <span class="ttfamily">ExactPairing ⟨N⟩ ⟨⟨M⟩⟩</span>) with coevaluation coev := ι_csh ; ⟨⟨η_N⟩ ; κ_csh : I → ⟨⟨U_A⟩ → ⟨⟨N ⊙ M⟩ → ⟨N⟩ ⊗ ⟨⟨M⟩⟩ and evaluation ev := λ_esh ; ⟨ε_N⟩⟩ ; ι_esh : ⟨⟨M⟩⟩ ⊗ ⟨N⟩ → ⟨M ⊙ N⟩⟩ → ⟨U_A⟩⟩ → I; that is, (D1) (coev ⊗ id_⟨N⟩) ; a_T ; (id_⟨N⟩ ⊗ ev) = l_T ; r_T⁻¹ : I ⊗ ⟨N⟩ → ⟨N⟩ ⊗ I and (D2) (id_⟨⟨M⟩⟩ ⊗ coev) ; a_T⁻¹ ; (ev ⊗ id_⟨⟨M⟩⟩) = r_T ; l_T⁻¹ : ⟨⟨M⟩⟩ ⊗ I → I ⊗ ⟨⟨M⟩⟩. </p>
-<p>Both N and M are endomorphism 1-cells of the same 0-cell A: the penumbra’s functors are defined on B(A, A) only, so ⟨N⟩ and ⟨⟨M⟩⟩ exist only for N, M ∈ B(A, A), and the paper’s proof uses U_A for both the coevaluation and the evaluation of (N, M). Notation (GOAL.md): the four functors of a penumbra are sh = ⟨−⟩, dsh = ⟨⟨−⟩⟩, csh = ⟨⟨−⟩, esh = ⟨−⟩⟩, named after the paper’s tex macros \sh, \dsh, \csh, \esh (in the PDF they are drawn ⟨M⟩, ⟩M⟨, ⟨M⟨, ⟩M⟩). Composition is written diagrammatically, f ; g = ’f then g’. In the bicategory B: ⊙ is horizontal composition, B(C,D) × B(D,E) → B(C,E), U_A the unit 1-cell, a_B the associator (M ⊙ N) ⊙ P → M ⊙ (N ⊙ P), l_B : U_A ⊙ M → M and r_B : M ⊙ U_A → M the unitors. In the monoidal category (T, ⊗, I): a_T the associator (X ⊗ Y) ⊗ Z → X ⊗ (Y ⊗ Z), l_T : I ⊗ X → X and r_T : X ⊗ I → X the unitors. </p>
-<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Lemma 5.2 (lem:penumbra_dual), Section 5 ’Umbras and iterated traces’, lines 799-803; proof lines 805-821 (the two composites) and the figure fig:penumbra_dual, lines 867-905 (the two triangle diagrams). PDF Section 5. <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Targets.PenumbraDual</span>.</small> </p>
+  <p>    Let \(\mathcal{B}\) be a bicategory with a penumbra \((\langle {-} \rangle , \langle \! \langle {-} \rangle \! \rangle , \langle \! \langle {-} \rangle , \langle {-} \rangle \! \rangle )\) valued in a monoidal category \((\mathcal{T}, \otimes , \mathbf{1})\) (Definition&#160;<a href="chap-umbra.html#def_penumbra">2.1</a>). Let \(A\) be a 0-cell of \(\mathcal{B}\) and let \((N, M)\) be a dual pair of 1-cells in \(\mathcal{B}(A, A)\) with coevaluation \(\eta _N \colon U_A \Rightarrow N \odot M\) and evaluation \(\varepsilon _N \colon M \odot N \Rightarrow U_A\) (Definition&#160;<a href="chap-duality.html#def_dual_pair">1.3</a>). Then \((\langle N \rangle , \langle \! \langle M \rangle \! \rangle )\) is a dual pair in \(\mathcal{T}\) (Definition&#160;<a href="chap-duality.html#def_symm_mon_duality">1.1</a>) with coevaluation and evaluation </p>
+<div class="displaymath" id="a0000000051">
+  \begin{align*}  c & \colon \mathbf{1} \xrightarrow {\iota _{\mathrm{csh}}} \langle \! \langle U_A \rangle \xrightarrow {\langle \! \langle \eta _N \rangle } \langle \! \langle N \odot M \rangle \xrightarrow {\kappa _{\mathrm{csh}}} \langle N \rangle \otimes \langle \! \langle M \rangle \! \rangle , \\ e & \colon \langle \! \langle M \rangle \! \rangle \otimes \langle N \rangle \xrightarrow {\lambda _{\mathrm{esh}}} \langle M \odot N \rangle \! \rangle \xrightarrow {\langle \varepsilon _N \rangle \! \rangle } \langle U_A \rangle \! \rangle \xrightarrow {\iota _{\mathrm{esh}}} \mathbf{1} . \end{align*}
+</div>
+<p> Explicitly, with \(a\), \(l\), \(r\) the associator and the unitors of \(\mathcal{T}\): </p>
+<dl class="description">
+  <dt>(D1)</dt>
+  <dd><p>the composite \(\mathbf{1} \otimes \langle N \rangle \xrightarrow {c \otimes \mathrm{id}} (\langle N \rangle \otimes \langle \! \langle M \rangle \! \rangle ) \otimes \langle N \rangle \xrightarrow {a} \langle N \rangle \otimes (\langle \! \langle M \rangle \! \rangle \otimes \langle N \rangle ) \xrightarrow {\mathrm{id} \otimes e} \langle N \rangle \otimes \mathbf{1}\) equals \(\mathbf{1} \otimes \langle N \rangle \xrightarrow {l} \langle N \rangle \xrightarrow {r^{-1}} \langle N \rangle \otimes \mathbf{1}\); </p>
+</dd>
+  <dt>(D2)</dt>
+  <dd><p>the composite \(\langle \! \langle M \rangle \! \rangle \otimes \mathbf{1} \xrightarrow {\mathrm{id} \otimes c} \langle \! \langle M \rangle \! \rangle \otimes (\langle N \rangle \otimes \langle \! \langle M \rangle \! \rangle ) \xrightarrow {a^{-1}} (\langle \! \langle M \rangle \! \rangle \otimes \langle N \rangle ) \otimes \langle \! \langle M \rangle \! \rangle \xrightarrow {e \otimes \mathrm{id}} \mathbf{1} \otimes \langle \! \langle M \rangle \! \rangle \) equals \(\langle \! \langle M \rangle \! \rangle \otimes \mathbf{1} \xrightarrow {r} \langle \! \langle M \rangle \! \rangle \xrightarrow {l^{-1}} \mathbf{1} \otimes \langle \! \langle M \rangle \! \rangle \). </p>
+</dd>
+</dl>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000010">
+<div class="proof_wrapper" id="a0000000050">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -268,48 +362,21 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p>The steps follow the cited source. </p>
-<ol class="enumerate">
-  <li><p>Conventions and hypotheses. Composition is written f ; g = ’f then g’. By def_dual_pair with its (M, N) := (N, M) and C = D = A, the dual pair (N, M) in B(A, A) is the data η_N : U_A → N ⊙ M, ε_N : M ⊙ N → U_A with (T1) l_B⁻¹ ; (η_N ⊙ id_N) ; a_B ; (id_N ⊙ ε_N) ; r_B = id_N : N → N, where a_B : (N ⊙ M) ⊙ N → N ⊙ (M ⊙ N), l_B : U_A ⊙ N → N, r_B : N ⊙ U_A → N, and (T2) r_B⁻¹ ; (id_M ⊙ η_N) ; a_B⁻¹ ; (ε_N ⊙ id_M) ; l_B = id_M : M → M, where a_B⁻¹ : M ⊙ (N ⊙ M) → (M ⊙ N) ⊙ M, r_B : M ⊙ U_A → M, l_B : U_A ⊙ M → M. (In Mathlib: <span class="ttfamily">left_triangle</span> and <span class="ttfamily">right_triangle</span> of <span class="ttfamily">N ⊣ M</span>.) The penumbra supplies the functors and the maps of def_penumbra at the 0-cell A, with the naturality of λ_sh, κ_sh, λ_dsh, κ_dsh and the equations (P1), (P2), (P5), (P6), (P7), (P8); (P3) and (P4) are not used. </p>
-</li>
-  <li><p>Definition of the coevaluation (paper, proof of Lemma 5.2, first display, lines 806-810): coev := ι_csh ; ⟨⟨η_N⟩ ; κ_csh : I → ⟨⟨U_A⟩ → ⟨⟨N ⊙ M⟩ → ⟨N⟩ ⊗ ⟨⟨M⟩⟩, where ι_csh : I → ⟨⟨U_A⟩ is the unit map of the penumbra, ⟨⟨η_N⟩ : ⟨⟨U_A⟩ → ⟨⟨N ⊙ M⟩ is the functor ⟨⟨−⟩ applied to the 2-cell η_N, and κ_csh : ⟨⟨N ⊙ M⟩ → ⟨N⟩ ⊗ ⟨⟨M⟩⟩ is the splitting map at (N, M). </p>
-</li>
-  <li><p>Definition of the evaluation (paper, second display, lines 811-817): ev := λ_esh ; ⟨ε_N⟩⟩ ; ι_esh : ⟨⟨M⟩⟩ ⊗ ⟨N⟩ → ⟨M ⊙ N⟩⟩ → ⟨U_A⟩⟩ → I, where λ_esh : ⟨⟨M⟩⟩ ⊗ ⟨N⟩ → ⟨M ⊙ N⟩⟩ is the merging map at (M, N), ⟨ε_N⟩⟩ : ⟨M ⊙ N⟩⟩ → ⟨U_A⟩⟩ is ⟨−⟩⟩ applied to ε_N, and ι_esh : ⟨U_A⟩⟩ → I is the counit map of the penumbra. </p>
-</li>
-  <li><p>What is to be shown. By def_symm_mon_duality for the monoidal category T with X := ⟨N⟩, Y := ⟨⟨M⟩⟩, (⟨N⟩, ⟨⟨M⟩⟩, coev, ev) is a dual pair iff (D1) (coev ⊗ id_⟨N⟩) ; a_T ; (id_⟨N⟩ ⊗ ev) = l_T ; r_T⁻¹ : I ⊗ ⟨N⟩ → ⟨N⟩ ⊗ I and (D2) (id_⟨⟨M⟩⟩ ⊗ coev) ; a_T⁻¹ ; (ev ⊗ id_⟨⟨M⟩⟩) = r_T ; l_T⁻¹ : ⟨⟨M⟩⟩ ⊗ I → I ⊗ ⟨⟨M⟩⟩. Since r_T and l_T are isomorphisms, (D1) is equivalent to (D1’) (coev ⊗ id_⟨N⟩) ; a_T ; (id_⟨N⟩ ⊗ ev) ; r_T = l_T : I ⊗ ⟨N⟩ → ⟨N⟩, and (D2) to (D2’) (id_⟨⟨M⟩⟩ ⊗ coev) ; a_T⁻¹ ; (ev ⊗ id_⟨⟨M⟩⟩) ; l_T = r_T : ⟨⟨M⟩⟩ ⊗ I → ⟨⟨M⟩⟩. (D1’) is the outer boundary of the first diagram of the figure fig:penumbra_dual (lines 868-886: the top row and right column against the left column and bottom row), (D2’) that of the second diagram (lines 887-904). The paper proves each by ’All small regions commute by definition of a penumbra or a dual pair’ (line 820); steps 5-11 name the six regions of the first diagram and compose them, steps 12-18 do the same for the second. </p>
-</li>
-  <li><p>(D1), region C (top right square of the first diagram): (κ_csh ⊗ id_⟨N⟩) ; a_T ; (id_⟨N⟩ ⊗ λ_esh) = λ_sh ; ⟨a_B⟩ ; κ_sh as maps ⟨⟨N ⊙ M⟩ ⊗ ⟨N⟩ → ⟨N⟩ ⊗ ⟨M ⊙ N⟩⟩, where κ_csh is at (N, M), λ_esh at (M, N), λ_sh at (N ⊙ M, N), κ_sh at (N, M ⊙ N), a_T : (⟨N⟩ ⊗ ⟨⟨M⟩⟩) ⊗ ⟨N⟩ → ⟨N⟩ ⊗ (⟨⟨M⟩⟩ ⊗ ⟨N⟩) and a_B : (N ⊙ M) ⊙ N → N ⊙ (M ⊙ N). This is the penumbra equation (P1) at (M, N, P) := (N, M, N). </p>
-</li>
-  <li><p>(D1), region D (middle right square): κ_sh ; (id_⟨N⟩ ⊗ ⟨ε_N⟩⟩) = ⟨id_N ⊙ ε_N⟩ ; κ_sh as maps ⟨N ⊙ (M ⊙ N)⟩ → ⟨N⟩ ⊗ ⟨U_A⟩⟩, the first κ_sh at (N, M ⊙ N), the second at (N, U_A). This is the naturality of κ_sh : ⟨X ⊙ Y⟩ → ⟨X⟩ ⊗ ⟨Y⟩⟩ in (X, Y) (def_penumbra (ii)) applied to the pair of 2-cells (id_N, ε_N) : (N, M ⊙ N) → (N, U_A), together with ⟨id_N⟩ = id_⟨N⟩ (⟨−⟩ is a functor). </p>
-</li>
-  <li><p>(D1), region E (bottom right square): κ_sh ; (id_⟨N⟩ ⊗ ι_esh) ; r_T = ⟨r_B⟩ as maps ⟨N ⊙ U_A⟩ → ⟨N⟩, with κ_sh at (N, U_A) and r_B : N ⊙ U_A → N the right unitor of B. This is the penumbra equation (P7) at M := N. </p>
-</li>
-  <li><p>(D1), region B (top middle square): (⟨⟨η_N⟩ ⊗ id_⟨N⟩) ; λ_sh = λ_sh ; ⟨η_N ⊙ id_N⟩ as maps ⟨⟨U_A⟩ ⊗ ⟨N⟩ → ⟨(N ⊙ M) ⊙ N⟩, the first λ_sh at (N ⊙ M, N), the second at (U_A, N). This is the naturality of λ_sh : ⟨⟨X⟩ ⊗ ⟨Y⟩ → ⟨X ⊙ Y⟩ in (X, Y) applied to (η_N, id_N) : (U_A, N) → (N ⊙ M, N), with ⟨id_N⟩ = id_⟨N⟩. </p>
-</li>
-  <li><p>(D1), region A (top left square): (ι_csh ⊗ id_⟨N⟩) ; λ_sh ; ⟨l_B⟩ = l_T as maps I ⊗ ⟨N⟩ → ⟨N⟩, with λ_sh at (U_A, N) and l_B : U_A ⊙ N → N the left unitor of B. This is the penumbra equation (P5) at M := N. Since l_B is an isomorphism in B(A, A) and ⟨−⟩ is a functor, ⟨l_B⟩ is an isomorphism with inverse ⟨l_B⁻¹⟩, so equivalently (ι_csh ⊗ id_⟨N⟩) ; λ_sh = l_T ; ⟨l_B⁻¹⟩ (the figure’s arrow ⟨U_A ⊙ N⟩ → ⟨N⟩ is ⟨l_B⟩). </p>
-</li>
-  <li><p>(D1), region F (the triangle whose diagonal is the identity of ⟨N⟩): ⟨l_B⁻¹⟩ ; ⟨η_N ⊙ id_N⟩ ; ⟨a_B⟩ ; ⟨id_N ⊙ ε_N⟩ ; ⟨r_B⟩ = id_⟨N⟩ as maps ⟨N⟩ → ⟨N⟩. By functoriality of ⟨−⟩ : B(A, A) → T the left side equals ⟨l_B⁻¹ ; (η_N ⊙ id_N) ; a_B ; (id_N ⊙ ε_N) ; r_B⟩, which is ⟨id_N⟩ = id_⟨N⟩ by the triangle identity (T1) of the dual pair (N, M) (step 1). </p>
-</li>
-  <li><p>(D1) assembled. Expanding coev and ev (steps 2, 3) and using that ⊗ is a functor ((f ; g) ⊗ id = (f ⊗ id) ; (g ⊗ id), id ⊗ (f ; g) = (id ⊗ f) ; (id ⊗ g)), the left side of (D1’) is L := (ι_csh ⊗ id) ; (⟨⟨η_N⟩ ⊗ id) ; (κ_csh ⊗ id) ; a_T ; (id ⊗ λ_esh) ; (id ⊗ ⟨ε_N⟩⟩) ; (id ⊗ ι_esh) ; r_T, where id is id_⟨N⟩. Rewrite by associativity of composition in T, one region at a time: by region C (step 5), L = (ι_csh ⊗ id) ; (⟨⟨η_N⟩ ⊗ id) ; λ_sh ; ⟨a_B⟩ ; κ_sh ; (id ⊗ ⟨ε_N⟩⟩) ; (id ⊗ ι_esh) ; r_T; by region D (step 6), L = (ι_csh ⊗ id) ; (⟨⟨η_N⟩ ⊗ id) ; λ_sh ; ⟨a_B⟩ ; ⟨id_N ⊙ ε_N⟩ ; κ_sh ; (id ⊗ ι_esh) ; r_T; by region E (step 7), L = (ι_csh ⊗ id) ; (⟨⟨η_N⟩ ⊗ id) ; λ_sh ; ⟨a_B⟩ ; ⟨id_N ⊙ ε_N⟩ ; ⟨r_B⟩; by region B (step 8), L = (ι_csh ⊗ id) ; λ_sh ; ⟨η_N ⊙ id_N⟩ ; ⟨a_B⟩ ; ⟨id_N ⊙ ε_N⟩ ; ⟨r_B⟩; by region A (step 9), L = l_T ; ⟨l_B⁻¹⟩ ; ⟨η_N ⊙ id_N⟩ ; ⟨a_B⟩ ; ⟨id_N ⊙ ε_N⟩ ; ⟨r_B⟩; by region F (step 10), L = l_T ; id_⟨N⟩ = l_T. </p>
-<p>This is (D1’), hence (D1) (step 4). </p>
-</li>
-  <li><p>(D2), region C’ (top right square of the second diagram): (id_⟨⟨M⟩⟩ ⊗ κ_csh) ; a_T⁻¹ ; (λ_esh ⊗ id_⟨⟨M⟩⟩) = λ_dsh ; ⟨⟨a_B⁻¹⟩⟩ ; κ_dsh as maps ⟨⟨M⟩⟩ ⊗ ⟨⟨N ⊙ M⟩ → ⟨M ⊙ N⟩⟩ ⊗ ⟨⟨M⟩⟩, where κ_csh is at (N, M), λ_esh at (M, N), λ_dsh at (M, N ⊙ M), κ_dsh at (M ⊙ N, M), a_T⁻¹ : ⟨⟨M⟩⟩ ⊗ (⟨N⟩ ⊗ ⟨⟨M⟩⟩) → (⟨⟨M⟩⟩ ⊗ ⟨N⟩) ⊗ ⟨⟨M⟩⟩ and a_B⁻¹ : M ⊙ (N ⊙ M) → (M ⊙ N) ⊙ M. This is the penumbra equation (P2) at (M, N, P) := (M, N, M). </p>
-</li>
-  <li><p>(D2), region D’ (middle right square): κ_dsh ; (⟨ε_N⟩⟩ ⊗ id_⟨⟨M⟩⟩) = ⟨⟨ε_N ⊙ id_M⟩⟩ ; κ_dsh as maps ⟨⟨(M ⊙ N) ⊙ M⟩⟩ → ⟨U_A⟩⟩ ⊗ ⟨⟨M⟩⟩, the first κ_dsh at (M ⊙ N, M), the second at (U_A, M). This is the naturality of κ_dsh : ⟨⟨X ⊙ Y⟩⟩ → ⟨X⟩⟩ ⊗ ⟨⟨Y⟩⟩ in (X, Y) applied to (ε_N, id_M) : (M ⊙ N, M) → (U_A, M), with ⟨⟨id_M⟩⟩ = id_⟨⟨M⟩⟩. </p>
-</li>
-  <li><p>(D2), region E’ (bottom right square): κ_dsh ; (ι_esh ⊗ id_⟨⟨M⟩⟩) ; l_T = ⟨⟨l_B⟩⟩ as maps ⟨⟨U_A ⊙ M⟩⟩ → ⟨⟨M⟩⟩, with κ_dsh at (U_A, M) and l_B : U_A ⊙ M → M. This is the penumbra equation (P8) at M. </p>
-</li>
-  <li><p>(D2), region B’ (top middle square): (id_⟨⟨M⟩⟩ ⊗ ⟨⟨η_N⟩) ; λ_dsh = λ_dsh ; ⟨⟨id_M ⊙ η_N⟩⟩ as maps ⟨⟨M⟩⟩ ⊗ ⟨⟨U_A⟩ → ⟨⟨M ⊙ (N ⊙ M)⟩⟩, the first λ_dsh at (M, N ⊙ M), the second at (M, U_A). This is the naturality of λ_dsh : ⟨⟨X⟩⟩ ⊗ ⟨⟨Y⟩ → ⟨⟨X ⊙ Y⟩⟩ in (X, Y) applied to (id_M, η_N) : (M, U_A) → (M, N ⊙ M), with ⟨⟨id_M⟩⟩ = id_⟨⟨M⟩⟩. </p>
-</li>
-  <li><p>(D2), region A’ (top left square): (id_⟨⟨M⟩⟩ ⊗ ι_csh) ; λ_dsh ; ⟨⟨r_B⟩⟩ = r_T as maps ⟨⟨M⟩⟩ ⊗ I → ⟨⟨M⟩⟩, with λ_dsh at (M, U_A) and r_B : M ⊙ U_A → M. This is the penumbra equation (P6) at M. As ⟨⟨r_B⟩⟩ is an isomorphism with inverse ⟨⟨r_B⁻¹⟩⟩, equivalently (id_⟨⟨M⟩⟩ ⊗ ι_csh) ; λ_dsh = r_T ; ⟨⟨r_B⁻¹⟩⟩ (the figure’s unlabeled arrow ⟨⟨M⟩⟩ → ⟨⟨M ⊙ U_A⟩⟩ is ⟨⟨r_B⁻¹⟩⟩). </p>
-</li>
-  <li><p>(D2), region F’ (the triangle whose diagonal is the identity of ⟨⟨M⟩⟩): ⟨⟨r_B⁻¹⟩⟩ ; ⟨⟨id_M ⊙ η_N⟩⟩ ; ⟨⟨a_B⁻¹⟩⟩ ; ⟨⟨ε_N ⊙ id_M⟩⟩ ; ⟨⟨l_B⟩⟩ = id_⟨⟨M⟩⟩. By functoriality of ⟨⟨−⟩⟩ the left side equals ⟨⟨r_B⁻¹ ; (id_M ⊙ η_N) ; a_B⁻¹ ; (ε_N ⊙ id_M) ; l_B⟩⟩ = ⟨⟨id_M⟩⟩ = id_⟨⟨M⟩⟩ by the triangle identity (T2) of (N, M) (step 1). </p>
-</li>
-  <li><p>(D2) assembled. Expanding coev and ev, the left side of (D2’) is L’ := (id ⊗ ι_csh) ; (id ⊗ ⟨⟨η_N⟩) ; (id ⊗ κ_csh) ; a_T⁻¹ ; (λ_esh ⊗ id) ; (⟨ε_N⟩⟩ ⊗ id) ; (ι_esh ⊗ id) ; l_T, where id is id_⟨⟨M⟩⟩. By region C’ (step 12), L’ = (id ⊗ ι_csh) ; (id ⊗ ⟨⟨η_N⟩) ; λ_dsh ; ⟨⟨a_B⁻¹⟩⟩ ; κ_dsh ; (⟨ε_N⟩⟩ ⊗ id) ; (ι_esh ⊗ id) ; l_T; by region D’ (step 13), L’ = (id ⊗ ι_csh) ; (id ⊗ ⟨⟨η_N⟩) ; λ_dsh ; ⟨⟨a_B⁻¹⟩⟩ ; ⟨⟨ε_N ⊙ id_M⟩⟩ ; κ_dsh ; (ι_esh ⊗ id) ; l_T; by region E’ (step 14), L’ = (id ⊗ ι_csh) ; (id ⊗ ⟨⟨η_N⟩) ; λ_dsh ; ⟨⟨a_B⁻¹⟩⟩ ; ⟨⟨ε_N ⊙ id_M⟩⟩ ; ⟨⟨l_B⟩⟩; by region B’ (step 15), L’ = (id ⊗ ι_csh) ; λ_dsh ; ⟨⟨id_M ⊙ η_N⟩⟩ ; ⟨⟨a_B⁻¹⟩⟩ ; ⟨⟨ε_N ⊙ id_M⟩⟩ ; ⟨⟨l_B⟩⟩; by region A’ (step 16), L’ = r_T ; ⟨⟨r_B⁻¹⟩⟩ ; ⟨⟨id_M ⊙ η_N⟩⟩ ; ⟨⟨a_B⁻¹⟩⟩ ; ⟨⟨ε_N ⊙ id_M⟩⟩ ; ⟨⟨l_B⟩⟩; by region F’ (step 17), L’ = r_T ; id_⟨⟨M⟩⟩ = r_T. This is (D2’), hence (D2) (step 4). </p>
-</li>
-  <li><p>Conclusion. (⟨N⟩, ⟨⟨M⟩⟩, coev, ev) satisfies (D1) and (D2), so it is a dual pair in T in the sense of def_symm_mon_duality; in Mathlib, <span class="ttfamily">ExactPairing ⟨N⟩ ⟨⟨M⟩⟩</span> with <span class="ttfamily">coevaluation’ := coev</span>, <span class="ttfamily">evaluation’ := ev</span>, <span class="ttfamily">evaluation_coevaluation’ := (D1)</span>, <span class="ttfamily">coevaluation_evaluation’ := (D2)</span>. </p>
-</li>
-</ol>
+  <p>Each of the two identities is the boundary of a diagram whose regions commute by the definition of a penumbra or of a dual pair, as in [CP, Lemma 5.2]. The structure maps of the penumbra carry the composite of (D1) from \(\mathcal{T}\) into the image of \(\langle {-} \rangle \), where it becomes the image of the triangle identity (T1) of \((N, M)\); for (D2) the same happens with \(\langle \! \langle {-} \rangle \! \rangle \) and (T2). </p>
+<p>Since \(r\) is invertible, (D1) is equivalent to the statement that the composite of \(c \otimes \mathrm{id}\), \(a\), \(\mathrm{id} \otimes e\) and \(r\) equals \(l \colon \mathbf{1} \otimes \langle N \rangle \to \langle N \rangle \). Expanding \(c\) and \(e\) and using the functoriality of \(\otimes \), this composite is </p>
+<div class="displaymath" id="a0000000052">
+  \begin{align*}  \mathbf{1} \otimes \langle N \rangle & \xrightarrow {\iota _{\mathrm{csh}} \otimes \mathrm{id}} \langle \! \langle U_A \rangle \otimes \langle N \rangle \xrightarrow {\langle \! \langle \eta _N \rangle \otimes \mathrm{id}} \langle \! \langle N \odot M \rangle \otimes \langle N \rangle \xrightarrow {\kappa _{\mathrm{csh}} \otimes \mathrm{id}} (\langle N \rangle \otimes \langle \! \langle M \rangle \! \rangle ) \otimes \langle N \rangle \\ & \xrightarrow {a} \langle N \rangle \otimes (\langle \! \langle M \rangle \! \rangle \otimes \langle N \rangle ) \xrightarrow {\mathrm{id} \otimes \lambda _{\mathrm{esh}}} \langle N \rangle \otimes \langle M \odot N \rangle \! \rangle \xrightarrow {\mathrm{id} \otimes \langle \varepsilon _N \rangle \! \rangle } \langle N \rangle \otimes \langle U_A \rangle \! \rangle \\ & \xrightarrow {\mathrm{id} \otimes \iota _{\mathrm{esh}}} \langle N \rangle \otimes \mathbf{1} \xrightarrow {r} \langle N \rangle . \end{align*}
+</div>
+<p> We rewrite it in five steps. By (P1) at \((N, M, N)\), the composite of \(\kappa _{\mathrm{csh}} \otimes \mathrm{id}\), \(a\) and \(\mathrm{id} \otimes \lambda _{\mathrm{esh}}\) equals \(\langle \! \langle N \odot M \rangle \otimes \langle N \rangle \xrightarrow {\lambda _{\mathrm{sh}}} \langle (N \odot M) \odot N \rangle \xrightarrow {\langle \mathfrak {a} \rangle } \langle N \odot (M \odot N) \rangle \xrightarrow {\kappa _{\mathrm{sh}}} \langle N \rangle \otimes \langle M \odot N \rangle \! \rangle \). By naturality of \(\kappa _{\mathrm{sh}}\) with respect to the pair \((\mathrm{id}_N, \varepsilon _N)\), the composite of \(\kappa _{\mathrm{sh}}\) and \(\mathrm{id} \otimes \langle \varepsilon _N \rangle \! \rangle \) equals the composite of \(\langle N \odot \varepsilon _N \rangle \) and \(\kappa _{\mathrm{sh}} \colon \langle N \odot U_A \rangle \to \langle N \rangle \otimes \langle U_A \rangle \! \rangle \). By (P7) at \(N\), the composite of this \(\kappa _{\mathrm{sh}}\), \(\mathrm{id} \otimes \iota _{\mathrm{esh}}\) and \(r\) equals \(\langle \mathfrak {r} \rangle \colon \langle N \odot U_A \rangle \to \langle N \rangle \). By naturality of \(\lambda _{\mathrm{sh}}\) with respect to the pair \((\eta _N, \mathrm{id}_N)\), the composite of \(\langle \! \langle \eta _N \rangle \otimes \mathrm{id}\) and \(\lambda _{\mathrm{sh}}\) equals the composite of \(\lambda _{\mathrm{sh}} \colon \langle \! \langle U_A \rangle \otimes \langle N \rangle \to \langle U_A \odot N \rangle \) and \(\langle \eta _N \odot N \rangle \). By (P5) at \(N\) and the invertibility of \(\langle \mathfrak {l} \rangle \), the composite of \(\iota _{\mathrm{csh}} \otimes \mathrm{id}\) and this \(\lambda _{\mathrm{sh}}\) equals \(\mathbf{1} \otimes \langle N \rangle \xrightarrow {l} \langle N \rangle \xrightarrow {\langle \mathfrak {l}^{-1} \rangle } \langle U_A \odot N \rangle \). Altogether the composite above equals </p>
+<div class="displaymath" id="a0000000053">
+  \begin{align*}  \mathbf{1} \otimes \langle N \rangle & \xrightarrow {l} \langle N \rangle \xrightarrow {\langle \mathfrak {l}^{-1} \rangle } \langle U_A \odot N \rangle \xrightarrow {\langle \eta _N \odot N \rangle } \langle (N \odot M) \odot N \rangle \\ & \xrightarrow {\langle \mathfrak {a} \rangle } \langle N \odot (M \odot N) \rangle \xrightarrow {\langle N \odot \varepsilon _N \rangle } \langle N \odot U_A \rangle \xrightarrow {\langle \mathfrak {r} \rangle } \langle N \rangle . \end{align*}
+</div>
+<p> By functoriality of \(\langle {-} \rangle \) and the triangle identity (T1) of the dual pair \((N, M)\), the last five morphisms compose to \(\langle \mathrm{id}_N \rangle = \mathrm{id}\), which proves (D1). </p>
+<p>The proof of (D2) is parallel. Since \(l\) is invertible, (D2) is equivalent to the statement that the composite of \(\mathrm{id} \otimes c\), \(a^{-1}\), \(e \otimes \mathrm{id}\) and \(l\) equals \(r \colon \langle \! \langle M \rangle \! \rangle \otimes \mathbf{1} \to \langle \! \langle M \rangle \! \rangle \). After expanding \(c\) and \(e\), one applies (P2) at \((M, N, M)\) to replace the composite of \(\mathrm{id} \otimes \kappa _{\mathrm{csh}}\), \(a^{-1}\) and \(\lambda _{\mathrm{esh}} \otimes \mathrm{id}\) by the composite of \(\lambda _{\mathrm{dsh}}\), \(\langle \! \langle \mathfrak {a}^{-1} \rangle \! \rangle \) and \(\kappa _{\mathrm{dsh}}\); the naturality of \(\kappa _{\mathrm{dsh}}\) with respect to \((\varepsilon _N, \mathrm{id}_M)\); (P8) at \(M\); the naturality of \(\lambda _{\mathrm{dsh}}\) with respect to \((\mathrm{id}_M, \eta _N)\); and (P6) at \(M\) together with the invertibility of \(\langle \! \langle \mathfrak {r} \rangle \! \rangle \). The composite becomes </p>
+<div class="displaymath" id="a0000000054">
+  \begin{align*}  \langle \! \langle M \rangle \! \rangle \otimes \mathbf{1} & \xrightarrow {r} \langle \! \langle M \rangle \! \rangle \xrightarrow {\langle \! \langle \mathfrak {r}^{-1} \rangle \! \rangle } \langle \! \langle M \odot U_A \rangle \! \rangle \xrightarrow {\langle \! \langle M \odot \eta _N \rangle \! \rangle } \langle \! \langle M \odot (N \odot M) \rangle \! \rangle \\ & \xrightarrow {\langle \! \langle \mathfrak {a}^{-1} \rangle \! \rangle } \langle \! \langle (M \odot N) \odot M \rangle \! \rangle \xrightarrow {\langle \! \langle \varepsilon _N \odot M \rangle \! \rangle } \langle \! \langle U_A \odot M \rangle \! \rangle \xrightarrow {\langle \! \langle \mathfrak {l} \rangle \! \rangle } \langle \! \langle M \rangle \! \rangle , \end{align*}
+</div>
+<p> and the last five morphisms compose to the identity by functoriality of \(\langle \! \langle {-} \rangle \! \rangle \) and the triangle identity (T2) of \((N, M)\). The conditions (P3) and (P4) are not used. </p>
 
   </div>
 </div>
@@ -319,7 +386,7 @@
     Definition
     </span>
     <span class="definition_thmlabel">2.4</span>
-    <span class="definition_thmtitle">Umbra (paper: Definition 5.3)</span>
+    <span class="definition_thmtitle">Umbra [CP, Definition 5.3]</span>
     <div class="thm_header_extras">
 
     
@@ -375,8 +442,23 @@
         </div>
   </div>
   <div class="definition_thmcontent">
-  <p>    An umbra on a bicategory B valued in a symmetric monoidal category (T, ⊗, I, γ) is a penumbra (⟨−⟩, ⟨⟨−⟩⟩, ⟨⟨−⟩, ⟨−⟩⟩) on B valued in T (Definition 5.1, def_penumbra, whose names of the structure maps are used: κ_csh : ⟨⟨M ⊙ N⟩ → ⟨M⟩ ⊗ ⟨⟨N⟩⟩ is the paper’s \spl and λ_esh : ⟨⟨M⟩⟩ ⊗ ⟨N⟩ → ⟨M ⊙ N⟩⟩ its \uspl) such that (1) ⟨−⟩ and ⟨⟨−⟩⟩ are shadows (Definition 2.12), their shadow isomorphisms both written θ, and (2) for every 0-cell A and all M, N, P ∈ B(A, A) the diagram eq:big_square commutes: the composite ⟨⟨(M ⊙ N) ⊙ P⟩ --κ_csh--&gt; ⟨M ⊙ N⟩ ⊗ ⟨⟨P⟩⟩ --θ ⊗ id--&gt; ⟨N ⊙ M⟩ ⊗ ⟨⟨P⟩⟩ --γ--&gt; ⟨⟨P⟩⟩ ⊗ ⟨N ⊙ M⟩ --λ_esh--&gt; ⟨P ⊙ (N ⊙ M)⟩⟩ equals the composite ⟨⟨(M ⊙ N) ⊙ P⟩ --⟨⟨a_B⟩--&gt; ⟨⟨M ⊙ (N ⊙ P)⟩ --κ_csh--&gt; ⟨M⟩ ⊗ ⟨⟨N ⊙ P⟩⟩ --id ⊗ θ--&gt; ⟨M⟩ ⊗ ⟨⟨P ⊙ N⟩⟩ --γ--&gt; ⟨⟨P ⊙ N⟩⟩ ⊗ ⟨M⟩ --λ_esh--&gt; ⟨(P ⊙ N) ⊙ M⟩⟩ --⟨a_B⟩⟩--&gt; ⟨P ⊙ (N ⊙ M)⟩⟩, where a_B is the associator of B (the paper writes these two isomorphisms as ≅). </p>
-<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Definition 5.3 (defn:umbra), Section 5, lines 912-935, with the diagram eq:big_square <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Paper.Umbra</span>.</small> </p>
+  <p>    An <em>umbra</em> on a bicategory \(\mathcal{B}\) valued in a symmetric monoidal category \((\mathcal{T}, \otimes , \mathbf{1})\) with symmetry \(\gamma \) is a penumbra \((\langle {-} \rangle , \langle \! \langle {-} \rangle \! \rangle , \langle \! \langle {-} \rangle , \langle {-} \rangle \! \rangle )\) on \(\mathcal{B}\) valued in \(\mathcal{T}\) (Definition&#160;<a href="chap-umbra.html#def_penumbra">2.1</a>) such that the following two conditions hold. </p>
+<dl class="description">
+  <dt>(1)</dt>
+  <dd><p>The functors \(\langle {-} \rangle \) and \(\langle \! \langle {-} \rangle \! \rangle \) are shadows (Definition&#160;<a href="chap-duality.html#def_shadow">1.4</a>); their shadow isomorphisms are both denoted \(\theta \). </p>
+</dd>
+  <dt>(2)</dt>
+  <dd><p>For every 0-cell \(A\) and all \(M, N, P \in \mathcal{B}(A, A)\), the composite </p>
+<div class="displaymath" id="a0000000055">
+  \[  \langle \! \langle (M \odot N) \odot P \rangle \xrightarrow {\kappa _{\mathrm{csh}}} \langle M \odot N \rangle \otimes \langle \! \langle P \rangle \! \rangle \xrightarrow {\theta \otimes \mathrm{id}} \langle N \odot M \rangle \otimes \langle \! \langle P \rangle \! \rangle \xrightarrow {\gamma } \langle \! \langle P \rangle \! \rangle \otimes \langle N \odot M \rangle \xrightarrow {\lambda _{\mathrm{esh}}} \langle P \odot (N \odot M) \rangle \! \rangle  \]
+</div>
+<p> equals the composite </p>
+<div class="displaymath" id="a0000000056">
+  \begin{align*}  \langle \! \langle (M \odot N) \odot P \rangle & \xrightarrow {\langle \! \langle \mathfrak {a} \rangle } \langle \! \langle M \odot (N \odot P) \rangle \xrightarrow {\kappa _{\mathrm{csh}}} \langle M \rangle \otimes \langle \! \langle N \odot P \rangle \! \rangle \xrightarrow {\mathrm{id} \otimes \theta } \langle M \rangle \otimes \langle \! \langle P \odot N \rangle \! \rangle \\ & \xrightarrow {\gamma } \langle \! \langle P \odot N \rangle \! \rangle \otimes \langle M \rangle \xrightarrow {\lambda _{\mathrm{esh}}} \langle (P \odot N) \odot M \rangle \! \rangle \xrightarrow {\langle \mathfrak {a} \rangle \! \rangle } \langle P \odot (N \odot M) \rangle \! \rangle . \end{align*}
+</div>
+</dd>
+</dl>
+<p> We refer to condition (2) as the <em>umbra square</em>. </p>
 
   </div>
 </div>
@@ -386,7 +468,7 @@
     Theorem
     </span>
     <span class="theorem_thmlabel">2.5</span>
-    <span class="theorem_thmtitle">Iterated traces commute for an umbra (paper: Theorem 5.5)</span>
+    <span class="theorem_thmtitle">Iterated traces commute for an umbra [CP, Theorem 5.5]</span>
     <div class="thm_header_extras">
 
     
@@ -396,7 +478,7 @@
 
     <a class="icon proof" href="chap-umbra.html#thm_main_umbra">#</a>
     
-    <a class="icon proof" href="chap-umbra.html#a0000000011"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="chap-umbra.html#a0000000057"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -463,14 +545,27 @@
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <p>    <b class="bfseries">In the paper.</b> If (⟨−⟩,⟨⟨−⟩⟩,⟨⟨−⟩,⟨−⟩⟩) is an umbra on a bicategory B, M is left dualizable and N is right dualizable in B(A,A) and φ : M ⊙ N → N ⊙ M is a 2-cell in B then tr(⟨N⟩ --tr_M(φ)--&gt; ⟨N⟩) = tr(⟨⟨M⟩⟩ --tr_N(φ)--&gt; ⟨⟨M⟩⟩). </p>
-<p><b class="bfseries">As formalized.</b> Let (⟨−⟩, ⟨⟨−⟩⟩, ⟨⟨−⟩, ⟨−⟩⟩) be an umbra (Definition 5.3) on a bicategory B valued in a symmetric monoidal category (T, ⊗, I, γ). Let A be a 0-cell, M ∈ B(A, A) left dualizable, i.e. (*M, M) is a dual pair for some *M ∈ B(A, A) with η_M : U_A → *M ⊙ M and ε_M : M ⊙ *M → U_A (Definition 2.9), N ∈ B(A, A) right dualizable, i.e. (N, N*) is a dual pair for some N* ∈ B(A, A) with η_N : U_A → N ⊙ N* and ε_N : N* ⊙ N → U_A, and φ : M ⊙ N → N ⊙ M a 2-cell. Then tr(tr_M(φ) : ⟨N⟩ → ⟨N⟩) = tr(tr_N(φ) : ⟨⟨M⟩⟩ → ⟨⟨M⟩⟩) in T(I, I). Here tr_M(φ) : ⟨N⟩ → ⟨N⟩ is the twisted trace of φ with respect to the left dualizable M (the left-dual counterpart of Definition 2.14, def_twisted_trace_left_dual, with the dual pair (*M, M) and P = Q = N), computed with the shadow ⟨−⟩ of the umbra; tr_N(φ) : ⟨⟨M⟩⟩ → ⟨⟨M⟩⟩ is the twisted trace of Definition 2.14 with respect to the right dualizable N (dual pair (N, N*), P = Q = M), computed with the shadow ⟨⟨−⟩⟩ of the umbra; and the outer traces tr are traces in the symmetric monoidal category T (def_symmetric_monoidal_trace; Dold–Puppe, [PS13, Definition 2.2]) with respect to the dual pairs of Lemma 5.2: the left-hand trace with respect to (⟨N⟩, ⟨⟨N*⟩⟩, c_N, e_N), the dual pair Lemma 5.2 gives for (N, N*); the right-hand trace with respect to (⟨*M⟩, ⟨⟨M⟩⟩, c_M, e_M), the dual pair Lemma 5.2 gives for (*M, M), of which ⟨⟨M⟩⟩ is the second member, so that tr(tr_N(φ)) = e_M ∘ γ ∘ (id_{⟨*M⟩} ⊗ tr_N(φ)) ∘ c_M, the trace with respect to the flipped pair (⟨⟨M⟩⟩, ⟨*M⟩, γ ∘ c_M, e_M ∘ γ). </p>
-<p>The equality holds for every choice of the duality data (*M, η_M, ε_M) and (N*, η_N, ε_N). </p>
-<p><small class="small"><i class="itshape">Source.</i> Campbell-Ponto: Theorem 5.5 (thm:main_umbra), Section 5, line 936; proof lines 942-951 and Figure fig:commuting_traces (II-main_umbra_diagram.tex), the central square eq:big_square <i class="itshape">Lean module.</i> <span class="ttfamily">Cattrace.Targets.MainUmbra</span>.</small> </p>
+  <p>    Let \((\langle {-} \rangle , \langle \! \langle {-} \rangle \! \rangle , \langle \! \langle {-} \rangle , \langle {-} \rangle \! \rangle )\) be an umbra on a bicategory \(\mathcal{B}\) valued in a symmetric monoidal category \((\mathcal{T}, \otimes , \mathbf{1})\) with symmetry \(\gamma \) (Definition&#160;<a href="chap-umbra.html#def_umbra">2.4</a>). Let \(A\) be a 0-cell and let \(M, N \in \mathcal{B}(A, A)\) be 1-cells such that \(M\) is left dualizable and \(N\) is right dualizable in \(\mathcal{B}(A, A)\): there are dual pairs \(({}^{*}M, M)\) and \((N, N^{*})\) of 1-cells in \(\mathcal{B}(A, A)\) (Definition&#160;<a href="chap-duality.html#def_dual_pair">1.3</a>), with coevaluations and evaluations </p>
+<div class="displaymath" id="a0000000058">
+  \[  \eta _M \colon U_A \Rightarrow {}^{*}M \odot M , \quad \varepsilon _M \colon M \odot {}^{*}M \Rightarrow U_A , \quad \eta _N \colon U_A \Rightarrow N \odot N^{*} , \quad \varepsilon _N \colon N^{*} \odot N \Rightarrow U_A .  \]
+</div>
+<p> Let \(\varphi \colon M \odot N \Rightarrow N \odot M\) be a 2-cell. Then </p>
+<div class="displaymath" id="a0000000059">
+  \[  \operatorname {tr}\bigl( \operatorname {tr}_M(\varphi ) \colon \langle N \rangle \to \langle N \rangle \bigr) = \operatorname {tr}\bigl( \operatorname {tr}_N(\varphi ) \colon \langle \! \langle M \rangle \! \rangle \to \langle \! \langle M \rangle \! \rangle \bigr)  \]
+</div>
+<p> as endomorphisms of \(\mathbf{1}\) in \(\mathcal{T}\), for every choice of the two dual pairs. Here the terms have the following meaning. </p>
+<ul class="itemize">
+  <li><p>\(\operatorname {tr}_M(\varphi )\) is the twisted trace of \(\varphi \) with respect to the left dualizable 1-cell \(M\) (Definition&#160;<a href="chap-duality.html#def_twisted_trace_left_dual">1.7</a>, for the dual pair \(({}^{*}M, M)\) and \(P = Q = N\)), formed with the shadow \(\langle {-} \rangle \). </p>
+</li>
+  <li><p>\(\operatorname {tr}_N(\varphi )\) is the twisted trace of \(\varphi \) with respect to the right dualizable 1-cell \(N\) (Definition&#160;<a href="chap-duality.html#def_twisted_trace">1.6</a>, for the dual pair \((N, N^{*})\) and \(P = Q = M\)), formed with the shadow \(\langle \! \langle {-} \rangle \! \rangle \). </p>
+</li>
+  <li><p>The outer traces are traces in \(\mathcal{T}\) (Definition&#160;<a href="chap-duality.html#def_symmetric_monoidal_trace">1.2</a>) with respect to the dual pairs of Definition&#160;<a href="chap-umbra.html#def_penumbra_dual_pair">2.2</a>. On the left it is the trace of an endomorphism of the first member of the dual pair \((\langle N \rangle , \langle \! \langle N^{*} \rangle \! \rangle )\) associated with \((N, N^{*})\). On the right it is the trace of an endomorphism of the second member of the dual pair \((\langle {}^{*}M \rangle , \langle \! \langle M \rangle \! \rangle )\) associated with \(({}^{*}M, M)\). </p>
+</li>
+</ul>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000011">
+<div class="proof_wrapper" id="a0000000057">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -478,43 +573,36 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> The steps follow the cited source. </p>
-<ol class="enumerate">
-  <li><p>Data and conventions. Fix the umbra, the 0-cell A, the dual pairs (*M, M) with η_M : U_A → *M ⊙ M, ε_M : M ⊙ *M → U_A and (N, N*) with η_N : U_A → N ⊙ N*, ε_N : N* ⊙ N → U_A (Definition 2.9: M left dualizable means M is the right dual of some *M; N right dualizable means N has a right dual N*), and φ : M ⊙ N → N ⊙ M; all 1-cells lie in B(A, A). Write κ for κ_⟨⟨ : ⟨⟨X ⊙ Y⟩ → ⟨X⟩ ⊗ ⟨⟨Y⟩⟩ (subscripts κ_{X,Y} when needed; the paper’s \spl, called κ_csh in def_penumbra), λ for λ_⟩⟩ : ⟨⟨X⟩⟩ ⊗ ⟨Y⟩ → ⟨X ⊙ Y⟩⟩ (\uspl, λ_esh in def_penumbra), ι for ι_⟨⟨ : I → ⟨⟨U_A⟩ (\iunit, ι_csh), ι’ for ι_⟩⟩ : ⟨U_A⟩⟩ → I (\ounit, ι_esh) (the only structure maps of the penumbra that occur), θ for the shadow isomorphisms of ⟨−⟩ and of ⟨⟨−⟩⟩, γ for the symmetry of T, a, l, r for the associator and unitors of B, X ◁ f = id_X ⊙ f, f ▷ Y = f ⊙ id_Y. Coherence convention: the paper writes composites such as *M ⊙ M ⊙ N ⊙ N* without parentheses and suppresses a, l, r and the coherence isomorphisms of T. </p>
-<p>Below every composite of 1-cells is parenthesized as the structure map applied to it requires, the passages between parenthesizations are the invertible natural coherence 2-cells of B, and two composites of coherence isomorphisms with the same source and target are equal (coherence for bicategories and monoidal categories). Every naturality statement used below applies to the coherence 2-cells too, since they are 2-cells of B(A, A). </p>
-</li>
-  <li><p>The outer dual pairs (the dashed arrows I ⇢ ⟨N⟩ ⊗ ⟨⟨N*⟩⟩, I ⇢ ⟨*M⟩ ⊗ ⟨⟨M⟩⟩, ⟨⟨N*⟩⟩ ⊗ ⟨N⟩ ⇢ I and ⟨⟨M⟩⟩ ⊗ ⟨*M⟩ ⇢ I of Figure 5.6, each defined as the composite of the solid arrows beside it, so these four regions commute by definition). By Lemma 5.2 applied to the dual pair (N, N*) (all in B(A, A)), (⟨N⟩, ⟨⟨N*⟩⟩) is a dual pair in T with coevaluation c_N := κ_{N,N*} ∘ ⟨⟨η_N⟩ ∘ ι : I → ⟨⟨U_A⟩ → ⟨⟨N ⊙ N*⟩ → ⟨N⟩ ⊗ ⟨⟨N*⟩⟩ and evaluation e_N := ι’ ∘ ⟨ε_N⟩⟩ ∘ λ_{N*,N} : ⟨⟨N*⟩⟩ ⊗ ⟨N⟩ → ⟨N* ⊙ N⟩⟩ → ⟨U_A⟩⟩ → I. By Lemma 5.2 applied to (*M, M), (⟨*M⟩, ⟨⟨M⟩⟩) is a dual pair in T with coevaluation c_M := κ_{*M,M} ∘ ⟨⟨η_M⟩ ∘ ι : I → ⟨⟨U_A⟩ → ⟨⟨*M ⊙ M⟩ → ⟨*M⟩ ⊗ ⟨⟨M⟩⟩ and evaluation e_M := ι’ ∘ ⟨ε_M⟩⟩ ∘ λ_{M,*M} : ⟨⟨M⟩⟩ ⊗ ⟨*M⟩ → ⟨M ⊙ *M⟩⟩ → ⟨U_A⟩⟩ → I. </p>
-</li>
-  <li><p>The two twisted traces (the dashed arrows tr_M(φ) ⊗ id and id ⊗ tr_N(φ) of Figure 5.6, each the composite of the column of solid arrows beside it, so these two regions commute by definition). tr_M(φ) : ⟨N⟩ → ⟨N⟩ is the twisted trace of φ with respect to the left dualizable M (def_twisted_trace_left_dual with dual pair (*M, M), P = Q = N, ψ = φ), computed with the shadow ⟨−⟩: tr_M(φ) = ⟨r_N⟩ ∘ ⟨N ◁ ε_M⟩ ∘ ⟨a_{N,M,*M}⟩ ∘ θ_{*M, N ⊙ M} ∘ ⟨*M ◁ φ⟩ ∘ ⟨a_{*M,M,N}⟩ ∘ ⟨η_M ▷ N⟩ ∘ ⟨l_N^{-1}⟩, the composite ⟨N⟩ → ⟨U_A ⊙ N⟩ → ⟨(*M ⊙ M) ⊙ N⟩ → ⟨*M ⊙ (M ⊙ N)⟩ → ⟨*M ⊙ (N ⊙ M)⟩ → ⟨(N ⊙ M) ⊙ *M⟩ → ⟨N ⊙ (M ⊙ *M)⟩ → ⟨N ⊙ U_A⟩ → ⟨N⟩. tr_N(φ) : ⟨⟨M⟩⟩ → ⟨⟨M⟩⟩ is the twisted trace of Definition 2.14 with respect to the right dualizable N (dual pair (N, N*), P = Q = M), computed with the shadow ⟨⟨−⟩⟩: tr_N(φ) = ⟨⟨l_M⟩⟩ ∘ ⟨⟨ε_N ▷ M⟩⟩ ∘ ⟨⟨a^{-1}_{N*,N,M}⟩⟩ ∘ θ_{N ⊙ M, N*} ∘ ⟨⟨φ ▷ N*⟩⟩ ∘ ⟨⟨a^{-1}_{M,N,N*}⟩⟩ ∘ ⟨⟨M ◁ η_N⟩⟩ ∘ ⟨⟨r_M^{-1}⟩⟩, the composite ⟨⟨M⟩⟩ → ⟨⟨M ⊙ U_A⟩⟩ → ⟨⟨M ⊙ (N ⊙ N*)⟩⟩ → ⟨⟨(M ⊙ N) ⊙ N*⟩⟩ → ⟨⟨(N ⊙ M) ⊙ N*⟩⟩ → ⟨⟨N* ⊙ (N ⊙ M)⟩⟩ → ⟨⟨(N* ⊙ N) ⊙ M⟩⟩ → ⟨⟨U_A ⊙ M⟩⟩ → ⟨⟨M⟩⟩. (In Figure 5.6 the arrow ⟨N ⊙ M ⊙ *M⟩ ⊗ ⟨⟨N*⟩⟩ → ⟨N⟩ ⊗ ⟨⟨N*⟩⟩ is labeled ⟨id ⊗ ε_M⟩ ⊗ id; the ⊗ inside the shadow is a typo for ⊙, as the types show.) </p>
-</li>
-  <li><p>The two outer traces. LHS := tr(tr_M(φ)) is the trace in T of the endomorphism tr_M(φ) of ⟨N⟩ with respect to the dual pair (⟨N⟩, ⟨⟨N*⟩⟩, c_N, e_N): LHS = e_N ∘ γ_{⟨N⟩,⟨⟨N*⟩⟩} ∘ (tr_M(φ) ⊗ id) ∘ c_N (the left column of Figure 5.6: I ⇢ ⟨N⟩ ⊗ ⟨⟨N*⟩⟩ ⇢ ⟨N⟩ ⊗ ⟨⟨N*⟩⟩ → (γ) ⟨⟨N*⟩⟩ ⊗ ⟨N⟩ ⇢ I). RHS := tr(tr_N(φ)) is the trace of the endomorphism tr_N(φ) of ⟨⟨M⟩⟩, the second member of the dual pair (⟨*M⟩, ⟨⟨M⟩⟩, c_M, e_M), i.e. the trace with respect to the flipped dual pair (⟨⟨M⟩⟩, ⟨*M⟩, γ ∘ c_M, e_M ∘ γ) (mathlib_exact_pairing_swap, with (β_ Y X).inv = (β_ X Y).hom in a symmetric category): RHS = (e_M ∘ γ_{⟨*M⟩,⟨⟨M⟩⟩}) ∘ γ_{⟨⟨M⟩⟩,⟨*M⟩} ∘ (tr_N(φ) ⊗ id) ∘ (γ_{⟨*M⟩,⟨⟨M⟩⟩} ∘ c_M) = e_M ∘ (tr_N(φ) ⊗ id) ∘ γ_{⟨*M⟩,⟨⟨M⟩⟩} ∘ c_M = e_M ∘ γ_{⟨*M⟩,⟨⟨M⟩⟩} ∘ (id ⊗ tr_N(φ)) ∘ c_M, by γ_{X,Y} ∘ γ_{Y,X} = id (symmetry) and (g ⊗ id) ∘ γ_{X,Y} = γ_{X,Y} ∘ (id ⊗ g) (naturality of γ). This is the right column of Figure 5.6: I ⇢ ⟨*M⟩ ⊗ ⟨⟨M⟩⟩ ⇢ ⟨*M⟩ ⊗ ⟨⟨M⟩⟩ → (γ) ⟨⟨M⟩⟩ ⊗ ⟨*M⟩ ⇢ I. </p>
-<p>The theorem claims LHS = RHS in T(I, I). </p>
-</li>
-  <li><p>Expanding with the functoriality of ⊗. Since − ⊗ ⟨⟨N*⟩⟩ and ⟨*M⟩ ⊗ − are functors, tr_M(φ) ⊗ id is the composite of the eight factors of tr_M(φ) each tensored with id, and id ⊗ tr_N(φ) likewise. With steps 2-4: LHS = ι’ ∘ ⟨ε_N⟩⟩ ∘ λ_{N*,N} ∘ γ ∘ (⟨r_N⟩ ⊗ id) ∘ (⟨N ◁ ε_M⟩ ⊗ id) ∘ (⟨a⟩ ⊗ id) ∘ (θ_{*M,N⊙M} ⊗ id) ∘ (⟨*M ◁ φ⟩ ⊗ id) ∘ (⟨a⟩ ⊗ id) ∘ (⟨η_M ▷ N⟩ ⊗ id) ∘ (⟨l_N^{-1}⟩ ⊗ id) ∘ κ_{N,N*} ∘ ⟨⟨η_N⟩ ∘ ι, and RHS = ι’ ∘ ⟨ε_M⟩⟩ ∘ λ_{M,*M} ∘ γ ∘ (id ⊗ ⟨⟨l_M⟩⟩) ∘ (id ⊗ ⟨⟨ε_N ▷ M⟩⟩) ∘ (id ⊗ ⟨⟨a^{-1}⟩⟩) ∘ (id ⊗ θ_{N⊙M,N*}) ∘ (id ⊗ ⟨⟨φ ▷ N*⟩⟩) ∘ (id ⊗ ⟨⟨a^{-1}⟩⟩) ∘ (id ⊗ ⟨⟨M ◁ η_N⟩⟩) ∘ (id ⊗ ⟨⟨r_M^{-1}⟩⟩) ∘ κ_{*M,M} ∘ ⟨⟨η_M⟩ ∘ ι. </p>
-</li>
-  <li><p>Naturality of κ, the two squares below the central region (vertices ⟨⟨N ⊙ N*⟩, ⟨⟨*M ⊙ M ⊙ N ⊙ N*⟩, ⟨*M ⊙ M ⊙ N⟩ ⊗ ⟨⟨N*⟩⟩, ⟨N⟩ ⊗ ⟨⟨N*⟩⟩ and ⟨⟨*M ⊙ M⟩, ⟨⟨*M ⊙ M ⊙ N ⊙ N*⟩, ⟨*M⟩ ⊗ ⟨⟨M ⊙ N ⊙ N*⟩⟩, ⟨*M⟩ ⊗ ⟨⟨M⟩⟩ in Figure 5.6; ’commute by naturality of the penumbra structure maps’). κ_{X,Y} : ⟨⟨X ⊙ Y⟩ → ⟨X⟩ ⊗ ⟨⟨Y⟩⟩ is natural in X and in Y: for 2-cells f : X → X’ and g : Y → Y’ of B(A, A), (⟨f⟩ ⊗ id) ∘ κ_{X,Y} = κ_{X’,Y} ∘ ⟨⟨f ▷ Y⟩ and (id ⊗ ⟨⟨g⟩⟩) ∘ κ_{X,Y} = κ_{X,Y’} ∘ ⟨⟨X ◁ g⟩. Applied three times in the first variable with Y = N* and f = l_N^{-1} : N → U_A ⊙ N, f = η_M ▷ N : U_A ⊙ N → (*M ⊙ M) ⊙ N, f = a_{*M,M,N}: (⟨a⟩ ⊗ id) ∘ (⟨η_M ▷ N⟩ ⊗ id) ∘ (⟨l_N^{-1}⟩ ⊗ id) ∘ κ_{N,N*} = κ_{*M⊙(M⊙N), N*} ∘ ⟨⟨a ▷ N*⟩ ∘ ⟨⟨(η_M ▷ N) ▷ N*⟩ ∘ ⟨⟨l_N^{-1} ▷ N*⟩. Applied three times in the second variable with X = *M and g = r_M^{-1} : M → M ⊙ U_A, g = M ◁ η_N, g = a^{-1}_{M,N,N*}: (id ⊗ ⟨⟨a^{-1}⟩⟩) ∘ (id ⊗ ⟨⟨M ◁ η_N⟩⟩) ∘ (id ⊗ ⟨⟨r_M^{-1}⟩⟩) ∘ κ_{*M,M} = κ_{*M,(M⊙N)⊙N*} ∘ ⟨⟨*M ◁ a^{-1}⟩ ∘ ⟨⟨*M ◁ (M ◁ η_N)⟩ ∘ ⟨⟨*M ◁ r_M^{-1}⟩. </p>
-</li>
-  <li><p>Naturality of κ, the two squares with vertices ⟨⟨*M ⊙ M ⊙ N ⊙ N*⟩ and ⟨⟨*M ⊙ N ⊙ M ⊙ N*⟩. In the first variable with Y = N* and f = *M ◁ φ : *M ⊙ (M ⊙ N) → *M ⊙ (N ⊙ M): (⟨*M ◁ φ⟩ ⊗ id) ∘ κ_{*M⊙(M⊙N), N*} = κ_{*M⊙(N⊙M), N*} ∘ ⟨⟨(*M ◁ φ) ▷ N*⟩. In the second variable with X = *M and g = φ ▷ N* : (M ⊙ N) ⊙ N* → (N ⊙ M) ⊙ N*: (id ⊗ ⟨⟨φ ▷ N*⟩⟩) ∘ κ_{*M,(M⊙N)⊙N*} = κ_{*M,(N⊙M)⊙N*} ∘ ⟨⟨*M ◁ (φ ▷ N*)⟩. </p>
-</li>
-  <li><p>The two paths from ⟨⟨U_A⟩ to ⟨⟨*M ⊙ N ⊙ M ⊙ N*⟩ agree (the region of Figure 5.6 with vertices ⟨⟨U_A⟩, ⟨⟨N ⊙ N*⟩, ⟨⟨*M ⊙ M⟩, ⟨⟨*M ⊙ M ⊙ N ⊙ N*⟩, which the paper’s text does not single out; it commutes by the interchange law, not by naturality of the penumbra maps). </p>
-<p>Claim: ⟨⟨a_{*M, N⊙M, N*}⟩ ∘ ⟨⟨(*M ◁ φ) ▷ N*⟩ ∘ ⟨⟨a_{*M,M,N} ▷ N*⟩ ∘ ⟨⟨(η_M ▷ N) ▷ N*⟩ ∘ ⟨⟨l_N^{-1} ▷ N*⟩ ∘ ⟨⟨η_N⟩ = ⟨⟨*M ◁ (φ ▷ N*)⟩ ∘ ⟨⟨*M ◁ a^{-1}_{M,N,N*}⟩ ∘ ⟨⟨*M ◁ (M ◁ η_N)⟩ ∘ ⟨⟨*M ◁ r_M^{-1}⟩ ∘ ⟨⟨η_M⟩ as maps ⟨⟨U_A⟩ → ⟨⟨*M ⊙ ((N ⊙ M) ⊙ N*)⟩. Since ⟨⟨−⟩ is a functor, it suffices to prove the equality of the corresponding 2-cells U_A → *M ⊙ ((N ⊙ M) ⊙ N*) in B(A, A). By naturality of a, a_{*M,N⊙M,N*} ∘ ((*M ◁ φ) ▷ N*) = (*M ◁ (φ ▷ N*)) ∘ a_{*M,M⊙N,N*}, so it suffices to show a_{*M,M⊙N,N*} ∘ (a_{*M,M,N} ▷ N*) ∘ ((η_M ▷ N) ▷ N*) ∘ (l_N^{-1} ▷ N*) ∘ η_N = (*M ◁ a^{-1}_{M,N,N*}) ∘ (*M ◁ (M ◁ η_N)) ∘ (*M ◁ r_M^{-1}) ∘ η_M as 2-cells U_A → *M ⊙ ((M ⊙ N) ⊙ N*). Both sides equal the composite U_A → (l_{U_A}^{-1} = r_{U_A}^{-1}) U_A ⊙ U_A → (η_M ⊙ η_N) (*M ⊙ M) ⊙ (N ⊙ N*) → (coherence isomorphism) *M ⊙ ((M ⊙ N) ⊙ N*). Left side: by naturality of a and of l, ((η_M ▷ N) ▷ N*) ∘ (l_N^{-1} ▷ N*) ∘ η_N = a^{-1}_{*M⊙M,N,N*} ∘ (η_M ▷ (N ⊙ N*)) ∘ (U_A ◁ η_N) ∘ l_{U_A}^{-1} (the coherence 2-cell (l_N^{-1} ▷ N*) equals a^{-1}_{U_A,N,N*} ∘ l^{-1}_{N⊙N*} by the triangle axiom), and (η_M ▷ (N ⊙ N*)) ∘ (U_A ◁ η_N) = η_M ⊙ η_N by the interchange law. </p>
-<p>Right side: by naturality of a and of r, (*M ◁ (M ◁ η_N)) ∘ (*M ◁ r_M^{-1}) ∘ η_M = a_{*M,M,N⊙N*} ∘ ((*M ⊙ M) ◁ η_N) ∘ ((η_M) ▷ U_A) ∘ r_{U_A}^{-1} (the coherence 2-cell *M ◁ r_M^{-1} equals a_{*M,M,U_A} ∘ r^{-1}_{*M⊙M} by the triangle axiom), and ((*M ⊙ M) ◁ η_N) ∘ (η_M ▷ U_A) = η_M ⊙ η_N by the interchange law. Finally l_{U_A} = r_{U_A} (unitors of the unit 1-cell agree), and the two remaining composites of associators from (*M ⊙ M) ⊙ (N ⊙ N*) to *M ⊙ ((M ⊙ N) ⊙ N*) agree by coherence. Hence, after step 7, ⟨⟨a_{*M,N⊙M,N*}⟩ ∘ (the bottom part of LHS from ι up to and including ⟨⟨(*M ◁ φ) ▷ N*⟩) equals the bottom part of RHS from ι up to and including ⟨⟨*M ◁ (φ ▷ N*)⟩. </p>
-</li>
-  <li><p>The central square: condition (ii) of the umbra, equation (5.4), with (M, N, P) := (*M, N ⊙ M, N*): ⟨a^{-1}_{N*,N⊙M,*M}⟩⟩ ∘ λ_{N*,(N⊙M)⊙*M} ∘ γ ∘ (θ_{*M, N⊙M} ⊗ id_{⟨⟨N*⟩⟩}) ∘ κ_{*M⊙(N⊙M), N*} = λ_{N*⊙(N⊙M), *M} ∘ γ ∘ (id_{⟨*M⟩} ⊗ θ_{N⊙M, N*}) ∘ κ_{*M, (N⊙M)⊙N*} ∘ ⟨⟨a_{*M, N⊙M, N*}⟩ as maps ⟨⟨(*M ⊙ (N ⊙ M)) ⊙ N*⟩ → ⟨(N* ⊙ (N ⊙ M)) ⊙ *M⟩⟩ (def_umbra states (5.4) with the associator ⟨a⟩⟩ on the right-hand leg instead of ⟨a^{-1}⟩⟩ on the left-hand leg; the two forms are equivalent since ⟨a⟩⟩ is an isomorphism). In Figure 5.6 this is the large central region, with vertices ⟨⟨*M ⊙ N ⊙ M ⊙ N*⟩, ⟨*M ⊙ N ⊙ M⟩ ⊗ ⟨⟨N*⟩⟩, ⟨N ⊙ M ⊙ *M⟩ ⊗ ⟨⟨N*⟩⟩, ⟨⟨N*⟩⟩ ⊗ ⟨N ⊙ M ⊙ *M⟩, ⟨N* ⊙ N ⊙ M ⊙ *M⟩⟩, ⟨⟨N* ⊙ N ⊙ M⟩⟩ ⊗ ⟨*M⟩, ⟨*M⟩ ⊗ ⟨⟨N* ⊙ N ⊙ M⟩⟩, ⟨*M⟩ ⊗ ⟨⟨N ⊙ M ⊙ N*⟩⟩ (’The large central square is Eq. (5.4)’). </p>
-</li>
-  <li><p>Naturality of γ, the two squares of Figure 5.6 with two γ edges (vertices ⟨N ⊙ M ⊙ *M⟩ ⊗ ⟨⟨N*⟩⟩, ⟨N⟩ ⊗ ⟨⟨N*⟩⟩, ⟨⟨N*⟩⟩ ⊗ ⟨N⟩, ⟨⟨N*⟩⟩ ⊗ ⟨N ⊙ M ⊙ *M⟩ and ⟨*M⟩ ⊗ ⟨⟨N* ⊙ N ⊙ M⟩⟩, ⟨*M⟩ ⊗ ⟨⟨M⟩⟩, ⟨⟨M⟩⟩ ⊗ ⟨*M⟩, ⟨⟨N* ⊙ N ⊙ M⟩⟩ ⊗ ⟨*M⟩). γ_{X,Y} is natural: γ ∘ (f ⊗ id) = (id ⊗ f) ∘ γ and γ ∘ (id ⊗ g) = (g ⊗ id) ∘ γ. Hence γ ∘ (⟨r_N⟩ ⊗ id) ∘ (⟨N ◁ ε_M⟩ ⊗ id) ∘ (⟨a⟩ ⊗ id) = (id ⊗ ⟨r_N⟩) ∘ (id ⊗ ⟨N ◁ ε_M⟩) ∘ (id ⊗ ⟨a⟩) ∘ γ on ⟨(N ⊙ M) ⊙ *M⟩ ⊗ ⟨⟨N*⟩⟩, and γ ∘ (id ⊗ ⟨⟨l_M⟩⟩) ∘ (id ⊗ ⟨⟨ε_N ▷ M⟩⟩) ∘ (id ⊗ ⟨⟨a^{-1}⟩⟩) = (⟨⟨l_M⟩⟩ ⊗ id) ∘ (⟨⟨ε_N ▷ M⟩⟩ ⊗ id) ∘ (⟨⟨a^{-1}⟩⟩ ⊗ id) ∘ γ on ⟨*M⟩ ⊗ ⟨⟨N* ⊙ (N ⊙ M)⟩⟩. (In Figure 5.6 the arrow ⟨⟨N* ⊙ N ⊙ M⟩⟩ ⊗ ⟨*M⟩ → ⟨⟨M⟩⟩ ⊗ ⟨*M⟩ is labeled ⟨⟨ε_N ⊙ id⟩⟩ ⊙ id; the outer ⊙ is a typo for ⊗.) </p>
-</li>
-  <li><p>Naturality of λ, the two squares of Figure 5.6 adjacent to ⟨N* ⊙ N ⊙ M ⊙ *M⟩⟩ (vertices ⟨⟨N*⟩⟩ ⊗ ⟨N ⊙ M ⊙ *M⟩, ⟨N* ⊙ N ⊙ M ⊙ *M⟩⟩, ⟨N* ⊙ N⟩⟩, ⟨⟨N*⟩⟩ ⊗ ⟨N⟩ and ⟨⟨N* ⊙ N ⊙ M⟩⟩ ⊗ ⟨*M⟩, ⟨N* ⊙ N ⊙ M ⊙ *M⟩⟩, ⟨M ⊙ *M⟩⟩, ⟨⟨M⟩⟩ ⊗ ⟨*M⟩; ’naturality of the penumbra structure maps’). λ_{X,Y} : ⟨⟨X⟩⟩ ⊗ ⟨Y⟩ → ⟨X ⊙ Y⟩⟩ is natural in X and Y: for f : X → X’, g : Y → Y’, λ_{X’,Y} ∘ (⟨⟨f⟩⟩ ⊗ id) = ⟨f ▷ Y⟩⟩ ∘ λ_{X,Y} and λ_{X,Y’} ∘ (id ⊗ ⟨g⟩) = ⟨X ◁ g⟩⟩ ∘ λ_{X,Y}. In the second variable with X = N* and g = a_{N,M,*M}, g = N ◁ ε_M, g = r_N: λ_{N*,N} ∘ (id ⊗ ⟨r_N⟩) ∘ (id ⊗ ⟨N ◁ ε_M⟩) ∘ (id ⊗ ⟨a⟩) = ⟨N* ◁ r_N⟩⟩ ∘ ⟨N* ◁ (N ◁ ε_M)⟩⟩ ∘ ⟨N* ◁ a⟩⟩ ∘ λ_{N*,(N⊙M)⊙*M}. In the first variable with Y = *M and f = a^{-1}_{N*,N,M}, f = ε_N ▷ M, f = l_M: λ_{M,*M} ∘ (⟨⟨l_M⟩⟩ ⊗ id) ∘ (⟨⟨ε_N ▷ M⟩⟩ ⊗ id) ∘ (⟨⟨a^{-1}⟩⟩ ⊗ id) = ⟨l_M ▷ *M⟩⟩ ∘ ⟨(ε_N ▷ M) ▷ *M⟩⟩ ∘ ⟨a^{-1} ▷ *M⟩⟩ ∘ λ_{N*⊙(N⊙M), *M}. </p>
-</li>
-  <li><p>The two paths from ⟨N* ⊙ N ⊙ M ⊙ *M⟩⟩ to ⟨U_A⟩⟩ agree (the region of Figure 5.6 with vertices ⟨N* ⊙ N ⊙ M ⊙ *M⟩⟩, ⟨N* ⊙ N⟩⟩, ⟨M ⊙ *M⟩⟩, ⟨U_A⟩⟩; again by the interchange law). </p>
-<p>Claim: ⟨ε_N⟩⟩ ∘ ⟨N* ◁ r_N⟩⟩ ∘ ⟨N* ◁ (N ◁ ε_M)⟩⟩ ∘ ⟨N* ◁ a_{N,M,*M}⟩⟩ ∘ ⟨a^{-1}_{N*,N⊙M,*M}⟩⟩ = ⟨ε_M⟩⟩ ∘ ⟨l_M ▷ *M⟩⟩ ∘ ⟨(ε_N ▷ M) ▷ *M⟩⟩ ∘ ⟨a^{-1}_{N*,N,M} ▷ *M⟩⟩ as maps ⟨(N* ⊙ (N ⊙ M)) ⊙ *M⟩⟩ → ⟨U_A⟩⟩. Since ⟨−⟩⟩ is a functor, it suffices to prove the equality of the 2-cells (N* ⊙ (N ⊙ M)) ⊙ *M → U_A in B(A, A). Both equal l_{U_A} ∘ (ε_N ⊙ ε_M) ∘ (coherence isomorphism (N* ⊙ (N ⊙ M)) ⊙ *M → (N* ⊙ N) ⊙ (M ⊙ *M)). Left: by naturality of a, N* ◁ (N ◁ ε_M) composed with the associators equals (N* ⊙ N) ◁ ε_M conjugated by associators, so the left side is ε_N ∘ r_{N*⊙N} ∘ ((N* ⊙ N) ◁ ε_M) ∘ (coherence); by naturality of r, ε_N ∘ r_{N*⊙N} = r_{U_A} ∘ (ε_N ▷ U_A); by the interchange law (ε_N ▷ U_A) ∘ ((N* ⊙ N) ◁ ε_M) = ε_N ⊙ ε_M; and r_{U_A} = l_{U_A}. Right: by naturality of a, (ε_N ▷ M) ▷ *M composed with the associators equals ε_N ▷ (M ⊙ *M) conjugated by associators, so the right side is ε_M ∘ l_{M⊙*M} ∘ (ε_N ▷ (M ⊙ *M)) ∘ (coherence); by naturality of l, ε_M ∘ l_{M⊙*M} = l_{U_A} ∘ (U_A ◁ ε_M); by the interchange law (U_A ◁ ε_M) ∘ (ε_N ▷ (M ⊙ *M)) = ε_N ⊙ ε_M. </p>
-<p>The two coherence isomorphisms agree by coherence. </p>
-</li>
-  <li><p>Assembly (the diagram chase of Figure 5.6). From the expression of LHS in step 5: by step 6 (first part) and step 7 (first part), (⟨*M ◁ φ⟩ ⊗ id) ∘ (⟨a⟩ ⊗ id) ∘ (⟨η_M ▷ N⟩ ⊗ id) ∘ (⟨l_N^{-1}⟩ ⊗ id) ∘ κ_{N,N*} = κ_{*M⊙(N⊙M),N*} ∘ ⟨⟨(*M ◁ φ) ▷ N*⟩ ∘ ⟨⟨a ▷ N*⟩ ∘ ⟨⟨(η_M ▷ N) ▷ N*⟩ ∘ ⟨⟨l_N^{-1} ▷ N*⟩; by step 10 (first part) and step 11 (first part), λ_{N*,N} ∘ γ ∘ (⟨r_N⟩ ⊗ id) ∘ (⟨N ◁ ε_M⟩ ⊗ id) ∘ (⟨a⟩ ⊗ id) = ⟨N* ◁ r_N⟩⟩ ∘ ⟨N* ◁ (N ◁ ε_M)⟩⟩ ∘ ⟨N* ◁ a⟩⟩ ∘ λ_{N*,(N⊙M)⊙*M} ∘ γ. Hence LHS = ι’ ∘ ⟨ε_N⟩⟩ ∘ ⟨N* ◁ r_N⟩⟩ ∘ ⟨N* ◁ (N ◁ ε_M)⟩⟩ ∘ ⟨N* ◁ a⟩⟩ ∘ λ ∘ γ ∘ (θ_{*M,N⊙M} ⊗ id) ∘ κ ∘ ⟨⟨(*M ◁ φ) ▷ N*⟩ ∘ ⟨⟨a ▷ N*⟩ ∘ ⟨⟨(η_M ▷ N) ▷ N*⟩ ∘ ⟨⟨l_N^{-1} ▷ N*⟩ ∘ ⟨⟨η_N⟩ ∘ ι. Likewise, with the second parts of steps 6, 7, 10, 11: RHS = ι’ ∘ ⟨ε_M⟩⟩ ∘ ⟨l_M ▷ *M⟩⟩ ∘ ⟨(ε_N ▷ M) ▷ *M⟩⟩ ∘ ⟨a^{-1} ▷ *M⟩⟩ ∘ λ ∘ γ ∘ (id ⊗ θ_{N⊙M,N*}) ∘ κ ∘ ⟨⟨*M ◁ (φ ▷ N*)⟩ ∘ ⟨⟨*M ◁ a^{-1}⟩ ∘ ⟨⟨*M ◁ (M ◁ η_N)⟩ ∘ ⟨⟨*M ◁ r_M^{-1}⟩ ∘ ⟨⟨η_M⟩ ∘ ι. </p>
-<p>Insert ⟨⟨a^{-1}⟩ ∘ ⟨⟨a⟩ = id (a = a_{*M,N⊙M,N*}) and ⟨a⟩⟩ ∘ ⟨a^{-1}⟩⟩ = id (a = a_{N*,N⊙M,*M}) into LHS, on either side of the central part λ ∘ γ ∘ (θ ⊗ id) ∘ κ. By step 8, ⟨⟨a⟩ ∘ (bottom part of LHS) = (bottom part of RHS); by step 9, ⟨a^{-1}⟩⟩ ∘ λ ∘ γ ∘ (θ ⊗ id) ∘ κ = λ ∘ γ ∘ (id ⊗ θ) ∘ κ ∘ ⟨⟨a⟩, i.e. (central part of LHS, with the inserted coherence maps) = (central part of RHS); by step 12, (top part of LHS) ∘ ⟨a⟩⟩ ... precisely, ⟨ε_N⟩⟩ ∘ ⟨N* ◁ r_N⟩⟩ ∘ ⟨N* ◁ (N ◁ ε_M)⟩⟩ ∘ ⟨N* ◁ a⟩⟩ ∘ ⟨a^{-1}⟩⟩ = ⟨ε_M⟩⟩ ∘ ⟨l_M ▷ *M⟩⟩ ∘ ⟨(ε_N ▷ M) ▷ *M⟩⟩ ∘ ⟨a^{-1} ▷ *M⟩⟩, i.e. (top part of LHS) ∘ ⟨a^{-1}⟩⟩ = (top part of RHS). Composing: LHS = ι’ ∘ (top of LHS) ∘ ⟨a^{-1}⟩⟩ ∘ ⟨a⟩⟩ ∘ (central of LHS) ∘ ⟨⟨a^{-1}⟩ ∘ ⟨⟨a⟩ ∘ (bottom of LHS) = ι’ ∘ (top of RHS) ∘ [⟨a⟩⟩ ∘ (central of LHS) ∘ ⟨⟨a^{-1}⟩] ∘ (bottom of RHS), and the bracket equals (central of RHS) by step 9 (rearranged: ⟨a_{N*,N⊙M,*M}⟩⟩ ∘ λ ∘ γ ∘ (θ ⊗ id) ∘ κ ∘ ⟨⟨a^{-1}⟩ = λ ∘ γ ∘ (id ⊗ θ) ∘ κ, since ⟨a^{-1}⟩⟩ is inverse to ⟨a⟩⟩). </p>
-<p>Hence LHS = RHS. </p>
-</li>
-</ol>
+  <p> The proof is the diagram chase of [CP, Theorem 5.5]. Both sides are brought to a common shape, in which a 2-cell out of \(U_A\) under \(\langle \! \langle {-} \rangle \) is followed by the two legs of the umbra square and by a 2-cell into \(U_A\) under \(\langle {-} \rangle \! \rangle \); the three parts are then compared separately. </p>
+<p>By Definitions&#160;<a href="chap-duality.html#def_symmetric_monoidal_trace">1.2</a> and&#160;<a href="chap-umbra.html#def_penumbra_dual_pair">2.2</a>, the left-hand side is the composite </p>
+<div class="displaymath" id="a0000000060">
+  \begin{align*}  \mathbf{1} & \xrightarrow {\iota _{\mathrm{csh}}} \langle \! \langle U_A \rangle \xrightarrow {\langle \! \langle \eta _N \rangle } \langle \! \langle N \odot N^{*} \rangle \xrightarrow {\kappa _{\mathrm{csh}}} \langle N \rangle \otimes \langle \! \langle N^{*} \rangle \! \rangle \xrightarrow {\operatorname {tr}_M(\varphi ) \otimes \mathrm{id}} \langle N \rangle \otimes \langle \! \langle N^{*} \rangle \! \rangle \\ & \xrightarrow {\gamma } \langle \! \langle N^{*} \rangle \! \rangle \otimes \langle N \rangle \xrightarrow {\lambda _{\mathrm{esh}}} \langle N^{*} \odot N \rangle \! \rangle \xrightarrow {\langle \varepsilon _N \rangle \! \rangle } \langle U_A \rangle \! \rangle \xrightarrow {\iota _{\mathrm{esh}}} \mathbf{1} , \end{align*}
+</div>
+<p> and the right-hand side is the composite </p>
+<div class="displaymath" id="a0000000061">
+  \begin{align*}  \mathbf{1} & \xrightarrow {\iota _{\mathrm{csh}}} \langle \! \langle U_A \rangle \xrightarrow {\langle \! \langle \eta _M \rangle } \langle \! \langle {}^{*}M \odot M \rangle \xrightarrow {\kappa _{\mathrm{csh}}} \langle {}^{*}M \rangle \otimes \langle \! \langle M \rangle \! \rangle \xrightarrow {\mathrm{id} \otimes \operatorname {tr}_N(\varphi )} \langle {}^{*}M \rangle \otimes \langle \! \langle M \rangle \! \rangle \\ & \xrightarrow {\gamma } \langle \! \langle M \rangle \! \rangle \otimes \langle {}^{*}M \rangle \xrightarrow {\lambda _{\mathrm{esh}}} \langle M \odot {}^{*}M \rangle \! \rangle \xrightarrow {\langle \varepsilon _M \rangle \! \rangle } \langle U_A \rangle \! \rangle \xrightarrow {\iota _{\mathrm{esh}}} \mathbf{1} . \end{align*}
+</div>
+<p> By functoriality of \(\otimes \), the morphism \(\operatorname {tr}_M(\varphi ) \otimes \mathrm{id}\) is the composite of the eight morphisms that define \(\operatorname {tr}_M(\varphi )\), each tensored with the identity of \(\langle \! \langle N^{*} \rangle \! \rangle \), and similarly for \(\mathrm{id} \otimes \operatorname {tr}_N(\varphi )\). The seven of them that are images of 2-cells of \(\mathcal{B}(A, A)\) are moved away from the shadow isomorphism: the four before \(\theta \) are moved to the front by the naturality of \(\kappa _{\mathrm{csh}}\), and the three after \(\theta \) are moved to the end by the naturality of \(\gamma \) and of \(\lambda _{\mathrm{esh}}\). On the left-hand side this uses naturality in the first variable of \(\kappa _{\mathrm{csh}}\) and in the second variable of \(\lambda _{\mathrm{esh}}\); on the right-hand side the two variables are exchanged. The result is that the left-hand side equals </p>
+<div class="displaymath" id="a0000000062">
+  \[  \mathbf{1} \xrightarrow {\iota _{\mathrm{csh}}} \langle \! \langle U_A \rangle \xrightarrow {\langle \! \langle \beta _1 \rangle } \langle \! \langle ({}^{*}M \odot (N \odot M)) \odot N^{*} \rangle \xrightarrow {s_1} \langle N^{*} \odot ((N \odot M) \odot {}^{*}M) \rangle \! \rangle \xrightarrow {\langle \tau _1 \rangle \! \rangle } \langle U_A \rangle \! \rangle \xrightarrow {\iota _{\mathrm{esh}}} \mathbf{1}  \]
+</div>
+<p> and the right-hand side equals </p>
+<div class="displaymath" id="a0000000063">
+  \[  \mathbf{1} \xrightarrow {\iota _{\mathrm{csh}}} \langle \! \langle U_A \rangle \xrightarrow {\langle \! \langle \beta _2 \rangle } \langle \! \langle {}^{*}M \odot ((N \odot M) \odot N^{*}) \rangle \xrightarrow {s_2} \langle (N^{*} \odot (N \odot M)) \odot {}^{*}M \rangle \! \rangle \xrightarrow {\langle \tau _2 \rangle \! \rangle } \langle U_A \rangle \! \rangle \xrightarrow {\iota _{\mathrm{esh}}} \mathbf{1} ,  \]
+</div>
+<p> where \(s_1\) and \(s_2\) are the composites </p>
+<div class="displaymath" id="a0000000064">
+  \begin{align*}  s_1 & \colon \langle \! \langle ({}^{*}M \odot (N \odot M)) \odot N^{*} \rangle \xrightarrow {\kappa _{\mathrm{csh}}} \langle {}^{*}M \odot (N \odot M) \rangle \otimes \langle \! \langle N^{*} \rangle \! \rangle \xrightarrow {\theta \otimes \mathrm{id}} \langle (N \odot M) \odot {}^{*}M \rangle \otimes \langle \! \langle N^{*} \rangle \! \rangle \\ & \qquad \xrightarrow {\gamma } \langle \! \langle N^{*} \rangle \! \rangle \otimes \langle (N \odot M) \odot {}^{*}M \rangle \xrightarrow {\lambda _{\mathrm{esh}}} \langle N^{*} \odot ((N \odot M) \odot {}^{*}M) \rangle \! \rangle , \\ s_2 & \colon \langle \! \langle {}^{*}M \odot ((N \odot M) \odot N^{*}) \rangle \xrightarrow {\kappa _{\mathrm{csh}}} \langle {}^{*}M \rangle \otimes \langle \! \langle (N \odot M) \odot N^{*} \rangle \! \rangle \xrightarrow {\mathrm{id} \otimes \theta } \langle {}^{*}M \rangle \otimes \langle \! \langle N^{*} \odot (N \odot M) \rangle \! \rangle \\ & \qquad \xrightarrow {\gamma } \langle \! \langle N^{*} \odot (N \odot M) \rangle \! \rangle \otimes \langle {}^{*}M \rangle \xrightarrow {\lambda _{\mathrm{esh}}} \langle (N^{*} \odot (N \odot M)) \odot {}^{*}M \rangle \! \rangle , \end{align*}
+</div>
+<p> and \(\beta _1\), \(\beta _2\), \(\tau _1\), \(\tau _2\) are the following 2-cells of \(\mathcal{B}(A, A)\): </p>
+<div class="displaymath" id="a0000000065">
+  \begin{align*}  \beta _1 & \colon U_A \xrightarrow {\eta _N} N \odot N^{*} \xrightarrow {\mathfrak {l}^{-1} \odot N^{*}} (U_A \odot N) \odot N^{*} \xrightarrow {(\eta _M \odot N) \odot N^{*}} (({}^{*}M \odot M) \odot N) \odot N^{*} \\ & \qquad \xrightarrow {\mathfrak {a} \odot N^{*}} ({}^{*}M \odot (M \odot N)) \odot N^{*} \xrightarrow {({}^{*}M \odot \varphi ) \odot N^{*}} ({}^{*}M \odot (N \odot M)) \odot N^{*} , \\ \beta _2 & \colon U_A \xrightarrow {\eta _M} {}^{*}M \odot M \xrightarrow {{}^{*}M \odot \mathfrak {r}^{-1}} {}^{*}M \odot (M \odot U_A) \xrightarrow {{}^{*}M \odot (M \odot \eta _N)} {}^{*}M \odot (M \odot (N \odot N^{*})) \\ & \qquad \xrightarrow {{}^{*}M \odot \mathfrak {a}^{-1}} {}^{*}M \odot ((M \odot N) \odot N^{*}) \xrightarrow {{}^{*}M \odot (\varphi \odot N^{*})} {}^{*}M \odot ((N \odot M) \odot N^{*}) , \\ \tau _1 & \colon N^{*} \odot ((N \odot M) \odot {}^{*}M) \xrightarrow {N^{*} \odot \mathfrak {a}} N^{*} \odot (N \odot (M \odot {}^{*}M)) \xrightarrow {N^{*} \odot (N \odot \varepsilon _M)} N^{*} \odot (N \odot U_A) \\ & \qquad \xrightarrow {N^{*} \odot \mathfrak {r}} N^{*} \odot N \xrightarrow {\varepsilon _N} U_A , \\ \tau _2 & \colon (N^{*} \odot (N \odot M)) \odot {}^{*}M \xrightarrow {\mathfrak {a}^{-1} \odot {}^{*}M} ((N^{*} \odot N) \odot M) \odot {}^{*}M \xrightarrow {(\varepsilon _N \odot M) \odot {}^{*}M} (U_A \odot M) \odot {}^{*}M \\ & \qquad \xrightarrow {\mathfrak {l} \odot {}^{*}M} M \odot {}^{*}M \xrightarrow {\varepsilon _M} U_A . \end{align*}
+</div>
+<p>Three identities now give the theorem. First, \(\beta _2\) equals the composite of \(\beta _1\) and the associator \(\mathfrak {a} \colon ({}^{*}M \odot (N \odot M)) \odot N^{*} \Rightarrow {}^{*}M \odot ((N \odot M) \odot N^{*})\). Indeed, by naturality of the associator, \(({}^{*}M \odot \varphi ) \odot N^{*}\) followed by \(\mathfrak {a}\) equals \(\mathfrak {a} \colon ({}^{*}M \odot (M \odot N)) \odot N^{*} \Rightarrow {}^{*}M \odot ((M \odot N) \odot N^{*})\) followed by \({}^{*}M \odot (\varphi \odot N^{*})\), and what remains is the first identity of Lemma&#160;<a href="chap-duality.html#lem_unit_cell_interchange">1.11</a> for the 1-cells \({}^{*}M\), \(M\), \(N\), \(N^{*}\) and the 2-cells \(\eta _M\), \(\eta _N\). Second, the umbra square (Definition&#160;<a href="chap-umbra.html#def_umbra">2.4</a>) for the triple \(({}^{*}M, N \odot M, N^{*})\) states that \(s_1\) equals the composite </p>
+<div class="displaymath" id="a0000000066">
+  \[  \langle \! \langle ({}^{*}M \odot (N \odot M)) \odot N^{*} \rangle \xrightarrow {\langle \! \langle \mathfrak {a} \rangle } \langle \! \langle {}^{*}M \odot ((N \odot M) \odot N^{*}) \rangle \xrightarrow {s_2} \langle (N^{*} \odot (N \odot M)) \odot {}^{*}M \rangle \! \rangle \xrightarrow {\langle \mathfrak {a} \rangle \! \rangle } \langle N^{*} \odot ((N \odot M) \odot {}^{*}M) \rangle \! \rangle .  \]
+</div>
+<p> Third, \(\tau _2\) equals the composite of the associator \(\mathfrak {a} \colon (N^{*} \odot (N \odot M)) \odot {}^{*}M \Rightarrow N^{*} \odot ((N \odot M) \odot {}^{*}M)\) and \(\tau _1\); this is the second identity of Lemma&#160;<a href="chap-duality.html#lem_unit_cell_interchange">1.11</a> for the 1-cells \({}^{*}M\), \(M\), \(N\), \(N^{*}\) and the 2-cells \(\varepsilon _N\), \(\varepsilon _M\). Substituting the second identity into the expression for the left-hand side and using the functoriality of \(\langle \! \langle {-} \rangle \) and \(\langle {-} \rangle \! \rangle \) together with the first and the third identity, we obtain the expression for the right-hand side. </p>
 
   </div>
 </div>

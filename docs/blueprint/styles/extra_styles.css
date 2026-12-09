@@ -39,3 +39,24 @@ header a.project-home:visited {
 header a.project-home:hover {
 	text-decoration: underline;
 }
+
+/* A displayed formula wider than the column scrolls sideways instead of being cut off. */
+mjx-container[display="true"] {
+	max-width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: .15rem 0;
+}
+
+/* Lists whose items carry their own labels, such as (P1) or (D3). */
+dl.description > dt {
+	float: left;
+	clear: left;
+	margin-right: .5em;
+	font-weight: normal;
+}
+
+dl.description > dd {
+	margin-left: 2.6em;
+	margin-bottom: .4em;
+}

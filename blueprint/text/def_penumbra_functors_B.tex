@@ -1,0 +1,47 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory}) and let $A$ be a $2$-dualizable $0$-cell with
+chosen data in the form of condition (3) of Definition~\ref{def_2_dualizable}: the
+$1$-dualizability data $(A^{*}, C, E, \triangle_A, \triangle_{A^{*}})$ of
+Definition~\ref{def_1_dualizable}, with $C \colon I \to A \otimes A^{*}$ and
+$E \colon A^{*} \otimes A \to I$, and dual pairs (Definition~\ref{def_dual_pair}) $(C, C^{*})$ and
+$(E, E^{*})$, with $C^{*} \colon A \otimes A^{*} \to I$, $E^{*} \colon I \to A^{*} \otimes A$,
+coevaluations $I_C \colon U_I \Rightarrow C \odot C^{*}$,
+$C_E \colon U_{A^{*} \otimes A} \Rightarrow E \odot E^{*}$ and evaluations
+$P_C \colon C^{*} \odot C \Rightarrow U_{A \otimes A^{*}}$,
+$L_E \colon E^{*} \odot E \Rightarrow U_I$.
+
+For $M \in \mathcal{B}(A, A)$ define four $1$-cells $I \to I$:
+\begin{align*}
+  \langle M \rangle &= C \odot \bigl( (M \otimes U_{A^{*}}) \odot ( b_{A, A^{*}} \odot E ) \bigr), \\
+  \langle\!\langle M \rangle\!\rangle &= E^{*} \odot \bigl( b_{A^{*}, A} \odot ( (M \otimes U_{A^{*}}) \odot C^{*} ) \bigr), \\
+  \langle\!\langle M \rangle &= C \odot \bigl( (M \otimes U_{A^{*}}) \odot C^{*} \bigr), \\
+  \langle M \rangle\!\rangle &= E^{*} \odot \bigl( (U_{A^{*}} \otimes M) \odot E \bigr).
+\end{align*}
+For a $2$-cell $f \colon M \Rightarrow M'$ of $\mathcal{B}(A, A)$, the $2$-cells
+$\langle f \rangle$, $\langle\!\langle f \rangle\!\rangle$, $\langle\!\langle f \rangle$ are obtained
+by whiskering $f \otimes \mathrm{id}_{U_{A^{*}}}$, and $\langle f \rangle\!\rangle$ by whiskering
+$\mathrm{id}_{U_{A^{*}}} \otimes f$, with the remaining factors in the same bracketing:
+\begin{align*}
+  \langle f \rangle &= C \odot \bigl( (f \otimes \mathrm{id}_{U_{A^{*}}}) \odot ( b_{A, A^{*}} \odot E ) \bigr), &
+  \langle\!\langle f \rangle\!\rangle &= E^{*} \odot \bigl( b_{A^{*}, A} \odot ( (f \otimes \mathrm{id}_{U_{A^{*}}}) \odot C^{*} ) \bigr), \\
+  \langle\!\langle f \rangle &= C \odot \bigl( (f \otimes \mathrm{id}_{U_{A^{*}}}) \odot C^{*} \bigr), &
+  \langle f \rangle\!\rangle &= E^{*} \odot \bigl( (\mathrm{id}_{U_{A^{*}}} \otimes f) \odot E \bigr).
+\end{align*}
+Since $\otimes$ is a pseudofunctor and whiskering is functorial, each of these is a functor
+\[
+  \langle - \rangle,\ \langle\!\langle - \rangle\!\rangle,\ \langle\!\langle - \rangle,\
+  \langle - \rangle\!\rangle \colon \mathcal{B}(A, A) \to \mathcal{B}(I, I)
+\]
+to the category of Definition~\ref{def_unit_endomorphism_category}. When such data is chosen for
+every $0$-cell $A$, these are the four functors $\mathrm{sh}$, $\mathrm{dsh}$, $\mathrm{csh}$,
+$\mathrm{esh}$ of a penumbra (Definition~\ref{def_penumbra}) on $\mathcal{B}$ valued in
+$\mathcal{B}(I, I)$, whose monoidal product is $\odot$. The functor $\langle - \rangle$ is the
+shadow of Proposition~\ref{prop_shadow}, and $\langle\!\langle - \rangle\!\rangle$ is the
+\emph{second shadow} of [CP, proof of Theorem 6.18].
+
+In each of the four composites the target $0$-cell of every factor is the source of the next, so
+no associativity or unit $1$-cell of $\otimes$ is involved; the same formulas are used when
+$\mathcal{B}$ is fully weak (Definition~\ref{def_symmetric_monoidal_bicategory_weak}). Throughout
+this chapter a composite of these $1$-cells written without brackets is bracketed from the right,
+as above, and a product $\langle - \rangle \odot \langle - \rangle$ in $\mathcal{B}(I, I)$ is the
+composite of its two factors, each bracketed from the right.

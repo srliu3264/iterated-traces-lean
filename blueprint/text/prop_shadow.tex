@@ -1,0 +1,43 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory}) all of whose 0-cells are 1-dualizable
+(Definition~\ref{def_1_dualizable}). Then $\mathcal{B}$ has a shadow
+(Definition~\ref{def_shadow}) with values in the category $\mathcal{B}(I, I)$.
+
+More precisely, 1-dualizability is a choice of data: for every 0-cell $A$ a dual $A^{*}$, 1-cells
+$C_A \colon I \to A \otimes A^{*}$ and $E_A \colon A^{*} \otimes A \to I$, and the two invertible
+triangle 2-cells $\triangle_A$ and $\triangle_{A^{*}}$. For every such choice, the functors
+$\langle - \rangle_A \colon \mathcal{B}(A, A) \to \mathcal{B}(I, I)$ given on 1-cells by
+\[
+  \langle M \rangle_A = C_A \odot \bigl( (M \otimes U_{A^{*}}) \odot (b_{A,A^{*}} \odot E_A) \bigr)
+\]
+and on 2-cells by whiskering, together with the shadow isomorphisms
+$\theta_{M,N} \colon \langle M \odot N \rangle_A \to \langle N \odot M \rangle_B$ for
+$M \colon A \to B$ and $N \colon B \to A$
+(Definition~\ref{def_shadow_isomorphism_either_side_lower}), form a shadow on $\mathcal{B}$ with
+values in the hom-category $\mathcal{B}(I, I)$.
+
+The shadow depends on the chosen data. Its functors and shadow isomorphisms involve only the
+first triangle 2-cell
+$\triangle_A \colon U_A \Rightarrow L_A^{-1} \odot (C_A \otimes U_A) \odot a \odot (U_A \otimes E_A) \odot R_A$.
+%%PROOF
+The statement is the lower case of the construction for one-sided dualizability data. For every
+0-cell $A$, the 1-dualizability datum $(A^{*}, C_A, E_A, \triangle_A, \triangle_{A^{*}})$ is
+literally a lower one-sided dualizability datum in the sense of
+Definition~\ref{def_shadow_functor_either_side}: we have $C_A \colon I \to A \otimes A^{*}$ and
+$E_A \colon A^{*} \otimes A \to I$, the 2-cell $\triangle_A$ has target the triangle 1-cell
+$T_A = L_A^{-1} \odot (C_A \otimes U_A) \odot a \odot (U_A \otimes E_A) \odot R_A$, and
+$\triangle_{A^{*}} \colon U_{A^{*}} \Rightarrow R_{A^{*}}^{-1} \odot (U_{A^{*}} \otimes C_A) \odot a^{-1} \odot (E_A \otimes U_{A^{*}}) \odot L_{A^{*}}$
+is its second triangle 2-cell.
+
+For $M \colon A \to A$, the composite of [CP, proof of Proposition 6.11] --- first $C_A$, then
+$M \otimes U_{A^{*}}$, then $E_A$, with the symmetry inserted where the strands cross --- is
+$C_A \odot (M \otimes U_{A^{*}}) \odot b_{A,A^{*}} \odot E_A$, which is the value at $M$ of the
+lower shadow functor $\operatorname{Sh}_A$ of this datum. For $M \colon A \to B$ and
+$N \colon B \to A$, the isomorphism of [CP, proof of Proposition 6.11], which inserts the
+triangle of $B$ after $M$, rearranges, and removes the triangle of $A$ before $M$, is the lower
+shadow isomorphism $\theta_{M,N}$ of Definition~\ref{def_shadow_isomorphism_either_side} with
+$\gamma$ the rearrangement isomorphism of Definition~\ref{def_shadow_rearrangement_either_side}.
+
+By Lemma~\ref{lem_shadow_either_side_lower}, applied to these data, the functors
+$\operatorname{Sh}_A$ with the isomorphisms $\theta$ satisfy naturality, the hexagon and the two
+unit triangles, that is, they form a shadow on $\mathcal{B}$ valued in $\mathcal{B}(I, I)$.

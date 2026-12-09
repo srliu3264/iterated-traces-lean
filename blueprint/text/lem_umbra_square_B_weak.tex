@@ -1,0 +1,77 @@
+Let $\mathcal{B}$ be a fully weak symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory_weak}) and let $A$ be a 2-dualizable 0-cell
+with chosen data (Definition~\ref{def_2_dualizable_weak}). Let $\langle - \rangle$,
+$\langle\!\langle - \rangle\!\rangle$, $\langle\!\langle - \rangle$, $\langle - \rangle\!\rangle$
+be the functors of Definition~\ref{def_penumbra_functors_B} and $\kappa_{\mathrm{csh}}$,
+$\lambda_{\mathrm{esh}}$ the structure maps of Definition~\ref{def_penumbra_maps_B}, formed with
+the constraint cells of the fully weak structure; let
+$\theta_{M,N} \colon \langle M \odot N \rangle \cong \langle N \odot M \rangle$ be the shadow
+isomorphism of Proposition~\ref{prop_shadow_weak} and
+$\theta'_{N,P} \colon \langle\!\langle N \odot P \rangle\!\rangle \cong
+\langle\!\langle P \odot N \rangle\!\rangle$ that of Lemma~\ref{lem_dual_shadow_weak}; and let
+$\gamma$ be the symmetry of $\mathcal{B}(I, I)$
+(Definition~\ref{def_unit_endomorphism_category_weak}). Then the umbra square of
+Definition~\ref{def_umbra} commutes: for all $M, N, P \in \mathcal{B}(A, A)$ the composite
+\[
+  \langle\!\langle (M \odot N) \odot P \rangle
+  \xrightarrow{\kappa_{\mathrm{csh}}} \langle M \odot N \rangle \odot \langle\!\langle P \rangle\!\rangle
+  \xrightarrow{\theta_{M,N} \odot \mathrm{id}} \langle N \odot M \rangle \odot \langle\!\langle P \rangle\!\rangle
+  \xrightarrow{\gamma} \langle\!\langle P \rangle\!\rangle \odot \langle N \odot M \rangle
+  \xrightarrow{\lambda_{\mathrm{esh}}} \langle P \odot (N \odot M) \rangle\!\rangle
+\]
+is equal to the composite
+\begin{align*}
+  \langle\!\langle (M \odot N) \odot P \rangle
+  &\xrightarrow{\langle\!\langle \mathfrak{a}_{M,N,P} \rangle} \langle\!\langle M \odot (N \odot P) \rangle
+  \xrightarrow{\kappa_{\mathrm{csh}}} \langle M \rangle \odot \langle\!\langle N \odot P \rangle\!\rangle
+  \xrightarrow{\mathrm{id} \odot \theta'_{N,P}} \langle M \rangle \odot \langle\!\langle P \odot N \rangle\!\rangle \\
+  &\xrightarrow{\gamma} \langle\!\langle P \odot N \rangle\!\rangle \odot \langle M \rangle
+  \xrightarrow{\lambda_{\mathrm{esh}}} \langle (P \odot N) \odot M \rangle\!\rangle
+  \xrightarrow{\langle \mathfrak{a}_{P,N,M} \rangle\!\rangle} \langle P \odot (N \odot M) \rangle\!\rangle ,
+\end{align*}
+where $\mathfrak{a}_{M,N,P} \colon (M \odot N) \odot P \Rightarrow M \odot (N \odot P)$ and
+$\mathfrak{a}_{P,N,M} \colon (P \odot N) \odot M \Rightarrow P \odot (N \odot M)$ are associators
+of $\mathcal{B}$.
+
+This is the statement of Lemma~\ref{lem_umbra_square_B} in the fully weak setting: the
+associativity and unit constraints of $\otimes$ and of $\odot$, the modifications $\pi$,
+$\lambda$, $\mu$, $\rho$, $R$, $S$, the unit constraint of $\otimes$ and the syllepsis $\nu$ are
+arbitrary invertible cells subject to the axioms, and are inserted where [CP] suppresses them.
+%%PROOF
+Unlike the proof of Lemma~\ref{lem_umbra_square_B}, the argument does not pass through the 3-fold
+twisting map. Both composites are instead brought to a normal form on one word. Let $T_A$ and
+$T^{*}_A$ be the targets of the triangle 2-cells $\triangle_A$ and $\triangle^{*}_A$
+(Definition~\ref{def_triangle_star}), and let
+\[
+  i \colon \langle\!\langle (M \odot N) \odot P \rangle \to
+  \langle\!\langle (M \odot T_A \odot N \odot T^{*}_A) \odot P \rangle
+\]
+be the image under $\langle\!\langle - \rangle$ of the insertion of $\triangle_A$ between $M$ and
+$N$ and of $\triangle^{*}_A$ after $N$, whiskered by $P$. The target of $i$ is a closed word with
+nine factors: the outer $C$ and $C^{*}$, the 1-cells $M$, $N$, $P$, and the pairs $(C, E)$ of
+$T_A$ and $(E^{*}, C^{*})$ of $T^{*}_A$.
+
+Two 2-cells out of this word are defined. The \emph{left normal form}
+$\ell \colon \langle\!\langle (M \odot T_A \odot N \odot T^{*}_A) \odot P \rangle \to
+\langle P \odot (N \odot M) \rangle\!\rangle$ consists of the lower-side rearrangement of the word
+(that of the shadow isomorphism $\theta$), the two cancellations of pairs $C^{*} \odot C$ by
+$P_C$, and the symmetry $\gamma$ applied to the closed factor
+$\langle\!\langle P \rangle\!\rangle$. The \emph{right normal form} $r$, defined on a rebracketing
+of the same word and with target $\langle (P \odot N) \odot M \rangle\!\rangle$, consists of the
+upper-side rearrangement (that of $\theta'$), the same two cancellations in the other order, and
+the symmetry $\gamma$ applied to the closed factor $\langle M \rangle$. Let $c$ be the
+rebracketing isomorphism between the sources, a composite of coherence isomorphisms of
+$\mathcal{B}$. The
+proof has three parts.
+\begin{enumerate}
+\item The first composite of the statement equals $i$ followed by $\ell$.
+\item The second composite of the statement equals $i$, followed by
+  $\langle\!\langle c \rangle$, then $r$, then $\langle \mathfrak{a}_{P,N,M} \rangle\!\rangle$.
+\item The two normal forms agree: $\langle\!\langle c \rangle$ followed by $r$ and
+  $\langle \mathfrak{a}_{P,N,M} \rangle\!\rangle$ equals $\ell$.
+\end{enumerate}
+Part (3) is derived from five auxiliary identities, which compare the two rearrangements at the
+source, at the two cancellations and at the target. Each of them is an instance of naturality, of a modification axiom or of an axiom of the fully
+weak symmetric monoidal structure; no coherence theorem is used, and no triangle 2-cell occurs in
+part (3). The lemma follows from (1)--(3) by the functoriality of $\langle\!\langle - \rangle$
+and the associativity of composition.

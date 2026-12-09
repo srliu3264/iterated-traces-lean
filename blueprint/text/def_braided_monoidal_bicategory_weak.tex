@@ -1,0 +1,330 @@
+Let $(\mathcal{B}, \otimes, I, a, \pi, L, R, \lambda, \mu, \rho)$ be a monoidal bicategory in the sense of
+Definition~\ref{def_monoidal_bicategory_weak}, whose conventions remain in force. The following
+further conventions are used here and in Definitions~\ref{def_sylleptic_monoidal_bicategory_weak}
+and~\ref{def_symmetric_monoidal_bicategory_weak}.
+
+\emph{Notation.} We abbreviate $A \otimes B$, $A \otimes (B \otimes C)$ and $(A \otimes B) \otimes C$ to $AB$, $A(BC)$ and
+$(AB)C$, in subscripts and as tensor factors; thus $AB \otimes f$ is $U_{A \otimes B} \otimes f$. As in
+Definition~\ref{def_monoidal_bicategory_weak}, a 2-cell listed in an axiom is applied to the
+consecutive factors that form its source and whiskered by the remaining factors, and the
+constraints of $\mathcal{B}$ and of $\otimes$ are inserted where needed and not written; in particular
+$\Gamma \otimes D$ and $A \otimes \Gamma$ are read as 2-cells between composites through the tensorator. For a
+pseudonatural transformation $t$ and a 1-cell $f$, \emph{the naturality isomorphism of $t$ at $f$,
+from $M$ to $N$} means whichever of $t_f$ and $t_f^{-1}$ has source $M$ and target $N$.
+
+\emph{Adjoint equivalences.} An adjoint equivalence $f \colon X \to Y$ comes with
+$f^{\bullet} \colon Y \to X$ and invertible 2-cells $\eta_f \colon U_X \Rightarrow f \odot f^{\bullet}$ (the unit) and
+$\varepsilon_f \colon f^{\bullet} \odot f \Rightarrow U_Y$ (the counit) satisfying the triangle identities. Then $f^{\bullet}$ is an
+adjoint equivalence with $(f^{\bullet})^{\bullet} = f$, $\eta_{f^{\bullet}} = \varepsilon_f^{-1}$ and $\varepsilon_{f^{\bullet}} = \eta_f^{-1}$. A composite
+$F = f_1 \odot \cdots\odot f_n$ of adjoint equivalences is an adjoint equivalence with
+$F^{\bullet} = f_n^{\bullet} \odot \cdots\odot f_1^{\bullet}$, whose unit and counit are defined recursively, with
+$F_2 = f_2 \odot \cdots\odot f_n$, as the composites
+\begin{align*}
+  \eta_F &\colon U \xrightarrow{\eta_{f_1}} f_1 \odot f_1^{\bullet}
+    \xrightarrow{f_1 \odot \eta_{F_2} \odot f_1^{\bullet}} f_1 \odot F_2 \odot F_2^{\bullet} \odot f_1^{\bullet}, \\
+  \varepsilon_F &\colon F_2^{\bullet} \odot f_1^{\bullet} \odot f_1 \odot F_2 \xrightarrow{F_2^{\bullet} \odot \varepsilon_{f_1} \odot F_2} F_2^{\bullet} \odot F_2
+    \xrightarrow{\varepsilon_{F_2}} U.
+\end{align*}
+A pseudofunctor carries adjoint equivalences to adjoint equivalences; thus $X \otimes f$ and $f \otimes X$
+are adjoint equivalences, with $(X \otimes f)^{\bullet} = X \otimes f^{\bullet}$ and with unit and counit $X \otimes \eta_f$ and
+$X \otimes \varepsilon_f$ conjugated by $\iota$ and $\chi$. The associator $a$ is a pseudonatural adjoint equivalence:
+its inverse $a^{\bullet}$ is itself pseudonatural, with naturality 2-cells $(a^{\bullet})_f$, and $\eta_a$, $\varepsilon_a$ are
+invertible modifications.
+
+\emph{Variations.} Let $\Gamma \colon F \Rightarrow G$ be a 2-cell between composites $F, G \colon X \to Y$ of
+adjoint equivalences, and let $h$ be an adjoint equivalence that is the first or the last factor
+of $F$ or of $G$. The \emph{variation of $\Gamma$ along $h$} is the 2-cell defined as follows.
+\begin{enumerate}
+\item[(V1)] If $F = h \odot F'$, it is
+  $F' \xrightarrow{\varepsilon_h^{-1} \odot F'} h^{\bullet} \odot h \odot F' \xrightarrow{h^{\bullet} \odot \Gamma} h^{\bullet} \odot G$.
+\item[(V2)] If $G = h \odot G'$, it is
+  $h^{\bullet} \odot F \xrightarrow{h^{\bullet} \odot \Gamma} h^{\bullet} \odot h \odot G' \xrightarrow{\varepsilon_h \odot G'} G'$.
+\item[(V3)] If $F = F' \odot h$, it is
+  $F' \xrightarrow{F' \odot \eta_h} F' \odot h \odot h^{\bullet} \xrightarrow{\Gamma \odot h^{\bullet}} G \odot h^{\bullet}$.
+\item[(V4)] If $G = G' \odot h$, it is
+  $F \odot h^{\bullet} \xrightarrow{\Gamma \odot h^{\bullet}} G' \odot h \odot h^{\bullet} \xrightarrow{G' \odot \eta_h^{-1}} G'$.
+\end{enumerate}
+Each variation is invertible when $\Gamma$ is; variation is a bijection on 2-cells, its inverse being
+the variation along $h^{\bullet}$; and variations along several factors are taken in turn. The
+\emph{full reversal} of an invertible 2-cell $\Gamma \colon F \Rightarrow G$ is the 2-cell
+$\Gamma^{\bullet} \colon F^{\bullet} \Rightarrow G^{\bullet}$ given by
+\[
+  \begin{aligned}
+  &F^{\bullet} \xrightarrow{F^{\bullet} \odot \eta_G} F^{\bullet} \odot G \odot G^{\bullet} \xrightarrow{F^{\bullet} \odot \Gamma^{-1} \odot G^{\bullet}} F^{\bullet} \odot F \odot G^{\bullet} \\
+  &\qquad \xrightarrow{\varepsilon_F \odot G^{\bullet}} G^{\bullet},
+  \end{aligned}
+\]
+the mate of $\Gamma^{-1}$ along every factor at once; by the calculus of mates it equals the result of
+reversing the factors one at a time by (V1)--(V4).
+
+A \emph{braided monoidal bicategory}, in the fully weak sense and following [St], is a monoidal
+bicategory $\mathcal{B}$ as above together with the data (1) and (2), subject to the axioms
+(3)--(6).
+\begin{enumerate}
+\item[(1)] The \emph{braiding}: a pseudonatural adjoint equivalence $b$ from $\otimes$ to
+  $\otimes \circ \mathrm{swap}$, where $\mathrm{swap}$ is the swap pseudofunctor of
+  $\mathcal{B} \times \mathcal{B}$, so that $\otimes \circ \mathrm{swap}$ is the pseudofunctor
+  $(A, B) \mapsto B \otimes A$. Thus $b$ has components and naturality 2-cells
+  \[
+    b_{A,B} \colon A \otimes B \to B \otimes A, \qquad
+    b_{(f,g)} \colon(f \otimes g) \odot b_{A',B'} \cong b_{A,B} \odot (g \otimes f)
+    \qquad(f \colon A \to A',\ g \colon B \to B'),
+  \]
+  its adjoint inverse $b^{\bullet}$ has components and naturality 2-cells
+  \[
+    b^{\bullet}_{A,B} \colon B \otimes A \to A \otimes B, \qquad
+    (b^{\bullet})_{(f,g)} \colon(g \otimes f) \odot b^{\bullet}_{A',B'} \cong b^{\bullet}_{A,B} \odot (f \otimes g),
+  \]
+  and there are invertible modifications $\eta_b \colon\mathrm{id}_{\otimes} \Rightarrow b \odot b^{\bullet}$ and
+  $\varepsilon_b \colon b^{\bullet} \odot b \Rightarrow \mathrm{id}_{\otimes \circ \mathrm{swap}}$ satisfying the triangle identities.
+  Componentwise, $b_{A,B}$ is an adjoint equivalence $A \otimes B \simeq B \otimes A$ in $\mathcal{B}$ with
+  inverse $b^{\bullet}_{A,B}$.
+\item[(2)] The \emph{hexagon modifications}: two invertible modifications $R$ and $S$ between
+  pseudonatural transformations of pseudofunctors $\mathcal{B}^3 \to\mathcal{B}$, with
+  components
+  \begin{align*}
+    R_{A,B,C} &\colon a_{A,B,C} \odot b_{A,BC} \odot a_{B,C,A} \Rightarrow
+      (b_{A,B} \otimes C) \odot a_{B,A,C} \odot (B \otimes b_{A,C}), \\
+    S_{A,B,C} &\colon a^{\bullet}_{A,B,C} \odot b_{AB,C} \odot a^{\bullet}_{C,A,B} \Rightarrow
+      (A \otimes b_{B,C}) \odot a^{\bullet}_{A,C,B} \odot (b_{A,C} \otimes B),
+  \end{align*}
+  2-cells between 1-cells $(AB)C \to B(CA)$ and $A(BC) \to (CA)B$ respectively. Here the two sides
+  of $R$ are the pseudonatural transformations from $(A, B, C) \mapsto (AB)C$ to
+  $(A, B, C) \mapsto B(CA)$ obtained as the vertical composites of $a$, $b$, $a$, respectively of
+  $\otimes \circ (b \times \mathrm{id})$, $a$, $\otimes \circ (\mathrm{id} \times b)$, each whiskered with the
+  pseudofunctor $\mathcal{B}^3 \to\mathcal{B}^3$ or $\mathcal{B}^3 \to\mathcal{B}^2$ that permutes and tensors the arguments as the
+  components indicate; likewise for
+  $S$, with $a^{\bullet}$ in place of $a$. The hexagon modification $R$ is distinguished from the right
+  unitor of Definition~\ref{def_monoidal_bicategory_weak} by its three indices.
+\end{enumerate}
+
+The axioms use the following invertible 2-cells derived from $\pi$, $R$ and $S$. The full reversals
+of $\pi_{A,B,C,D}$, $R_{A,B,C}$ and $S_{A,B,C}$ are
+\begin{align*}
+  \pi^{\bullet}_{A,B,C,D} &\colon(A \otimes a^{\bullet}_{B,C,D}) \odot a^{\bullet}_{A,BC,D} \odot (a^{\bullet}_{A,B,C} \otimes D) \Rightarrow
+    a^{\bullet}_{A,B,CD} \odot a^{\bullet}_{AB,C,D}, \\
+  R^{\bullet}_{A,B,C} &\colon a^{\bullet}_{B,C,A} \odot b^{\bullet}_{A,BC} \odot a^{\bullet}_{A,B,C} \Rightarrow
+    (B \otimes b^{\bullet}_{A,C}) \odot a^{\bullet}_{B,A,C} \odot (b^{\bullet}_{A,B} \otimes C), \\
+  S^{\bullet}_{A,B,C} &\colon a_{C,A,B} \odot b^{\bullet}_{AB,C} \odot a_{A,B,C} \Rightarrow
+    (b^{\bullet}_{A,C} \otimes B) \odot a_{A,C,B} \odot (A \otimes b^{\bullet}_{B,C}),
+\end{align*}
+2-cells between 1-cells $A(B(CD)) \to ((AB)C)D$, $B(CA) \to (AB)C$ and $(CA)B \to A(BC)$. The others
+are obtained by variations:
+\begin{itemize}
+\item$\pi_1(A,B,C,D) \colon(a^{\bullet}_{A,B,C} \otimes D) \odot a_{AB,C,D} \Rightarrow
+  a_{A,BC,D} \odot (A \otimes a_{B,C,D}) \odot a^{\bullet}_{A,B,CD}$, from $\pi^{-1}_{A,B,C,D}$ by (V2) along
+  $a_{A,B,C} \otimes D$, then (V3) along $a_{A,B,CD}$;
+\item$\pi_2(C,D,A,B) \colon a_{C,D,AB} \odot (C \otimes a^{\bullet}_{D,A,B}) \Rightarrow
+  a^{\bullet}_{CD,A,B} \odot (a_{C,D,A} \otimes B) \odot a_{C,DA,B}$, from $\pi^{-1}_{C,D,A,B}$ by (V1) along
+  $a_{CD,A,B}$, then (V4) along $C \otimes a_{D,A,B}$;
+\item$\pi_3(C,A,B,D) \colon a_{C,AB,D} \Rightarrow
+  (a^{\bullet}_{C,A,B} \otimes D) \odot a_{CA,B,D} \odot a_{C,A,BD} \odot (C \otimes a^{\bullet}_{A,B,D})$, from $\pi_{C,A,B,D}$ by (V1)
+  along $a_{C,A,B} \otimes D$, then (V3) along $C \otimes a_{A,B,D}$;
+\item$\pi_4(A,C,D,B) \colon(A \otimes a_{C,D,B}) \odot a^{\bullet}_{A,C,DB} \odot a^{\bullet}_{AC,D,B} \odot (a_{A,C,D} \otimes B) \Rightarrow
+  a^{\bullet}_{A,CD,B}$, the full reversal $\Theta^{\bullet}$ of the 2-cell
+  $\Theta \colon(a^{\bullet}_{A,C,D} \otimes B) \odot a_{AC,D,B} \odot a_{A,C,DB} \odot (A \otimes a^{\bullet}_{C,D,B}) \Rightarrow a_{A,CD,B}$
+  obtained from $\pi^{-1}_{A,C,D,B}$ by (V2) along $a_{A,C,D} \otimes B$, then (V4) along
+  $A \otimes a_{C,D,B}$;
+\item$R_1(A,B,C) \colon b_{A,BC} \Rightarrow
+  a^{\bullet}_{A,B,C} \odot (b_{A,B} \otimes C) \odot a_{B,A,C} \odot (B \otimes b_{A,C}) \odot a^{\bullet}_{B,C,A}$, from $R_{A,B,C}$ by
+  (V1) along $a_{A,B,C}$, then (V3) along $a_{B,C,A}$;
+\item$S'_1(B,A,C) \colon b_{BA,C} \odot a^{\bullet}_{C,B,A} \Rightarrow
+  a_{B,A,C} \odot (B \otimes b_{A,C}) \odot a^{\bullet}_{B,C,A} \odot (b_{B,C} \otimes A)$, from $S_{B,A,C}$ by (V1) along
+  $a^{\bullet}_{B,A,C}$;
+\item$S''_1(A,B,C) \colon a^{\bullet}_{A,B,C} \odot b_{AB,C} \Rightarrow
+  (A \otimes b_{B,C}) \odot a^{\bullet}_{A,C,B} \odot (b_{A,C} \otimes B) \odot a_{C,A,B}$, from $S_{A,B,C}$ by (V3) along
+  $a^{\bullet}_{C,A,B}$.
+\end{itemize}
+
+\begin{enumerate}
+\item[(3)] (\emph{Axiom $(1,3)$: shuffling one object $A$ into three objects $B, C, D$.}) For all
+  0-cells $A, B, C, D$, the following two 2-cells from
+  \[
+    (a_{A,B,C} \otimes D) \odot a_{A,BC,D} \odot b_{A,(BC)D} \odot a_{BC,D,A} \odot a_{B,C,DA}
+  \]
+  to
+  \[
+    \begin{aligned}
+    &((b_{A,B} \otimes C) \otimes D) \odot (a_{B,A,C} \otimes D) \odot a_{B,AC,D} \odot (B \otimes a_{A,C,D}) \odot (B \otimes b_{A,CD}) \\
+    &\qquad \odot (B \otimes a_{C,D,A}),
+    \end{aligned}
+  \]
+  both 1-cells $((AB)C)D \to B(C(DA))$, are equal. The first is the composite of
+  \begin{enumerate}
+  \item[(L1)] $\pi^{-1}_{B,C,D,A}$, from $a_{BC,D,A} \odot a_{B,C,DA}$ to
+    $(a_{B,C,D} \otimes A) \odot a_{B,CD,A} \odot (B \otimes a_{C,D,A})$;
+  \item[(L2)] the naturality isomorphism of $b$ at $(U_A, a_{B,C,D})$, from
+    $b_{A,(BC)D} \odot (a_{B,C,D} \otimes A)$ to $(A \otimes a_{B,C,D}) \odot b_{A,B(CD)}$;
+  \item[(L3)] $\pi_{A,B,C,D}$, from $(a_{A,B,C} \otimes D) \odot a_{A,BC,D} \odot (A \otimes a_{B,C,D})$ to
+    $a_{AB,C,D} \odot a_{A,B,CD}$;
+  \item[(L4)] $R_{A,B,CD}$, from $a_{A,B,CD} \odot b_{A,B(CD)} \odot a_{B,CD,A}$ to
+    $(b_{A,B} \otimes CD) \odot a_{B,A,CD} \odot (B \otimes b_{A,CD})$;
+  \item[(L5)] the naturality isomorphism of $a$ at $(b_{A,B}, U_C, U_D)$, from
+    $a_{AB,C,D} \odot (b_{A,B} \otimes CD)$ to $((b_{A,B} \otimes C) \otimes D) \odot a_{BA,C,D}$;
+  \item[(L6)] $\pi^{-1}_{B,A,C,D}$, from $a_{BA,C,D} \odot a_{B,A,CD}$ to
+    $(a_{B,A,C} \otimes D) \odot a_{B,AC,D} \odot (B \otimes a_{A,C,D})$.
+  \end{enumerate}
+  The second is the composite of
+  \begin{enumerate}
+  \item[(R1)] $R_{A,BC,D}$, from $a_{A,BC,D} \odot b_{A,(BC)D} \odot a_{BC,D,A}$ to
+    $(b_{A,BC} \otimes D) \odot a_{BC,A,D} \odot (BC \otimes b_{A,D})$;
+  \item[(R2)] the naturality isomorphism of $a$ at $(U_B, U_C, b_{A,D})$, from
+    $(BC \otimes b_{A,D}) \odot a_{B,C,DA}$ to $a_{B,C,AD} \odot (B \otimes (C \otimes b_{A,D}))$;
+  \item[(R3)] $\pi^{-1}_{B,C,A,D}$, from $a_{BC,A,D} \odot a_{B,C,AD}$ to
+    $(a_{B,C,A} \otimes D) \odot a_{B,CA,D} \odot (B \otimes a_{C,A,D})$;
+  \item[(R4)] $R_{A,B,C} \otimes D$, from
+    $(a_{A,B,C} \otimes D) \odot (b_{A,BC} \otimes D) \odot (a_{B,C,A} \otimes D)$ to
+    $((b_{A,B} \otimes C) \otimes D) \odot (a_{B,A,C} \otimes D) \odot ((B \otimes b_{A,C}) \otimes D)$;
+  \item[(R5)] the naturality isomorphism of $a$ at $(U_B, b_{A,C}, U_D)$, from
+    $((B \otimes b_{A,C}) \otimes D) \odot a_{B,CA,D}$ to $a_{B,AC,D} \odot (B \otimes (b_{A,C} \otimes D))$;
+  \item[(R6)] $B \otimes R^{-1}_{A,C,D}$, from
+    $(B \otimes (b_{A,C} \otimes D)) \odot (B \otimes a_{C,A,D}) \odot (B \otimes (C \otimes b_{A,D}))$ to
+    $(B \otimes a_{A,C,D}) \odot (B \otimes b_{A,CD}) \odot (B \otimes a_{C,D,A})$.
+  \end{enumerate}
+\item[(4)] (\emph{Axiom $(3,1)$: shuffling one object $D$ into three objects $A, B, C$.}) For all
+  0-cells $A, B, C, D$, the following two 2-cells from
+  \[
+    (A \otimes a^{\bullet}_{B,C,D}) \odot a^{\bullet}_{A,BC,D} \odot b_{A(BC),D} \odot a^{\bullet}_{D,A,BC} \odot a^{\bullet}_{DA,B,C}
+  \]
+  to
+  \[
+    \begin{aligned}
+    &(A \otimes (B \otimes b_{C,D})) \odot (A \otimes a^{\bullet}_{B,D,C}) \odot a^{\bullet}_{A,BD,C} \odot (a^{\bullet}_{A,B,D} \otimes C) \odot (b_{AB,D} \otimes C) \\
+    &\qquad \odot (a^{\bullet}_{D,A,B} \otimes C),
+    \end{aligned}
+  \]
+  both 1-cells $A(B(CD)) \to ((DA)B)C$, are equal. The first is the composite of
+  \begin{enumerate}
+  \item[(L1)] $(\pi^{\bullet}_{D,A,B,C})^{-1}$, from $a^{\bullet}_{D,A,BC} \odot a^{\bullet}_{DA,B,C}$ to
+    $(D \otimes a^{\bullet}_{A,B,C}) \odot a^{\bullet}_{D,AB,C} \odot (a^{\bullet}_{D,A,B} \otimes C)$;
+  \item[(L2)] the naturality isomorphism of $b$ at $(a^{\bullet}_{A,B,C}, U_D)$, from
+    $b_{A(BC),D} \odot (D \otimes a^{\bullet}_{A,B,C})$ to $(a^{\bullet}_{A,B,C} \otimes D) \odot b_{(AB)C,D}$;
+  \item[(L3)] $\pi^{\bullet}_{A,B,C,D}$, from $(A \otimes a^{\bullet}_{B,C,D}) \odot a^{\bullet}_{A,BC,D} \odot (a^{\bullet}_{A,B,C} \otimes D)$ to
+    $a^{\bullet}_{A,B,CD} \odot a^{\bullet}_{AB,C,D}$;
+  \item[(L4)] $S_{AB,C,D}$, from $a^{\bullet}_{AB,C,D} \odot b_{(AB)C,D} \odot a^{\bullet}_{D,AB,C}$ to
+    $(AB \otimes b_{C,D}) \odot a^{\bullet}_{AB,D,C} \odot (b_{AB,D} \otimes C)$;
+  \item[(L5)] the naturality isomorphism of $a^{\bullet}$ at $(U_A, U_B, b_{C,D})$, from
+    $a^{\bullet}_{A,B,CD} \odot (AB \otimes b_{C,D})$ to $(A \otimes (B \otimes b_{C,D})) \odot a^{\bullet}_{A,B,DC}$;
+  \item[(L6)] $(\pi^{\bullet}_{A,B,D,C})^{-1}$, from $a^{\bullet}_{A,B,DC} \odot a^{\bullet}_{AB,D,C}$ to
+    $(A \otimes a^{\bullet}_{B,D,C}) \odot a^{\bullet}_{A,BD,C} \odot (a^{\bullet}_{A,B,D} \otimes C)$.
+  \end{enumerate}
+  The second is the composite of
+  \begin{enumerate}
+  \item[(R1)] $S_{A,BC,D}$, from $a^{\bullet}_{A,BC,D} \odot b_{A(BC),D} \odot a^{\bullet}_{D,A,BC}$ to
+    $(A \otimes b_{BC,D}) \odot a^{\bullet}_{A,D,BC} \odot (b_{A,D} \otimes BC)$;
+  \item[(R2)] the naturality isomorphism of $a^{\bullet}$ at $(b_{A,D}, U_B, U_C)$, from
+    $(b_{A,D} \otimes BC) \odot a^{\bullet}_{DA,B,C}$ to $a^{\bullet}_{AD,B,C} \odot ((b_{A,D} \otimes B) \otimes C)$;
+  \item[(R3)] $(\pi^{\bullet}_{A,D,B,C})^{-1}$, from $a^{\bullet}_{A,D,BC} \odot a^{\bullet}_{AD,B,C}$ to
+    $(A \otimes a^{\bullet}_{D,B,C}) \odot a^{\bullet}_{A,DB,C} \odot (a^{\bullet}_{A,D,B} \otimes C)$;
+  \item[(R4)] $A \otimes S_{B,C,D}$, from
+    $(A \otimes a^{\bullet}_{B,C,D}) \odot (A \otimes b_{BC,D}) \odot (A \otimes a^{\bullet}_{D,B,C})$ to
+    $(A \otimes (B \otimes b_{C,D})) \odot (A \otimes a^{\bullet}_{B,D,C}) \odot (A \otimes (b_{B,D} \otimes C))$;
+  \item[(R5)] the naturality isomorphism of $a^{\bullet}$ at $(U_A, b_{B,D}, U_C)$, from
+    $(A \otimes (b_{B,D} \otimes C)) \odot a^{\bullet}_{A,DB,C}$ to $a^{\bullet}_{A,BD,C} \odot ((A \otimes b_{B,D}) \otimes C)$;
+  \item[(R6)] $S^{-1}_{A,B,D} \otimes C$, from
+    $((A \otimes b_{B,D}) \otimes C) \odot (a^{\bullet}_{A,D,B} \otimes C) \odot ((b_{A,D} \otimes B) \otimes C)$ to
+    $(a^{\bullet}_{A,B,D} \otimes C) \odot (b_{AB,D} \otimes C) \odot (a^{\bullet}_{D,A,B} \otimes C)$.
+  \end{enumerate}
+\item[(5)] (\emph{Axiom $(2,2)$: shuffling two objects $A, B$ into two objects $C, D$.}) For all
+  0-cells $A, B, C, D$, the following two 2-cells from
+  \[
+    (a^{\bullet}_{A,B,C} \otimes D) \odot (b_{AB,C} \otimes D) \odot a_{C,AB,D} \odot (C \otimes b_{AB,D}) \odot (C \otimes a^{\bullet}_{D,A,B})
+  \]
+  to
+  \[
+    \begin{aligned}
+    &a_{A,BC,D} \odot (A \otimes a_{B,C,D}) \odot (A \otimes b_{B,CD}) \odot a^{\bullet}_{A,CD,B} \odot (b_{A,CD} \otimes B) \\
+    &\qquad \odot (a_{C,D,A} \otimes B) \odot a_{C,DA,B},
+    \end{aligned}
+  \]
+  both 1-cells $(A(BC))D \to C((DA)B)$, are equal. The first is the composite of
+  \begin{enumerate}
+  \item[(L1)] $R^{-1}_{AB,C,D}$, from $(b_{AB,C} \otimes D) \odot a_{C,AB,D} \odot (C \otimes b_{AB,D})$ to
+    $a_{AB,C,D} \odot b_{AB,CD} \odot a_{C,D,AB}$;
+  \item[(L2)] $\pi_1(A,B,C,D)$, from $(a^{\bullet}_{A,B,C} \otimes D) \odot a_{AB,C,D}$ to
+    $a_{A,BC,D} \odot (A \otimes a_{B,C,D}) \odot a^{\bullet}_{A,B,CD}$;
+  \item[(L3)] $\pi_2(C,D,A,B)$, from $a_{C,D,AB} \odot (C \otimes a^{\bullet}_{D,A,B})$ to
+    $a^{\bullet}_{CD,A,B} \odot (a_{C,D,A} \otimes B) \odot a_{C,DA,B}$;
+  \item[(L4)] $S_{A,B,CD}$, from $a^{\bullet}_{A,B,CD} \odot b_{AB,CD} \odot a^{\bullet}_{CD,A,B}$ to
+    $(A \otimes b_{B,CD}) \odot a^{\bullet}_{A,CD,B} \odot (b_{A,CD} \otimes B)$.
+  \end{enumerate}
+  The second is the composite of
+  \begin{enumerate}
+  \item[(R1)] $\pi_3(C,A,B,D)$, from $a_{C,AB,D}$ to
+    $(a^{\bullet}_{C,A,B} \otimes D) \odot a_{CA,B,D} \odot a_{C,A,BD} \odot (C \otimes a^{\bullet}_{A,B,D})$;
+  \item[(R2)] $S_{A,B,C} \otimes D$, from
+    $(a^{\bullet}_{A,B,C} \otimes D) \odot (b_{AB,C} \otimes D) \odot (a^{\bullet}_{C,A,B} \otimes D)$ to
+    $((A \otimes b_{B,C}) \otimes D) \odot (a^{\bullet}_{A,C,B} \otimes D) \odot ((b_{A,C} \otimes B) \otimes D)$;
+  \item[(R3)] $C \otimes S_{A,B,D}$, from
+    $(C \otimes a^{\bullet}_{A,B,D}) \odot (C \otimes b_{AB,D}) \odot (C \otimes a^{\bullet}_{D,A,B})$ to
+    $(C \otimes (A \otimes b_{B,D})) \odot (C \otimes a^{\bullet}_{A,D,B}) \odot (C \otimes (b_{A,D} \otimes B))$;
+  \item[(R4)] the naturality isomorphism of $a$ at $(b_{A,C}, U_B, U_D)$, from
+    $((b_{A,C} \otimes B) \otimes D) \odot a_{CA,B,D}$ to $a_{AC,B,D} \odot (b_{A,C} \otimes BD)$;
+  \item[(R5)] the naturality isomorphism of $a$ at $(U_C, U_A, b_{B,D})$, from
+    $a_{C,A,BD} \odot (C \otimes (A \otimes b_{B,D}))$ to $(CA \otimes b_{B,D}) \odot a_{C,A,DB}$;
+  \item[(R6)] the interchange isomorphism of $\otimes$ for $b_{A,C}$ and $b_{B,D}$, from
+    $(b_{A,C} \otimes BD) \odot (CA \otimes b_{B,D})$ to $(AC \otimes b_{B,D}) \odot (b_{A,C} \otimes DB)$, namely the composite
+    \begin{align*}
+      (b_{A,C} \otimes U_{BD}) \odot (U_{CA} \otimes b_{B,D})
+        &\xrightarrow{\chi^{-1}} (b_{A,C} \odot U_{CA}) \otimes (U_{BD} \odot b_{B,D})
+        \xrightarrow{\mathfrak{r} \otimes \mathfrak{l}} b_{A,C} \otimes b_{B,D} \\
+        &\xrightarrow{\mathfrak{l}^{-1} \otimes \mathfrak{r}^{-1}}
+          (U_{AC} \odot b_{A,C}) \otimes (b_{B,D} \odot U_{DB})
+        \xrightarrow{\chi} (U_{AC} \otimes b_{B,D}) \odot (b_{A,C} \otimes U_{DB});
+    \end{align*}
+  \item[(R7)] $\pi_1(A,C,B,D)$, from $(a^{\bullet}_{A,C,B} \otimes D) \odot a_{AC,B,D}$ to
+    $a_{A,CB,D} \odot (A \otimes a_{C,B,D}) \odot a^{\bullet}_{A,C,BD}$;
+  \item[(R8)] $\pi_2(C,A,D,B)$, from $a_{C,A,DB} \odot (C \otimes a^{\bullet}_{A,D,B})$ to
+    $a^{\bullet}_{CA,D,B} \odot (a_{C,A,D} \otimes B) \odot a_{C,AD,B}$;
+  \item[(R9)] the naturality isomorphism of $a$ at $(U_A, b_{B,C}, U_D)$, from
+    $((A \otimes b_{B,C}) \otimes D) \odot a_{A,CB,D}$ to $a_{A,BC,D} \odot (A \otimes (b_{B,C} \otimes D))$;
+  \item[(R10)] the naturality isomorphism of $a$ at $(U_C, b_{A,D}, U_B)$, from
+    $a_{C,AD,B} \odot (C \otimes (b_{A,D} \otimes B))$ to $((C \otimes b_{A,D}) \otimes B) \odot a_{C,DA,B}$;
+  \item[(R11)] the naturality isomorphism of $a^{\bullet}$ at $(U_A, U_C, b_{B,D})$, from
+    $a^{\bullet}_{A,C,BD} \odot (AC \otimes b_{B,D})$ to $(A \otimes (C \otimes b_{B,D})) \odot a^{\bullet}_{A,C,DB}$;
+  \item[(R12)] the naturality isomorphism of $a^{\bullet}$ at $(b_{A,C}, U_D, U_B)$, from
+    $(b_{A,C} \otimes DB) \odot a^{\bullet}_{CA,D,B}$ to $a^{\bullet}_{AC,D,B} \odot ((b_{A,C} \otimes D) \otimes B)$;
+  \item[(R13)] $A \otimes R^{-1}_{B,C,D}$, from
+    $(A \otimes (b_{B,C} \otimes D)) \odot (A \otimes a_{C,B,D}) \odot (A \otimes (C \otimes b_{B,D}))$ to
+    $(A \otimes a_{B,C,D}) \odot (A \otimes b_{B,CD}) \odot (A \otimes a_{C,D,B})$;
+  \item[(R14)] $R^{-1}_{A,C,D} \otimes B$, from
+    $((b_{A,C} \otimes D) \otimes B) \odot (a_{C,A,D} \otimes B) \odot ((C \otimes b_{A,D}) \otimes B)$ to
+    $(a_{A,C,D} \otimes B) \odot (b_{A,CD} \otimes B) \odot (a_{C,D,A} \otimes B)$;
+  \item[(R15)] $\pi_4(A,C,D,B)$, from
+    $(A \otimes a_{C,D,B}) \odot a^{\bullet}_{A,C,DB} \odot a^{\bullet}_{AC,D,B} \odot (a_{A,C,D} \otimes B)$ to $a^{\bullet}_{A,CD,B}$.
+  \end{enumerate}
+\item[(6)] (\emph{The Breen axiom.}) For all 0-cells $A, B, C$, the following two 2-cells from
+  \[
+    a^{\bullet}_{A,B,C} \odot (b_{A,B} \otimes C) \odot a_{B,A,C} \odot (B \otimes b_{A,C}) \odot a^{\bullet}_{B,C,A} \odot (b_{B,C} \otimes A)
+  \]
+  to
+  \[
+    (A \otimes b_{B,C}) \odot a^{\bullet}_{A,C,B} \odot (b_{A,C} \otimes B) \odot a_{C,A,B} \odot (C \otimes b_{A,B}) \odot a^{\bullet}_{C,B,A},
+  \]
+  both 1-cells $A(BC) \to (CB)A$, are equal. The first is the composite of
+  \begin{enumerate}
+  \item[(L1)] $R_1(A,B,C)^{-1}$, from
+    $a^{\bullet}_{A,B,C} \odot (b_{A,B} \otimes C) \odot a_{B,A,C} \odot (B \otimes b_{A,C}) \odot a^{\bullet}_{B,C,A}$ to $b_{A,BC}$;
+  \item[(L2)] the naturality isomorphism of $b$ at $(U_A, b_{B,C})$, from
+    $b_{A,BC} \odot (b_{B,C} \otimes A)$ to $(A \otimes b_{B,C}) \odot b_{A,CB}$;
+  \item[(L3)] $R_1(A,C,B)$, from $b_{A,CB}$ to
+    $a^{\bullet}_{A,C,B} \odot (b_{A,C} \otimes B) \odot a_{C,A,B} \odot (C \otimes b_{A,B}) \odot a^{\bullet}_{C,B,A}$.
+  \end{enumerate}
+  The second is the composite of
+  \begin{enumerate}
+  \item[(R1)] $S'_1(B,A,C)^{-1}$, from
+    $a_{B,A,C} \odot (B \otimes b_{A,C}) \odot a^{\bullet}_{B,C,A} \odot (b_{B,C} \otimes A)$ to $b_{BA,C} \odot a^{\bullet}_{C,B,A}$;
+  \item[(R2)] the naturality isomorphism of $b$ at $(b_{A,B}, U_C)$, from
+    $(b_{A,B} \otimes C) \odot b_{BA,C}$ to $b_{AB,C} \odot (C \otimes b_{A,B})$;
+  \item[(R3)] $S''_1(A,B,C)$, from $a^{\bullet}_{A,B,C} \odot b_{AB,C}$ to
+    $(A \otimes b_{B,C}) \odot a^{\bullet}_{A,C,B} \odot (b_{A,C} \otimes B) \odot a_{C,A,B}$.
+  \end{enumerate}
+\end{enumerate}
+
+No axiom relating $b$ to the unit $I$ or to the unitors $L$, $R$ is imposed, and nothing is
+assumed about $b_{(f,g)}$ at identity 1-cells or about the tensorator at a component of $b$. This
+is the definition of [St], which [CP, Definition 6.10] recalls: the modifications $R$ and $S$ fill
+the two hexagons drawn there, the second of which has its three associator edges in the direction
+of $a^{\bullet}$, and the axioms (3)--(6) are the two equations shuffling one object into three objects,
+the equation shuffling two objects into two objects, and the equation relating multiple
+applications of $b$.

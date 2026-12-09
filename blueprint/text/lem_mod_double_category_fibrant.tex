@@ -1,0 +1,73 @@
+Let $(\mathcal{C}, \otimes, \mathbf{1})$ be a monoidal category with coequalizers that are
+preserved by tensoring on either side, and let $\mathbb{M}\mathrm{od}(\mathcal{C})$ be its double
+category of bimodules [Sh, Example 2.4]: the objects are the monoids in $\mathcal{C}$, the vertical
+arrows are the homomorphisms of monoids, the horizontal 1-cells $A \nrightarrow B$ are the
+$(A, B)$-bimodules, and the squares $M \Rightarrow N$ over $(u, v)$ are the morphisms
+$M \to N$ of $\mathcal{C}$ that are equivariant over $(u, v)$
+(Definition~\ref{def_bimod_restrict}), composed vertically as morphisms of $\mathcal{C}$. The unit
+$U_A$ is the regular bimodule $A$, the unit square $U_f$ is $f$, the composite $M \odot N$ of
+$M \colon A \nrightarrow B$ and $N \colon B \nrightarrow C$ is the tensor product over $B$, that
+is, the coequalizer $\pi \colon M \otimes N \to M \odot N$ of the two actions
+$(M \otimes B) \otimes N \rightrightarrows M \otimes N$, and $\alpha \odot \beta$ is the morphism
+induced on coequalizers by $\alpha \otimes \beta$.
+
+The double category $\mathbb{M}\mathrm{od}(\mathcal{C})$ is fibrant
+(Definition~\ref{def_fibrant_double_category}). A homomorphism of monoids $f \colon A \to B$ has
+the companion $\hat{f} = {}_{f}B$ and the conjoint $\check{f} = B_{f}$, the base-change bimodules
+of Definition~\ref{def_bimod_base_change}. The companion squares
+$\varepsilon \colon {}_{f}B \Rightarrow U_B$ over $(f, \mathrm{id}_B)$ and
+$\eta \colon U_A \Rightarrow {}_{f}B$ over $(\mathrm{id}_A, f)$ are the identity of $B$ and the
+morphism $f$, respectively; the conjoint squares
+$\varepsilon' \colon B_{f} \Rightarrow U_B$ over $(\mathrm{id}_B, f)$ and
+$\eta' \colon U_A \Rightarrow B_{f}$ over $(f, \mathrm{id}_A)$ are again the identity of $B$ and
+$f$.
+
+For rings this is [Sh, Examples 3.6]; [CP] states the analogue for enriched bimodules.
+%%PROOF
+A square of $\mathbb{M}\mathrm{od}(\mathcal{C})$ is a morphism of $\mathcal{C}$ with a property, so
+two squares with the same boundary are equal as soon as their underlying morphisms are. The unit
+isomorphisms $\mathfrak{l}_M \colon U_A \odot M \cong M$ and
+$\mathfrak{r}_M \colon M \odot U_B \cong M$ are the morphisms induced on the coequalizers by the
+actions: $\mathfrak{l}_M \circ \pi = \lambda_M$ and $\mathfrak{r}_M \circ \pi = \rho_M$.
+
+\emph{The companion.} By definition the left action of ${}_{f}B$ is its right action $m_B$
+precomposed with $f \otimes \mathrm{id}_B$:
+\[
+  \lambda_{\hat{f}} = \rho_{\hat{f}} \circ (f \otimes \mathrm{id}_B). \qquad (\ast)
+\]
+The identity of $B$ is equivariant over $(f, \mathrm{id}_B)$ as a morphism ${}_{f}B \to U_B$: on
+the left both sides of the condition are $m_B \circ (f \otimes \mathrm{id}_B)$, and on the right
+both are $m_B$. The morphism $f$ is equivariant over $(\mathrm{id}_A, f)$ as a morphism
+$U_A \to {}_{f}B$: both conditions are the equation
+$f \circ m_A = m_B \circ (f \otimes f)$, read with the left and with the right action of
+${}_{f}B$. For (C1) of Definition~\ref{def_companion}, the vertical composite of $\eta$ and
+$\varepsilon$ has underlying morphism $\mathrm{id}_B \circ f = f$ and lies over $(f, f)$, as does
+$U_f$. For (C2), the globular square
+$\eta \odot \varepsilon \colon U_A \odot \hat{f} \Rightarrow \hat{f} \odot U_B$ is the morphism
+induced on coequalizers by $\eta \otimes \varepsilon = f \otimes \mathrm{id}_B$, so that
+$(\eta \odot \varepsilon) \circ \pi = \pi \circ (f \otimes \mathrm{id}_B)$. Since
+$\mathfrak{r}_{\hat{f}}$ is invertible, (C2) is equivalent to
+$\mathfrak{r}_{\hat{f}} \circ (\eta \odot \varepsilon) = \mathfrak{l}_{\hat{f}}$. Both sides are
+morphisms out of the coequalizer $U_A \odot \hat{f}$, so it suffices to compare them after $\pi$,
+where
+\[
+  \mathfrak{r}_{\hat{f}} \circ (\eta \odot \varepsilon) \circ \pi
+  = \mathfrak{r}_{\hat{f}} \circ \pi \circ (f \otimes \mathrm{id}_B)
+  = \rho_{\hat{f}} \circ (f \otimes \mathrm{id}_B)
+  = \lambda_{\hat{f}}
+  = \mathfrak{l}_{\hat{f}} \circ \pi
+\]
+by $(\ast)$. In terms of elements, $a \otimes b \mapsto f(a) \otimes b \mapsto f(a)\,b$ agrees
+with $a \otimes b \mapsto f(a)\,b$.
+
+\emph{The conjoint.} The argument is the mirror image, with the actions through $f$ on the right.
+In $B_{f}$ the right action is the left action $m_B$ precomposed with $\mathrm{id}_B \otimes f$.
+The identity of $B$ is equivariant over $(\mathrm{id}_B, f)$ as a morphism $B_{f} \to U_B$, and
+$f$ is equivariant over $(f, \mathrm{id}_A)$ as a morphism $U_A \to B_{f}$, again by the
+multiplicativity of $f$; the composite of $\eta'$ and $\varepsilon'$ has underlying morphism $f$
+over $(f, f)$, which is (C1$'$). The globular square
+$\varepsilon' \odot \eta' \colon \check{f} \odot U_A \Rightarrow U_B \odot \check{f}$ is induced by
+$\mathrm{id}_B \otimes f$, and (C2$'$) is equivalent to
+$\mathfrak{l}_{\check{f}} \circ (\varepsilon' \odot \eta') = \mathfrak{r}_{\check{f}}$, which
+holds after $\pi$ because
+$\lambda_{\check{f}} \circ (\mathrm{id}_B \otimes f) = \rho_{\check{f}}$.

@@ -1,0 +1,111 @@
+Let $A$ be a 2-dualizable 0-cell of the symmetric monoidal bicategory $\mathcal{B}$, and use the
+notation of Definition~\ref{def_triangle_star}: $a = a_{A, A^{*}, A}$, the chosen adjoint
+inverses $a^{-1}$, $L_A^{-1}$, $R_A^{-1}$ with their units $u_a$, $u_L$, $u_R$ and counits
+$c_a$, $c_L$, $c_R$, and the composition and unit constraints $\chi$ and $\iota$ of $\otimes$.
+Consider the 1-cells
+\begin{align*}
+  P &= L_A^{-1} \odot (C \otimes U_A) \odot a \colon A \to A \otimes (A^{*} \otimes A), &
+  Q &= (U_A \otimes E) \odot R_A \colon A \otimes (A^{*} \otimes A) \to A, \\
+  P^{*} &= a^{-1} \odot (C^{*} \otimes U_A) \odot L_A \colon A \otimes (A^{*} \otimes A) \to A, &
+  Q^{*} &= R_A^{-1} \odot (U_A \otimes E^{*}) \colon A \to A \otimes (A^{*} \otimes A),
+\end{align*}
+so that $P \odot Q = T_A$ is the target of $\triangle_A$ and $Q^{*} \odot P^{*} = T^{*}_A$ is the
+target of $\triangle^{*}_A$. Let $\varepsilon_P \colon P^{*} \odot P \Rightarrow
+U_{A \otimes (A^{*} \otimes A)}$ be the composite
+\[
+  a^{-1} \odot (C^{*} \otimes U_A) \odot L_A \odot L_A^{-1} \odot (C \otimes U_A) \odot a
+  \xrightarrow{u_L^{-1}}
+  a^{-1} \odot (C^{*} \otimes U_A) \odot (C \otimes U_A) \odot a
+  \xrightarrow{\varepsilon_C}
+  a^{-1} \odot a
+  \xrightarrow{c_a} U_{A \otimes (A^{*} \otimes A)} ,
+\]
+where each 2-cell acts on the evident block, the unit 1-cells left behind are removed by unitors,
+and $\varepsilon_C \colon (C^{*} \otimes U_A) \odot (C \otimes U_A) \Rightarrow
+U_{(A \otimes A^{*}) \otimes A}$ is
+\[
+  (C^{*} \otimes U_A) \odot (C \otimes U_A) \xrightarrow{\chi^{-1}}
+  (C^{*} \odot C) \otimes (U_A \odot U_A)
+  \xrightarrow{\mathrm{id} \otimes \mathfrak{r}_{U_A}} (C^{*} \odot C) \otimes U_A
+  \xrightarrow{P_C \otimes \mathrm{id}} U_{A \otimes A^{*}} \otimes U_A
+  \xrightarrow{\iota} U_{(A \otimes A^{*}) \otimes A} .
+\]
+Let $\eta_Q \colon U_{A \otimes (A^{*} \otimes A)} \Rightarrow Q \odot Q^{*}$ be the composite
+\[
+  U_{A \otimes (A^{*} \otimes A)} \xrightarrow{\eta_E} (U_A \otimes E) \odot (U_A \otimes E^{*})
+  \xrightarrow{u_R} (U_A \otimes E) \odot R_A \odot R_A^{-1} \odot (U_A \otimes E^{*}) ,
+\]
+where $u_R$ acts on a unit 1-cell inserted between the two factors and $\eta_E$ is
+\[
+  U_{A \otimes (A^{*} \otimes A)} \xrightarrow{\iota^{-1}} U_A \otimes U_{A^{*} \otimes A}
+  \xrightarrow{\mathrm{id} \otimes C_E} U_A \otimes (E \odot E^{*})
+  \xrightarrow{\mathfrak{r}_{U_A}^{-1} \otimes \mathrm{id}} (U_A \odot U_A) \otimes (E \odot E^{*})
+  \xrightarrow{\chi} (U_A \otimes E) \odot (U_A \otimes E^{*}) .
+\]
+Then the following two 2-cells $P \Rightarrow Q^{*}$ in
+$\mathcal{B}(A, A \otimes (A^{*} \otimes A))$ are equal:
+\begin{align*}
+  & P \xrightarrow{\mathfrak{l}_P^{-1}} U_A \odot P
+    \xrightarrow{\triangle^{*}_A \odot P} (Q^{*} \odot P^{*}) \odot P
+    \xrightarrow{\mathfrak{a}} Q^{*} \odot (P^{*} \odot P)
+    \xrightarrow{Q^{*} \odot \varepsilon_P} Q^{*} \odot U_{A \otimes (A^{*} \otimes A)}
+    \xrightarrow{\mathfrak{r}_{Q^{*}}} Q^{*} , \\
+  & P \xrightarrow{\mathfrak{r}_P^{-1}} P \odot U_{A \otimes (A^{*} \otimes A)}
+    \xrightarrow{P \odot \eta_Q} P \odot (Q \odot Q^{*})
+    \xrightarrow{\mathfrak{a}^{-1}} (P \odot Q) \odot Q^{*}
+    \xrightarrow{\triangle_A^{-1} \odot Q^{*}} U_A \odot Q^{*}
+    \xrightarrow{\mathfrak{l}_{Q^{*}}} Q^{*} .
+\end{align*}
+In the first, $\triangle^{*}_A$ is applied to the strand $A$ entering above $C$ and then $C^{*}$
+is cancelled against $C$ by $P_C$; in the second, $C_E$ is applied to the pair of strands leaving $P$
+that consists of the strand $A^{*}$ of $C$ and the strand $A$, and then $C$ and $E$ are collapsed
+by $\triangle_A^{-1}$.
+
+This is the outer square of [CP, Figure 6.25]. Only the monoidal structure of $\mathcal{B}$ is
+used, not the braiding.
+%%PROOF
+The statement is an instance of a general fact about conjugates under composite dual pairs, in
+which $\triangle^{*}_A$ plays the role of the conjugate of $\triangle_A^{-1}$.
+
+First, $P$ and $Q$ carry dual pairs in the sense of Definition~\ref{def_dual_pair}. The pair
+$(L_A^{-1}, L_A)$ with coevaluation $c_L^{-1}$ and evaluation $u_L^{-1}$, the image
+$(C \otimes U_A, C^{*} \otimes U_A)$ of $(C, C^{*})$ under the pseudofunctor $- \otimes A$, with
+evaluation $\varepsilon_C$, and the adjoint equivalence $(a, a^{-1})$ with $u_a$ and $c_a$
+are dual pairs; their composite is a dual pair $(P, P^{*})$ whose evaluation is $\varepsilon_P$,
+since the evaluation of a composite dual pair is the evaluation of the inner pair, whiskered,
+followed by that of the outer one. Likewise the image $(U_A \otimes E, U_A \otimes E^{*})$ of
+$(E, E^{*})$ under $A \otimes -$, with coevaluation $\eta_E$, and the adjoint equivalence
+$(R_A, R_A^{-1})$ with $u_R$ and $c_R$ compose to a dual pair $(Q, Q^{*})$ with coevaluation
+$\eta_Q$. Write $\eta_P$ for the coevaluation of $(P, P^{*})$. The composite of $(P, P^{*})$ and
+$(Q, Q^{*})$ is a dual pair $(T_A, T^{*}_A)$ whose coevaluation $\eta_T$ is $\eta_P$ followed by
+$\eta_Q$ on the unit 1-cell between $P$ and $P^{*}$; up to associators of $\mathcal{B}$ it is the
+composite of the five coevaluations $c_L^{-1}$, $\eta_C$, $u_a$, $\eta_E$, $u_R$ that occurs in
+Definition~\ref{def_triangle_star}, where $\eta_C$ is the coevaluation of
+$(C \otimes U_A, C^{*} \otimes U_A)$.
+
+Second, by Definition~\ref{def_triangle_star},
+\[
+  \triangle^{*}_A \;=\; \Bigl( U_A \xrightarrow{\eta_T} T_A \odot T^{*}_A
+  \xrightarrow{\triangle_A^{-1} \odot T^{*}_A} U_A \odot T^{*}_A
+  \xrightarrow{\mathfrak{l}} T^{*}_A \Bigr),
+\]
+which is the conjugate $\alpha^{\dagger}$ of $\alpha = \triangle_A^{-1} \colon P \odot Q
+\Rightarrow U_A$ with respect to the dual pairs $(U_A, U_A)$ and $(T_A, T^{*}_A)$.
+
+Third, for any dual pairs $(P, P^{*})$ and $(Q, Q^{*})$ of composable 1-cells with $P \odot Q$ an
+endomorphism of a 0-cell $X$, and any 2-cell $\alpha \colon P \odot Q \Rightarrow U_X$ with
+conjugate $\alpha^{\dagger} \colon U_X \Rightarrow Q^{*} \odot P^{*}$, the two composites of the
+statement, with $\alpha^{\dagger}$ in place of $\triangle^{*}_A$ and $\alpha$ in place of
+$\triangle_A^{-1}$, agree. Indeed, expand $\alpha^{\dagger} \odot P$ as $\eta_P$, then $\eta_Q$,
+then $\alpha$. By the interchange law $\alpha$ commutes with $\varepsilon_P$, and then $\eta_Q$
+commutes with $\varepsilon_P$, since in each case the two 2-cells act on disjoint factors. This
+brings $\eta_P$ next to $\varepsilon_P$, and
+$P \Rightarrow P \odot P^{*} \odot P \Rightarrow P$ is the identity by the triangle identity of
+$(P, P^{*})$. What remains is $\eta_Q$ followed by $\alpha$, which is the second composite. These
+are the inner regions of [CP, Figure 6.25]. Applying this with $X = A$ and
+$\alpha = \triangle_A^{-1}$ gives the claim.
+
+Finally, [CP, Figure 6.25] draws the two 2-cells inside a larger composite, with a further strand
+$A^{*}$ above and arbitrary 1-cells before and after. That form follows from the one stated by
+applying the pseudofunctor $- \otimes A^{*}$, which preserves vertical composition and whiskering
+up to its constraints, and then whiskering on both sides.

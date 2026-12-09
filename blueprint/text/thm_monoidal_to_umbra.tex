@@ -1,0 +1,93 @@
+Let $\mathcal{B}$ be a quasistrict symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory}) in which every 0-cell is 2-dualizable
+(Definition~\ref{def_2_dualizable}). For every 0-cell $A$ choose a dual $A^{*}$, 1-cells
+$C \in \mathcal{B}(I, A \otimes A^{*})$ and $E \in \mathcal{B}(A^{*} \otimes A, I)$ with invertible
+triangle 2-cells $\triangle_A$ and $\triangle_{A^{*}}$ (Definition~\ref{def_1_dualizable}), a right
+dual $C^{*}$ of $C$ with coevaluation $I_C \colon U_I \Rightarrow C \odot C^{*}$ and evaluation
+$P_C \colon C^{*} \odot C \Rightarrow U_{A \otimes A^{*}}$, and a right dual $E^{*}$ of $E$ with
+coevaluation $C_E \colon U_{A^{*} \otimes A} \Rightarrow E \odot E^{*}$ and evaluation
+$L_E \colon E^{*} \odot E \Rightarrow U_I$ (Definition~\ref{def_dual_pair}). Then the following
+data form an umbra on $\mathcal{B}$ (Definition~\ref{def_umbra}) valued in the symmetric monoidal
+category $(\mathcal{B}(I, I), \odot, U_I, \gamma)$ of
+Definition~\ref{def_unit_endomorphism_category}.
+\begin{enumerate}
+\item The four functors $\mathcal{B}(A, A) \to \mathcal{B}(I, I)$ of
+  Definition~\ref{def_penumbra_functors_B}:
+  \begin{align*}
+    \langle M \rangle &= C \odot (M \otimes U_{A^{*}}) \odot b_{A,A^{*}} \odot E, &
+    \langle\!\langle M \rangle\!\rangle &= E^{*} \odot b_{A^{*},A} \odot (M \otimes U_{A^{*}}) \odot C^{*}, \\
+    \langle\!\langle M \rangle &= C \odot (M \otimes U_{A^{*}}) \odot C^{*}, &
+    \langle M \rangle\!\rangle &= E^{*} \odot (U_{A^{*}} \otimes M) \odot E .
+  \end{align*}
+\item The structure maps of Definition~\ref{def_penumbra_maps_B}: the maps
+  $\lambda_{\mathrm{dsh}}$, $\lambda_{\mathrm{esh}}$, $\lambda_{\mathrm{sh}}$ given by the
+  evaluation $P_C$; the maps $\kappa_{\mathrm{dsh}}$, $\kappa_{\mathrm{csh}}$,
+  $\kappa_{\mathrm{sh}}$ given by the coevaluation $C_E$; the map $\iota_{\mathrm{csh}}$ given by
+  $I_C$; and the map $\iota_{\mathrm{esh}}$ given by $L_E$; each composed with coherence 2-cells of
+  $\mathcal{B}$.
+\item The shadow isomorphism $\theta$ of $\langle - \rangle$, which is the shadow of
+  Proposition~\ref{prop_shadow} built from $(C, E)$ and $\triangle_A$, and the shadow isomorphism
+  $\theta'$ of $\langle\!\langle - \rangle\!\rangle$, which is built in the same way from the duals
+  $(E^{*}, C^{*})$ and the triangle 2-cell $\triangle^{*}_A$ of Definition~\ref{def_triangle_star}
+  (Lemma~\ref{lem_dual_shadow}).
+\end{enumerate}
+That is: the six binary structure maps are natural in each variable and the structure maps
+satisfy the penumbra axioms (P1)--(P8) of
+Definition~\ref{def_penumbra}; the functors $\langle - \rangle$ with $\theta$ and
+$\langle\!\langle - \rangle\!\rangle$ with $\theta'$ are shadows (Definition~\ref{def_shadow}); and
+the umbra square of Definition~\ref{def_umbra} commutes for $\theta$, $\theta'$ and the symmetry
+$\gamma$.
+
+[CP, Theorem 6.18] reads: if $\mathcal{B}$ is a symmetric monoidal bicategory where each 0-cell
+is 2-dualizable then $\mathcal{B}$ is an umbra. The umbra depends on the chosen duality data; the
+statement above names it and holds for every choice.
+%%PROOF
+The value category is $\mathcal{B}(I, I)$ with product $\odot$, unit $U_I$ and symmetry $\gamma$
+(Definition~\ref{def_unit_endomorphism_category}); horizontal concatenation of the circuit
+diagrams of [CP] is its product. The proof assembles the constructions and lemmas of this
+chapter.
+
+\emph{The two shadows.} From the right duals of $C$ and $E$ one forms the triangle 2-cell
+$\triangle^{*}_A \colon U_A \Rightarrow (U_A \otimes E^{*}) \odot (C^{*} \otimes U_A)$: insert
+$C \odot C^{*}$ by $I_C$, insert $E \odot E^{*}$ by $C_E$, and collapse $C$ and $E$ with the strand
+by $\triangle_A^{-1}$ (Definition~\ref{def_triangle_star}). It is invertible, with inverse given by
+$\triangle_A$ followed by $P_C$ and $L_E$; this uses the triangle identities of the two dual
+pairs (Lemma~\ref{lem_triangle_star_invertible}). By Proposition~\ref{prop_shadow} applied to
+$(C, E, \triangle_A)$, the functor $\langle - \rangle$ with $\theta$ is a shadow valued in
+$\mathcal{B}(I, I)$. The same construction applied to $(E^{*}, C^{*}, \triangle^{*}_A)$, with the
+two tensor factors exchanged, shows that $\langle\!\langle - \rangle\!\rangle$ with $\theta'$ is
+a shadow (Lemma~\ref{lem_dual_shadow}).
+
+\emph{The penumbra.} The assignments $\langle\!\langle - \rangle$ and $\langle - \rangle\!\rangle$
+act on 2-cells by whiskering, and all four assignments are functors because whiskering is
+functorial and $\otimes$ is a pseudofunctor. The maps $\lambda_{\mathrm{dsh}}$,
+$\lambda_{\mathrm{esh}}$, $\lambda_{\mathrm{sh}}$ apply $P_C$ to the adjacent pair
+$C^{*} \odot C$ where two diagrams meet; the maps $\kappa_{\mathrm{dsh}}$,
+$\kappa_{\mathrm{csh}}$, $\kappa_{\mathrm{sh}}$ insert $E \odot E^{*}$ by $C_E$ on the pair of
+strands $A^{*} \otimes A$ between $M$ and $N$; $\iota_{\mathrm{csh}}$ is $I_C$ and
+$\iota_{\mathrm{esh}}$ is $L_E$; in each case the coherence 2-cells that the figures of [CP]
+suppress are included: the interchange of $\otimes$, the pseudonaturality of $b$, the syllepsis
+and the unit constraints. The six binary maps are natural in $M$ and $N$, because $P_C$ and $C_E$
+act on factors disjoint from those carrying the 2-cells $M \Rightarrow M'$ and $N \Rightarrow N'$,
+and the coherence 2-cells are natural (Lemma~\ref{lem_penumbra_maps_B_natural}). In each of the
+associativity squares (P1)--(P4) the two paths apply the same two 2-cells, $P_C$ or $C_E$, at
+disjoint places in the two possible orders, so they agree by the interchange law and the
+naturality of the coherence 2-cells (Lemmas~\ref{lem_penumbra_B_P1}, \ref{lem_penumbra_B_P2},
+\ref{lem_penumbra_B_P3}, \ref{lem_penumbra_B_P4}). The unit squares (P5)--(P8) are the triangle
+identities: in (P5) and (P6) one inserts $C \odot C^{*}$ and cancels $C^{*} \odot C$, which is the
+identity on $C$, respectively on $C^{*}$; in (P7) and (P8) one inserts $E \odot E^{*}$ and cancels
+$E^{*} \odot E$, which is the identity on $E$, respectively on $E^{*}$
+(Lemmas~\ref{lem_penumbra_B_P5}, \ref{lem_penumbra_B_P6}, \ref{lem_penumbra_B_P7},
+\ref{lem_penumbra_B_P8}). Hence the four functors and the structure maps form a penumbra on
+$\mathcal{B}$ valued in $\mathcal{B}(I, I)$ (Definition~\ref{def_penumbra}).
+
+\emph{The umbra square.} Condition (1) of Definition~\ref{def_umbra} holds by the first step. For
+condition (2), both composites of the square are compared with the 3-fold twisting map
+$\tau_{M,N,P} \colon \langle\!\langle (M \odot N) \odot P \rangle \to
+\langle P \odot (N \odot M) \rangle\!\rangle$ of Definition~\ref{def_3_fold_twisting_map}. The
+left composite equals $\tau_{M,N,P}$ by a diagram chase whose regions commute by naturality,
+except for one square, which is the compatibility of $\triangle^{*}_A$ followed by $P_C$ with
+$C_E$ followed by $\triangle_A^{-1}$ (Lemmas~\ref{lem_left_composite_eq_3_fold_twisting}
+and~\ref{lem_dual_triangle_compare}); the right composite equals $\tau_{M,N,P}$ similarly
+(Lemma~\ref{lem_right_composite_eq_3_fold_twisting}). Hence the square commutes
+(Lemma~\ref{lem_umbra_square_B}), and the penumbra is an umbra.

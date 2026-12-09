@@ -1,0 +1,234 @@
+We first fix the conventions on pseudofunctors used in this definition and in
+Definitions~\ref{def_braided_monoidal_bicategory_weak},
+\ref{def_sylleptic_monoidal_bicategory_weak} and~\ref{def_symmetric_monoidal_bicategory_weak}.
+Let $\mathcal{J}$ and $\mathcal{B}$ be bicategories and $F, G \colon\mathcal{J} \to\mathcal{B}$
+pseudofunctors. A pseudonatural transformation $\sigma \colon F \Rightarrow G$ has components
+$\sigma_X \colon F X \to G X$ and invertible naturality 2-cells
+\[
+  \sigma_f \colon F f \odot \sigma_Y \cong\sigma_X \odot G f \qquad(f \colon X \to Y).
+\]
+Pseudofunctors $\mathcal{J} \to\mathcal{B}$, pseudonatural transformations and modifications form
+a bicategory. A \emph{pseudonatural adjoint equivalence} is an adjoint equivalence in this
+bicategory: a pair of pseudonatural transformations $\sigma \colon F \Rightarrow G$ and
+$\sigma^{\bullet} \colon G \Rightarrow F$ with invertible unit and counit modifications satisfying the triangle
+identities. An \emph{invertible modification} is an isomorphism in a hom-category of this
+bicategory, that is, a modification whose components are invertible 2-cells. Pseudofunctors are
+combined by composition, written $H \circ K$ for $K$ followed by $H$, by products $F \times G$, and
+$1_{\mathcal{B}}$ is the identity pseudofunctor. Pseudonatural transformations are combined by
+vertical composition $\sigma \odot \tau$ (componentwise), by products $\sigma \times \tau$, and by whiskering with
+pseudofunctors: $\sigma \circ K$ has components $\sigma_{K X}$ and $H \circ \sigma$ has components $H(\sigma_X)$; the
+identity transformation is written $\mathrm{id}$. We write $\mathcal{B}^n$ for the $n$-fold product
+bicategory, the different bracketings being identified through the strict isomorphisms
+$((X, Y), Z) \mapsto (X, (Y, Z))$. For a 0-cell $I$ of $\mathcal{B}$,
+$(I, 1_{\mathcal{B}}) \colon\mathcal{B} \to\mathcal{B}^2$ is the pseudofunctor $A \mapsto (I, A)$,
+$f \mapsto (U_I, f)$, and similarly for $(1_{\mathcal{B}}, I)$ and for
+$(I, 1_{\mathcal{B}}, 1_{\mathcal{B}})$, $(1_{\mathcal{B}}, I, 1_{\mathcal{B}})$,
+$(1_{\mathcal{B}}, 1_{\mathcal{B}}, I) \colon\mathcal{B}^2 \to\mathcal{B}^3$.
+
+For a pseudofunctor $\otimes \colon\mathcal{B} \times \mathcal{B} \to\mathcal{B}$ we write $A \otimes C$,
+$f \otimes g$ and $\alpha \otimes \beta$ for its values on 0-cells, 1-cells and 2-cells. For a 0-cell $A$ we abbreviate
+\[
+  A \otimes g = U_A \otimes g, \qquad f \otimes A = f \otimes U_A, \qquad
+  A \otimes \beta = \mathrm{id}_{U_A} \otimes \beta, \qquad\alpha \otimes A = \alpha \otimes \mathrm{id}_{U_A}.
+\]
+The constraint cells of $\otimes$ are the \emph{tensorator} and the \emph{unit constraint},
+\[
+  \chi_{(f,g),(f',g')} \colon(f \odot f') \otimes (g \odot g') \cong(f \otimes g) \odot (f' \otimes g'),
+  \qquad
+  \iota_{A,C} \colon U_A \otimes U_C \cong U_{A \otimes C},
+\]
+subject to the axioms of a pseudofunctor.
+
+A \emph{monoidal bicategory}, in the fully weak sense and following [St], consists of the
+following data.
+\begin{enumerate}
+\item[(D1)] A bicategory $\mathcal{B}$.
+\item[(D2)] A pseudofunctor $\otimes \colon\mathcal{B} \times \mathcal{B} \to\mathcal{B}$, the
+  \emph{tensor product}, with tensorator $\chi$ and unit constraint $\iota$.
+\item[(D3)] A 0-cell $I$ of $\mathcal{B}$, the \emph{monoidal unit}.
+\item[(D4)] The \emph{associator}: a pseudonatural adjoint equivalence $a$ from
+  $\otimes \circ (\otimes \times 1_{\mathcal{B}})$ to $\otimes \circ (1_{\mathcal{B}} \times \otimes)$, pseudofunctors
+  $\mathcal{B}^3 \to\mathcal{B}$, with components and adjoint inverse
+  \[
+    a_{A,B,C} \colon(A \otimes B) \otimes C \to A \otimes (B \otimes C), \qquad
+    a^{\bullet}_{A,B,C} \colon A \otimes (B \otimes C) \to (A \otimes B) \otimes C,
+  \]
+  and naturality 2-cells, for $f \colon A \to A'$, $g \colon B \to B'$, $h \colon C \to C'$,
+  \[
+    a_{(f,g,h)} \colon((f \otimes g) \otimes h) \odot a_{A',B',C'} \cong a_{A,B,C} \odot (f \otimes (g \otimes h)).
+  \]
+\item[(D5)] The \emph{left unitor}: a pseudonatural adjoint equivalence $L$ from
+  $\otimes \circ (I, 1_{\mathcal{B}})$ to $1_{\mathcal{B}}$, with components $L_A \colon I \otimes A \to A$, adjoint
+  inverse $L^{\bullet}$ with components $L^{\bullet}_A \colon A \to I \otimes A$, and naturality 2-cells
+  $L_f \colon(I \otimes f) \odot L_{A'} \cong L_A \odot f$ for $f \colon A \to A'$.
+\item[(D6)] The \emph{right unitor}: a pseudonatural adjoint equivalence $R$ from
+  $\otimes \circ (1_{\mathcal{B}}, I)$ to $1_{\mathcal{B}}$, with components $R_A \colon A \otimes I \to A$, adjoint
+  inverse $R^{\bullet}$, and naturality 2-cells $R_f \colon(f \otimes I) \odot R_{A'} \cong R_A \odot f$.
+\item[(D7)] The \emph{pentagonator}: an invertible modification
+  \[
+    \pi \colon\bigl[\otimes \circ (a \times \mathrm{id})\bigr] \odot \bigl[a \circ (1_{\mathcal{B}} \times \otimes \times 1_{\mathcal{B}})\bigr]
+      \odot \bigl[\otimes \circ (\mathrm{id} \times a)\bigr]
+    \Rightarrow \bigl[a \circ (\otimes \times 1_{\mathcal{B}} \times 1_{\mathcal{B}})\bigr] \odot
+      \bigl[a \circ (1_{\mathcal{B}} \times 1_{\mathcal{B}} \times \otimes)\bigr]
+  \]
+  between pseudonatural transformations of pseudofunctors $\mathcal{B}^4 \to\mathcal{B}$, with
+  components
+  \[
+    \begin{aligned}
+    &\pi_{A,B,C,D} \colon(a_{A,B,C} \otimes D) \odot a_{A,B\otimes C,D} \odot (A \otimes a_{B,C,D}) \\
+    &\qquad \Rightarrow a_{A\otimes B,C,D} \odot a_{A,B,C\otimes D},
+    \end{aligned}
+  \]
+  2-cells between 1-cells $((A \otimes B) \otimes C) \otimes D \to A \otimes (B \otimes (C \otimes D))$.
+\item[(D8)] The three \emph{2-unitors}: invertible modifications between pseudonatural
+  transformations of pseudofunctors $\mathcal{B}^2 \to\mathcal{B}$,
+  \begin{align*}
+    \lambda &\colon\otimes \circ (L \times \mathrm{id}) \Rightarrow
+      \bigl[a \circ (I, 1_{\mathcal{B}}, 1_{\mathcal{B}})\bigr] \odot \bigl[L \circ \otimes\bigr],
+      & \lambda_{A,B} &\colon L_A \otimes B \Rightarrow a_{I,A,B} \odot L_{A\otimes B}, \\
+    \mu &\colon\otimes \circ (R \times \mathrm{id}) \Rightarrow
+      \bigl[a \circ (1_{\mathcal{B}}, I, 1_{\mathcal{B}})\bigr] \odot \bigl[\otimes \circ (\mathrm{id} \times L)\bigr],
+      & \mu_{A,B} &\colon R_A \otimes B \Rightarrow a_{A,I,B} \odot (A \otimes L_B), \\
+    \rho &\colon R \circ \otimes \Rightarrow
+      \bigl[a \circ (1_{\mathcal{B}}, 1_{\mathcal{B}}, I)\bigr] \odot \bigl[\otimes \circ (\mathrm{id} \times R)\bigr],
+      & \rho_{A,B} &\colon R_{A\otimes B} \Rightarrow a_{A,B,I} \odot (A \otimes R_B).
+  \end{align*}
+\end{enumerate}
+
+These data are subject to the five axioms (A1) and (U1)--(U4) below. Each axiom equates two
+2-cells of $\mathcal{B}$ with the same source and the same target. Each of the two is the vertical
+composite, in the order listed, of the 2-cells listed, each applied to the consecutive factors that
+form its source and whiskered by the remaining factors. The composites of 1-cells are bracketed in
+any fixed way, and the constraints $\mathfrak{a}$, $\mathfrak{l}$, $\mathfrak{r}$ of $\mathcal{B}$
+and $\chi$, $\iota$ of $\otimes$ are inserted wherever the two sides of a pasting need them; for example, $\chi$
+compares $A \otimes (f \odot g)$ with $(A \otimes f) \odot (A \otimes g)$, and $\iota$ compares $U_{C \otimes D}$ with $U_C \otimes U_D$. By
+the coherence theorems for bicategories and for pseudofunctors the resulting equation does not
+depend on these choices. In particular $A \otimes \pi_{B,C,D,E}$ and $\lambda_{B,C} \otimes D$ denote the 2-cells
+$\mathrm{id}_{U_A} \otimes \pi_{B,C,D,E}$ and $\lambda_{B,C} \otimes \mathrm{id}_{U_D}$ conjugated by the tensorator,
+so that their source and target are the composites written.
+\begin{enumerate}
+\item[(A1)] (\emph{Associahedron.}) For all 0-cells $A, B, C, D, E$, the following two 2-cells
+  from
+  \[
+    \begin{aligned}
+    &((a_{A,B,C} \otimes D) \otimes E) \odot (a_{A,B\otimes C,D} \otimes E) \odot ((A \otimes a_{B,C,D}) \otimes E) \odot a_{A,B\otimes(C\otimes D),E} \\
+    &\qquad \odot (A \otimes a_{B,C\otimes D,E}) \odot (A \otimes (B \otimes a_{C,D,E}))
+    \end{aligned}
+  \]
+  to
+  \[
+    a_{(A\otimes B)\otimes C,D,E} \odot a_{A\otimes B,C,D\otimes E} \odot a_{A,B,C\otimes(D\otimes E)},
+  \]
+  both 1-cells $(((A \otimes B) \otimes C) \otimes D) \otimes E \to A \otimes (B \otimes (C \otimes (D \otimes E)))$, are equal. The first is the
+  composite of
+  \begin{enumerate}
+  \item[(i)] $a_{(U_A,\, a_{B,C,D},\, U_E)}$, from
+    $((A \otimes a_{B,C,D}) \otimes E) \odot a_{A,B\otimes(C\otimes D),E}$ to
+    $a_{A,(B\otimes C)\otimes D,E} \odot (A \otimes (a_{B,C,D} \otimes E))$;
+  \item[(ii)] $A \otimes \pi_{B,C,D,E}$, from
+    $(A \otimes (a_{B,C,D} \otimes E)) \odot (A \otimes a_{B,C\otimes D,E}) \odot (A \otimes (B \otimes a_{C,D,E}))$ to
+    $(A \otimes a_{B\otimes C,D,E}) \odot (A \otimes a_{B,C,D\otimes E})$;
+  \item[(iii)] $\pi_{A,B\otimes C,D,E}$, from
+    $(a_{A,B\otimes C,D} \otimes E) \odot a_{A,(B\otimes C)\otimes D,E} \odot (A \otimes a_{B\otimes C,D,E})$ to
+    $a_{A\otimes(B\otimes C),D,E} \odot a_{A,B\otimes C,D\otimes E}$;
+  \item[(iv)] $a_{(a_{A,B,C},\, U_D,\, U_E)}$, from
+    $((a_{A,B,C} \otimes D) \otimes E) \odot a_{A\otimes(B\otimes C),D,E}$ to
+    $a_{(A\otimes B)\otimes C,D,E} \odot (a_{A,B,C} \otimes (D \otimes E))$;
+  \item[(v)] $\pi_{A,B,C,D\otimes E}$, from
+    $(a_{A,B,C} \otimes (D \otimes E)) \odot a_{A,B\otimes C,D\otimes E} \odot (A \otimes a_{B,C,D\otimes E})$ to
+    $a_{A\otimes B,C,D\otimes E} \odot a_{A,B,C\otimes(D\otimes E)}$.
+  \end{enumerate}
+  The second is the composite of
+  \begin{enumerate}
+  \item[(i)] $\pi_{A,B,C,D} \otimes E$, from
+    $((a_{A,B,C} \otimes D) \otimes E) \odot (a_{A,B\otimes C,D} \otimes E) \odot ((A \otimes a_{B,C,D}) \otimes E)$ to
+    $(a_{A\otimes B,C,D} \otimes E) \odot (a_{A,B,C\otimes D} \otimes E)$;
+  \item[(ii)] $\pi_{A,B,C\otimes D,E}$, from
+    $(a_{A,B,C\otimes D} \otimes E) \odot a_{A,B\otimes(C\otimes D),E} \odot (A \otimes a_{B,C\otimes D,E})$ to
+    $a_{A\otimes B,C\otimes D,E} \odot a_{A,B,(C\otimes D)\otimes E}$;
+  \item[(iii)] $a_{(U_A,\, U_B,\, a_{C,D,E})}^{-1}$, from
+    $a_{A,B,(C\otimes D)\otimes E} \odot (A \otimes (B \otimes a_{C,D,E}))$ to
+    $((A \otimes B) \otimes a_{C,D,E}) \odot a_{A,B,C\otimes(D\otimes E)}$;
+  \item[(iv)] $\pi_{A\otimes B,C,D,E}$, from
+    $(a_{A\otimes B,C,D} \otimes E) \odot a_{A\otimes B,C\otimes D,E} \odot ((A \otimes B) \otimes a_{C,D,E})$ to
+    $a_{(A\otimes B)\otimes C,D,E} \odot a_{A\otimes B,C,D\otimes E}$.
+  \end{enumerate}
+\item[(U1)] (\emph{Unit equation for $I, B, C, D$.}) The following two 2-cells from
+  $(a_{I,B,C} \otimes D) \odot a_{I,B\otimes C,D} \odot (I \otimes a_{B,C,D}) \odot L_{B\otimes(C\otimes D)}$ to
+  $a_{I\otimes B,C,D} \odot (L_B \otimes (C \otimes D))$, both 1-cells $((I \otimes B) \otimes C) \otimes D \to B \otimes (C \otimes D)$, are equal.
+  The first is the composite of
+  \begin{enumerate}
+  \item[(i)] $\pi_{I,B,C,D}$;
+  \item[(ii)] $\lambda_{B,C\otimes D}^{-1}$, from $a_{I,B,C\otimes D} \odot L_{B\otimes(C\otimes D)}$ to $L_B \otimes (C \otimes D)$.
+  \end{enumerate}
+  The second is the composite of
+  \begin{enumerate}
+  \item[(i)] $L_{a_{B,C,D}}$, from $(I \otimes a_{B,C,D}) \odot L_{B\otimes(C\otimes D)}$ to
+    $L_{(B\otimes C)\otimes D} \odot a_{B,C,D}$;
+  \item[(ii)] $\lambda_{B\otimes C,D}^{-1}$, from $a_{I,B\otimes C,D} \odot L_{(B\otimes C)\otimes D}$ to $L_{B\otimes C} \otimes D$;
+  \item[(iii)] $\lambda_{B,C}^{-1} \otimes D$, from $(a_{I,B,C} \otimes D) \odot (L_{B\otimes C} \otimes D)$ to
+    $(L_B \otimes C) \otimes D$;
+  \item[(iv)] $a_{(L_B,\, U_C,\, U_D)}$, from $((L_B \otimes C) \otimes D) \odot a_{B,C,D}$ to
+    $a_{I\otimes B,C,D} \odot (L_B \otimes (C \otimes D))$.
+  \end{enumerate}
+\item[(U2)] (\emph{Unit equation for $A, I, C, D$.}) The following two 2-cells from
+  $(a_{A,I,C} \otimes D) \odot a_{A,I\otimes C,D} \odot (A \otimes (L_C \otimes D))$ to $a_{A\otimes I,C,D} \odot (R_A \otimes (C \otimes D))$, both
+  1-cells $((A \otimes I) \otimes C) \otimes D \to A \otimes (C \otimes D)$, are equal. The first is the composite of
+  \begin{enumerate}
+  \item[(i)] $A \otimes \lambda_{C,D}$, from $A \otimes (L_C \otimes D)$ to $(A \otimes a_{I,C,D}) \odot (A \otimes L_{C\otimes D})$;
+  \item[(ii)] $\pi_{A,I,C,D}$;
+  \item[(iii)] $\mu_{A,C\otimes D}^{-1}$, from $a_{A,I,C\otimes D} \odot (A \otimes L_{C\otimes D})$ to $R_A \otimes (C \otimes D)$.
+  \end{enumerate}
+  The second is the composite of
+  \begin{enumerate}
+  \item[(i)] $a_{(U_A,\, L_C,\, U_D)}^{-1}$, from $a_{A,I\otimes C,D} \odot (A \otimes (L_C \otimes D))$ to
+    $((A \otimes L_C) \otimes D) \odot a_{A,C,D}$;
+  \item[(ii)] $\mu_{A,C}^{-1} \otimes D$, from $(a_{A,I,C} \otimes D) \odot ((A \otimes L_C) \otimes D)$ to
+    $(R_A \otimes C) \otimes D$;
+  \item[(iii)] $a_{(R_A,\, U_C,\, U_D)}$, from $((R_A \otimes C) \otimes D) \odot a_{A,C,D}$ to
+    $a_{A\otimes I,C,D} \odot (R_A \otimes (C \otimes D))$.
+  \end{enumerate}
+\item[(U3)] (\emph{Unit equation for $A, B, I, D$.}) The following two 2-cells from
+  $(a_{A,B,I} \otimes D) \odot a_{A,B\otimes I,D} \odot (A \otimes (R_B \otimes D))$ to
+  $a_{A\otimes B,I,D} \odot a_{A,B,I\otimes D} \odot (A \otimes (B \otimes L_D))$, both 1-cells
+  $((A \otimes B) \otimes I) \otimes D \to A \otimes (B \otimes D)$, are equal. The first is the composite of
+  \begin{enumerate}
+  \item[(i)] $A \otimes \mu_{B,D}$, from $A \otimes (R_B \otimes D)$ to $(A \otimes a_{B,I,D}) \odot (A \otimes (B \otimes L_D))$;
+  \item[(ii)] $\pi_{A,B,I,D}$.
+  \end{enumerate}
+  The second is the composite of
+  \begin{enumerate}
+  \item[(i)] $a_{(U_A,\, R_B,\, U_D)}^{-1}$, from $a_{A,B\otimes I,D} \odot (A \otimes (R_B \otimes D))$ to
+    $((A \otimes R_B) \otimes D) \odot a_{A,B,D}$;
+  \item[(ii)] $\rho_{A,B}^{-1} \otimes D$, from $(a_{A,B,I} \otimes D) \odot ((A \otimes R_B) \otimes D)$ to
+    $R_{A\otimes B} \otimes D$;
+  \item[(iii)] $\mu_{A\otimes B,D}$, from $R_{A\otimes B} \otimes D$ to $a_{A\otimes B,I,D} \odot ((A \otimes B) \otimes L_D)$;
+  \item[(iv)] $a_{(U_A,\, U_B,\, L_D)}$, from $((A \otimes B) \otimes L_D) \odot a_{A,B,D}$ to
+    $a_{A,B,I\otimes D} \odot (A \otimes (B \otimes L_D))$.
+  \end{enumerate}
+\item[(U4)] (\emph{Unit equation for $A, B, C, I$.}) The following two 2-cells from
+  $(a_{A,B,C} \otimes I) \odot R_{A\otimes(B\otimes C)}$ to $a_{A\otimes B,C,I} \odot a_{A,B,C\otimes I} \odot (A \otimes (B \otimes R_C))$, both 1-cells
+  $((A \otimes B) \otimes C) \otimes I \to A \otimes (B \otimes C)$, are equal. The first is the composite of
+  \begin{enumerate}
+  \item[(i)] $\rho_{A,B\otimes C}$, from $R_{A\otimes(B\otimes C)}$ to $a_{A,B\otimes C,I} \odot (A \otimes R_{B\otimes C})$;
+  \item[(ii)] $A \otimes \rho_{B,C}$, from $A \otimes R_{B\otimes C}$ to $(A \otimes a_{B,C,I}) \odot (A \otimes (B \otimes R_C))$;
+  \item[(iii)] $\pi_{A,B,C,I}$.
+  \end{enumerate}
+  The second is the composite of
+  \begin{enumerate}
+  \item[(i)] $R_{a_{A,B,C}}$, from $(a_{A,B,C} \otimes I) \odot R_{A\otimes(B\otimes C)}$ to
+    $R_{(A\otimes B)\otimes C} \odot a_{A,B,C}$;
+  \item[(ii)] $\rho_{A\otimes B,C}$, from $R_{(A\otimes B)\otimes C}$ to $a_{A\otimes B,C,I} \odot ((A \otimes B) \otimes R_C)$;
+  \item[(iii)] $a_{(U_A,\, U_B,\, R_C)}$, from $((A \otimes B) \otimes R_C) \odot a_{A,B,C}$ to
+    $a_{A,B,C\otimes I} \odot (A \otimes (B \otimes R_C))$.
+  \end{enumerate}
+\end{enumerate}
+
+This is the definition of [St], which [CP, Definition 6.3] recalls; nothing is assumed strict.
+The invertible 2-cell $(M \otimes N) \odot (M' \otimes N') \Rightarrow (M \odot M') \otimes (N \odot N')$ of [CP, Definition 6.3] is the
+inverse of the tensorator, and the orientations of $\pi$, $\lambda$, $\mu$, $\rho$ are those of [St] and [CP];
+since [St] composes 1-cells in function order, the composite written $l \circ a$ there is
+$a \odot L$ here. In the second composite of (U1), [St] labels the edge
+$(I \otimes B) \otimes (C \otimes D) \to B \otimes (C \otimes D)$ as $(L_B \otimes C) \otimes D$; it is $L_B \otimes (C \otimes D)$, as in the first
+composite, the two having the same boundary. Johnson and Yau [JY] give the same data with $\mu$ and $\rho$ replaced by their mates along $R^{\bullet}$ and with two unit axioms in
+place of the four above.

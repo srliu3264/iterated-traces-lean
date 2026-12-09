@@ -1,0 +1,33 @@
+Let $\mathbb{D}$ be a fibrant double category (Definition~\ref{def_fibrant_double_category}) with
+category of objects and vertical arrows $\mathbb{D}_0$, and let
+$G \colon \mathcal{E} \to \mathbb{D}_0$ be a functor. Then the induced double category
+$G^{*}\mathbb{D}$ (Definition~\ref{def_double_category_induced}) is fibrant: the companion of a
+vertical arrow $f \colon A \to B$ of $\mathcal{E}$ is the chosen companion
+$(\widehat{Gf}, \varepsilon, \eta)$ of $Gf$ in $\mathbb{D}$, read as a horizontal 1-cell
+$A \nrightarrow B$ of $G^{*}\mathbb{D}$ with squares over $(f, \mathrm{id}_B)$ and
+$(\mathrm{id}_A, f)$, and its conjoint is, likewise, the chosen conjoint of $Gf$.
+
+In particular the double category $\mathbb{M}\mathrm{od}_{\mathrm{alg}}(k)$ of
+Definition~\ref{def_mod_alg_double_category} is fibrant, by
+Lemma~\ref{lem_mod_double_category_fibrant}: the companion of a homomorphism of $k$-algebras
+$f \colon A \to B$ is the base-change bimodule ${}_{f}B$ and its conjoint is $B_{f}$
+(Definition~\ref{def_bimod_base_change}), as in [Sh, Examples 3.6] for rings.
+%%PROOF
+By the definition of $G^{*}\mathbb{D}$, a companion of $f \colon A \to B$ in $G^{*}\mathbb{D}$
+(Definition~\ref{def_companion}) is a horizontal 1-cell $\hat{f} \colon GA \nrightarrow GB$ of
+$\mathbb{D}$ with a square $\varepsilon \colon \hat{f} \Rightarrow U_{GB}$ over
+$(Gf, G\,\mathrm{id}_B)$ and a square $\eta \colon U_{GA} \Rightarrow \hat{f}$ over
+$(G\,\mathrm{id}_A, Gf)$ satisfying (C1) and (C2) in $G^{*}\mathbb{D}$. Since
+$G\,\mathrm{id}_A = \mathrm{id}_{GA}$ and $G\,\mathrm{id}_B = \mathrm{id}_{GB}$, the chosen
+companion of $Gf$ in $\mathbb{D}$ provides these data.
+
+The vertical composite of $\eta$ and $\varepsilon$ in $G^{*}\mathbb{D}$ is their vertical
+composite in $\mathbb{D}$, so by (C1) in $\mathbb{D}$ it is $U_{Gf}$, which is the unit square
+$U_f$ of $G^{*}\mathbb{D}$. The horizontal composite $\eta \odot \varepsilon$ is the same globular
+square in $\mathbb{D}$ and in $G^{*}\mathbb{D}$, and the unit isomorphisms of $G^{*}\mathbb{D}$ are
+those of $\mathbb{D}$, so (C2) holds as well. The conjoint is treated dually, starting from the
+chosen conjoint of $Gf$.
+
+For the last assertion, $\mathbb{M}\mathrm{od}_{\mathrm{alg}}(k)$ is induced from the double
+category of bimodules in $k$-modules, which is fibrant with the base-change bimodules as
+companions and conjoints by Lemma~\ref{lem_mod_double_category_fibrant}.

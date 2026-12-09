@@ -1,0 +1,30 @@
+Let $k$ be a commutative ring. The \emph{Morita bicategory} $\mathrm{Morita}(k)$ is the following
+bicategory.
+\begin{itemize}
+\item Its 0-cells are the associative unital $k$-algebras.
+\item Its 1-cells $A \to B$ are the $(A, B)$-bimodules $M$ on which $k$ acts centrally: the left
+  action of $A$ and the right action of $B$ commute, $(a m) b = a (m b)$, and the two actions of
+  $k$ through $A$ and through $B$ agree. Equivalently, $M$ is a $k$-module with $k$-bilinear
+  actions $A \otimes_k M \to M$ and $M \otimes_k B \to M$ that are unital, associative and commute
+  with each other.
+\item Its 2-cells $M \Rightarrow N$ are the homomorphisms of $(A, B)$-bimodules, composed as maps.
+\item The composite of $M \colon A \to B$ and $N \colon B \to C$ is the tensor product over the
+  middle algebra, $M \odot N = M \otimes_B N$, the coequalizer of the two actions
+  $M \otimes_k B \otimes_k N \rightrightarrows M \otimes_k N$, with the actions of $A$ and $C$
+  induced from those of $M$ and $N$. The unit 1-cell $U_A$ is $A$ as a bimodule over itself.
+\item Whiskering is $M \otimes_B (-)$ and $(-) \otimes_B N$ on bimodule maps, and the associator
+  $(M \otimes_B N) \otimes_C P \cong M \otimes_B (N \otimes_C P)$ and the unitors
+  $A \otimes_A M \cong M$ and $M \otimes_B B \cong M$ are the canonical isomorphisms.
+\end{itemize}
+A $k$-algebra is the same as a monoid in the symmetric monoidal category of $k$-modules, and an
+$(A, B)$-bimodule with central $k$-action is the same as a bimodule over the corresponding monoids
+in that category. In the terms of this chapter, $\mathrm{Morita}(k)$ is the horizontal bicategory
+(Definition~\ref{def_horizontal_bicategory}) of the double category of $k$-algebras and bimodules
+(Definition~\ref{def_mod_alg_double_category}).
+
+This is the Morita bicategory of rings, bimodules and bimodule maps of [CP], which is the case
+$k = \mathbb{Z}$; it is the non-derived one. It is not a strict 2-category, since $\odot$ is
+associative only up to the canonical isomorphism, so the quasistrict notion of a symmetric
+monoidal bicategory (Definition~\ref{def_symmetric_monoidal_bicategory}) does not apply to it; its
+symmetric monoidal structure is the fully weak one of
+Theorem~\ref{thm_morita_symmetric_monoidal}.

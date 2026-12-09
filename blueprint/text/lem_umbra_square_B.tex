@@ -1,0 +1,40 @@
+Let $\mathcal{B}$ be a quasistrict symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory}) and let $A$ be a 2-dualizable 0-cell with
+chosen data (Definition~\ref{def_2_dualizable}). Let $\langle - \rangle$,
+$\langle\!\langle - \rangle\!\rangle$, $\langle\!\langle - \rangle$, $\langle - \rangle\!\rangle$
+be the functors of Definition~\ref{def_penumbra_functors_B}, let $\theta$ and $\theta'$ be the
+shadow isomorphisms of $\langle - \rangle$ and $\langle\!\langle - \rangle\!\rangle$
+(Proposition~\ref{prop_shadow}, Lemma~\ref{lem_dual_shadow}), let $\kappa_{\mathrm{csh}}$ and
+$\lambda_{\mathrm{esh}}$ be the structure maps of Definition~\ref{def_penumbra_maps_B}, and let
+$\gamma$ be the symmetry of $\mathcal{B}(I, I)$ (Definition~\ref{def_unit_endomorphism_category}).
+Then the umbra square of Definition~\ref{def_umbra} commutes: for all
+$M, N, P \in \mathcal{B}(A, A)$ the composite
+\[
+  \langle\!\langle (M \odot N) \odot P \rangle
+  \xrightarrow{\kappa_{\mathrm{csh}}} \langle M \odot N \rangle \odot \langle\!\langle P \rangle\!\rangle
+  \xrightarrow{\theta_{M,N} \odot \mathrm{id}} \langle N \odot M \rangle \odot \langle\!\langle P \rangle\!\rangle
+  \xrightarrow{\gamma} \langle\!\langle P \rangle\!\rangle \odot \langle N \odot M \rangle
+  \xrightarrow{\lambda_{\mathrm{esh}}} \langle P \odot (N \odot M) \rangle\!\rangle
+\]
+is equal to the composite
+\begin{align*}
+  \langle\!\langle (M \odot N) \odot P \rangle
+  &\xrightarrow{\langle\!\langle \mathfrak{a}_{M,N,P} \rangle} \langle\!\langle M \odot (N \odot P) \rangle
+  \xrightarrow{\kappa_{\mathrm{csh}}} \langle M \rangle \odot \langle\!\langle N \odot P \rangle\!\rangle
+  \xrightarrow{\mathrm{id} \odot \theta'_{N,P}} \langle M \rangle \odot \langle\!\langle P \odot N \rangle\!\rangle \\
+  &\xrightarrow{\gamma} \langle\!\langle P \odot N \rangle\!\rangle \odot \langle M \rangle
+  \xrightarrow{\lambda_{\mathrm{esh}}} \langle (P \odot N) \odot M \rangle\!\rangle
+  \xrightarrow{\langle \mathfrak{a}_{P,N,M} \rangle\!\rangle} \langle P \odot (N \odot M) \rangle\!\rangle ,
+\end{align*}
+where $\mathfrak{a}_{M,N,P} \colon (M \odot N) \odot P \Rightarrow M \odot (N \odot P)$ and
+$\mathfrak{a}_{P,N,M} \colon (P \odot N) \odot M \Rightarrow P \odot (N \odot M)$ are associators
+of $\mathcal{B}$.
+%%PROOF
+Following [CP, proof of Theorem 6.18], both composites are compared with the 3-fold twisting map
+$\tau_{M,N,P} \colon \langle\!\langle (M \odot N) \odot P \rangle \to
+\langle P \odot (N \odot M) \rangle\!\rangle$ of Definition~\ref{def_3_fold_twisting_map}, which
+exchanges the three 1-cells as the square does but treats them symmetrically. The first composite
+equals $\tau_{M,N,P}$ by Lemma~\ref{lem_left_composite_eq_3_fold_twisting}, and the second
+composite, which carries the two associators so as to have the source and target of $\tau_{M,N,P}$,
+equals $\tau_{M,N,P}$ by Lemma~\ref{lem_right_composite_eq_3_fold_twisting}. Hence the two
+composites are equal.

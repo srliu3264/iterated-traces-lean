@@ -1,0 +1,85 @@
+Let $A$ be a 2-dualizable 0-cell of the symmetric monoidal bicategory $\mathcal{B}$, with the
+functors of Definition~\ref{def_penumbra_functors_B}, and write $X_f = f \otimes U_{A^{*}}$ and
+$Y_f = U_{A^{*}} \otimes f$ for $f \in \mathcal{B}(A, A)$. Let
+$\triangle_A \colon U_A \Rightarrow T_A$ be the triangle 2-cell of $A$ and
+$\triangle^{*}_A \colon U_A \Rightarrow T^{*}_A$ the dual triangle 2-cell of
+Definition~\ref{def_triangle_star}, which is invertible by
+Lemma~\ref{lem_triangle_star_invertible}. Put $D = T_A \odot T^{*}_A$ and let
+\[
+  \delta_A \colon\; U_A \xrightarrow{\triangle_A} T_A \cong T_A \odot U_A
+  \xrightarrow{T_A \odot \triangle^{*}_A} T_A \odot T^{*}_A = D
+\]
+be $\triangle_A$ followed by $\triangle^{*}_A$ on the strand that leaves $C$. As in the circuit
+diagrams of [CP, Section 6], a factor acting on some of several parallel strands stands for its
+tensor product with the unit 1-cells of the other strands, and the associativity and unit 1-cells
+of $\otimes$ and the constraints of $\otimes$ are inserted where the typing requires.
+
+For $M, N, P \in \mathcal{B}(A, A)$ the \emph{3-fold twisting map} is the 2-cell of
+$\mathcal{B}(I, I)$
+\[
+  \tau_{M, N, P} \colon\;
+  \langle\!\langle (M \odot N) \odot P \rangle
+  \xrightarrow{\delta\delta} \mathrm{C1}
+  \xrightarrow{\gamma_1} \mathrm{C2}
+  \xrightarrow{(P_C)^2} \mathrm{C4}
+  \xrightarrow{\gamma_2} \mathrm{C5}
+  \xrightarrow{\varepsilon^{-1}} \langle P \odot (N \odot M) \rangle\!\rangle
+\]
+of [CP, Figure 7.1], whose five factors and four intermediate 1-cells $I \to I$ are as follows.
+\begin{enumerate}
+\item[(1)] The factor $\delta\delta$ is the interchange isomorphism
+$\langle\!\langle (M \odot N) \odot P \rangle = C \odot X_{(M \odot N) \odot P} \odot C^{*}
+\cong C \odot X_M \odot X_N \odot X_P \odot C^{*}$ followed by the insertion of $\delta_A$ on the
+strand $A$ between $M$ and $N$ and between $N$ and $P$. Its target is
+\[
+  \mathrm{C1} = C \odot X_M \odot X_D \odot X_N \odot X_D \odot X_P \odot C^{*} .
+\]
+We label the outer factors $C_1$ and $C^{*}_2$, the four factors $C$, $E$, $E^{*}$, $C^{*}$ of
+the first copy of $D$ by $C_5$, $E_6$, $E^{*}_b$, $C^{*}_a$, and those of the second copy by
+$C_c$, $E_d$, $E^{*}_8$, $C^{*}_7$.
+\item[(2)] The 1-cell $\mathrm{C2}$ is built from the same ten labelled factors, the 1-cells
+$M$, $N$, $P$, and two composites $G_2$, $G_1$ of braiding 1-cells, in the following order: $C_c$; $E^{*}_8$;
+$C^{*}_7$, consuming the strand $A$ of $C_c$ and the strand $A^{*}$ of $E^{*}_8$; $C_1$; $M$ on
+the strand $A$ of $C_1$; $E^{*}_b$, above all other strands; $G_2$, in which the strand $A$
+of $M$ crosses the strand $A^{*}$ of $C_1$ and the strand $A$ of $E^{*}_8$, and then the strand
+$A^{*}$ of $C_1$ crosses the strand $A$ of $E^{*}_8$; $G_1$, in which the strand $A^{*}$ of $C_c$
+crosses the strand $A^{*}$ of $E^{*}_b$; $N$ on the strand $A$ of $E^{*}_b$; $E_d$, consuming the strand $A^{*}$ of
+$C_c$ and the strand $A$ of $N$; $P$ on the strand $A$ of $E^{*}_8$; $C^{*}_2$, consuming the
+strand $A$ of $P$ and the strand $A^{*}$ of $C_1$; $C_5$; $E_6$, consuming the strand $A^{*}$ of
+$C_5$ and the strand $A$ of $M$; and $C^{*}_a$, consuming the strand $A$ of $C_5$ and the strand
+$A^{*}$ of $E^{*}_b$. The factor $\gamma_1 \colon \mathrm{C1} \Rightarrow \mathrm{C2}$ is the
+invertible 2-cell that rearranges the one word into the other. It is a composite of structure
+2-cells of $\mathcal{B}$: first $\mathrm{C1}$ is rewritten, by the constraints of $\otimes$, as
+the factors emitting strands, followed by $M$, $N$, $P$, followed by the factors
+consuming strands; the emitting factors are then restacked in four steps, which leaves a
+composite $\Pi_J$ of braiding 1-cells in front of the consuming factors; an invertible 2-cell
+$\Xi \colon \Pi_J \Rightarrow \Pi'$ between composites of braiding 1-cells is applied; and the
+result is identified with $\mathrm{C2}$ by the inverse of the analogous rewriting of
+$\mathrm{C2}$, in which $C^{*}_7$ is carried across $G_2$ and the consuming factors are brought
+into the order they have for $\mathrm{C1}$ by eight pseudonaturality 2-cells of the braiding.
+\item[(3)] The factor $(P_C)^2$ applies $P_C \colon C^{*} \odot C \Rightarrow U_{A \otimes A^{*}}$
+to the adjacent pair $C^{*}_7 \odot C_1$ and to the adjacent pair $C^{*}_2 \odot C_5$. Its target
+$\mathrm{C4}$ is $\mathrm{C2}$ with these two pairs removed.
+\item[(4)] The target of the fourth factor is
+\[
+  \mathrm{C5} = E^{*}_8 \odot Y_P \odot Y_{T^{*}_A} \odot Y_N \odot Y_{T_A} \odot Y_M \odot E_6 ,
+\]
+in which the copy of $T^{*}_A$ between $P$ and $N$ consists of $E^{*}_b$ and $C^{*}_a$ and the
+copy of $T_A$ between $N$ and $M$ consists of $C_c$ and $E_d$. The factor
+$\gamma_2 \colon \mathrm{C4} \Rightarrow \mathrm{C5}$ is the invertible 2-cell that rearranges
+the one word into the other, a composite of structure 2-cells of $\mathcal{B}$ of the same kind
+as $\gamma_1$. First $\mathrm{C4}$ is rewritten as its emitting factors, followed by $M$, $N$,
+$P$, a composite of braiding 1-cells, and its consuming factors, where $E_6$ and $C^{*}_a$ are
+brought into the order they have for $\mathrm{C5}$ by two pseudonaturality 2-cells of the
+braiding. Then come the inverse of an invertible 2-cell $\Xi'$ between composites of braiding
+1-cells, the inverse of two restacking steps for the emitting factors, and the inverse of the
+analogous rewriting of $\mathrm{C5}$.
+\item[(5)] The factor $\varepsilon^{-1}$ is the inverse of the invertible 2-cell
+$\varepsilon \colon E^{*} \odot Y_P \odot Y_N \odot Y_M \odot E \Rightarrow \mathrm{C5}$ that inserts
+$\triangle^{*}_A$ between $P$ and $N$ and $\triangle_A$ between $N$ and $M$, followed by the
+interchange isomorphism
+$E^{*} \odot Y_P \odot Y_N \odot Y_M \odot E \cong E^{*} \odot Y_{P \odot (N \odot M)} \odot E
+= \langle P \odot (N \odot M) \rangle\!\rangle$.
+\end{enumerate}
+According to [CP], this composite switches the order of the three 1-cells as the additional
+square in the definition of an umbra does, but treats them more symmetrically.

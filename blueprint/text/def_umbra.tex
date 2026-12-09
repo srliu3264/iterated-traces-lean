@@ -1,0 +1,19 @@
+An \emph{umbra} on a bicategory $\mathcal{B}$ valued in a symmetric monoidal category
+$(\mathcal{T}, \otimes, \mathbf{1})$ with symmetry $\gamma$ is a penumbra $(\langle {-} \rangle, \langle\!\langle {-} \rangle\!\rangle, \langle\!\langle {-} \rangle, \langle {-} \rangle\!\rangle)$ on $\mathcal{B}$
+valued in $\mathcal{T}$ (Definition~\ref{def_penumbra}) such that the following two conditions hold.
+\begin{enumerate}
+\item[(1)] The functors $\langle {-} \rangle$ and $\langle\!\langle {-} \rangle\!\rangle$ are shadows (Definition~\ref{def_shadow}); their
+shadow isomorphisms are both denoted $\theta$.
+\item[(2)] For every 0-cell $A$ and all $M, N, P \in \mathcal{B}(A, A)$, the composite
+\[
+  \langle\!\langle (M \odot N) \odot P \rangle \xrightarrow{\kappa_{\mathrm{csh}}} \langle M \odot N \rangle \otimes \langle\!\langle P \rangle\!\rangle \xrightarrow{\theta \otimes \mathrm{id}} \langle N \odot M \rangle \otimes \langle\!\langle P \rangle\!\rangle
+  \xrightarrow{\gamma} \langle\!\langle P \rangle\!\rangle \otimes \langle N \odot M \rangle \xrightarrow{\lambda_{\mathrm{esh}}} \langle P \odot (N \odot M) \rangle\!\rangle
+\]
+equals the composite
+\begin{align*}
+  \langle\!\langle (M \odot N) \odot P \rangle &\xrightarrow{\langle\!\langle \mathfrak{a} \rangle} \langle\!\langle M \odot (N \odot P) \rangle \xrightarrow{\kappa_{\mathrm{csh}}} \langle M \rangle \otimes \langle\!\langle N \odot P \rangle\!\rangle
+  \xrightarrow{\mathrm{id} \otimes \theta} \langle M \rangle \otimes \langle\!\langle P \odot N \rangle\!\rangle \\
+  &\xrightarrow{\gamma} \langle\!\langle P \odot N \rangle\!\rangle \otimes \langle M \rangle \xrightarrow{\lambda_{\mathrm{esh}}} \langle (P \odot N) \odot M \rangle\!\rangle \xrightarrow{\langle \mathfrak{a} \rangle\!\rangle} \langle P \odot (N \odot M) \rangle\!\rangle .
+\end{align*}
+\end{enumerate}
+We refer to condition (2) as the \emph{umbra square}.

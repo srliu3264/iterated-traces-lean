@@ -1,0 +1,69 @@
+Let $\mathcal{B}$ be a bicategory with a penumbra $(\langle {-} \rangle, \langle\!\langle {-} \rangle\!\rangle, \langle\!\langle {-} \rangle, \langle {-} \rangle\!\rangle)$ valued in a monoidal
+category $(\mathcal{T}, \otimes, \mathbf{1})$ (Definition~\ref{def_penumbra}). Let $A$ be a 0-cell of $\mathcal{B}$ and let
+$(N, M)$ be a dual pair of 1-cells in $\mathcal{B}(A, A)$ with coevaluation
+$\eta_N \colon U_A \Rightarrow N \odot M$ and evaluation $\varepsilon_N \colon M \odot N \Rightarrow U_A$
+(Definition~\ref{def_dual_pair}). Then $(\langle N \rangle, \langle\!\langle M \rangle\!\rangle)$ is a dual pair in $\mathcal{T}$
+(Definition~\ref{def_symm_mon_duality}) with coevaluation and evaluation
+\begin{align*}
+  c &\colon \mathbf{1} \xrightarrow{\iota_{\mathrm{csh}}} \langle\!\langle U_A \rangle \xrightarrow{\langle\!\langle \eta_N \rangle} \langle\!\langle N \odot M \rangle \xrightarrow{\kappa_{\mathrm{csh}}} \langle N \rangle \otimes \langle\!\langle M \rangle\!\rangle , \\
+  e &\colon \langle\!\langle M \rangle\!\rangle \otimes \langle N \rangle \xrightarrow{\lambda_{\mathrm{esh}}} \langle M \odot N \rangle\!\rangle \xrightarrow{\langle \varepsilon_N \rangle\!\rangle} \langle U_A \rangle\!\rangle \xrightarrow{\iota_{\mathrm{esh}}} \mathbf{1} .
+\end{align*}
+Explicitly, with $a$, $l$, $r$ the associator and the unitors of $\mathcal{T}$:
+\begin{enumerate}
+\item[(D1)] the composite
+$\mathbf{1} \otimes \langle N \rangle \xrightarrow{c \otimes \mathrm{id}} (\langle N \rangle \otimes \langle\!\langle M \rangle\!\rangle) \otimes \langle N \rangle \xrightarrow{a} \langle N \rangle \otimes (\langle\!\langle M \rangle\!\rangle \otimes \langle N \rangle)
+\xrightarrow{\mathrm{id} \otimes e} \langle N \rangle \otimes \mathbf{1}$
+equals $\mathbf{1} \otimes \langle N \rangle \xrightarrow{l} \langle N \rangle \xrightarrow{r^{-1}} \langle N \rangle \otimes \mathbf{1}$;
+\item[(D2)] the composite
+$\langle\!\langle M \rangle\!\rangle \otimes \mathbf{1} \xrightarrow{\mathrm{id} \otimes c} \langle\!\langle M \rangle\!\rangle \otimes (\langle N \rangle \otimes \langle\!\langle M \rangle\!\rangle) \xrightarrow{a^{-1}} (\langle\!\langle M \rangle\!\rangle \otimes \langle N \rangle) \otimes \langle\!\langle M \rangle\!\rangle
+\xrightarrow{e \otimes \mathrm{id}} \mathbf{1} \otimes \langle\!\langle M \rangle\!\rangle$
+equals $\langle\!\langle M \rangle\!\rangle \otimes \mathbf{1} \xrightarrow{r} \langle\!\langle M \rangle\!\rangle \xrightarrow{l^{-1}} \mathbf{1} \otimes \langle\!\langle M \rangle\!\rangle$.
+\end{enumerate}
+%%PROOF
+Each of the two identities is the boundary of a diagram whose regions commute by the definition of
+a penumbra or of a dual pair, as in [CP, Lemma 5.2]. The structure maps of the penumbra carry the
+composite of (D1) from $\mathcal{T}$ into the image of $\langle {-} \rangle$, where it becomes the image of the triangle
+identity (T1) of $(N, M)$; for (D2) the same happens with $\langle\!\langle {-} \rangle\!\rangle$ and (T2).
+
+Since $r$ is invertible, (D1) is equivalent to the statement that the composite of
+$c \otimes \mathrm{id}$, $a$, $\mathrm{id} \otimes e$ and $r$ equals $l \colon \mathbf{1} \otimes \langle N \rangle \to \langle N \rangle$. Expanding $c$ and
+$e$ and using the functoriality of $\otimes$, this composite is
+\begin{align*}
+  \mathbf{1} \otimes \langle N \rangle &\xrightarrow{\iota_{\mathrm{csh}} \otimes \mathrm{id}} \langle\!\langle U_A \rangle \otimes \langle N \rangle \xrightarrow{\langle\!\langle \eta_N \rangle \otimes \mathrm{id}} \langle\!\langle N \odot M \rangle \otimes \langle N \rangle
+    \xrightarrow{\kappa_{\mathrm{csh}} \otimes \mathrm{id}} (\langle N \rangle \otimes \langle\!\langle M \rangle\!\rangle) \otimes \langle N \rangle \\
+  &\xrightarrow{a} \langle N \rangle \otimes (\langle\!\langle M \rangle\!\rangle \otimes \langle N \rangle) \xrightarrow{\mathrm{id} \otimes \lambda_{\mathrm{esh}}} \langle N \rangle \otimes \langle M \odot N \rangle\!\rangle \xrightarrow{\mathrm{id} \otimes \langle \varepsilon_N \rangle\!\rangle} \langle N \rangle \otimes \langle U_A \rangle\!\rangle \\
+  &\xrightarrow{\mathrm{id} \otimes \iota_{\mathrm{esh}}} \langle N \rangle \otimes \mathbf{1} \xrightarrow{r} \langle N \rangle .
+\end{align*}
+We rewrite it in five steps. By (P1) at $(N, M, N)$, the composite of $\kappa_{\mathrm{csh}} \otimes \mathrm{id}$, $a$ and
+$\mathrm{id} \otimes \lambda_{\mathrm{esh}}$ equals
+$\langle\!\langle N \odot M \rangle \otimes \langle N \rangle \xrightarrow{\lambda_{\mathrm{sh}}} \langle (N \odot M) \odot N \rangle \xrightarrow{\langle \mathfrak{a} \rangle} \langle N \odot (M \odot N) \rangle \xrightarrow{\kappa_{\mathrm{sh}}}
+\langle N \rangle \otimes \langle M \odot N \rangle\!\rangle$.
+By naturality of $\kappa_{\mathrm{sh}}$ with respect to the pair $(\mathrm{id}_N, \varepsilon_N)$, the composite of $\kappa_{\mathrm{sh}}$ and
+$\mathrm{id} \otimes \langle \varepsilon_N \rangle\!\rangle$ equals the composite of $\langle N \odot \varepsilon_N \rangle$ and
+$\kappa_{\mathrm{sh}} \colon \langle N \odot U_A \rangle \to \langle N \rangle \otimes \langle U_A \rangle\!\rangle$. By (P7) at $N$, the composite of this $\kappa_{\mathrm{sh}}$,
+$\mathrm{id} \otimes \iota_{\mathrm{esh}}$ and $r$ equals $\langle \mathfrak{r} \rangle \colon \langle N \odot U_A \rangle \to \langle N \rangle$. By naturality of $\lambda_{\mathrm{sh}}$ with
+respect to the pair $(\eta_N, \mathrm{id}_N)$, the composite of $\langle\!\langle \eta_N \rangle \otimes \mathrm{id}$ and $\lambda_{\mathrm{sh}}$ equals the
+composite of $\lambda_{\mathrm{sh}} \colon \langle\!\langle U_A \rangle \otimes \langle N \rangle \to \langle U_A \odot N \rangle$ and $\langle \eta_N \odot N \rangle$. By (P5) at $N$ and
+the invertibility of $\langle \mathfrak{l} \rangle$, the composite of $\iota_{\mathrm{csh}} \otimes \mathrm{id}$ and this $\lambda_{\mathrm{sh}}$ equals
+$\mathbf{1} \otimes \langle N \rangle \xrightarrow{l} \langle N \rangle \xrightarrow{\langle \mathfrak{l}^{-1} \rangle} \langle U_A \odot N \rangle$. Altogether the composite above equals
+\begin{align*}
+  \mathbf{1} \otimes \langle N \rangle &\xrightarrow{l} \langle N \rangle \xrightarrow{\langle \mathfrak{l}^{-1} \rangle} \langle U_A \odot N \rangle \xrightarrow{\langle \eta_N \odot N \rangle} \langle (N \odot M) \odot N \rangle \\
+  &\xrightarrow{\langle \mathfrak{a} \rangle} \langle N \odot (M \odot N) \rangle \xrightarrow{\langle N \odot \varepsilon_N \rangle} \langle N \odot U_A \rangle \xrightarrow{\langle \mathfrak{r} \rangle} \langle N \rangle .
+\end{align*}
+By functoriality of $\langle {-} \rangle$ and the triangle identity (T1) of the dual pair $(N, M)$, the last
+five morphisms compose to $\langle \mathrm{id}_N \rangle = \mathrm{id}$, which proves (D1).
+
+The proof of (D2) is parallel. Since $l$ is invertible, (D2) is equivalent to the statement that
+the composite of $\mathrm{id} \otimes c$, $a^{-1}$, $e \otimes \mathrm{id}$ and $l$ equals
+$r \colon \langle\!\langle M \rangle\!\rangle \otimes \mathbf{1} \to \langle\!\langle M \rangle\!\rangle$. After expanding $c$ and $e$, one applies (P2) at $(M, N, M)$
+to replace the composite of $\mathrm{id} \otimes \kappa_{\mathrm{csh}}$, $a^{-1}$ and $\lambda_{\mathrm{esh}} \otimes \mathrm{id}$ by the composite of
+$\lambda_{\mathrm{dsh}}$, $\langle\!\langle \mathfrak{a}^{-1} \rangle\!\rangle$ and $\kappa_{\mathrm{dsh}}$; the naturality of $\kappa_{\mathrm{dsh}}$ with respect to
+$(\varepsilon_N, \mathrm{id}_M)$; (P8) at $M$; the naturality of $\lambda_{\mathrm{dsh}}$ with respect to $(\mathrm{id}_M, \eta_N)$; and
+(P6) at $M$ together with the invertibility of $\langle\!\langle \mathfrak{r} \rangle\!\rangle$. The composite becomes
+\begin{align*}
+  \langle\!\langle M \rangle\!\rangle \otimes \mathbf{1} &\xrightarrow{r} \langle\!\langle M \rangle\!\rangle \xrightarrow{\langle\!\langle \mathfrak{r}^{-1} \rangle\!\rangle} \langle\!\langle M \odot U_A \rangle\!\rangle \xrightarrow{\langle\!\langle M \odot \eta_N \rangle\!\rangle}
+    \langle\!\langle M \odot (N \odot M) \rangle\!\rangle \\
+  &\xrightarrow{\langle\!\langle \mathfrak{a}^{-1} \rangle\!\rangle} \langle\!\langle (M \odot N) \odot M \rangle\!\rangle \xrightarrow{\langle\!\langle \varepsilon_N \odot M \rangle\!\rangle} \langle\!\langle U_A \odot M \rangle\!\rangle \xrightarrow{\langle\!\langle \mathfrak{l} \rangle\!\rangle} \langle\!\langle M \rangle\!\rangle ,
+\end{align*}
+and the last five morphisms compose to the identity by functoriality of $\langle\!\langle {-} \rangle\!\rangle$ and the triangle
+identity (T2) of $(N, M)$. The conditions (P3) and (P4) are not used.

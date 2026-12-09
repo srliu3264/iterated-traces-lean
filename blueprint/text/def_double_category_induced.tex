@@ -1,0 +1,24 @@
+Let $\mathbb{D}$ be a double category with category of objects and vertical arrows $\mathbb{D}_0$,
+and let $G \colon \mathcal{E} \to \mathbb{D}_0$ be a functor. The \emph{induced double category}
+$G^{*}\mathbb{D}$ has $\mathcal{E}$ as its category of objects and vertical arrows; its horizontal
+1-cells $A \nrightarrow B$ are the horizontal 1-cells $GA \nrightarrow GB$ of $\mathbb{D}$; and its
+squares $M \Rightarrow N$ over $(f, g)$ are the squares $M \Rightarrow N$ of $\mathbb{D}$ over
+$(Gf, Gg)$. Vertical composition of squares, the identity squares, the unit 1-cells
+$U_A = U_{GA}$, the unit squares $U_f = U_{Gf}$, the horizontal composition $\odot$ of 1-cells and
+of squares, and the constraints $\mathfrak{a}$, $\mathfrak{l}$, $\mathfrak{r}$ are those of
+$\mathbb{D}$; here a square of $\mathbb{D}$ over $(Gf' \circ Gf, Gg' \circ Gg)$ is regarded as one
+over $(G(f' \circ f), G(g' \circ g))$, and a globular square of $\mathbb{D}$ at $GA$, $GB$ as a
+square over $(G\,\mathrm{id}_A, G\,\mathrm{id}_B)$, by the functoriality of $G$. Each axiom of a
+double category for $G^{*}\mathbb{D}$ is the corresponding axiom of $\mathbb{D}$ at the images
+under $G$ of the vertical arrows involved.
+
+The horizontal bicategory $\mathcal{H}(G^{*}\mathbb{D})$ (Definition~\ref{def_horizontal_bicategory})
+has the objects of $\mathcal{E}$ as 0-cells, the horizontal 1-cells $GA \nrightarrow GB$ of
+$\mathbb{D}$ as 1-cells $A \to B$, and the globular squares of $\mathbb{D}$ between them as
+2-cells. If $G$ is an identity functor then $G^{*}\mathbb{D} = \mathbb{D}$. In general there is a
+strict double functor $G^{*}\mathbb{D} \to \mathbb{D}$ that is $G$ on objects and vertical arrows
+and the identity on horizontal 1-cells and squares.
+
+This is the analogue for double categories of the category, or the bicategory, induced on a
+collection of objects by a map into the objects of a given one. It is not in [Sh], where the
+double category of bimodules has rings as its objects from the start.

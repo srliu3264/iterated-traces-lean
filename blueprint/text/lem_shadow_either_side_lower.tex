@@ -1,0 +1,86 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory}), and let a lower one-sided dualizability
+datum $(A', C'_A, E'_A, \triangle_A, \triangle'_A)$ be chosen for every 0-cell $A$ of
+$\mathcal{B}$. Then the shadow functors
+$\operatorname{Sh}_A \colon \mathcal{B}(A, A) \to \mathcal{B}(I, I)$,
+$\operatorname{Sh}_A(M) = C'_A \odot (M \otimes U_{A'}) \odot b_{A,A'} \odot E'_A$, of
+Definition~\ref{def_shadow_functor_either_side}, together with the isomorphisms
+$\theta_{M,N} \colon \operatorname{Sh}_A(M \odot N) \to \operatorname{Sh}_B(N \odot M)$ of
+Definition~\ref{def_shadow_isomorphism_either_side_lower}, form a shadow on $\mathcal{B}$ with
+values in the category $\mathcal{B}(I, I)$ (Definition~\ref{def_shadow}). Explicitly:
+\begin{enumerate}
+\item[(N)] $\theta$ is natural in $M$ and $N$: for 2-cells $\alpha \colon M \Rightarrow M'$ in
+$\mathcal{B}(A, B)$ and $\beta \colon N \Rightarrow N'$ in $\mathcal{B}(B, A)$,
+\[
+  \theta_{M',N'} \circ \operatorname{Sh}_A(\alpha \odot \beta) =
+  \operatorname{Sh}_B(\beta \odot \alpha) \circ \theta_{M,N},
+\]
+where $\alpha \odot \beta$ denotes the composite
+$M \odot N \xrightarrow{\alpha \odot N} M' \odot N \xrightarrow{M' \odot \beta} M' \odot N'$.
+\item[(H)] The hexagon: for $M \colon A \to B$, $N \colon B \to D$ and $Q \colon D \to A$, the
+composites
+\[
+  \operatorname{Sh}_A\bigl((M \odot N) \odot Q\bigr) \xrightarrow{\theta_{M \odot N, Q}}
+  \operatorname{Sh}_D\bigl(Q \odot (M \odot N)\bigr)
+  \xrightarrow{\operatorname{Sh}_D(\mathfrak{a}^{-1}_{Q,M,N})}
+  \operatorname{Sh}_D\bigl((Q \odot M) \odot N\bigr)
+\]
+and
+\[
+  \operatorname{Sh}_A\bigl((M \odot N) \odot Q\bigr)
+  \xrightarrow{\operatorname{Sh}_A(\mathfrak{a}_{M,N,Q})}
+  \operatorname{Sh}_A\bigl(M \odot (N \odot Q)\bigr) \xrightarrow{\theta_{M, N \odot Q}}
+  \operatorname{Sh}_B\bigl((N \odot Q) \odot M\bigr)
+  \xrightarrow{\operatorname{Sh}_B(\mathfrak{a}_{N,Q,M})}
+  \operatorname{Sh}_B\bigl(N \odot (Q \odot M)\bigr) \xrightarrow{\theta_{N, Q \odot M}}
+  \operatorname{Sh}_D\bigl((Q \odot M) \odot N\bigr)
+\]
+are equal.
+\item[(U)] The unit triangles: for $M \colon A \to A$,
+\[
+  \operatorname{Sh}_A(\mathfrak{l}_M) \circ \theta_{M, U_A} = \operatorname{Sh}_A(\mathfrak{r}_M)
+  \colon \operatorname{Sh}_A(M \odot U_A) \to \operatorname{Sh}_A(M)
+\]
+and
+\[
+  \operatorname{Sh}_A(\mathfrak{r}_M) \circ \theta_{U_A, M} = \operatorname{Sh}_A(\mathfrak{l}_M)
+  \colon \operatorname{Sh}_A(U_A \odot M) \to \operatorname{Sh}_A(M).
+\]
+\end{enumerate}
+In particular, when every 0-cell is 1-dualizable and the data are the 1-dualizability data
+$(A^{*}, C, E, \triangle_A, \triangle_{A^{*}})$ of Definition~\ref{def_1_dualizable}, the functor
+$\operatorname{Sh}_A(M) = C \odot (M \otimes U_{A^{*}}) \odot b_{A,A^{*}} \odot E$ is the shadow of
+[CP, Proposition 6.11] and $\theta$ is its shadow isomorphism.
+
+This is [CP, Proposition 6.11] stated for lower one-sided data; its mirror, for upper data,
+concerns the second shadow of [CP, Theorem 6.18]. The functors $\operatorname{Sh}_A$, the
+rearrangement $\gamma$ and the isomorphisms $\theta$ do not involve the second triangle 2-cells
+$\triangle'_A$.
+%%PROOF
+The data of a shadow are in place. For every 0-cell $A$ the chosen datum gives the triangle
+1-cell $T_A$ and the functor $\operatorname{Sh}_A$, which is a functor because it is the composite
+of the action of $\otimes$ on hom-categories with pre- and post-composition by $C'_A$,
+$b_{A,A'}$ and $E'_A$. For $M \colon A \to B$ and $N \colon B \to A$, the 2-cell $\theta_{M,N}$
+is the composite
+\[
+  \operatorname{Sh}_A(M \odot N) \to \operatorname{Sh}_A\bigl(M \odot (T_B \odot N)\bigr)
+  \xrightarrow{\gamma_{M,N}} \operatorname{Sh}_B\bigl(N \odot (T_A \odot M)\bigr) \to
+  \operatorname{Sh}_B(N \odot M)
+\]
+that inserts the triangle $\triangle_B$, rearranges, and removes the triangle $\triangle_A$; it
+is an isomorphism of $\mathcal{B}(I, I)$ because $\triangle_A$ and $\triangle_B$ are invertible,
+$\gamma_{M,N}$ is invertible (Definition~\ref{def_shadow_rearrangement_either_side}), and
+functors preserve isomorphisms.
+
+It remains to verify the three axioms, each of which is the commutativity of a diagram of
+2-cells of $\mathcal{B}$ between composites of the form above: (N) is the naturality of $\theta$
+in each variable; (H) is the associativity diagram [CP, Figure 6.14]; and (U) consists of the
+unit diagram [CP, Figure 6.15] and its companion with the unit 1-cell in the other variable.
+Together with the functors and the isomorphisms $\theta$, these are exactly the data and the
+axioms of a shadow on $\mathcal{B}$ valued in the hom-category $\mathcal{B}(I, I)$, which is the
+underlying category of the symmetric monoidal category of
+Definition~\ref{def_unit_endomorphism_category}.
+
+Finally, a 1-dualizability datum $(A^{*}, C, E, \triangle_A, \triangle_{A^{*}})$ for every
+0-cell is literally a lower datum, and for it $\operatorname{Sh}_A$ and $\theta$ are the shadow
+and the shadow isomorphism of [CP, Proposition 6.11].

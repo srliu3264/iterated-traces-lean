@@ -302,8 +302,34 @@ def exposition(nid: str) -> tuple[str, str | None] | None:
     path = TEXT / f"{nid}.tex"
     if not path.is_file():
         return None
-    stmt, mark, proof = path.read_text(encoding="utf-8").partition("\n" + PROOF_MARK)
+    stmt, mark, proof = named_lists(path.read_text(encoding="utf-8")).partition("\n" + PROOF_MARK)
     return stmt.strip(), (proof.strip() or None) if mark else None
+
+
+LIST_TOKEN = re.compile(r"\\begin\{(enumerate|itemize)\}|\\end\{(enumerate|itemize)\}|\\item(\[)?")
+
+
+def named_lists(text: str) -> str:
+    """A list whose items all carry their own label, as in `\\item[(P1)]`, is set as a
+    `description`: plasTeX numbers the items of an `enumerate` itself and drops such labels."""
+    stack: list[dict] = []
+    edits: list[tuple[int, int, str]] = []
+    for m in LIST_TOKEN.finditer(text):
+        if m.group(1):
+            stack.append({"open": m, "items": 0, "named": 0})
+        elif m.group(2):
+            if not stack:
+                continue
+            top = stack.pop()
+            if top["items"] and top["items"] == top["named"]:
+                edits.append((top["open"].start(), top["open"].end(), r"\begin{description}"))
+                edits.append((m.start(), m.end(), r"\end{description}"))
+        elif stack:
+            stack[-1]["items"] += 1
+            stack[-1]["named"] += bool(m.group(3))
+    for start, end, new in sorted(edits, reverse=True):
+        text = text[:start] + new + text[end:]
+    return text
 
 
 def render_node(node: dict, shown: set[str], nodes: dict[str, dict]) -> str:
@@ -443,7 +469,17 @@ is the authoritative form of every definition and statement.
 
 \section*{References}
 
-REFERENCES_PLACEHOLDER
+\begin{description}
+\item[] [CG] E. Cheng and N. Gurski, \emph{The periodic table of $n$-categories for low dimensions II: degenerate tricategories}, arXiv:0706.2307.
+\item[] [CP] J. A. Campbell and K. Ponto, \emph{Iterated traces in 2-categories and Lefschetz theorems}, Algebr. Geom. Topol. 22 (2022), 815--879, arXiv:1908.07497.
+\item[] [JS] A. Joyal and R. Street, \emph{Braided monoidal categories}, Macquarie Mathematics Reports 860081 (1986).
+\item[] [JY] N. Johnson and D. Yau, \emph{2-Dimensional Categories}, Oxford University Press, 2021.
+\item[] [Ps] P. Pstr\k{a}gowski, \emph{On dualizable objects in monoidal bicategories, framed surfaces and the Cobordism Hypothesis}, arXiv:1411.6691.
+\item[] [PS] K. Ponto and M. Shulman, \emph{Shadows and traces in bicategories}, J. Homotopy Relat. Struct. 8 (2013), 151--200, arXiv:0910.1306.
+\item[] [Sh] M. Shulman, \emph{Constructing symmetric monoidal bicategories}, arXiv:1004.0993.
+\item[] [SP] C. J. Schommer-Pries, \emph{The classification of two-dimensional extended topological field theories}, Ph.D. thesis, University of California, Berkeley, 2009, arXiv:1112.1000.
+\item[] [St] M. Stay, \emph{Compact closed bicategories}, Theory Appl. Categ. 31 (2016), 755--798, arXiv:1301.1053.
+\end{description}
 """
 
 

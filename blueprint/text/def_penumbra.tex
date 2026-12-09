@@ -1,0 +1,93 @@
+Let $\mathcal{B}$ be a bicategory and $(\mathcal{T}, \otimes, \mathbf{1})$ a monoidal category. A \emph{penumbra} on $\mathcal{B}$
+valued in $\mathcal{T}$ consists of the following data.
+\begin{enumerate}
+\item[(i)] For every 0-cell $A$ of $\mathcal{B}$, four functors
+\[
+  \langle {-} \rangle, \quad \langle\!\langle {-} \rangle\!\rangle, \quad \langle\!\langle {-} \rangle, \quad \langle {-} \rangle\!\rangle \colon \mathcal{B}(A, A) \to \mathcal{T} .
+\]
+\item[(ii)] For every 0-cell $A$ and all $M, N \in \mathcal{B}(A, A)$, six morphisms of $\mathcal{T}$,
+\begin{align*}
+  \lambda_{\mathrm{dsh}} &\colon \langle\!\langle M \rangle\!\rangle \otimes \langle\!\langle N \rangle \to \langle\!\langle M \odot N \rangle\!\rangle , &
+  \kappa_{\mathrm{dsh}} &\colon \langle\!\langle M \odot N \rangle\!\rangle \to \langle M \rangle\!\rangle \otimes \langle\!\langle N \rangle\!\rangle , \\
+  \lambda_{\mathrm{esh}} &\colon \langle\!\langle M \rangle\!\rangle \otimes \langle N \rangle \to \langle M \odot N \rangle\!\rangle , &
+  \kappa_{\mathrm{csh}} &\colon \langle\!\langle M \odot N \rangle \to \langle M \rangle \otimes \langle\!\langle N \rangle\!\rangle , \\
+  \lambda_{\mathrm{sh}} &\colon \langle\!\langle M \rangle \otimes \langle N \rangle \to \langle M \odot N \rangle , &
+  \kappa_{\mathrm{sh}} &\colon \langle M \odot N \rangle \to \langle M \rangle \otimes \langle N \rangle\!\rangle ,
+\end{align*}
+each natural in the pair $(M, N)$, as a transformation between functors
+$\mathcal{B}(A, A) \times \mathcal{B}(A, A) \to \mathcal{T}$.
+\item[(iii)] For every 0-cell $A$, two morphisms of $\mathcal{T}$,
+\[
+  \iota_{\mathrm{csh}} \colon \mathbf{1} \to \langle\!\langle U_A \rangle , \qquad \iota_{\mathrm{esh}} \colon \langle U_A \rangle\!\rangle \to \mathbf{1} .
+\]
+\end{enumerate}
+The subscripts $\mathrm{sh}$, $\mathrm{dsh}$, $\mathrm{csh}$ and $\mathrm{esh}$ stand for the
+functors $\langle {-} \rangle$, $\langle\!\langle {-} \rangle\!\rangle$, $\langle\!\langle {-} \rangle$ and $\langle {-} \rangle\!\rangle$ respectively. A map $\lambda$ merges two tensor
+factors into one bracket of a composite, a map $\kappa$ splits one bracket of a composite into two
+tensor factors, and the subscript records the bracket of the composite. When the 1-cells need to
+be named we say that the map is taken \emph{at} $(M, N)$.
+
+These data are subject to the following eight conditions, for every 0-cell $A$ and all
+$M, N, P \in \mathcal{B}(A, A)$. Here $a$, $l$, $r$ are the associator and the unitors of $\mathcal{T}$.
+\begin{enumerate}
+\item[(P1)] The composites
+\[
+  \langle\!\langle M \odot N \rangle \otimes \langle P \rangle \xrightarrow{\kappa_{\mathrm{csh}} \otimes \mathrm{id}} (\langle M \rangle \otimes \langle\!\langle N \rangle\!\rangle) \otimes \langle P \rangle \xrightarrow{a} \langle M \rangle \otimes (\langle\!\langle N \rangle\!\rangle \otimes \langle P \rangle)
+  \xrightarrow{\mathrm{id} \otimes \lambda_{\mathrm{esh}}} \langle M \rangle \otimes \langle N \odot P \rangle\!\rangle
+\]
+and
+\[
+  \langle\!\langle M \odot N \rangle \otimes \langle P \rangle \xrightarrow{\lambda_{\mathrm{sh}}} \langle (M \odot N) \odot P \rangle \xrightarrow{\langle \mathfrak{a} \rangle} \langle M \odot (N \odot P) \rangle \xrightarrow{\kappa_{\mathrm{sh}}}
+  \langle M \rangle \otimes \langle N \odot P \rangle\!\rangle
+\]
+are equal.
+\item[(P2)] The composites
+\[
+  \langle\!\langle M \rangle\!\rangle \otimes \langle\!\langle N \odot P \rangle \xrightarrow{\mathrm{id} \otimes \kappa_{\mathrm{csh}}} \langle\!\langle M \rangle\!\rangle \otimes (\langle N \rangle \otimes \langle\!\langle P \rangle\!\rangle) \xrightarrow{a^{-1}}
+  (\langle\!\langle M \rangle\!\rangle \otimes \langle N \rangle) \otimes \langle\!\langle P \rangle\!\rangle \xrightarrow{\lambda_{\mathrm{esh}} \otimes \mathrm{id}} \langle M \odot N \rangle\!\rangle \otimes \langle\!\langle P \rangle\!\rangle
+\]
+and
+\[
+  \langle\!\langle M \rangle\!\rangle \otimes \langle\!\langle N \odot P \rangle \xrightarrow{\lambda_{\mathrm{dsh}}} \langle\!\langle M \odot (N \odot P) \rangle\!\rangle \xrightarrow{\langle\!\langle \mathfrak{a}^{-1} \rangle\!\rangle} \langle\!\langle (M \odot N) \odot P \rangle\!\rangle
+  \xrightarrow{\kappa_{\mathrm{dsh}}} \langle M \odot N \rangle\!\rangle \otimes \langle\!\langle P \rangle\!\rangle
+\]
+are equal.
+\item[(P3)] The composites
+\[
+  \langle\!\langle (M \odot N) \odot P \rangle \xrightarrow{\langle\!\langle \mathfrak{a} \rangle} \langle\!\langle M \odot (N \odot P) \rangle \xrightarrow{\kappa_{\mathrm{csh}}} \langle M \rangle \otimes \langle\!\langle N \odot P \rangle\!\rangle
+  \xrightarrow{\mathrm{id} \otimes \kappa_{\mathrm{dsh}}} \langle M \rangle \otimes (\langle N \rangle\!\rangle \otimes \langle\!\langle P \rangle\!\rangle)
+\]
+and
+\[
+  \langle\!\langle (M \odot N) \odot P \rangle \xrightarrow{\kappa_{\mathrm{csh}}} \langle M \odot N \rangle \otimes \langle\!\langle P \rangle\!\rangle \xrightarrow{\kappa_{\mathrm{sh}} \otimes \mathrm{id}} (\langle M \rangle \otimes \langle N \rangle\!\rangle) \otimes \langle\!\langle P \rangle\!\rangle
+  \xrightarrow{a} \langle M \rangle \otimes (\langle N \rangle\!\rangle \otimes \langle\!\langle P \rangle\!\rangle)
+\]
+are equal.
+\item[(P4)] The composites
+\[
+  (\langle\!\langle P \rangle\!\rangle \otimes \langle\!\langle N \rangle) \otimes \langle M \rangle \xrightarrow{\lambda_{\mathrm{dsh}} \otimes \mathrm{id}} \langle\!\langle P \odot N \rangle\!\rangle \otimes \langle M \rangle \xrightarrow{\lambda_{\mathrm{esh}}} \langle (P \odot N) \odot M \rangle\!\rangle
+\]
+and
+\begin{align*}
+  (\langle\!\langle P \rangle\!\rangle \otimes \langle\!\langle N \rangle) \otimes \langle M \rangle &\xrightarrow{a} \langle\!\langle P \rangle\!\rangle \otimes (\langle\!\langle N \rangle \otimes \langle M \rangle) \xrightarrow{\mathrm{id} \otimes \lambda_{\mathrm{sh}}} \langle\!\langle P \rangle\!\rangle \otimes \langle N \odot M \rangle \\
+  &\xrightarrow{\lambda_{\mathrm{esh}}} \langle P \odot (N \odot M) \rangle\!\rangle \xrightarrow{\langle \mathfrak{a}^{-1} \rangle\!\rangle} \langle (P \odot N) \odot M \rangle\!\rangle
+\end{align*}
+are equal.
+\item[(P5)] The composite
+$\mathbf{1} \otimes \langle M \rangle \xrightarrow{\iota_{\mathrm{csh}} \otimes \mathrm{id}} \langle\!\langle U_A \rangle \otimes \langle M \rangle \xrightarrow{\lambda_{\mathrm{sh}}} \langle U_A \odot M \rangle \xrightarrow{\langle \mathfrak{l} \rangle} \langle M \rangle$
+equals the left unitor $l \colon \mathbf{1} \otimes \langle M \rangle \to \langle M \rangle$.
+\item[(P6)] The composite
+$\langle\!\langle M \rangle\!\rangle \otimes \mathbf{1} \xrightarrow{\mathrm{id} \otimes \iota_{\mathrm{csh}}} \langle\!\langle M \rangle\!\rangle \otimes \langle\!\langle U_A \rangle \xrightarrow{\lambda_{\mathrm{dsh}}} \langle\!\langle M \odot U_A \rangle\!\rangle \xrightarrow{\langle\!\langle \mathfrak{r} \rangle\!\rangle} \langle\!\langle M \rangle\!\rangle$
+equals the right unitor $r \colon \langle\!\langle M \rangle\!\rangle \otimes \mathbf{1} \to \langle\!\langle M \rangle\!\rangle$.
+\item[(P7)] The composite
+$\langle M \odot U_A \rangle \xrightarrow{\kappa_{\mathrm{sh}}} \langle M \rangle \otimes \langle U_A \rangle\!\rangle \xrightarrow{\mathrm{id} \otimes \iota_{\mathrm{esh}}} \langle M \rangle \otimes \mathbf{1} \xrightarrow{r} \langle M \rangle$
+equals $\langle \mathfrak{r} \rangle \colon \langle M \odot U_A \rangle \to \langle M \rangle$.
+\item[(P8)] The composite
+$\langle\!\langle U_A \odot M \rangle\!\rangle \xrightarrow{\kappa_{\mathrm{dsh}}} \langle U_A \rangle\!\rangle \otimes \langle\!\langle M \rangle\!\rangle \xrightarrow{\iota_{\mathrm{esh}} \otimes \mathrm{id}} \mathbf{1} \otimes \langle\!\langle M \rangle\!\rangle \xrightarrow{l} \langle\!\langle M \rangle\!\rangle$
+equals $\langle\!\langle \mathfrak{l} \rangle\!\rangle \colon \langle\!\langle U_A \odot M \rangle\!\rangle \to \langle\!\langle M \rangle\!\rangle$.
+\end{enumerate}
+
+In [CP, Definition 5.1] the associators of $\mathcal{B}$ and of $\mathcal{T}$ are suppressed; here they are
+inserted where the typing requires them. The eight conditions are analogues of the coherence
+conditions for a lax monoidal functor, for the maps $\lambda$ and $\iota_{\mathrm{csh}}$, and for an oplax
+monoidal functor, for the maps $\kappa$ and $\iota_{\mathrm{esh}}$.

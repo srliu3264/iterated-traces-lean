@@ -1,0 +1,87 @@
+Let $\mathcal{B}$ be a braided monoidal bicategory in the sense of
+Definition~\ref{def_braided_monoidal_bicategory_weak}, with braiding $b$ and hexagon modifications
+$R$ and $S$; the conventions of that definition, its variations (V1)--(V4) and its full reversals
+$R^{\bullet}$ and $S^{\bullet}$ are used here. Let $b^{\mathrm{sw}} = b \circ \mathrm{swap}$ be the whiskering of $b$
+with the swap pseudofunctor. Since $\mathrm{swap} \circ \mathrm{swap}$ is the identity, it is a
+pseudonatural transformation from $\otimes \circ \mathrm{swap}$ to $\otimes$, with components
+$b^{\mathrm{sw}}_{(A,B)} = b_{B,A} \colon B \otimes A \to A \otimes B$ and naturality 2-cells
+$b^{\mathrm{sw}}_{(f,g)} = b_{(g,f)}$. The vertical composite $b \odot b^{\mathrm{sw}}$ is a
+pseudonatural transformation from $\otimes$ to $\otimes$ with components
+$b_{A,B} \odot b_{B,A} \colon A \otimes B \to A \otimes B$.
+
+A \emph{sylleptic monoidal bicategory}, in the fully weak sense and following [St], is a braided
+monoidal bicategory $\mathcal{B}$ together with the datum (1), subject to the axioms (2) and (3).
+\begin{enumerate}
+\item[(1)] The \emph{syllepsis}: an invertible modification
+  $\nu \colon b \odot b^{\mathrm{sw}} \Rightarrow \mathrm{id}_{\otimes}$ between pseudonatural transformations of
+  pseudofunctors $\mathcal{B} \times \mathcal{B} \to\mathcal{B}$. Explicitly, $\nu$ consists of
+  invertible 2-cells
+  \[
+    \nu_{A,B} \colon b_{A,B} \odot b_{B,A} \Rightarrow U_{A \otimes B}
+  \]
+  for all 0-cells $A, B$, such that for all 1-cells $f \colon A \to A'$ and $g \colon B \to B'$ the
+  composites
+  \[
+    \begin{aligned}
+    &(f \otimes g) \odot b_{A',B'} \odot b_{B',A'} \xrightarrow{(f \otimes g) \odot \nu_{A',B'}} (f \otimes g) \odot U_{A' \otimes B'} \\
+    &\qquad \xrightarrow{\mathfrak{r}} f \otimes g
+    \end{aligned}
+  \]
+  and
+  \begin{align*}
+    (f \otimes g) \odot b_{A',B'} \odot b_{B',A'}
+      &\xrightarrow{b_{(f,g)} \odot b_{B',A'}} b_{A,B} \odot (g \otimes f) \odot b_{B',A'}
+      \xrightarrow{b_{A,B} \odot b_{(g,f)}} b_{A,B} \odot b_{B,A} \odot (f \otimes g) \\
+      &\xrightarrow{\nu_{A,B} \odot (f \otimes g)} U_{A \otimes B} \odot (f \otimes g)
+      \xrightarrow{\mathfrak{l}} f \otimes g
+  \end{align*}
+  are equal.
+\end{enumerate}
+The axioms are stated in terms of the invertible 2-cells
+$v_{A,B} \colon b_{A,B} \Rightarrow b^{\bullet}_{B,A}$, where $b^{\bullet}_{B,A} \colon A \otimes B \to B \otimes A$ is the adjoint
+inverse of $b_{B,A}$, defined as the mate of $\nu_{A,B}$ along $b_{B,A}$:
+\[
+  \begin{aligned}
+  &v_{A,B} \colon b_{A,B} \xrightarrow{b_{A,B} \odot \eta_{b_{B,A}}} b_{A,B} \odot b_{B,A} \odot b^{\bullet}_{B,A} \\
+  &\qquad \xrightarrow{\nu_{A,B} \odot b^{\bullet}_{B,A}} U_{A \otimes B} \odot b^{\bullet}_{B,A} \xrightarrow{\mathfrak{l}} b^{\bullet}_{B,A}.
+  \end{aligned}
+\]
+Conversely $\nu_{A,B}$ is recovered from $v_{A,B}$ as the composite
+$b_{A,B} \odot b_{B,A} \xrightarrow{v_{A,B} \odot b_{B,A}} b^{\bullet}_{B,A} \odot b_{B,A}
+\xrightarrow{\varepsilon_{b_{B,A}}} U_{A \otimes B}$.
+\begin{enumerate}
+\item[(2)] (\emph{The syllepsis against $R$.}) For all 0-cells $A, B, C$, the 2-cell $R_{A,B,C}$
+  is equal to the composite
+  \begin{align*}
+    a_{A,B,C} \odot b_{A,BC} \odot a_{B,C,A}
+      &\xrightarrow{a_{A,B,C} \odot v_{A,BC} \odot a_{B,C,A}} a_{A,B,C} \odot b^{\bullet}_{BC,A} \odot a_{B,C,A} \\
+      &\xrightarrow{S^{\bullet}_{B,C,A}} (b^{\bullet}_{B,A} \otimes C) \odot a_{B,A,C} \odot (B \otimes b^{\bullet}_{C,A}) \\
+      &\xrightarrow{(v^{-1}_{A,B} \otimes C) \odot a_{B,A,C} \odot (B \otimes v^{-1}_{A,C})}
+        (b_{A,B} \otimes C) \odot a_{B,A,C} \odot (B \otimes b_{A,C}),
+  \end{align*}
+  where $S^{\bullet}_{B,C,A}$ is the full reversal of
+  $S_{B,C,A} \colon a^{\bullet}_{B,C,A} \odot b_{BC,A} \odot a^{\bullet}_{A,B,C} \Rightarrow
+  (B \otimes b_{C,A}) \odot a^{\bullet}_{B,A,C} \odot (b_{B,A} \otimes C)$.
+\item[(3)] (\emph{The syllepsis against $S$.}) For all 0-cells $A, B, C$, the 2-cell $S_{A,B,C}$
+  is equal to the composite
+  \begin{align*}
+    a^{\bullet}_{A,B,C} \odot b_{AB,C} \odot a^{\bullet}_{C,A,B}
+      &\xrightarrow{a^{\bullet}_{A,B,C} \odot v_{AB,C} \odot a^{\bullet}_{C,A,B}} a^{\bullet}_{A,B,C} \odot b^{\bullet}_{C,AB} \odot a^{\bullet}_{C,A,B} \\
+      &\xrightarrow{R^{\bullet}_{C,A,B}} (A \otimes b^{\bullet}_{C,B}) \odot a^{\bullet}_{A,C,B} \odot (b^{\bullet}_{C,A} \otimes B) \\
+      &\xrightarrow{(A \otimes v^{-1}_{B,C}) \odot a^{\bullet}_{A,C,B} \odot (v^{-1}_{A,C} \otimes B)}
+        (A \otimes b_{B,C}) \odot a^{\bullet}_{A,C,B} \odot (b_{A,C} \otimes B),
+  \end{align*}
+  where $R^{\bullet}_{C,A,B}$ is the full reversal of
+  $R_{C,A,B} \colon a_{C,A,B} \odot b_{C,AB} \odot a_{A,B,C} \Rightarrow
+  (b_{C,A} \otimes B) \odot a_{A,C,B} \odot (A \otimes b_{C,B})$.
+\end{enumerate}
+
+In [St] the syllepsis is drawn as the invertible modification with components
+$v_{A,B} \colon b_{A,B} \Rightarrow b^{\bullet}_{B,A}$, and the axioms (2) and (3) are those of [St] in that form;
+the modification $\nu$ taken here as the datum corresponds to it under the mate bijection above and
+is the 2-cell that appears in the symmetry axiom of [St]
+(Definition~\ref{def_symmetric_monoidal_bicategory_weak}). In [St] the edge of the hexagon in (3)
+that carries $v^{-1}_{A,C} \otimes B$ is labelled as if it were $B \otimes b$; it is $b \otimes B$. The
+``invertible modification $\nu \colon b \to b$'' of [CP, Definition 6.10], read with its second $b$ as
+the adjoint inverse of $b_{B,A}$, is $v$, and the two equations relating $\nu$ to $R$ and $S$ there
+are (2) and (3).

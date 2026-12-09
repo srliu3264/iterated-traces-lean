@@ -1,0 +1,115 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory}) in which every 0-cell is 2-dualizable
+(Definition~\ref{def_2_dualizable}), and let
+$\bigl(\langle - \rangle, \langle\!\langle - \rangle\!\rangle, \langle\!\langle - \rangle, \langle - \rangle\!\rangle\bigr)$
+be the umbra on $\mathcal{B}$ of Theorem~\ref{thm_monoidal_to_umbra}, with values in the
+symmetric monoidal category $\mathcal{B}(I, I)$. Let $A$ be a 0-cell and let
+$X, Y \colon A \to A$ be 1-cells such that $X$ is left dualizable and $Y$ is right dualizable,
+and let $\varphi \colon X \odot Y \Rightarrow Y \odot X$ be a 2-cell. Then the two iterated
+traces of $\varphi$ agree:
+\[
+  \operatorname{tr}\bigl( \langle Y \rangle \xrightarrow{\operatorname{tr}_X(\varphi)} \langle Y \rangle \bigr)
+  =
+  \operatorname{tr}\bigl( \langle\!\langle X \rangle\!\rangle \xrightarrow{\operatorname{tr}_Y(\varphi)} \langle\!\langle X \rangle\!\rangle \bigr)
+\]
+as endomorphisms of the unit object $U_I$ of $\mathcal{B}(I, I)$, that is, as 2-cells
+$U_I \Rightarrow U_I$ of $\mathcal{B}$.
+
+Here the terms are formed as follows. Let ${}^{*}X$ be a left dual of $X$, so that
+$({}^{*}X, X)$ is a dual pair (Definition~\ref{def_dual_pair}), and let $Y^{*}$ be a right dual
+of $Y$, so that $(Y, Y^{*})$ is a dual pair. The inner trace
+$\operatorname{tr}_X(\varphi) \colon \langle Y \rangle \to \langle Y \rangle$ is the twisted
+trace of $\varphi$ with respect to the left dualizable 1-cell $X$
+(Definition~\ref{def_twisted_trace_left_dual}), formed with the first shadow
+$\langle - \rangle$ of the umbra. The inner trace
+$\operatorname{tr}_Y(\varphi) \colon \langle\!\langle X \rangle\!\rangle \to \langle\!\langle X \rangle\!\rangle$
+is the twisted trace of $\varphi$ with respect to the right dualizable 1-cell $Y$
+(Definition~\ref{def_twisted_trace}), formed with the second shadow
+$\langle\!\langle - \rangle\!\rangle$. The outer traces are traces in the symmetric monoidal
+category $\mathcal{B}(I, I)$ (Definition~\ref{def_symmetric_monoidal_trace}) with respect to the
+dual pairs provided by Lemma~\ref{lem_penumbra_dual}: on the left, the dual pair
+$\bigl(\langle Y \rangle, \langle\!\langle Y^{*} \rangle\!\rangle\bigr)$ obtained from
+$(Y, Y^{*})$, of which $\langle Y \rangle$ is the first member; on the right, the dual pair
+$\bigl(\langle {}^{*}X \rangle, \langle\!\langle X \rangle\!\rangle\bigr)$ obtained from
+$({}^{*}X, X)$, of which $\langle\!\langle X \rangle\!\rangle$ is the second member. The
+equality holds for every choice of 2-dualizability data for the 0-cells of $\mathcal{B}$ and of
+the duals ${}^{*}X$ and $Y^{*}$ with their evaluations and coevaluations.
+
+This is [CP, Theorem 1.1], where the conclusion is written
+$\operatorname{tr}_X(\operatorname{tr}_Y(\varphi)) = \operatorname{tr}_Y(\operatorname{tr}_X(\varphi))$
+and the hypothesis is that the traces of $\varphi$ with respect to $X$ and $Y$ are defined; we
+read that hypothesis as the dualizability of $X$ on the left and of $Y$ on the right.
+%%PROOF
+The theorem is Theorem~\ref{thm_main_umbra} applied to the umbra of
+Theorem~\ref{thm_monoidal_to_umbra}.
+
+Since $\mathcal{B}$ is symmetric monoidal with every 0-cell 2-dualizable,
+Theorem~\ref{thm_monoidal_to_umbra} equips it with an umbra (Definition~\ref{def_umbra}) valued
+in the symmetric monoidal category $\mathcal{T} = \mathcal{B}(I, I)$, whose two shadows
+(Definition~\ref{def_shadow}) are $\langle - \rangle$ and $\langle\!\langle - \rangle\!\rangle$.
+The unit object of $\mathcal{T}$ is $U_I$, so an endomorphism of the unit of $\mathcal{T}$ is a
+2-cell $U_I \Rightarrow U_I$ of $\mathcal{B}$.
+
+Fix the duality data: a dual pair $({}^{*}X, X)$ with
+$\eta_X \colon U_A \Rightarrow {}^{*}X \odot X$ and
+$\varepsilon_X \colon X \odot {}^{*}X \Rightarrow U_A$, and a dual pair $(Y, Y^{*})$ with
+$\eta_Y \colon U_A \Rightarrow Y \odot Y^{*}$ and
+$\varepsilon_Y \colon Y^{*} \odot Y \Rightarrow U_A$. With associators suppressed, the twisted
+traces are the composites
+\[
+  \operatorname{tr}_X(\varphi) \colon
+  \langle Y \rangle \cong \langle U_A \odot Y \rangle
+  \xrightarrow{\langle \eta_X \odot \mathrm{id} \rangle} \langle {}^{*}X \odot X \odot Y \rangle
+  \xrightarrow{\langle \mathrm{id} \odot \varphi \rangle} \langle {}^{*}X \odot Y \odot X \rangle
+  \xrightarrow{\theta} \langle Y \odot X \odot {}^{*}X \rangle
+  \xrightarrow{\langle \mathrm{id} \odot \varepsilon_X \rangle} \langle Y \odot U_A \rangle
+  \cong \langle Y \rangle
+\]
+and
+\[
+  \operatorname{tr}_Y(\varphi) \colon
+  \langle\!\langle X \rangle\!\rangle \cong \langle\!\langle X \odot U_A \rangle\!\rangle
+  \xrightarrow{\langle\!\langle \mathrm{id} \odot \eta_Y \rangle\!\rangle} \langle\!\langle X \odot Y \odot Y^{*} \rangle\!\rangle
+  \xrightarrow{\langle\!\langle \varphi \odot \mathrm{id} \rangle\!\rangle} \langle\!\langle Y \odot X \odot Y^{*} \rangle\!\rangle
+  \xrightarrow{\theta} \langle\!\langle Y^{*} \odot Y \odot X \rangle\!\rangle
+  \xrightarrow{\langle\!\langle \varepsilon_Y \odot \mathrm{id} \rangle\!\rangle} \langle\!\langle U_A \odot X \rangle\!\rangle
+  \cong \langle\!\langle X \rangle\!\rangle .
+\]
+
+Write $\otimes$ for the monoidal product, $\mathbf{1} = U_I$ for the unit and $\gamma$ for the
+symmetry of $\mathcal{T}$. By Lemma~\ref{lem_penumbra_dual}, applied to the penumbra underlying
+the umbra and to the dual pair $(Y, Y^{*})$, the pair
+$\bigl(\langle Y \rangle, \langle\!\langle Y^{*} \rangle\!\rangle\bigr)$ is a dual pair in
+$\mathcal{T}$ (Definition~\ref{def_symm_mon_duality}), with coevaluation
+$\mathbf{1} \to \langle\!\langle U_A \rangle \to \langle\!\langle Y \odot Y^{*} \rangle \to \langle Y \rangle \otimes \langle\!\langle Y^{*} \rangle\!\rangle$
+and evaluation
+$\langle\!\langle Y^{*} \rangle\!\rangle \otimes \langle Y \rangle \to \langle Y^{*} \odot Y \rangle\!\rangle \to \langle U_A \rangle\!\rangle \to \mathbf{1}$;
+applied to $({}^{*}X, X)$, it shows likewise that
+$\bigl(\langle {}^{*}X \rangle, \langle\!\langle X \rangle\!\rangle\bigr)$ is a dual pair in
+$\mathcal{T}$. The outer traces are taken with respect to these: the left-hand side of the
+theorem is the composite
+\[
+  \mathbf{1} \to \langle Y \rangle \otimes \langle\!\langle Y^{*} \rangle\!\rangle
+  \xrightarrow{\operatorname{tr}_X(\varphi) \otimes \mathrm{id}} \langle Y \rangle \otimes \langle\!\langle Y^{*} \rangle\!\rangle
+  \xrightarrow{\gamma} \langle\!\langle Y^{*} \rangle\!\rangle \otimes \langle Y \rangle \to \mathbf{1},
+\]
+the trace of an endomorphism of the first member of a dual pair, and the right-hand side is
+\[
+  \mathbf{1} \to \langle {}^{*}X \rangle \otimes \langle\!\langle X \rangle\!\rangle
+  \xrightarrow{\mathrm{id} \otimes \operatorname{tr}_Y(\varphi)} \langle {}^{*}X \rangle \otimes \langle\!\langle X \rangle\!\rangle
+  \xrightarrow{\gamma} \langle\!\langle X \rangle\!\rangle \otimes \langle {}^{*}X \rangle \to \mathbf{1},
+\]
+the trace of an endomorphism of the second member.
+
+Now apply Theorem~\ref{thm_main_umbra} to this umbra, with $M = X$, left dualizable with the
+data $({}^{*}X, \eta_X, \varepsilon_X)$, with $N = Y$, right dualizable with the data
+$(Y^{*}, \eta_Y, \varepsilon_Y)$, and with the 2-cell
+$\varphi \colon M \odot N \Rightarrow N \odot M$. Its hypotheses are exactly these, and its
+conclusion is
+\[
+  \operatorname{tr}\bigl( \langle N \rangle \xrightarrow{\operatorname{tr}_M(\varphi)} \langle N \rangle \bigr)
+  =
+  \operatorname{tr}\bigl( \langle\!\langle M \rangle\!\rangle \xrightarrow{\operatorname{tr}_N(\varphi)} \langle\!\langle M \rangle\!\rangle \bigr)
+\]
+in $\mathcal{T}(\mathbf{1}, \mathbf{1})$, where the twisted traces and the dual pairs for the
+outer traces are the ones just described. Substituting $M = X$ and $N = Y$ gives the statement.
