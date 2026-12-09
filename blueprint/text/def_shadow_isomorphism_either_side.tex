@@ -1,0 +1,25 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory, and suppose that one-sided dualizability
+data $(A', C'_A, E'_A, \triangle_A, \triangle'_A)$ of one and the same side, with triangle
+1-cells $T_A$ and shadow functors $\operatorname{Sh}_A$, are chosen for every 0-cell $A$
+(Definition~\ref{def_shadow_functor_either_side}). For 0-cells $A$, $B$ and 1-cells
+$M \colon A \to B$, $N \colon B \to A$, the \emph{shadow isomorphism} of the data is the
+invertible 2-cell
+\[
+  \theta_{M,N} \colon \operatorname{Sh}_A(M \odot N) \Rightarrow \operatorname{Sh}_B(N \odot M)
+\]
+of $\mathcal{B}(I, I)$ given on the lower side by
+Definition~\ref{def_shadow_isomorphism_either_side_lower} and on the upper side by
+Definition~\ref{def_shadow_isomorphism_either_side_upper}. On either side it is the composite
+\[
+  \operatorname{Sh}_A(M \odot N)
+  \xrightarrow{\operatorname{Sh}_A(M \odot ((\triangle_B \odot N) \circ \mathfrak{l}_N^{-1}))}
+  \operatorname{Sh}_A\bigl(M \odot (T_B \odot N)\bigr) \xrightarrow{\gamma_{M,N}}
+  \operatorname{Sh}_B\bigl(N \odot (T_A \odot M)\bigr)
+  \xrightarrow{\operatorname{Sh}_B(N \odot (\mathfrak{l}_M \circ (\triangle_A^{-1} \odot M)))}
+  \operatorname{Sh}_B(N \odot M),
+\]
+in which the first 2-cell inserts the triangle of $B$ between $M$ and $N$, the second is the
+rearrangement isomorphism of the given side
+(Definition~\ref{def_shadow_rearrangement_either_side}), and the third removes the triangle of
+$A$. The lower side is the side of [CP, Proposition 6.11]; the upper side is that of the second
+shadow of [CP, Theorem 6.18].

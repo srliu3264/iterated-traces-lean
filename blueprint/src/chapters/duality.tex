@@ -1,20 +1,35 @@
 \chapter{Duality and traces}
 \label{chap:duality}
 
-The notions of Section 2 of the paper: dual pairs in a symmetric monoidal category and in a bicategory, shadows, and the traces they give. Dual pairs and mates are Mathlib's; the rest is defined in the library. The chapter ends with three general facts that the later proofs use.
+This chapter recalls the notions of [CP, Section 2]: dual pairs in a monoidal category and in a bicategory, shadows, and the traces they define. It ends with three general facts used in later proofs.
 
-\begin{definition}[Dual pair in a symmetric monoidal category (paper: Definition 2.1)]
+\begin{definition}[{Dual pair in a symmetric monoidal category [CP, Definition 2.1]}]
   \label{def_symm_mon_duality}
   \lean{CategoryTheory.ExactPairing}
   \mathlibok
-  Let (C, ⊗, 1) be a monoidal category. (The paper states Definition 2.1 for a symmetric monoidal category; the notion uses only the monoidal structure, and Lemma 5.2 needs it for a monoidal category T, so it is recorded in that generality.) A dual pair (X, Y) in C consists of objects X, Y and maps η : 1 → X ⊗ Y (coevaluation) and ε : Y ⊗ X → 1 (evaluation) such that (D1) the composite X ≅ 1 ⊗ X →(η ⊗ id\_X) (X ⊗ Y) ⊗ X ≅ X ⊗ (Y ⊗ X) →(id\_X ⊗ ε) X ⊗ 1 ≅ X is the identity of X, i.e. (η ⊗ id\_X) ; a ; (id\_X ⊗ ε) = l\_X ; r\_X⁻¹ : 1 ⊗ X → X ⊗ 1; and (D2) the composite Y ≅ Y ⊗ 1 →(id\_Y ⊗ η) Y ⊗ (X ⊗ Y) ≅ (Y ⊗ X) ⊗ Y →(ε ⊗ id\_Y) 1 ⊗ Y ≅ Y is the identity of Y, i.e. (id\_Y ⊗ η) ; a⁻¹ ; (ε ⊗ id\_Y) = r\_Y ; l\_Y⁻¹ : Y ⊗ 1 → 1 ⊗ Y. The paper writes the two composites without the associator and unitors (lines 219-223: X → X ⊗ Y ⊗ X → X and Y → Y ⊗ X ⊗ Y → Y 'are both the identity'); (D1)-(D2) insert them where the typing requires.
+Let $(\mathcal{C}, \otimes, \mathbf{1})$ be a monoidal category. A \emph{dual pair} $(X, Y)$ in
+$\mathcal{C}$ consists of objects $X$ and $Y$ with a \emph{coevaluation}
+$\eta \colon \mathbf{1} \to X \otimes Y$ and an \emph{evaluation}
+$\varepsilon \colon Y \otimes X \to \mathbf{1}$ such that the composites
+\[
+  X \cong \mathbf{1} \otimes X \xrightarrow{\eta \otimes \mathrm{id}} (X \otimes Y) \otimes X
+  \cong X \otimes (Y \otimes X) \xrightarrow{\mathrm{id} \otimes \varepsilon} X \otimes \mathbf{1} \cong X
+\]
+and
+\[
+  Y \cong Y \otimes \mathbf{1} \xrightarrow{\mathrm{id} \otimes \eta} Y \otimes (X \otimes Y)
+  \cong (Y \otimes X) \otimes Y \xrightarrow{\varepsilon \otimes \mathrm{id}} \mathbf{1} \otimes Y \cong Y
+\]
+are identities, where the unnamed isomorphisms are the associator and the unitors. In this
+situation $Y$ is a \emph{right dual} of $X$ and $X$ is a \emph{left dual} of $Y$; an object is
+\emph{dualizable} if it has a right dual.
 
-X is dualizable if there are such Y, η, ε; Y is then a dual of X. Sidedness: with η : 1 → X ⊗ Y and ε : Y ⊗ X → 1, Y is the right dual of X and X the left dual of Y; in a symmetric monoidal category the symmetry turns a right dual into a left dual, so 'dualizable' is one notion there, and in a monoidal category a dual pair carries the orientation above. Composition is written f ; g = 'f then g'; a, l, r are the associator and unitors of C. Edge case: (1, 1) with η = l\_1⁻¹ : 1 → 1 ⊗ 1 and ε = l\_1 : 1 ⊗ 1 → 1 is a dual pair (Mathlib \texttt{exactPairingUnit}).
-
-  {\small \textit{Source.} Campbell-Ponto: Definition 2.1 (defn:symm\_mon\_duality), lines 215-224, Section 2.1 'Symmetric monoidal duality'. PDF Section 2.1. \textit{Lean.} Mathlib, \texttt{CategoryTheory.ExactPairing}.}
+[CP, Definition 2.1] states this for a symmetric monoidal category, where the symmetry makes left
+and right duals agree. Only the monoidal structure is used, and
+Lemma~\ref{lem_penumbra_dual} needs the notion in a monoidal category.
 \end{definition}
 
-\begin{definition}[Trace of an endomorphism of a dualizable object]
+\begin{definition}[{Trace of an endomorphism of a dualizable object}]
   \label{def_symmetric_monoidal_trace}
   \lean{CategoryTheory.ExactPairing.trace}
   \leanok
@@ -24,7 +39,7 @@ X is dualizable if there are such Y, η, ε; Y is then a dual of X. Sidedness: w
   {\small \textit{Source.} Campbell-Ponto: Section 2.1, lines 254-262 (the trace of f : V → V as k -{}-η-{}-> V ⊗ V* -{}-f ⊗ id-{}-> V ⊗ V* ≅ V* ⊗ V -{}-ε-{}-> k, 'the trace is a map rather than a number') and 266-272; Section 3, lines 426-432 (tr\_⟨N⟩(tr\_M(φ)) : I → I); the two outer traces in Figure fig:commuting\_traces (II-main\_umbra\_diagram.tex: B1 → D1 → H1 → I1 → K1 is coevaluation, tr\_M(φ) ⊗ id, γ, evaluation; B1 → D4 → H5 → I4 → K1 is coevaluation, id ⊗ tr\_N(φ), γ, evaluation). General definition: Ponto–Shulman, literature/ponto-shulman-shadows-traces-bicategories/src/traces\_bicat.tex line 287 (def:twisted-comm-trace), which cites [DP80] \textit{Lean module.} \texttt{Cattrace.Monoidal.Trace}.}
 \end{definition}
 
-\begin{definition}[Dual pair of 1-cells in a bicategory (paper: Definition 2.9)]
+\begin{definition}[{Dual pair of 1-cells in a bicategory [CP, Definition 2.9]}]
   \label{def_dual_pair}
   \lean{CategoryTheory.Bicategory.Adjunction}
   \mathlibok
@@ -35,7 +50,7 @@ Composition is written f ; g = 'f then g'. ⊙ is the horizontal composition of 
   {\small \textit{Source.} Campbell-Ponto: Definition 2.9 (unlabeled), lines 287-294, Section 2.2 'Bicategorical duality'; attribution to [may\_sigurdson] line 285; Remark lines 296-298. PDF Section 2.2. \textit{Lean.} Mathlib, \texttt{CategoryTheory.Bicategory.Adjunction}.}
 \end{definition}
 
-\begin{definition}[Shadow (paper: Definition 2.12)]
+\begin{definition}[{Shadow [CP, Definition 2.12]}]
   \label{def_shadow}
   \lean{Cattrace.ShadowStructure}
   \leanok
@@ -44,7 +59,7 @@ Composition is written f ; g = 'f then g'. ⊙ is the horizontal composition of 
   {\small \textit{Source.} Campbell-Ponto: Definition 2.12 (defn\_shadow), Section 2.2, lines 310-331 (the two diagrams are the axioms (i) and (ii)); also Ponto–Shulman, literature/ponto-shulman-shadows-traces-bicategories/src/traces\_bicat.tex line 1111 (def:shadow) \textit{Lean module.} \texttt{Cattrace.Bicategory.Shadow}.}
 \end{definition}
 
-\begin{definition}[Euler characteristic of a dualizable 1-cell (paper: Definition 2.13)]
+\begin{definition}[{Euler characteristic of a dualizable 1-cell [CP, Definition 2.13]}]
   \label{def_euler_characteristic}
   \lean{Cattrace.ShadowStructure.eulerChar}
   \leanok
@@ -56,7 +71,7 @@ Edge cases: for M = U\_A with the dual pair (U\_A, U\_A) of mathlib\_identity\_a
   {\small \textit{Source.} Campbell-Ponto: Definition 2.13 (unlabeled), Section 2.2 'Bicategorical duality', lines 335-340 ('The Euler characteristic of a (right) dualizable 1-cell M ∈ B(A, B) is the map ⟨U\_A⟩ → ⟨M ⊙ N⟩ ≅ ⟨N ⊙ M⟩ → ⟨U\_B⟩'); Example 2.15, lines 356-358. Also Ponto–Shulman, literature/ponto-shulman-shadows-traces-bicategories/src/traces\_bicat.tex lines 1378-1400 (Definition 5.1 of the PDF: the bicategorical trace; with Q = U\_R and P = U\_S 'we obtain the trace of an endomorphism', and χ(M) is the trace of id\_M) and 1497-1500 (Euler characteristic of a module, Hattori–Stallings). \textit{Lean module.} \texttt{Cattrace.Bicategory.EulerCharacteristic}.}
 \end{definition}
 
-\begin{definition}[Twisted trace (paper: Definition 2.14)]
+\begin{definition}[{Twisted trace [CP, Definition 2.14]}]
   \label{def_twisted_trace}
   \lean{Cattrace.ShadowStructure.twistedTrace}
   \leanok
@@ -66,7 +81,7 @@ Edge cases: for M = U\_A with the dual pair (U\_A, U\_A) of mathlib\_identity\_a
   {\small \textit{Source.} Campbell-Ponto: Definition 2.14 (defn:twisted\_trace), Section 2.2, lines 344-350; the same trace in Ponto–Shulman, literature/ponto-shulman-shadows-traces-bicategories/src/traces\_bicat.tex line 1378 (Section 4) \textit{Lean module.} \texttt{Cattrace.Bicategory.TwistedTrace}.}
 \end{definition}
 
-\begin{definition}[Twisted trace with respect to a left dualizable 1-cell]
+\begin{definition}[{Twisted trace with respect to a left dualizable 1-cell}]
   \label{def_twisted_trace_left_dual}
   \lean{Cattrace.ShadowStructure.twistedTraceLeft}
   \leanok
@@ -76,7 +91,7 @@ Edge cases: for M = U\_A with the dual pair (U\_A, U\_A) of mathlib\_identity\_a
   {\small \textit{Source.} Campbell-Ponto: line 353 after Definition 2.14 ('There is a corresponding construction for twisted endomorphisms of N'); its explicit form is read off the proof diagram of Theorem 5.5, literature/iterated\_traces-src/II-main\_umbra\_diagram.tex, nodes D1 → E1 → F1 → G1 → H1 (dashed arrow tr\_M(φ) ⊗ id) \textit{Lean module.} \texttt{Cattrace.Bicategory.TwistedTraceLeftDual}.}
 \end{definition}
 
-\begin{definition}[Mate (paper: Definition 2.18)]
+\begin{definition}[{Mate [CP, Definition 2.18]}]
   \label{def_mate}
   \lean{CategoryTheory.Bicategory.mateEquiv}
   \mathlibok
@@ -85,7 +100,7 @@ Edge cases: for M = U\_A with the dual pair (U\_A, U\_A) of mathlib\_identity\_a
   {\small \textit{Source.} Campbell-Ponto: Definition 2.18 (defn:mate), Section 2.2, lines 387-392; PDF p.6. The general form, for two dual pairs (M, M*), (N, N*) and f : Q ⊙ M → N ⊙ P, is [PS13] Section 6, literature/ponto-shulman-shadows-traces-bicategories/src/traces\_bicat.tex lines 1317-1322 (PDF p.16) \textit{Lean.} Mathlib, \texttt{CategoryTheory.Bicategory.mateEquiv}.}
 \end{definition}
 
-\begin{proposition}[The trace of a 2-cell and of its mate agree (paper: Proposition 2.19)]
+\begin{proposition}[{The trace of a 2-cell and of its mate agree [CP, Proposition 2.19]}]
   \label{prop_trace_with_dual}
   \lean{Cattrace.ShadowStructure.twistedTrace_eq_twistedTraceLeft_mate}
   \leanok
@@ -113,7 +128,7 @@ The paper writes both as tr(f) = tr(f*) with associators and unitors suppressed;
   {\small The proof also uses 1 further node of the project's dependency graph that this blueprint does not show: \texttt{lem\_shadow\_contract\_either\_side}.}
 \end{proof}
 
-\begin{lemma}[The trace with respect to a unit 1-cell (Ponto-Shulman, Proposition 7.4)]
+\begin{lemma}[{The trace with respect to a unit 1-cell (Ponto-Shulman, Proposition 7.4)}]
   \label{ps_bicat_7_4}
   \lean{Cattrace.ShadowStructure.twistedTrace_adjunctionId}
   \leanok
@@ -135,7 +150,7 @@ The paper writes both as tr(f) = tr(f*) with associators and unitors suppressed;
   \end{enumerate}
 \end{proof}
 
-\begin{lemma}[Two 2-cells out of, or into, a unit 1-cell interchange]
+\begin{lemma}[{Two 2-cells out of, or into, a unit 1-cell interchange}]
   \label{lem_unit_cell_interchange}
   \lean{CategoryTheory.Bicategory.unitCells_interchange, CategoryTheory.Bicategory.counitCells_interchange}
   \leanok

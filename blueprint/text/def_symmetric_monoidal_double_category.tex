@@ -1,0 +1,51 @@
+Let $\mathbb{D}$ be a monoidal double category in the sense of [Sh, Definition 2.9], unpacked as
+conditions (1)--(6) there. Thus $\mathbb{D}_0$ and $\mathbb{D}_1$ are monoidal categories, the unit
+of $\mathbb{D}_1$ is $U_I$ for $I$ the unit of $\mathbb{D}_0$, and the source and target functors
+are strict monoidal: for $M \colon A \nrightarrow B$ and $N \colon C \nrightarrow D$ we have
+$M \otimes N \colon A \otimes C \nrightarrow B \otimes D$, and the associator and the unitors of
+$\mathbb{D}_1$ are squares over those of $\mathbb{D}_0$. Moreover there are globular isomorphisms
+\[
+  x \colon (M_1 \otimes N_1) \odot (M_2 \otimes N_2) \cong (M_1 \odot M_2) \otimes (N_1 \odot N_2),
+  \qquad
+  u_{A,B} \colon U_{A \otimes B} \cong U_A \otimes U_B,
+\]
+the \emph{interchange} and the \emph{unit constraint} of condition (4), subject to the coherence
+conditions (4)--(6).
+
+A \emph{symmetric monoidal double category} is a monoidal double category $\mathbb{D}$ such that:
+\begin{enumerate}
+\item[(7)] $\mathbb{D}_0$ and $\mathbb{D}_1$ are braided monoidal categories, with braidings
+  $\gamma_{A,B} \colon A \otimes B \cong B \otimes A$ in $\mathbb{D}_0$ and
+  $\gamma_{M,N} \colon M \otimes N \cong N \otimes M$ in $\mathbb{D}_1$;
+\item[(8)] the source and target functors are strict braided monoidal: for
+  $M \colon A \nrightarrow B$ and $N \colon C \nrightarrow D$, the braiding $\gamma_{M,N}$ is a
+  square over $(\gamma_{A,C}, \gamma_{B,D})$;
+\item[(9)] the braiding is a transformation of double categories, that is, the following two
+  equations hold. (9a) For $M_1 \colon A_1 \nrightarrow A_2$, $M_2 \colon A_2 \nrightarrow A_3$,
+  $N_1 \colon B_1 \nrightarrow B_2$ and $N_2 \colon B_2 \nrightarrow B_3$, the composites
+  \[
+    (M_1 \otimes N_1) \odot (M_2 \otimes N_2) \xrightarrow{x}
+    (M_1 \odot M_2) \otimes (N_1 \odot N_2) \xrightarrow{\gamma}
+    (N_1 \odot N_2) \otimes (M_1 \odot M_2)
+  \]
+  and
+  \[
+    (M_1 \otimes N_1) \odot (M_2 \otimes N_2) \xrightarrow{\gamma \odot \gamma}
+    (N_1 \otimes M_1) \odot (N_2 \otimes M_2) \xrightarrow{x}
+    (N_1 \odot N_2) \otimes (M_1 \odot M_2),
+  \]
+  squares over $(\gamma_{A_1,B_1}, \gamma_{A_3,B_3})$, are equal. (9b) For objects $A$ and $B$, the
+  composites
+  \[
+    U_{A \otimes B} \xrightarrow{u_{A,B}} U_A \otimes U_B \xrightarrow{\gamma} U_B \otimes U_A
+    \qquad\text{and}\qquad
+    U_{A \otimes B} \xrightarrow{U_{\gamma_{A,B}}} U_{B \otimes A} \xrightarrow{u_{B,A}} U_B \otimes U_A,
+  \]
+  squares over $(\gamma_{A,B}, \gamma_{A,B})$, are equal;
+\item[(10)] $\mathbb{D}_0$ and $\mathbb{D}_1$ are symmetric monoidal categories:
+  $\gamma_{B,A} \circ \gamma_{A,B} = \mathrm{id}$ in both.
+\end{enumerate}
+These are conditions (7)--(10) of [Sh, Definition 2.9]; a monoidal double category satisfying
+(7)--(9) is \emph{braided}. In [Sh] the two squares of (9) are drawn with $x$ and $u$ as edges
+pointing in the direction opposite to the one of condition (4); the equations above are those
+squares read with $x$ and $u$ as in (4).

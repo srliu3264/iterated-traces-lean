@@ -1,0 +1,11 @@
+Let $\mathcal{B}$ be a bicategory and $(M, N)$ a dual pair of 1-cells $M \colon A \to B$ and
+$N \colon B \to A$ with coevaluation $\eta \colon U_A \Rightarrow M \odot N$ and evaluation
+$\varepsilon \colon N \odot M \Rightarrow U_B$ (Definition~\ref{def_dual_pair}). Let $P \colon A \to A$ and
+$Q \colon B \to B$ be 1-cells and $f \colon P \odot M \Rightarrow M \odot Q$ a 2-cell, a
+\emph{twisted endomorphism} of $M$. The \emph{mate} of $f$ is the 2-cell
+$f^{*} \colon N \odot P \Rightarrow Q \odot N$ defined as the composite
+\[
+  N \odot P \cong (N \odot P) \odot U_A \xrightarrow{\mathrm{id} \odot \eta} N \odot P \odot M \odot N
+  \xrightarrow{N \odot f \odot N} N \odot M \odot Q \odot N \xrightarrow{\varepsilon \odot \mathrm{id}} U_B \odot (Q \odot N) \cong Q \odot N ,
+\]
+in which the associators are suppressed and the isomorphisms at the two ends are unitors.

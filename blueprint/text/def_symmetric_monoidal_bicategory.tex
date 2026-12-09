@@ -1,0 +1,67 @@
+A \emph{quasistrict symmetric monoidal bicategory} is a symmetric monoidal bicategory in the fully
+weak sense of Definition~\ref{def_symmetric_monoidal_bicategory_weak}, with all of its data and
+axioms, that is a quasistrict symmetric monoidal 2-category in the sense of
+[SP, Definitions 2.26--2.28]. Explicitly, its underlying monoidal bicategory
+$(\mathcal{B}, \otimes, I, a, L, R, \pi, \lambda, \mu, \rho)$ is quasistrict
+(Definition~\ref{def_monoidal_bicategory}), and its braiding $b$, with adjoint inverse
+$b^{\bullet}$, unit $\eta^{b}$ and counit $\varepsilon^{b}$, its hexagon modifications $R$, $S$ and
+its syllepsis $\nu$ satisfy the following normalizations. As before, a 2-cell is an identity when
+its source and target 1-cells are equal and it is the identity 2-cell of that 1-cell.
+\begin{enumerate}
+\item[(Q1)] The hexagon modifications are identities: for all 0-cells $A$, $B$, $C$ the source and
+  target 1-cells of $R_{A,B,C}$ are equal, likewise those of $S_{A,B,C}$, and both 2-cells are
+  identities.
+\item[(Q2)] The braiding is trivial at the unit: for every 0-cell $A$ the 1-cells $b_{I,A}$,
+  $b_{A,I}$, $b^{\bullet}_{I,A}$ and $b^{\bullet}_{A,I}$ are the identity 1-cell $U_A$ (recall
+  $I \otimes A = A = A \otimes I$), and the components of $\eta^{b}$ and $\varepsilon^{b}$ at
+  $(I, A)$ and at $(A, I)$ are identities.
+\item[(Q3)] The pseudonaturality 2-cell $b_{(f,g)} \colon (f \otimes g) \odot b_{A',B'} \Rightarrow
+  b_{A,B} \odot (g \otimes f)$ is an identity when $f$ or $g$ is a unit 1-cell: for
+  $g \colon B \to B'$ and $f \colon A \to A'$,
+  \[
+    (U_A \otimes g) \odot b_{A,B'} = b_{A,B} \odot (g \otimes U_A),
+    \qquad
+    (f \otimes U_B) \odot b_{A',B} = b_{A,B} \odot (U_B \otimes f),
+  \]
+  and $b_{(U_A, g)}$, $b_{(f, U_B)}$ are identities.
+\item[(Q4)] The tensorator
+  $\chi_{(g,g'),(f,f')} \colon (g \odot f) \otimes (g' \odot f') \cong
+  (g \otimes g') \odot (f \otimes f')$ is an identity whenever $f$ or $g'$ is a component of the
+  braiding: for all composable 1-cells,
+  \[
+    (g \odot b_{A,B}) \otimes (g' \odot f') = (g \otimes g') \odot (b_{A,B} \otimes f'),
+    \qquad
+    (g \odot f) \otimes (b_{A,B} \odot f') = (g \otimes b_{A,B}) \odot (f \otimes f'),
+  \]
+  and $\chi_{(g,g'),(b_{A,B},f')}$, $\chi_{(g,b_{A,B}),(f,f')}$ are identities.
+\item[(Q5)] The syllepsis is an identity: for all 0-cells $A$, $B$,
+  \[
+    b_{A,B} \odot b_{B,A} = U_{A \otimes B},
+  \]
+  and $\nu_{A,B} \colon b_{A,B} \odot b_{B,A} \Rightarrow U_{A \otimes B}$ is an identity.
+  Moreover the adjoint inverse of the braiding is the braiding, $b^{\bullet}_{A,B} = b_{B,A}$, and
+  all components of $\eta^{b}$ and $\varepsilon^{b}$ are identities.
+\end{enumerate}
+Thus the braiding 1-cells $b_{A,B} \colon A \otimes B \to B \otimes A$ are not identities in
+general, and the only structure 2-cells that need not be identities are the pseudonaturality
+2-cells $b_{(f,g)}$ with neither $f$ nor $g$ a unit 1-cell and the tensorators
+$\chi_{(g,g'),(f,f')}$ with neither $f$ nor $g'$ a unit 1-cell or a component of $b$.
+
+The quasistrict notion adds no axiom of its own. In particular the symmetry axiom of
+Definition~\ref{def_symmetric_monoidal_bicategory_weak} is in force: for all 0-cells $A$, $B$ the
+composites
+\[
+  (b_{A,B} \odot b_{B,A}) \odot b_{A,B} \xrightarrow{\nu_{A,B} \odot b_{A,B}}
+  U_{A \otimes B} \odot b_{A,B} \xrightarrow{\mathfrak{l}} b_{A,B}
+\]
+and
+\[
+  (b_{A,B} \odot b_{B,A}) \odot b_{A,B} \xrightarrow{\mathfrak{a}}
+  b_{A,B} \odot (b_{B,A} \odot b_{A,B}) \xrightarrow{b_{A,B} \odot \nu_{B,A}}
+  b_{A,B} \odot U_{B \otimes A} \xrightarrow{\mathfrak{r}} b_{A,B}
+\]
+are equal.
+
+In the quasistrict setting, \emph{symmetric monoidal bicategory} always means a quasistrict one.
+The symmetric monoidal bicategories of [CP, Definition 6.10], which follows [St], are the fully
+weak ones of Definition~\ref{def_symmetric_monoidal_bicategory_weak}.

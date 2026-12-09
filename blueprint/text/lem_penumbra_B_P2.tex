@@ -1,0 +1,101 @@
+Let $A$ be a $2$-dualizable $0$-cell of a symmetric monoidal bicategory $\mathcal{B}$. The
+functors of Definition~\ref{def_penumbra_functors_B} and the structure maps of
+Definition~\ref{def_penumbra_maps_B}, valued in the monoidal category
+$(\mathcal{B}(I, I), \odot, U_I)$ of Definition~\ref{def_unit_endomorphism_category}, satisfy
+equation (P2) of Definition~\ref{def_penumbra}: for all $M, N, P \in \mathcal{B}(A, A)$ the
+composite
+\[
+  \langle\!\langle M \rangle\!\rangle \odot \langle\!\langle N \odot P \rangle
+  \xrightarrow{\langle\!\langle M \rangle\!\rangle \odot \kappa_{\mathrm{csh}}(N, P)}
+  \langle\!\langle M \rangle\!\rangle \odot
+    \bigl(\langle N \rangle \odot \langle\!\langle P \rangle\!\rangle\bigr)
+  \xrightarrow{\mathfrak{a}^{-1}}
+  \bigl(\langle\!\langle M \rangle\!\rangle \odot \langle N \rangle\bigr)
+    \odot \langle\!\langle P \rangle\!\rangle
+  \xrightarrow{\lambda_{\mathrm{esh}}(M, N) \odot \langle\!\langle P \rangle\!\rangle}
+  \langle M \odot N \rangle\!\rangle \odot \langle\!\langle P \rangle\!\rangle
+\]
+equals the composite
+\[
+  \langle\!\langle M \rangle\!\rangle \odot \langle\!\langle N \odot P \rangle
+  \xrightarrow{\lambda_{\mathrm{dsh}}(M, N \odot P)}
+  \langle\!\langle M \odot (N \odot P) \rangle\!\rangle
+  \xrightarrow{\langle\!\langle \mathfrak{a}_{M, N, P}^{-1} \rangle\!\rangle}
+  \langle\!\langle (M \odot N) \odot P \rangle\!\rangle
+  \xrightarrow{\kappa_{\mathrm{dsh}}(M \odot N, P)}
+  \langle M \odot N \rangle\!\rangle \odot \langle\!\langle P \rangle\!\rangle .
+\]
+Here the associator of the monoidal category $\mathcal{B}(I, I)$ is the associator
+$\mathfrak{a}$ of $\mathcal{B}$, and $\mathfrak{a}_{M, N, P}^{-1} \colon M \odot (N \odot P)
+\Rightarrow (M \odot N) \odot P$ is the inverse associator in $\mathcal{B}(A, A)$.
+%%PROOF
+We keep the notation and conventions of the proof of Lemma~\ref{lem_penumbra_B_P1}. Both sides
+are $2$-cells from
+$E^{*} \odot b' \odot X_M \odot C^{*} \odot C \odot X_{N \odot P} \odot C^{*}$ to
+$E^{*} \odot Y_{M \odot N} \odot E \odot E^{*} \odot b' \odot X_P \odot C^{*}$. Each applies
+$P_C$ to the pair $C^{*} \odot C$ between $X_M$ and $X_{N \odot P}$ and applies $C_E$ once; the
+second composite applies $P_C$ first and $C_E$ last, and we bring the first composite into the
+same form.
+
+In the first composite every step of $\kappa_{\mathrm{csh}}(N, P)$ acts on the block
+$X_{N \odot P} \odot C^{*}$, which is disjoint from $C^{*} \odot C$. By the interchange law and
+the naturality of the left unitor, $P_C$ and the removal of the unit $1$-cell it produces may be
+performed first; these are the first two steps of $\lambda_{\mathrm{dsh}}(M, N \odot P)$. Next,
+the last step of $\kappa_{\mathrm{csh}}(N, P)$ is $C_E$ acting on a unit $1$-cell
+$U_{A^{*} \otimes A}$ inserted between $b$ and $b'$, and the remaining steps of
+$\lambda_{\mathrm{esh}}(M, N)$ act on the factors to the left of that unit. By the interchange
+law $C_E$ may be performed last, where it is the last step of
+$\kappa_{\mathrm{dsh}}(M \odot N, P)$. It remains to compare the $2$-cells in between, from
+$E^{*} \odot b' \odot X_M \odot X_{N \odot P} \odot C^{*}$ to
+$E^{*} \odot Y_{M \odot N} \odot U_{A^{*} \otimes A} \odot b' \odot X_P \odot C^{*}$. By a
+further use of the interchange law, on the first side this $2$-cell is the composite of two
+parts acting on different blocks, which we treat in turn.
+
+\emph{The strand.} The first part is $\varphi_{N, P}^{-1}$ followed by $\varphi_{M, N}$ and then
+$\beta_{M \odot N}$. The associativity of the merging $\varphi$ along the unit strand, recalled
+in the proof of Lemma~\ref{lem_penumbra_B_P1}, gives after composing with inverses that
+\[
+  X_M \odot X_{N \odot P}
+  \xrightarrow{X_M \odot \varphi_{N, P}^{-1}} X_M \odot (X_N \odot X_P)
+  \xrightarrow{\mathfrak{a}^{-1}} (X_M \odot X_N) \odot X_P
+  \xrightarrow{\varphi_{M, N} \odot X_P} X_{M \odot N} \odot X_P
+\]
+equals
+\[
+  X_M \odot X_{N \odot P}
+  \xrightarrow{\varphi_{M, N \odot P}} X_{M \odot (N \odot P)}
+  \xrightarrow{\mathfrak{a}_{M, N, P}^{-1} \otimes \mathrm{id}_U} X_{(M \odot N) \odot P}
+  \xrightarrow{\varphi_{M \odot N, P}^{-1}} X_{M \odot N} \odot X_P .
+\]
+The right-hand side consists of the last step of $\lambda_{\mathrm{dsh}}(M, N \odot P)$, the
+$2$-cell $\langle\!\langle \mathfrak{a}_{M, N, P}^{-1} \rangle\!\rangle$ and the first step of
+$\kappa_{\mathrm{dsh}}(M \odot N, P)$. The $2$-cell
+$\beta_{M \odot N} \colon b' \odot X_{M \odot N} \Rightarrow Y_{M \odot N} \odot b'$ that follows
+is the same on both sides.
+
+\emph{The syllepsis.} The second part acts on $b' \odot X_P$. On the second side it is the
+inverse left unitor $b' \Rightarrow U_{A^{*} \otimes A} \odot b'$. On the first side it is what
+is left of $\kappa_{\mathrm{csh}}(N, P)$ and $\lambda_{\mathrm{esh}}(M, N)$: the inverse
+syllepsis $\nu_{A, A^{*}}^{-1}$ inserts $b \odot b'$ in front of $X_P$, a unit $1$-cell
+$U_{A^{*} \otimes A}$ is inserted after the new $b$, and the syllepsis $\nu_{A^{*}, A}$ cancels
+the pair $b' \odot b$ formed by the original $b'$ and the new $b$, after which one of the two
+resulting unit $1$-cells is removed. By the triangle axiom and the
+naturality of the associator and the unitors, this composite is $Z \odot X_P$ followed by the
+inverse left unitor, where $Z \colon b' \Rightarrow b'$ is
+\[
+  b' \xrightarrow{\mathfrak{r}^{-1}} b' \odot U_{A \otimes A^{*}}
+  \xrightarrow{b' \odot \nu_{A, A^{*}}^{-1}} b' \odot (b \odot b')
+  \xrightarrow{\mathfrak{a}^{-1}} (b' \odot b) \odot b'
+  \xrightarrow{\nu_{A^{*}, A} \odot b'} U_{A^{*} \otimes A} \odot b'
+  \xrightarrow{\mathfrak{l}} b' .
+\]
+The symmetry axiom of $\mathcal{B}$ at the $0$-cells $(A^{*}, A)$ states that
+$\mathfrak{l}_{b'} \circ (\nu_{A^{*}, A} \odot b')$ equals the composite
+\[
+  (b' \odot b) \odot b' \xrightarrow{\mathfrak{a}} b' \odot (b \odot b')
+  \xrightarrow{b' \odot \nu_{A, A^{*}}} b' \odot U_{A \otimes A^{*}}
+  \xrightarrow{\mathfrak{r}} b' .
+\]
+Substituting this into $Z$, the associators cancel and then $\nu_{A, A^{*}}^{-1}$ cancels
+against $\nu_{A, A^{*}}$, so $Z = \mathrm{id}_{b'}$. Hence the two sides agree on this part as
+well, which proves (P2).

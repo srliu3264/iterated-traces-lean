@@ -1,0 +1,35 @@
+Throughout this chapter a \emph{double category} is a pseudo double category in the sense of
+[Sh, Definition 2.1], for which we fix the following notation. A double category $\mathbb{D}$ has
+a category $\mathbb{D}_0$ of \emph{objects} $A, B, C, \dots$ and \emph{vertical arrows}
+$f \colon A \to C$; \emph{horizontal 1-cells} $M \colon A \nrightarrow B$; and \emph{squares}
+$\alpha \colon M \Rightarrow N$ \emph{over} $(f, g)$, where $M \colon A \nrightarrow B$ is the top,
+$N \colon C \nrightarrow D$ the bottom, $f \colon A \to C$ the left and $g \colon B \to D$ the right
+side of the square. Squares compose vertically, strictly associatively and with identity squares
+$\mathrm{id}_M$ over $(\mathrm{id}_A, \mathrm{id}_B)$; the composite
+$M \xrightarrow{\alpha} N \xrightarrow{\beta} P$ of a square over $(f, g)$ and a square over
+$(f', g')$ lies over $(f' \circ f, g' \circ g)$. We write $\mathbb{D}_1$ for the category of
+horizontal 1-cells and squares. Horizontally there are unit 1-cells $U_A \colon A \nrightarrow A$,
+unit squares $U_f \colon U_A \Rightarrow U_B$ over $(f, f)$, a composite
+$M \odot N \colon A \nrightarrow C$ of $M \colon A \nrightarrow B$ and $N \colon B \nrightarrow C$,
+written in diagrammatic order (it is $N \odot M$ in [Sh]), and a composite
+$\alpha \odot \beta \colon M \odot N \Rightarrow M' \odot N'$ over $(f, h)$ of squares
+$\alpha \colon M \Rightarrow M'$ over $(f, g)$ and $\beta \colon N \Rightarrow N'$ over $(g, h)$;
+both $U$ and $\odot$ are functorial for vertical composition, the functoriality of $\odot$ being
+the interchange law. A square is \emph{globular} if it lies over identities. Horizontal
+composition is associative and unital up to globular isomorphisms
+\[
+  \mathfrak{a}_{M,N,P} \colon (M \odot N) \odot P \cong M \odot (N \odot P), \qquad
+  \mathfrak{l}_M \colon U_A \odot M \cong M, \qquad
+  \mathfrak{r}_M \colon M \odot U_B \cong M,
+\]
+which are natural with respect to all squares and satisfy the pentagon and triangle identities.
+
+The \emph{horizontal bicategory} $\mathcal{H}(\mathbb{D})$ of a double category $\mathbb{D}$ has
+the objects of $\mathbb{D}$ as 0-cells, the horizontal 1-cells $M \colon A \nrightarrow B$ as
+1-cells $A \to B$, and the globular squares $M \Rightarrow N$ as 2-cells, composed vertically as in
+$\mathbb{D}_1$. Composition of 1-cells and the unit 1-cells are $\odot$ and $U_A$; the whiskerings
+are $M \odot \alpha = \mathrm{id}_M \odot \alpha$ and $\alpha \odot N = \alpha \odot \mathrm{id}_N$;
+the associator and the unitors are $\mathfrak{a}$, $\mathfrak{l}$ and $\mathfrak{r}$. The axioms of
+a bicategory are the functoriality of $\odot$ on globular squares, the interchange law, the
+naturality of $\mathfrak{a}$, $\mathfrak{l}$, $\mathfrak{r}$ in globular squares, and the pentagon
+and triangle identities of $\mathbb{D}$ [Sh, Theorem 4.1].

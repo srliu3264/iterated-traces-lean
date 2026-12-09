@@ -1,0 +1,77 @@
+Let $A$ be a 2-dualizable 0-cell of the symmetric monoidal bicategory $\mathcal{B}$, with the
+functors of Definition~\ref{def_penumbra_functors_B} and the structure maps of
+Definition~\ref{def_penumbra_maps_B}, valued in the monoidal category
+$(\mathcal{B}(I, I), \odot, U_I)$ of Definition~\ref{def_unit_endomorphism_category}. Then square
+(P5) of Definition~\ref{def_penumbra} commutes: for every $M \in \mathcal{B}(A, A)$,
+\[
+  \Bigl( U_I \odot \langle M \rangle
+  \xrightarrow{\iota_{\mathrm{csh}} \odot \langle M \rangle}
+  \langle\!\langle U_A \rangle \odot \langle M \rangle
+  \xrightarrow{\lambda_{\mathrm{sh}}(U_A, M)}
+  \langle U_A \odot M \rangle
+  \xrightarrow{\langle \mathfrak{l}_M \rangle}
+  \langle M \rangle \Bigr)
+  \;=\; \mathfrak{l}_{\langle M \rangle},
+\]
+where $\mathfrak{l}_M \colon U_A \odot M \Rightarrow M$ is the left unitor of $\mathcal{B}$ at $M$
+and $\mathfrak{l}_{\langle M \rangle} \colon U_I \odot \langle M \rangle \Rightarrow \langle M \rangle$
+is the left unitor of $\mathcal{B}(I, I)$ at $\langle M \rangle$.
+%%PROOF
+We use the notation of Definition~\ref{def_penumbra_maps_B}: $X_f = f \otimes U_{A^{*}}$,
+$b = b_{A, A^{*}}$, $\chi$ and $\iota_{A, A^{*}} \colon U_A \otimes U_{A^{*}} \Rightarrow U_{A \otimes A^{*}}$
+are the composition and unit constraints of $\otimes$, and
+$\varphi_{f, g} \colon X_f \odot X_g \Rightarrow X_{f \odot g}$ is the merging 2-cell. Put
+$X = X_M \odot b \odot E$, so that $\langle M \rangle = C \odot X$. Associators of $\mathcal{B}$ are
+suppressed; this is harmless by coherence. The idea is that $\iota_{\mathrm{csh}}$ creates a pair
+$C \odot C^{*}$ in front of the $C$ of $\langle M \rangle$ and $\lambda_{\mathrm{sh}}$ cancels
+$C^{*} \odot C$, so that a triangle identity of the dual pair $(C, C^{*})$ applies; what is left
+is a unit axiom of $\otimes$.
+
+Write $\theta \colon C \Rightarrow C \odot X_{U_A}$ for the composite
+$C \xrightarrow{\mathfrak{r}_C^{-1}} C \odot U_{A \otimes A^{*}}
+\xrightarrow{C \odot \iota_{A, A^{*}}^{-1}} C \odot X_{U_A}$, so that $\iota_{\mathrm{csh}}$ is
+$I_C \colon U_I \Rightarrow C \odot C^{*}$ followed by $\theta \odot C^{*}$. In the left-hand
+composite $\theta$ acts on the first factor of $C \odot C^{*} \odot C \odot X$, whereas the first
+two steps of $\lambda_{\mathrm{sh}}(U_A, M)$, namely $P_C$ on $C^{*} \odot C$ and the left unitor
+removing the unit 1-cell it leaves, act on the remaining factors. By the interchange law and
+naturality of the associator, $\theta$ may be applied after them. The left-hand side becomes
+\[
+  U_I \odot C \odot X \xrightarrow{\;\Lambda\;} C \odot X \xrightarrow{\;\Psi\;} C \odot X ,
+\]
+where $\Lambda$ is $I_C \odot C \odot X$ followed by $C \odot P_C \odot X$ and
+$C \odot \mathfrak{l}_X$, and $\Psi$ is $\theta \odot X$ followed by $\varphi_{U_A, M}$ on the
+block $X_{U_A} \odot X_M$ and by $\langle \mathfrak{l}_M \rangle$.
+
+By naturality of the associator and the triangle axiom of $\mathcal{B}$, $\Lambda$ is the
+whiskering by $X$ of
+$U_I \odot C \xrightarrow{I_C \odot C} C \odot C^{*} \odot C \xrightarrow{C \odot P_C}
+C \odot U_{A \otimes A^{*}} \xrightarrow{\mathfrak{r}_C} C$, which equals $\mathfrak{l}_C$ by the
+triangle identity of the dual pair $(C, C^{*})$ with coevaluation $I_C$ and evaluation $P_C$
+(Definition~\ref{def_dual_pair}). Hence $\Lambda = \mathfrak{l}_C \odot X = \mathfrak{l}_{C \odot X}
+= \mathfrak{l}_{\langle M \rangle}$, and it remains to show that $\Psi$ is the identity.
+
+By the triangle axiom, the unit 1-cell inserted after $C$ by $\mathfrak{r}_C^{-1}$ is the one
+inserted before $X_M$ by $\mathfrak{l}_{X_M}^{-1}$. Since
+$\langle \mathfrak{l}_M \rangle = C \odot (\mathfrak{l}_M \otimes \mathrm{id}) \odot b \odot E$,
+functoriality of whiskering gives $\Psi = C \odot \Psi'' \odot b \odot E$ with
+\[
+  \Psi'' \colon\;
+  X_M \xrightarrow{\mathfrak{l}_{X_M}^{-1}} U_{A \otimes A^{*}} \odot X_M
+  \xrightarrow{\iota_{A, A^{*}}^{-1} \odot X_M} X_{U_A} \odot X_M
+  \xrightarrow{\varphi_{U_A, M}} X_{U_A \odot M}
+  \xrightarrow{\mathfrak{l}_M \otimes \mathrm{id}} X_M .
+\]
+Recall that $\varphi_{U_A, M}$ is $\chi^{-1}$ followed by
+$\mathrm{id} \otimes \mathfrak{l}_{U_{A^{*}}}$; by functoriality of $\otimes$ on 2-cells, the last
+two arrows compose to $\chi^{-1}$ followed by $\mathfrak{l}_M \otimes \mathfrak{l}_{U_{A^{*}}}$.
+The left unit axiom of the pseudofunctor $\otimes \colon \mathcal{B} \times \mathcal{B} \to
+\mathcal{B}$ at the 1-cell $(M, U_{A^{*}})$, whose left unitor in $\mathcal{B} \times \mathcal{B}$
+is $(\mathfrak{l}_M, \mathfrak{l}_{U_{A^{*}}})$, states that
+\[
+  (U_A \odot M) \otimes (U_{A^{*}} \odot U_{A^{*}}) \xrightarrow{\chi} X_{U_A} \odot X_M
+  \xrightarrow{\iota_{A, A^{*}} \odot X_M} U_{A \otimes A^{*}} \odot X_M
+  \xrightarrow{\mathfrak{l}_{X_M}} X_M
+\]
+equals $\mathfrak{l}_M \otimes \mathfrak{l}_{U_{A^{*}}}$. Therefore $\Psi'' = \mathrm{id}$, hence
+$\Psi = \mathrm{id}$, and the left-hand side is $\mathfrak{l}_{\langle M \rangle}$. The braiding,
+$E$ and the dual pair $(E, E^{*})$ play no part in the argument.

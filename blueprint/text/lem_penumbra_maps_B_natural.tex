@@ -1,0 +1,103 @@
+Let $A$ be a $2$-dualizable $0$-cell of a symmetric monoidal bicategory $\mathcal{B}$, with the
+functors of Definition~\ref{def_penumbra_functors_B} and the structure maps of
+Definition~\ref{def_penumbra_maps_B}. The six maps $\lambda_{\mathrm{dsh}}$,
+$\kappa_{\mathrm{dsh}}$, $\lambda_{\mathrm{esh}}$, $\kappa_{\mathrm{csh}}$,
+$\lambda_{\mathrm{sh}}$, $\kappa_{\mathrm{sh}}$ are natural in
+$(M, N) \in \mathcal{B}(A, A) \times \mathcal{B}(A, A)$, as
+Definition~\ref{def_penumbra} requires. Explicitly, for $2$-cells $f \colon M \Rightarrow M'$ and
+$g \colon N \Rightarrow N'$ of $\mathcal{B}(A, A)$, with horizontal composite
+$f \odot g \colon M \odot N \Rightarrow M' \odot N'$,
+\begin{align*}
+  \lambda_{\mathrm{dsh}}(M', N') \circ
+    \bigl(\langle\!\langle f \rangle\!\rangle \odot \langle\!\langle g \rangle\bigr)
+  &= \langle\!\langle f \odot g \rangle\!\rangle \circ \lambda_{\mathrm{dsh}}(M, N), \\
+  \bigl(\langle f \rangle\!\rangle \odot \langle\!\langle g \rangle\!\rangle\bigr)
+    \circ \kappa_{\mathrm{dsh}}(M, N)
+  &= \kappa_{\mathrm{dsh}}(M', N') \circ \langle\!\langle f \odot g \rangle\!\rangle, \\
+  \lambda_{\mathrm{esh}}(M', N') \circ
+    \bigl(\langle\!\langle f \rangle\!\rangle \odot \langle g \rangle\bigr)
+  &= \langle f \odot g \rangle\!\rangle \circ \lambda_{\mathrm{esh}}(M, N), \\
+  \bigl(\langle f \rangle \odot \langle\!\langle g \rangle\!\rangle\bigr)
+    \circ \kappa_{\mathrm{csh}}(M, N)
+  &= \kappa_{\mathrm{csh}}(M', N') \circ \langle\!\langle f \odot g \rangle, \\
+  \lambda_{\mathrm{sh}}(M', N') \circ
+    \bigl(\langle\!\langle f \rangle \odot \langle g \rangle\bigr)
+  &= \langle f \odot g \rangle \circ \lambda_{\mathrm{sh}}(M, N), \\
+  \bigl(\langle f \rangle \odot \langle g \rangle\!\rangle\bigr)
+    \circ \kappa_{\mathrm{sh}}(M, N)
+  &= \kappa_{\mathrm{sh}}(M', N') \circ \langle f \odot g \rangle .
+\end{align*}
+Here the four functors act on $2$-cells by whiskering, and $\odot$ on $2$-cells of
+$\mathcal{B}(I, I)$ is horizontal composition, the product of morphisms in the monoidal category
+of Definition~\ref{def_unit_endomorphism_category}.
+%%PROOF
+We use the notation of Definition~\ref{def_penumbra_maps_B}: $U = U_{A^{*}}$,
+$X_M = M \otimes U$, $Y_M = U \otimes M$, $b = b_{A, A^{*}}$, $b' = b_{A^{*}, A}$. Each structure
+map is a composite of $2$-cells, each acting on a block of consecutive factors of a composite
+$1$-cell $I \to I$, that is, whiskered by the remaining factors. The $2$-cell
+$\langle\!\langle f \rangle\!\rangle \odot \langle\!\langle g \rangle$, and likewise the other
+products on the left, is the composite of $f \otimes \mathrm{id}_U$ acting on the factor $X_M$
+and $g \otimes \mathrm{id}_U$ acting on the factor $X_N$. In every case we move these two
+$2$-cells through the constituents of the structure map, one at a time, by two principles.
+
+First, two $2$-cells acting on disjoint blocks commute, by the interchange law. This applies to
+every constituent that does not involve $M$ or $N$: the evaluation
+$P_C \colon C^{*} \odot C \Rightarrow U_{A \otimes A^{*}}$, the coevaluation
+$C_E \colon U_{A^{*} \otimes A} \Rightarrow E \odot E^{*}$, the syllepsis components
+$\nu_{A, A^{*}}$, $\nu_{A^{*}, A}$ and their inverses, and the unitors of the fixed $1$-cells
+$b$, $b'$ and $E$. In each of the six maps these act on blocks disjoint from the factors carrying
+$f$ and $g$.
+
+Second, a family of $2$-cells natural in $M$, $N$ or $(M, N)$ remains natural after whiskering,
+and so does the inverse family when the components are invertible. Three such families occur.
+\begin{enumerate}
+\item The unitors $\mathfrak{l}$ and $\mathfrak{r}$ of $\mathcal{B}$ are natural; this is used
+  when the block from which a unit $1$-cell is removed, or into which it is inserted, contains
+  $X_N$.
+\item The merging $\varphi_{M, N} \colon X_M \odot X_N \Rightarrow X_{M \odot N}$ satisfies
+  \[
+    \varphi_{M', N'} \circ \bigl((f \otimes \mathrm{id}_U) \odot (g \otimes \mathrm{id}_U)\bigr)
+    = \bigl((f \odot g) \otimes \mathrm{id}_U\bigr) \circ \varphi_{M, N} .
+  \]
+  Indeed, $\varphi_{M, N}$ is the inverse composition constraint $\chi^{-1}$ of $\otimes$
+  followed by $\mathrm{id}_{M \odot N} \otimes \mathfrak{l}_U$; the constraint $\chi$ is natural
+  in $2$-cells, and since $\otimes$ is functorial on $2$-cells,
+  $\bigl((f \odot g) \otimes \mathrm{id}_{U \odot U}\bigr)$ followed by
+  $\mathrm{id}_{M' \odot N'} \otimes \mathfrak{l}_U$ equals
+  $\mathrm{id}_{M \odot N} \otimes \mathfrak{l}_U$ followed by
+  $(f \odot g) \otimes \mathrm{id}_U$, both being $(f \odot g) \otimes \mathfrak{l}_U$.
+\item The pseudonaturality $2$-cells of the braiding are natural in their $1$-cell argument.
+  Hence $\beta_M = b_{(U, M)}^{-1} \colon b' \odot X_M \Rightarrow Y_M \odot b'$ and
+  $b_{(N, U)} \colon X_N \odot b \Rightarrow b \odot Y_N$ satisfy
+  \[
+    \beta_{M'} \circ \bigl(b' \odot (f \otimes \mathrm{id}_U)\bigr)
+    = \bigl((\mathrm{id}_U \otimes f) \odot b'\bigr) \circ \beta_M,
+    \qquad
+    b_{(N', U)} \circ \bigl((g \otimes \mathrm{id}_U) \odot b\bigr)
+    = \bigl(b \odot (\mathrm{id}_U \otimes g)\bigr) \circ b_{(N, U)},
+  \]
+  and the same holds with $M \odot N$ and $f \odot g$ in place of $M$ and $f$.
+\end{enumerate}
+
+For $\lambda_{\mathrm{dsh}}$, the $2$-cells $f \otimes \mathrm{id}_U$ and
+$g \otimes \mathrm{id}_U$ commute with $P_C$ by the first principle; $g \otimes \mathrm{id}_U$
+passes the removal of the unit $1$-cell by naturality of $\mathfrak{l}$, while
+$f \otimes \mathrm{id}_U$ commutes with it; and naturality of $\varphi$ turns the pair into
+$(f \odot g) \otimes \mathrm{id}_U$ acting on $X_{M \odot N}$, which is
+$\langle\!\langle f \odot g \rangle\!\rangle$. The argument for $\lambda_{\mathrm{sh}}$ is the
+same with the outer factors changed. For $\lambda_{\mathrm{esh}}$ one continues: naturality of
+$\beta$ carries $(f \odot g) \otimes \mathrm{id}_U$ to $\mathrm{id}_U \otimes (f \odot g)$ acting
+on $Y_{M \odot N}$, which then commutes with $\nu_{A^{*}, A}$ and with the unitor of $E$, and is
+$\langle f \odot g \rangle\!\rangle$.
+
+For the three maps $\kappa$ one starts from $(f \odot g) \otimes \mathrm{id}_U$ acting on
+$X_{M \odot N}$, and naturality of $\varphi^{-1}$ splits it into $f \otimes \mathrm{id}_U$ on
+$X_M$ and $g \otimes \mathrm{id}_U$ on $X_N$. In $\kappa_{\mathrm{dsh}}$, naturality of $\beta$
+carries the first to $\mathrm{id}_U \otimes f$ on $Y_M$; in $\kappa_{\mathrm{sh}}$, naturality
+of $b_{(-, U)}$ carries the second to $\mathrm{id}_U \otimes g$ on $Y_N$; in
+$\kappa_{\mathrm{csh}}$ neither crosses a braiding, and $g \otimes \mathrm{id}_U$ passes the
+inserted unit $1$-cell by naturality of $\mathfrak{l}^{-1}$. The remaining constituents (the
+insertion of a unit $1$-cell next to $b$ or $b'$, the inverse syllepsis $\nu_{A, A^{*}}^{-1}$ in
+$\kappa_{\mathrm{csh}}$, and $C_E$) act on disjoint blocks and commute with both $2$-cells. What
+results is the structure map at $(M, N)$ followed by the two $2$-cells on the factors of the
+target on which the target functors act, which is the required product.

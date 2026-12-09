@@ -1,0 +1,38 @@
+Let $\mathbb{D}$ be a double category and $f \colon A \to B$ a vertical arrow. A \emph{companion}
+of $f$ is a horizontal 1-cell $\hat{f} \colon A \nrightarrow B$ together with squares
+\[
+  \varepsilon \colon \hat{f} \Rightarrow U_B \ \text{ over } (f, \mathrm{id}_B), \qquad
+  \eta \colon U_A \Rightarrow \hat{f} \ \text{ over } (\mathrm{id}_A, f),
+\]
+such that
+\begin{enumerate}
+\item[(C1)] the vertical composite $U_A \xrightarrow{\eta} \hat{f} \xrightarrow{\varepsilon} U_B$,
+  a square over $(f \circ \mathrm{id}_A, \mathrm{id}_B \circ f) = (f, f)$, is the unit square $U_f$;
+\item[(C2)] the horizontal composite
+  $\eta \odot \varepsilon \colon U_A \odot \hat{f} \Rightarrow \hat{f} \odot U_B$, a globular
+  square, is the composite
+  $U_A \odot \hat{f} \xrightarrow{\mathfrak{l}} \hat{f} \xrightarrow{\mathfrak{r}^{-1}} \hat{f} \odot U_B$
+  of the unit isomorphisms.
+\end{enumerate}
+A \emph{conjoint} of $f$ is a horizontal 1-cell $\check{f} \colon B \nrightarrow A$ together with
+squares
+\[
+  \varepsilon' \colon \check{f} \Rightarrow U_B \ \text{ over } (\mathrm{id}_B, f), \qquad
+  \eta' \colon U_A \Rightarrow \check{f} \ \text{ over } (f, \mathrm{id}_A),
+\]
+such that
+\begin{enumerate}
+\item[(C1$'$)] the vertical composite
+  $U_A \xrightarrow{\eta'} \check{f} \xrightarrow{\varepsilon'} U_B$, a square over $(f, f)$, is
+  the unit square $U_f$;
+\item[(C2$'$)] the horizontal composite
+  $\varepsilon' \odot \eta' \colon \check{f} \odot U_A \Rightarrow U_B \odot \check{f}$ is the
+  composite
+  $\check{f} \odot U_A \xrightarrow{\mathfrak{r}} \check{f} \xrightarrow{\mathfrak{l}^{-1}} U_B \odot \check{f}$.
+\end{enumerate}
+Equivalently, a conjoint of $f$ is a companion of $f$ in the horizontally opposite double
+category, in which the horizontal 1-cells are reversed and the vertical arrows are kept.
+
+This is [Sh, Definition 3.1], which [CP] recalls. The unit isomorphisms in (C2) and (C2$'$) are
+the ones that [Sh, Remark 3.3] says must be inserted for the second equation of
+[Sh, (3.2)] to make sense.

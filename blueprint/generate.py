@@ -28,10 +28,7 @@ CHAPTERS: list[tuple[str, str, str, list[str]]] = [
     (
         "duality",
         "Duality and traces",
-        "The notions of Section 2 of the paper: dual pairs in a symmetric monoidal category and "
-        "in a bicategory, shadows, and the traces they give. Dual pairs and mates are Mathlib's; "
-        "the rest is defined in the library. The chapter ends with three general facts that the "
-        "later proofs use.",
+        r"This chapter recalls the notions of [CP, Section 2]: dual pairs in a monoidal category and in a bicategory, shadows, and the traces they define. It ends with three general facts used in later proofs.",
         [
             "def_symm_mon_duality", "def_symmetric_monoidal_trace", "def_dual_pair", "def_shadow",
             "def_euler_characteristic", "def_twisted_trace", "def_twisted_trace_left_dual",
@@ -41,22 +38,13 @@ CHAPTERS: list[tuple[str, str, str, list[str]]] = [
     (
         "umbra",
         "Penumbras and umbras",
-        "Section 5 of the paper. A penumbra is the structure that lets dual pairs of 1-cells be "
-        "carried to dual pairs of objects (Lemma 5.2). An umbra is a penumbra in which two of "
-        "the four families of functors are shadows that are compatible with the symmetry. "
-        "Theorem 5.5 says that for an umbra the two iterated traces agree. Nothing in this "
-        "chapter mentions monoidal bicategories.",
+        r"This chapter follows [CP, Section 5]. A penumbra is a structure on a bicategory that carries dual pairs of 1-cells to dual pairs of objects (Lemma~\ref{lem_penumbra_dual}). An umbra is a penumbra in which two of the four families of functors are shadows compatible with the symmetry. Theorem~\ref{thm_main_umbra} states that the two iterated traces agree for every umbra. Monoidal bicategories play no role in this chapter.",
         ["def_penumbra", "def_penumbra_dual_pair", "lem_penumbra_dual", "def_umbra", "thm_main_umbra"],
     ),
     (
         "monoidal",
         "Symmetric monoidal bicategories and dualizable 0-cells",
-        "The definitions of Section 6 of the paper. Each notion appears twice. The fully weak "
-        "one is the definition the paper cites from Stay, with every coherence 2-cell present. "
-        "The quasistrict one adds the requirement that most of that structure is an identity; "
-        "it is the model in which the paper's own proofs are written. Every quasistrict "
-        "structure is a weak one. The chapter ends with the symmetric monoidal category "
-        "B(I, I) in which the shadows of Section 6 take their values.",
+        r"This chapter contains the definitions of [CP, Section 6]. Each notion appears in two forms. The fully weak form is the definition of Stay [St], with every coherence cell present. The quasistrict form requires most of that structure to be an identity; it is the setting in which the proofs of [CP] are written. Every quasistrict structure is a fully weak one. The chapter ends with the symmetric monoidal category $\mathcal{B}(I, I)$, in which the shadows of the next chapters take their values.",
         [
             "def_monoidal_bicategory_weak", "def_braided_monoidal_bicategory_weak",
             "def_sylleptic_monoidal_bicategory_weak", "def_symmetric_monoidal_bicategory_weak",
@@ -69,10 +57,7 @@ CHAPTERS: list[tuple[str, str, str, list[str]]] = [
     (
         "shadow",
         "The shadow of a symmetric monoidal bicategory",
-        "Proposition 6.11 of the paper: if every 0-cell is 1-dualizable, the composite of the "
-        "coevaluation, M tensored with a unit, the braiding and the evaluation is a shadow with "
-        "values in B(I, I). The construction is made once for either of two mirror-image sides, "
-        "because Theorem 6.18 needs a second shadow built from the other side.",
+        r"This chapter proves [CP, Proposition 6.11]: if every 0-cell of a symmetric monoidal bicategory is 1-dualizable, then the composite of the coevaluation, $M \otimes U$, the braiding and the evaluation defines a shadow with values in $\mathcal{B}(I, I)$. The construction is carried out for either of two mirror-image sides, because Theorem~\ref{thm_monoidal_to_umbra} requires a second shadow built from the other side.",
         [
             "def_shadow_functor_either_side", "def_shadow_rearrangement_either_side",
             "def_shadow_isomorphism_either_side", "def_shadow_isomorphism_either_side_lower",
@@ -83,11 +68,7 @@ CHAPTERS: list[tuple[str, str, str, list[str]]] = [
     (
         "toumbra",
         "From a symmetric monoidal bicategory to an umbra",
-        "Theorem 6.18 of the paper: if every 0-cell is 2-dualizable, the two shadows and two "
-        "further families of functors form an umbra with values in B(I, I). The proof has three "
-        "parts: the second shadow, the eight squares and the naturality of a penumbra, and the "
-        "square of an umbra, which is proved by comparing both of its sides with one map, the "
-        "3-fold twisting map.",
+        r"This chapter proves [CP, Theorem 6.18]: if every 0-cell is 2-dualizable, the two shadows and two further families of functors form an umbra with values in $\mathcal{B}(I, I)$. The proof has three parts: the second shadow; the naturality of the structure maps of the penumbra and its eight squares; and the square of an umbra, which is proved by comparing each of its sides with the 3-fold twisting map.",
         [
             "def_triangle_star", "lem_triangle_star_invertible", "lem_dual_shadow", "lem_dual_shadow_weak",
             "def_penumbra_functors_B", "def_penumbra_maps_B", "lem_penumbra_maps_B_natural",
@@ -102,20 +83,13 @@ CHAPTERS: list[tuple[str, str, str, list[str]]] = [
     (
         "main",
         "The main theorem and its consequences",
-        "Theorem 1.1 of the paper is Theorem 5.5 applied to the umbra of Theorem 6.18. It is "
-        "proved for quasistrict and for fully weak symmetric monoidal bicategories. Lemma 4.11 "
-        "and Theorem 4.16 are the two consequences from Section 4 of the paper that do not "
-        "involve dg-categories or spectra; they are proved in the quasistrict setting.",
+        r"The main theorem [CP, Theorem 1.1] is Theorem~\ref{thm_main_umbra} applied to the umbra of Theorem~\ref{thm_monoidal_to_umbra}. It is proved for quasistrict and for fully weak symmetric monoidal bicategories. The chapter also contains [CP, Lemma 4.11] and [CP, Theorem 4.16], the two consequences in [CP, Section 4] that do not involve dg-categories or spectra; they are proved in the quasistrict setting.",
         ["thm_main_bzn", "thm_main_bzn_weak", "thm_lunts_1", "thm_mate"],
     ),
     (
         "morita",
         "The Morita bicategory",
-        "The bicategory of algebras over a commutative ring, bimodules and bimodule maps is a "
-        "symmetric monoidal bicategory in the fully weak sense. The paper states this as an "
-        "example. The proof follows Shulman: the bicategory is the horizontal bicategory of a "
-        "fibrant symmetric monoidal double category, and such a bicategory is symmetric "
-        "monoidal.",
+        r"The bicategory of algebras over a commutative ring, bimodules and bimodule maps is a fully weak symmetric monoidal bicategory; [CP] states this as an example. The proof follows Shulman [Sh]: the bicategory is the horizontal bicategory of a fibrant symmetric monoidal double category, and the horizontal bicategory of such a double category is symmetric monoidal.",
         [
             "def_horizontal_bicategory", "def_companion", "def_fibrant_double_category",
             "def_symmetric_monoidal_double_category", "shulman_symmetric_5_1",
@@ -156,9 +130,9 @@ TITLES = {
     "def_1_dualizable_weak": "1-dualizable 0-cell, fully weak setting",
     "def_2_dualizable": "2-dualizable 0-cell (Definition 6.16)",
     "def_2_dualizable_weak": "2-dualizable 0-cell, fully weak setting",
-    "def_unit_endomorphism_category": "The symmetric monoidal category B(I, I)",
-    "def_unit_endomorphism_category_weak": "The symmetric monoidal category B(I, I), fully weak setting",
-    "lem_unit_endomorphism_symmetric_monoidal_weak": "B(I, I) is symmetric monoidal, fully weak setting",
+    "def_unit_endomorphism_category": r"The symmetric monoidal category $\mathcal{B}(I, I)$",
+    "def_unit_endomorphism_category_weak": r"The symmetric monoidal category $\mathcal{B}(I, I)$, fully weak setting",
+    "lem_unit_endomorphism_symmetric_monoidal_weak": r"$\mathcal{B}(I, I)$ is symmetric monoidal, fully weak setting",
     "def_shadow_functor_either_side": "The shadow functor of a dualizable 0-cell",
     "def_shadow_rearrangement_either_side": "The rearrangement isomorphism",
     "def_shadow_isomorphism_either_side": "The shadow isomorphism, both sides",
@@ -171,8 +145,8 @@ TITLES = {
     "lem_triangle_star_invertible": "The dual triangle 2-cells are invertible",
     "lem_dual_shadow": "The second shadow",
     "lem_dual_shadow_weak": "The second shadow, fully weak form",
-    "def_penumbra_functors_B": "The four functors of the penumbra on B",
-    "def_penumbra_maps_B": "The structure maps of the penumbra on B",
+    "def_penumbra_functors_B": r"The four functors of the penumbra on $\mathcal{B}$",
+    "def_penumbra_maps_B": r"The structure maps of the penumbra on $\mathcal{B}$",
     "lem_penumbra_maps_B_natural": "The structure maps are natural",
     "lem_penumbra_B_P1": "Penumbra square (P1)",
     "lem_penumbra_B_P2": "Penumbra square (P2)",
@@ -186,8 +160,8 @@ TITLES = {
     "lem_dual_triangle_compare": "The two triangle 2-cells are compatible",
     "lem_left_composite_eq_3_fold_twisting": "The left side of the umbra square is the 3-fold twisting map",
     "lem_right_composite_eq_3_fold_twisting": "The right side of the umbra square is the 3-fold twisting map",
-    "lem_umbra_square_B": "The umbra square for B",
-    "lem_umbra_square_B_weak": "The umbra square for B, fully weak form",
+    "lem_umbra_square_B": r"The umbra square for $\mathcal{B}$",
+    "lem_umbra_square_B_weak": r"The umbra square for $\mathcal{B}$, fully weak form",
     "thm_monoidal_to_umbra": "A symmetric monoidal bicategory with 2-dualizable 0-cells carries an umbra (Theorem 6.18)",
     "thm_monoidal_to_umbra_weak": "Theorem 6.18, fully weak form",
     "thm_main_bzn": "Iterated traces commute (Theorem 1.1)",
@@ -198,7 +172,7 @@ TITLES = {
     "def_companion": "Companions and conjoints",
     "def_fibrant_double_category": "Fibrant double category",
     "def_symmetric_monoidal_double_category": "Symmetric monoidal double category",
-    "shulman_symmetric_5_1": "The horizontal bicategory of a fibrant symmetric monoidal double category (Shulman, Theorem 5.1)",
+    "shulman_symmetric_5_1": "The horizontal bicategory of a fibrant symmetric monoidal double category [Sh, Theorem 5.1]",
     "def_double_category_induced": "The double category induced along a functor",
     "lem_double_category_induced_fibrant": "An induced double category of a fibrant one is fibrant",
     "def_bimod_restrict": "Restriction of scalars for bimodules",
@@ -216,8 +190,8 @@ TITLES = {
 def title_of(nid: str) -> str:
     """The display title. A number in brackets is the paper's numbering, not the blueprint's."""
     t = TITLES[nid]
-    t = re.sub(r"\((Definition|Lemma|Theorem|Proposition) (\d+\.\d+)\)", r"(paper: \1 \2)", t)
-    t = re.sub(r"^(Theorem|Proposition) (\d+\.\d+), fully weak form$", r"The paper's \1 \2, fully weak form", t)
+    t = re.sub(r"\((Definition|Lemma|Theorem|Proposition) (\d+\.\d+)\)", r"[CP, \1 \2]", t)
+    t = re.sub(r"^(Theorem|Proposition) (\d+\.\d+), fully weak form$", r"[CP, \1 \2], fully weak form", t)
     return t
 
 
@@ -318,10 +292,25 @@ def has_lean(node: dict) -> bool:
     return "lean" in node and lean_path(node["lean"]["module"]).is_file()
 
 
+TEXT = HERE / "text"
+PROOF_MARK = "%%PROOF"
+
+
+def exposition(nid: str) -> tuple[str, str | None] | None:
+    """The statement and the proof of a node as written for this blueprint, in LaTeX, from
+    text/<id>.tex. The proof follows a line `%%PROOF`; a file without that line has none."""
+    path = TEXT / f"{nid}.tex"
+    if not path.is_file():
+        return None
+    stmt, mark, proof = path.read_text(encoding="utf-8").partition("\n" + PROOF_MARK)
+    return stmt.strip(), (proof.strip() or None) if mark else None
+
+
 def render_node(node: dict, shown: set[str], nodes: dict[str, dict]) -> str:
     nid = node["id"]
+    written = exposition(nid)
     env = env_of(node)
-    lines = [rf"\begin{{{env}}}[{esc(title_of(nid))}]", rf"  \label{{{nid}}}"]
+    lines = [rf"\begin{{{env}}}[{{{title_of(nid)}}}]", rf"  \label{{{nid}}}"]
 
     halves = [nodes[h] for h in (nid + "_lower", nid + "_upper") if h in nodes]
     if node.get("status") == "mathlib" and node.get("mathlib"):
@@ -338,20 +327,23 @@ def render_node(node: dict, shown: set[str], nodes: dict[str, dict]) -> str:
     if stmt_uses:
         lines.append(r"  \uses{" + ", ".join(stmt_uses) + "}")
 
-    if node.get("statement_in_paper"):
+    if written:
+        lines += [written[0], rf"\end{{{env}}}"]
+    elif node.get("statement_in_paper"):
         lines.append(r"  \textbf{In the paper.} " + render_text(node["statement_in_paper"]))
         lines.append("")
         lines.append(r"  \textbf{As formalized.} " + render_text(node["statement"]))
     else:
         lines.append("  " + render_text(node["statement"]))
 
-    doc = DOCUMENTS.get(node["source"]["document"], node["source"]["document"])
-    foot = [r"\textit{Source.} " + esc(doc) + ": " + render_inline(node["source"]["place"])]
-    if node.get("status") == "mathlib" and node.get("mathlib"):
-        foot.append(r"\textit{Lean.} Mathlib, \texttt{" + esc(node["mathlib"]) + "}.")
-    elif has_lean(node):
-        foot.append(r"\textit{Lean module.} \texttt{" + esc(node["lean"]["module"]) + "}.")
-    lines += ["", r"  {\small " + " ".join(foot) + "}", rf"\end{{{env}}}"]
+    if not written:
+        doc = DOCUMENTS.get(node["source"]["document"], node["source"]["document"])
+        foot = [r"\textit{Source.} " + esc(doc) + ": " + render_inline(node["source"]["place"])]
+        if node.get("status") == "mathlib" and node.get("mathlib"):
+            foot.append(r"\textit{Lean.} Mathlib, \texttt{" + esc(node["mathlib"]) + "}.")
+        elif has_lean(node):
+            foot.append(r"\textit{Lean module.} \texttt{" + esc(node["lean"]["module"]) + "}.")
+        lines += ["", r"  {\small " + " ".join(foot) + "}", rf"\end{{{env}}}"]
 
     steps = node["proof"]
     if env != "definition" and (steps or has_lean(node)):
@@ -366,7 +358,9 @@ def render_node(node: dict, shown: set[str], nodes: dict[str, dict]) -> str:
             lines.append(r"  \leanok")
         if shown_uses:
             lines.append(r"  \uses{" + ", ".join(shown_uses) + "}")
-        if steps:
+        if written:
+            lines.append(written[1] or "The proof is formalized in Lean; no account of it in words is given here.")
+        elif steps:
             who = {"document": "The steps follow the cited source.",
                    "agent": "The steps were written during the project."}.get(node.get("proof_by"), "")
             if who:
@@ -377,7 +371,7 @@ def render_node(node: dict, shown: set[str], nodes: dict[str, dict]) -> str:
             lines.append(r"  \end{enumerate}")
         else:
             lines.append("  The proof is in the Lean module; the project recorded no steps in words for it.")
-        if hidden:
+        if hidden and not written:
             names = ", ".join(r"\texttt{" + esc(h) + "}" for h in hidden[:10])
             more = f" and {len(hidden) - 10} more" if len(hidden) > 10 else ""
             lines.append("")
@@ -389,46 +383,67 @@ def render_node(node: dict, shown: set[str], nodes: dict[str, dict]) -> str:
 
 
 INTRO = r"""
-\chapter*{About this blueprint}
+\chapter*{Introduction}
 
-This is a reading guide to a Lean 4 formalization of results from
+This blueprint accompanies a Lean 4 formalization of the main results of Campbell and Ponto [CP].
+The central result is the following.
 
 \begin{quote}
-J. A. Campbell and K. Ponto, \emph{Iterated traces in 2-categories and Lefschetz theorems},
-Algebr. Geom. Topol. 22 (2022) 815-{}-879, arXiv:1908.07497.
+\textbf{Theorem} [CP, Theorem 1.1]. Let $\mathcal{B}$ be a symmetric monoidal bicategory in which
+every 0-cell is 2-dualizable, let $X, Y \in \mathcal{B}(A, A)$ with $X$ left dualizable and $Y$
+right dualizable, and let $\varphi \colon X \odot Y \Rightarrow Y \odot X$ be a 2-cell. Then
+\[
+  \operatorname{tr}\bigl(\langle Y \rangle \xrightarrow{\operatorname{tr}_X(\varphi)} \langle Y \rangle\bigr)
+  = \operatorname{tr}\bigl(\langle\!\langle X \rangle\!\rangle \xrightarrow{\operatorname{tr}_Y(\varphi)} \langle\!\langle X \rangle\!\rangle\bigr).
+\]
 \end{quote}
 
-It shows the nine results that were the targets of the formalization and everything they use
-directly: about eighty definitions and statements, in the order of the paper. Each one links to its
-Lean declaration. The \href{dep_graph_document.html}{dependency graph} shows how they fit together.
+The proof in [CP] has two parts. The first introduces an abstract structure on a bicategory, an
+\emph{umbra}, and proves the equality of iterated traces for every umbra
+(Theorem~\ref{thm_main_umbra}). The second shows that a symmetric monoidal bicategory with
+2-dualizable 0-cells carries an umbra with values in $\mathcal{B}(I, I)$
+(Theorem~\ref{thm_monoidal_to_umbra}). Both parts are formalized, first for \emph{quasistrict}
+symmetric monoidal bicategories in the sense of Schommer-Pries [SP] and then for \emph{fully weak}
+ones in the sense of Stay [St] (Theorems~\ref{thm_main_bzn} and~\ref{thm_main_bzn_weak}), together
+with two consequences from [CP, Section 4] (Lemma~\ref{thm_lunts_1} and Theorem~\ref{thm_mate}) and
+the fact that the Morita bicategory of a commutative ring is a fully weak symmetric monoidal
+bicategory (Theorem~\ref{thm_morita_symmetric_monoidal}).
 
-\paragraph{Status.} All nine targets are proved in Lean, with no axiom beyond \texttt{propext},
-\texttt{Quot.sound} and \texttt{Classical.choice}. Every node shown here is formalized, so the whole
-graph is green. The targets are: Lemma 5.2, Theorem 5.5, Proposition 6.11, Theorem 6.18, Theorem 1.1,
-Lemma 4.11 and Theorem 4.16 of the paper; Theorem 1.1 for fully weak symmetric monoidal
-bicategories; and the statement that the Morita bicategory of a commutative ring is a symmetric
-monoidal bicategory.
+The blueprint contains these results and the definitions and statements they use directly: 81
+items, in the order of [CP]. Every item is formalized; its Lean declaration is linked from its
+heading, and the \href{dep_graph_document.html}{dependency graph} shows how the items depend on
+each other. The complete dependency graph of the formalization, with 751 nodes, can be browsed in
+the \href{../dag-explorer.html}{graph explorer}.
 
-\paragraph{Where the text comes from.} The statements and the proofs in words were written during
-the project by AI agents, before the Lean proofs, as the nodes of a dependency graph. They are
-reproduced here without rewording, so they are long and repeat their setting, and they point into
-the project's working files (line numbers of the paper's LaTeX source, names of other nodes). The
-titles and the short texts at the head of each chapter were added for this blueprint. No
-mathematician has checked this text. The Lean proofs are what has been checked, by Lean.
+\section*{Notation and conventions}
 
-\paragraph{What is not shown.} The nine targets depend on 751 nodes of the project's dependency
-graph in all. This blueprint shows the top two levels. Where a proof uses nodes that are not shown,
-it says how many and names the first few. The complete graph can be explored in
-\href{REPO_URL_PLACEHOLDER/blob/main/docs/dag-explorer.html}{\texttt{docs/dag-explorer.html}} of the
-repository, and all 751 nodes are in \texttt{blueprint/dag.json}.
+Throughout, $\mathcal{B}$ is a bicategory with 0-cells $A, B, C, \dots$, 1-cells
+$M \colon A \to B$ and 2-cells $\alpha \colon M \Rightarrow N$; its hom-categories are
+$\mathcal{B}(A, B)$. Composition of 1-cells is written in diagrammatic order: for
+$M \colon A \to B$ and $N \colon B \to C$ the composite is $M \odot N \colon A \to C$. The unit
+1-cell of $A$ is $U_A$, and the associator and the unitors of $\mathcal{B}$ are $\mathfrak{a}$,
+$\mathfrak{l}$ and $\mathfrak{r}$. Whiskerings are written $M \odot \alpha$ and $\alpha \odot N$.
+Composites of 2-cells, and of morphisms in a category, are written as chains of arrows
+$X \xrightarrow{f} Y \xrightarrow{g} Z$, or as $g \circ f$.
 
-\paragraph{Notation.} The text is plain Unicode, not typeset mathematics. $M \odot N$ is written
-\texttt{M ⊙ N} and means ``first $M$, then $N$''; \texttt{U\_A} is the unit 1-cell of a 0-cell $A$;
-\texttt{B(A, A)} is the category of endomorphism 1-cells of $A$. The four functors of a penumbra are
-written \texttt{⟨−⟩}, \texttt{⟨⟨−⟩⟩}, \texttt{⟨⟨−⟩} and \texttt{⟨−⟩⟩}; the PDF of the paper draws them, in this
-order, as \texttt{⟨M⟩}, \texttt{⟩M⟨}, \texttt{⟨M⟨} and \texttt{⟩M⟩}, with doubled brackets. A composite of maps is written
-either along arrows, \texttt{X -{}-f-{}-> Y -{}-g-{}-> Z}, or as \texttt{f ; g}, both meaning ``$f$, then
-$g$''. Subscripts are written with an underscore, as in \texttt{θ\_\{M,N\}}.
+A monoidal category is written $(\mathcal{C}, \otimes, \mathbf{1})$. In a monoidal bicategory the
+tensor product is $\otimes$, the unit 0-cell is $I$ and the braiding is $b$. A right dual of a
+1-cell $M$ is written $M^{*}$ and a left dual ${}^{*}M$. A dualizable 0-cell $A$ has a dual
+$A^{*}$, a coevaluation $C \colon I \to A \otimes A^{*}$ and an evaluation
+$E \colon A^{*} \otimes A \to I$. The four functors of a penumbra are written
+$\langle M \rangle$, $\langle\!\langle M \rangle\!\rangle$, $\langle\!\langle M \rangle$ and
+$\langle M \rangle\!\rangle$; the first two are the shadows of an umbra. Traces are written
+$\operatorname{tr}$, and $\chi$ is the Euler characteristic.
+
+\section*{About the text}
+
+The statements and proofs were prepared with the assistance of AI systems from the working notes
+of the formalization, and have not been refereed. The proofs are sketches. The Lean development
+is the authoritative form of every definition and statement.
+
+\section*{References}
+
+REFERENCES_PLACEHOLDER
 """
 
 
@@ -459,7 +474,7 @@ def main() -> None:
     chapters_dir.mkdir(parents=True, exist_ok=True)
     content = [INTRO.replace("REPO_URL_PLACEHOLDER", REPO_URL)]
     for slug, title, intro, ids in CHAPTERS:
-        body = [rf"\chapter{{{esc(title)}}}", rf"\label{{chap:{slug}}}", "", esc(intro), ""]
+        body = [rf"\chapter{{{title}}}", rf"\label{{chap:{slug}}}", "", intro, ""]
         for i in ids:
             body.append(render_node(nodes[i], shown, nodes))
         (chapters_dir / f"{slug}.tex").write_text("\n".join(body), encoding="utf-8")

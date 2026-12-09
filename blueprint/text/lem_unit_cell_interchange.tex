@@ -1,0 +1,61 @@
+Let $\mathcal{B}$ be a bicategory and $A$ a 0-cell.
+\begin{enumerate}
+\item[(1)] Let $F \colon A \to B$, $G \colon B \to A$, $H \colon A \to C$ and $K \colon C \to A$
+be 1-cells and $\eta_1 \colon U_A \Rightarrow F \odot G$, $\eta_2 \colon U_A \Rightarrow H \odot K$ be 2-cells. Then
+the composites
+\[
+  U_A \xrightarrow{\eta_2} H \odot K \xrightarrow{\mathfrak{l}_H^{-1} \odot K} (U_A \odot H) \odot K \xrightarrow{(\eta_1 \odot H) \odot K}
+  ((F \odot G) \odot H) \odot K \xrightarrow{\mathfrak{a}_{F, G, H} \odot K} (F \odot (G \odot H)) \odot K \xrightarrow{\mathfrak{a}_{F, G \odot H, K}}
+  F \odot ((G \odot H) \odot K)
+\]
+and
+\[
+  U_A \xrightarrow{\eta_1} F \odot G \xrightarrow{F \odot \mathfrak{r}_G^{-1}} F \odot (G \odot U_A) \xrightarrow{F \odot (G \odot \eta_2)}
+  F \odot (G \odot (H \odot K)) \xrightarrow{F \odot \mathfrak{a}_{G, H, K}^{-1}} F \odot ((G \odot H) \odot K)
+\]
+are equal.
+\item[(2)] Let $F \colon B \to A$, $G \colon A \to B$, $H \colon C \to A$ and $K \colon A \to C$
+be 1-cells and $\varepsilon_1 \colon K \odot H \Rightarrow U_A$, $\varepsilon_2 \colon G \odot F \Rightarrow U_A$ be 2-cells. Then
+the composites
+\[
+  (K \odot (H \odot G)) \odot F \xrightarrow{\mathfrak{a}_{K, H \odot G, F}} K \odot ((H \odot G) \odot F) \xrightarrow{K \odot \mathfrak{a}_{H, G, F}}
+  K \odot (H \odot (G \odot F)) \xrightarrow{K \odot (H \odot \varepsilon_2)} K \odot (H \odot U_A) \xrightarrow{K \odot \mathfrak{r}_H} K \odot H
+  \xrightarrow{\varepsilon_1} U_A
+\]
+and
+\[
+  (K \odot (H \odot G)) \odot F \xrightarrow{\mathfrak{a}_{K, H, G}^{-1} \odot F} ((K \odot H) \odot G) \odot F
+  \xrightarrow{(\varepsilon_1 \odot G) \odot F} (U_A \odot G) \odot F \xrightarrow{\mathfrak{l}_G \odot F} G \odot F \xrightarrow{\varepsilon_2} U_A
+\]
+are equal.
+\end{enumerate}
+%%PROOF
+In each case the two sides contain the same two non-structural 2-cells and differ in the order in
+which they are applied; the interchange law exchanges them, and the rest is coherence.
+
+For (1), naturality of $\mathfrak{l}$ and $\mathfrak{a}$ and coherence for bicategories show that the first
+composite equals
+\[
+  U_A \xrightarrow{\mathfrak{l}_{U_A}^{-1}} U_A \odot U_A \xrightarrow{U_A \odot \eta_2} U_A \odot (H \odot K)
+  \xrightarrow{\eta_1 \odot (H \odot K)} (F \odot G) \odot (H \odot K) \xrightarrow{\mathfrak{a}_{F, G, H \odot K}} F \odot (G \odot (H \odot K))
+  \xrightarrow{F \odot \mathfrak{a}_{G, H, K}^{-1}} F \odot ((G \odot H) \odot K) .
+\]
+By the interchange law, the composite of $U_A \odot \eta_2$ and $\eta_1 \odot (H \odot K)$ equals the
+composite
+\[
+  U_A \odot U_A \xrightarrow{\eta_1 \odot U_A} (F \odot G) \odot U_A \xrightarrow{(F \odot G) \odot \eta_2} (F \odot G) \odot (H \odot K) .
+\]
+After this replacement the composite equals the second composite of (1), by naturality of $\mathfrak{r}$ and
+$\mathfrak{a}$, the equality $\mathfrak{l}_{U_A} = \mathfrak{r}_{U_A}$, and coherence.
+
+Statement (2) is the mirror image. By naturality of $\mathfrak{r}$ and $\mathfrak{a}$ and coherence, the first
+composite equals
+\[
+  (K \odot (H \odot G)) \odot F \xrightarrow{\cong} (K \odot H) \odot (G \odot F) \xrightarrow{(K \odot H) \odot \varepsilon_2}
+  (K \odot H) \odot U_A \xrightarrow{\varepsilon_1 \odot U_A} U_A \odot U_A \xrightarrow{\mathfrak{l}_{U_A}} U_A ,
+\]
+where the first isomorphism is the composite of $\mathfrak{a}_{K, H \odot G, F}$, $K \odot \mathfrak{a}_{H, G, F}$ and
+$\mathfrak{a}_{K, H, G \odot F}^{-1}$. By the interchange law, the composite of $(K \odot H) \odot \varepsilon_2$ and
+$\varepsilon_1 \odot U_A$ equals the composite of $\varepsilon_1 \odot (G \odot F)$ and $U_A \odot \varepsilon_2$. The result
+equals the second composite of (2) by naturality of $\mathfrak{l}$ and $\mathfrak{a}$, the equality
+$\mathfrak{l}_{U_A} = \mathfrak{r}_{U_A}$, and coherence.

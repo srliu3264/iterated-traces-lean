@@ -1,0 +1,18 @@
+Let $(\mathcal{C}, \otimes, \mathbf{1})$ be a symmetric monoidal category with symmetry $\gamma$, and let
+$(X, Y)$ be a dual pair in $\mathcal{C}$ with coevaluation $\eta \colon \mathbf{1} \to X \otimes Y$ and evaluation
+$\varepsilon \colon Y \otimes X \to \mathbf{1}$ (Definition~\ref{def_symm_mon_duality}). The \emph{trace} of an
+endomorphism $f \colon X \to X$ is the composite
+\[
+  \operatorname{tr}(f) \colon \mathbf{1} \xrightarrow{\eta} X \otimes Y \xrightarrow{f \otimes \mathrm{id}} X \otimes Y \xrightarrow{\gamma} Y \otimes X \xrightarrow{\varepsilon} \mathbf{1} .
+\]
+The \emph{trace} of an endomorphism $g \colon Y \to Y$ of the dual is the composite
+\[
+  \operatorname{tr}(g) \colon \mathbf{1} \xrightarrow{\eta} X \otimes Y \xrightarrow{\mathrm{id} \otimes g} X \otimes Y \xrightarrow{\gamma} Y \otimes X \xrightarrow{\varepsilon} \mathbf{1} ,
+\]
+which is the trace of $g$ with respect to the dual pair $(Y, X)$ with coevaluation
+$\gamma \circ \eta$ and evaluation $\varepsilon \circ \gamma$. The trace $\operatorname{tr}(\mathrm{id}_X)$ is the
+\emph{Euler characteristic}, or \emph{dimension}, of $X$.
+
+This is the case $Q = P = \mathbf{1}$ of the trace $\operatorname{tr}(f) \colon Q \to P$ of a morphism
+$f \colon Q \otimes M \to M \otimes P$ in [PS], which does not depend on the choice of the dual, the
+evaluation and the coevaluation.

@@ -1,0 +1,98 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory}) and let $A$ be a 2-dualizable 0-cell with
+chosen data (Definition~\ref{def_2_dualizable}). Let $\langle - \rangle$,
+$\langle\!\langle - \rangle\!\rangle$, $\langle\!\langle - \rangle$, $\langle - \rangle\!\rangle$
+be the functors of Definition~\ref{def_penumbra_functors_B}, let $\theta'$ be the shadow
+isomorphism of $\langle\!\langle - \rangle\!\rangle$ (Lemma~\ref{lem_dual_shadow}), let $\gamma$ be
+the symmetry of $\mathcal{B}(I, I)$ (Definition~\ref{def_unit_endomorphism_category}), let
+$\kappa_{\mathrm{csh}}$ and $\lambda_{\mathrm{esh}}$ be the structure maps of
+Definition~\ref{def_penumbra_maps_B}, and let $\tau$ be the 3-fold twisting map of
+Definition~\ref{def_3_fold_twisting_map}. Then for all $M, N, P \in \mathcal{B}(A, A)$ the right
+composite of the umbra square of Definition~\ref{def_umbra},
+\begin{align*}
+  \langle\!\langle (M \odot N) \odot P \rangle
+  &\xrightarrow{\langle\!\langle \mathfrak{a}_{M,N,P} \rangle} \langle\!\langle M \odot (N \odot P) \rangle
+  \xrightarrow{\kappa_{\mathrm{csh}}} \langle M \rangle \odot \langle\!\langle N \odot P \rangle\!\rangle
+  \xrightarrow{\mathrm{id} \odot \theta'_{N,P}} \langle M \rangle \odot \langle\!\langle P \odot N \rangle\!\rangle \\
+  &\xrightarrow{\gamma} \langle\!\langle P \odot N \rangle\!\rangle \odot \langle M \rangle
+  \xrightarrow{\lambda_{\mathrm{esh}}} \langle (P \odot N) \odot M \rangle\!\rangle
+  \xrightarrow{\langle \mathfrak{a}_{P,N,M} \rangle\!\rangle} \langle P \odot (N \odot M) \rangle\!\rangle ,
+\end{align*}
+is equal to $\tau_{M,N,P}$. Here $\mathfrak{a}_{M,N,P} \colon (M \odot N) \odot P \Rightarrow
+M \odot (N \odot P)$ and $\mathfrak{a}_{P,N,M} \colon (P \odot N) \odot M \Rightarrow
+P \odot (N \odot M)$ are associators of $\mathcal{B}$.
+%%PROOF
+For this comparison [CP] gives no figure and says that it is similar to the one for the left
+composite. The proof is the chase of the mirror image of [CP, Figure 7.2], in which the roles
+of $(C, E, \triangle_A, \theta)$ are taken by $(E^{*}, C^{*}, \triangle^{*}_A, \theta')$, while
+$\kappa_{\mathrm{csh}}$, $\lambda_{\mathrm{esh}}$ and the cells of $\tau$ are unchanged. We use the
+notation of the proof of Lemma~\ref{lem_left_composite_eq_3_fold_twisting}: words in the factors
+$C$, $E$, $C^{*}$, $E^{*}$, $b$, $b'$, $X_f = f \otimes U_{A^{*}}$, $Y_f = U_{A^{*}} \otimes f$;
+the targets $T_A$, $T^{*}_A$ of the triangle 2-cells; and the factorization of $\tau_{M,N,P}$ as
+$\delta\delta$, $\gamma_1$, $(P_C)^2$, $\gamma_2$, $\varepsilon^{-1}$. Put $S = \langle M \rangle$.
+
+\emph{The associators.} By the associativity axiom of the pseudofunctor $- \otimes U_{A^{*}}$,
+the 2-cell $\langle\!\langle \mathfrak{a}_{M,N,P} \rangle$ followed by the splitting of
+$X_{M \odot (N \odot P)}$ into $X_M \odot X_N \odot X_P$ is the splitting of
+$X_{(M \odot N) \odot P}$ followed by an associator of $\mathcal{B}$. In the same way, by the
+associativity axiom of $U_{A^{*}} \otimes -$, the 2-cell
+$\langle \mathfrak{a}_{P,N,M} \rangle\!\rangle$ followed by the splitting with which $\varepsilon$
+begins is the splitting of $Y_{(P \odot N) \odot M}$ followed by an associator. Read on words
+with all factors separate, the right composite is therefore $\kappa_{\mathrm{csh}}$, then
+$S \odot \theta'_{N,P}$, then $\gamma$, then $\lambda_{\mathrm{esh}}$. As
+$\varepsilon$ is invertible (Lemma~\ref{lem_triangle_star_invertible}), it suffices to show that
+this composite followed by $\varepsilon$ equals $\delta\delta$ followed by $\gamma_1$, $(P_C)^2$
+and $\gamma_2$. Here $\kappa_{\mathrm{csh}}$ inserts $b \odot E \odot E^{*} \odot b'$ between $X_M$
+and $X_N$, and $\theta'_{N,P}$ is the insertion of $\triangle^{*}_A$ between $N$ and $P$, the
+upper-side rearrangement isomorphism of Definition~\ref{def_shadow_rearrangement_either_side}, and
+the removal of $\triangle^{*}_A$ between $P$ and $N$
+(Definition~\ref{def_shadow_isomorphism_either_side}).
+
+\emph{Families of rearrangements.} As in the left case, $\gamma_1$ and $\gamma_2$ are composites
+of constraint 2-cells natural in the 1-cells they transport. Now $\gamma_1$ is regarded as the
+value at $T_A$ of a natural family $\rho'_Z$ indexed by the 1-cell on the strand segment after
+$M$, and $\gamma_2$ as the value at $U_A$ of a natural family $\sigma'_Z$ indexed by the 1-cell on
+the segment after $P$. Naturality gives that $\rho'_{U_A}$ followed by $\triangle_A$ is
+$\triangle_A$ followed by $\gamma_1$, and that $\sigma'_{T^{*}_A}$ followed by
+$(\triangle^{*}_A)^{-1}$ is $(\triangle^{*}_A)^{-1}$ followed by $\gamma_2$.
+
+\emph{Moving the triangle 2-cells.} The insertions of $\varepsilon$ and the removal of
+$\triangle^{*}_A$ at the end of $\theta'$ are moved towards the source by the interchange law for
+2-cells on disjoint blocks, the naturality of $\gamma$ in its second argument (here $\theta'$
+acts on the second factor and $S$ stays fixed), and the naturality of the tensorator, of the
+pseudonaturality 2-cells of $b$ and of the unitors in $\lambda_{\mathrm{esh}}$ and
+$\kappa_{\mathrm{csh}}$. On a single segment, inserting $\triangle_A$ and then $\triangle^{*}_A$
+on the strand leaving $C$ equals inserting $\triangle^{*}_A$ and then $\triangle_A$ on the strand
+entering $E^{*}$, again by the interchange law; so the insertions assemble to $\delta\delta$ in
+the mirrored order. The rearrangement stage of $\theta'$ passes $\gamma$ and meets the
+cancellation $P_C$ of $\lambda_{\mathrm{esh}}$, which now pairs the $C^{*}$ of the inserted
+triangle with the $C$ that begins $S$. The upper-side opening of the word brings this $C^{*}$ to
+the end of its block; the remaining cells of the rearrangement are read with an arbitrary 1-cell
+$Z$ in the slot of the pair $C^{*} \odot C$, the family so obtained is natural in $Z$ and agrees
+with the original cells at $Z = C^{*} \odot C$, and naturality at $P_C$ shows that rearranging and
+then cancelling equals cancelling and then applying a rearrangement $\mathrm{str}'$ of the shorter
+word.
+
+\emph{The three remaining regions.} They are the mirror images of those of the left case. The
+pentagon states that $\gamma$, the cancellation $P_C$, $\mathrm{str}'$ and
+$(\sigma'_{T^{*}_A})^{-1}$ compose to a rearrangement $\rho''$ followed by $P_C$, where $\rho''$
+consists of the constraint cells of $\rho'_{U_A}$, read with $b \odot E \odot E^{*} \odot b'$ on the
+pair of strands where $\kappa_{\mathrm{csh}}$ acts, followed by the syllepsis on the two pairs
+$b' \odot b$ that arise at its ends; it is again a separate compatibility of constraint 2-cells and $\gamma$ around one
+application of $P_C$, not an instance of the pentagon of the left case. The insertion of
+$b \odot E \odot E^{*} \odot b'$ followed by $\rho''$ equals $\rho'_{U_A}$ followed by the
+insertion of $E \odot E^{*}$ by $C_E$, by the naturality of those cells in the 1-cell on that pair of
+strands and the symmetry axiom, by which the two 2-cells $b' \odot b \odot b' \Rightarrow b'$ given
+by the syllepsis agree. Finally, after $P_C$ and $(\triangle^{*}_A)^{-1}$ on disjoint blocks are exchanged, one
+square remains: $\triangle_A$ followed by $P_C$ equals $C_E$ followed by
+$(\triangle^{*}_A)^{-1}$. This is the image under $- \otimes A^{*}$, whiskered by the rest of the
+word, of the mirror form of Lemma~\ref{lem_dual_triangle_compare}, in which the 1-cells
+$C^{*} \otimes U_A$ and $U_A \otimes E$ into $A$ replace the 1-cells
+$C \otimes U_A$ and $U_A \otimes E^{*}$ out of $A$; it is the same identity of iterated mates
+in its right-adjoint form.
+
+\emph{Conclusion.} The composite is now the insertion of $\triangle^{*}_A$ between $M$ and $N$
+and of $\triangle_A$, $\triangle^{*}_A$ between $N$ and $P$, then $\rho'_{U_A}$, $\triangle_A$,
+two cancellations $P_C$ and $\gamma_2$. Replacing $\rho'_{U_A}$ followed by $\triangle_A$ with
+$\triangle_A$ followed by $\gamma_1$ gives $\delta\delta$, $\gamma_1$, $(P_C)^2$, $\gamma_2$, which
+is $\tau_{M,N,P}$ followed by $\varepsilon$.

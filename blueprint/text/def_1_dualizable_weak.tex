@@ -1,0 +1,35 @@
+Let $\mathcal{B}$ be a monoidal bicategory in the fully weak sense of
+Definition~\ref{def_monoidal_bicategory_weak}, with unit 0-cell $I$, associator $a$ with components
+$a_{X,Y,Z} \colon (X \otimes Y) \otimes Z \to X \otimes (Y \otimes Z)$ and adjoint inverse
+$a^{\bullet}$, and unitors $L_A \colon I \otimes A \to A$, $R_A \colon A \otimes I \to A$ with
+adjoint inverses $L^{\bullet}_A$, $R^{\bullet}_A$. A 0-cell $A$ is \emph{1-dualizable} if there are
+a 0-cell $A^{*}$, the \emph{dual} of $A$, 1-cells
+\[
+  C \colon I \to A \otimes A^{*}, \qquad E \colon A^{*} \otimes A \to I,
+\]
+the \emph{coevaluation} and the \emph{evaluation}, and invertible 2-cells
+\begin{align*}
+  \triangle_A &\colon U_A \Rightarrow
+    L^{\bullet}_A \odot (C \otimes U_A) \odot a_{A,A^{*},A} \odot (U_A \otimes E) \odot R_A
+    && \text{in } \mathcal{B}(A, A), \\
+  \triangle_{A^{*}} &\colon U_{A^{*}} \Rightarrow
+    R^{\bullet}_{A^{*}} \odot (U_{A^{*}} \otimes C) \odot a^{\bullet}_{A^{*},A,A^{*}}
+    \odot (E \otimes U_{A^{*}}) \odot L_{A^{*}}
+    && \text{in } \mathcal{B}(A^{*}, A^{*}),
+\end{align*}
+the \emph{triangle 2-cells}. Their targets are the composites
+\[
+  A \to I \otimes A \to (A \otimes A^{*}) \otimes A \to A \otimes (A^{*} \otimes A)
+  \to A \otimes I \to A
+\]
+and
+\[
+  A^{*} \to A^{*} \otimes I \to A^{*} \otimes (A \otimes A^{*}) \to (A^{*} \otimes A) \otimes A^{*}
+  \to I \otimes A^{*} \to A^{*}.
+\]
+As in Definition~\ref{def_1_dualizable}, the tuple
+$(A^{*}, C, E, \triangle_A, \triangle_{A^{*}})$ is part of the structure.
+
+This is [CP, Definition 6.4], with the associativity and unit 1-cells that [CP] suppresses written
+out; in the fully weak setting they are not identities. The definition differs from
+Definition~\ref{def_1_dualizable} only in the meaning of ``monoidal bicategory''.

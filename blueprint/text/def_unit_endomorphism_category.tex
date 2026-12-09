@@ -1,0 +1,53 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory in the quasistrict setting
+(Definition~\ref{def_symmetric_monoidal_bicategory}), with unit 0-cell $I$ and unitors $L$, $R$ of
+its monoidal structure (Definition~\ref{def_monoidal_bicategory}). The \emph{symmetric monoidal
+category} $\mathcal{B}(I, I)$ is the following.
+\begin{enumerate}
+\item[(a)] Its underlying category is the hom-category $\mathcal{B}(I, I)$: the objects are the
+  1-cells $X \colon I \to I$, the morphisms are the 2-cells between them, and composition is the
+  vertical composition of 2-cells.
+\item[(b)] Its monoidal structure is horizontal composition: the product of $X$ and $Y$ is
+  $X \odot Y$, the product of 2-cells $f$ and $g$ is $f \odot g$, the unit object is $U_I$, and the
+  associator and unitors are the associator $\mathfrak{a}$ and the unitors $\mathfrak{l}$,
+  $\mathfrak{r}$ of $\mathcal{B}$.
+\item[(c)] Its symmetry $\gamma_{X,Y} \colon X \odot Y \cong Y \odot X$ is the Eckmann--Hilton
+  symmetry. Let
+  \[
+    \varphi(X, Y) = L^{\bullet}_I \odot (X \otimes Y) \odot R_I \colon I \to I
+  \]
+  be the multiplication on $\mathcal{B}(I, I)$ induced by the tensor product of $\mathcal{B}$.
+  The tensorator and the unit constraint of $\otimes$, the pseudonaturality 2-cells of $L$ and $R$,
+  the unit and counit of the adjoint equivalence $L_I$, the canonical invertible 2-cell
+  $\upsilon \colon L_I \Rightarrow R_I$ and the unitors of $\mathcal{B}$ provide isomorphisms
+  \[
+    \varphi_2 \colon \varphi(X, Y) \odot \varphi(X', Y') \cong \varphi(X \odot X', Y \odot Y'),
+    \qquad
+    \lambda^{\varphi}_Y \colon \varphi(U_I, Y) \cong Y,
+    \qquad
+    \rho^{\varphi}_X \colon \varphi(X, U_I) \cong X,
+  \]
+  and $\gamma_{X,Y}$ is the composite, by the formula of Joyal and Street,
+  \begin{align*}
+    X \odot Y
+    &\xrightarrow{(\rho^{\varphi}_X)^{-1} \odot (\lambda^{\varphi}_Y)^{-1}}
+      \varphi(X, U_I) \odot \varphi(U_I, Y)
+      \xrightarrow{\varphi_2} \varphi(X \odot U_I, U_I \odot Y)
+      \xrightarrow{\varphi(\mathfrak{r}, \mathfrak{l})} \varphi(X, Y) \\
+    &\xrightarrow{\varphi(\mathfrak{l}^{-1}, \mathfrak{r}^{-1})}
+      \varphi(U_I \odot X, Y \odot U_I)
+      \xrightarrow{\varphi_2^{-1}} \varphi(U_I, Y) \odot \varphi(X, U_I)
+      \xrightarrow{\lambda^{\varphi}_Y \odot \rho^{\varphi}_X} Y \odot X .
+  \end{align*}
+\item[(d)] The axioms of a symmetric monoidal category for $\gamma$ (naturality, the two hexagon
+  identities, and $\gamma_{Y,X} \circ \gamma_{X,Y} = \mathrm{id}$) hold by
+  Lemma~\ref{lem_unit_endomorphism_symmetric_monoidal_weak}, which applies because a quasistrict
+  symmetric monoidal bicategory is in particular a fully weak one.
+\end{enumerate}
+The product of $\mathcal{B}(I, I)$ is the composition $\odot$ of $\mathcal{B}$, not the tensor
+product $\otimes$ of $\mathcal{B}$ restricted to $I$; the two monoidal structures are equivalent by
+the Eckmann--Hilton argument but are not equal. This is the convention of [CP], whose circuit
+diagrams draw the product of two objects of $\mathcal{B}(I, I)$ as horizontal concatenation, which
+represents $\odot$, and whose unit object is the empty diagram, which represents $U_I$.
+Consequently a dual pair in $\mathcal{B}(I, I)$ is a dual pair of 1-cells $I \to I$ of
+$\mathcal{B}$, and the trace of an endomorphism in $\mathcal{B}(I, I)$ is a 2-cell
+$U_I \Rightarrow U_I$ of $\mathcal{B}$.

@@ -1,0 +1,103 @@
+Let $A$ be a $2$-dualizable $0$-cell of a symmetric monoidal bicategory $\mathcal{B}$. The
+functors of Definition~\ref{def_penumbra_functors_B} and the structure maps of
+Definition~\ref{def_penumbra_maps_B}, valued in the monoidal category
+$(\mathcal{B}(I, I), \odot, U_I)$ of Definition~\ref{def_unit_endomorphism_category}, satisfy
+equation (P3) of Definition~\ref{def_penumbra}: for all $M, N, P \in \mathcal{B}(A, A)$ the
+composite
+\[
+  \langle\!\langle (M \odot N) \odot P \rangle
+  \xrightarrow{\langle\!\langle \mathfrak{a}_{M, N, P} \rangle}
+  \langle\!\langle M \odot (N \odot P) \rangle
+  \xrightarrow{\kappa_{\mathrm{csh}}(M, N \odot P)}
+  \langle M \rangle \odot \langle\!\langle N \odot P \rangle\!\rangle
+  \xrightarrow{\langle M \rangle \odot \kappa_{\mathrm{dsh}}(N, P)}
+  \langle M \rangle \odot
+    \bigl(\langle N \rangle\!\rangle \odot \langle\!\langle P \rangle\!\rangle\bigr)
+\]
+equals the composite
+\[
+  \langle\!\langle (M \odot N) \odot P \rangle
+  \xrightarrow{\kappa_{\mathrm{csh}}(M \odot N, P)}
+  \langle M \odot N \rangle \odot \langle\!\langle P \rangle\!\rangle
+  \xrightarrow{\kappa_{\mathrm{sh}}(M, N) \odot \langle\!\langle P \rangle\!\rangle}
+  \bigl(\langle M \rangle \odot \langle N \rangle\!\rangle\bigr)
+    \odot \langle\!\langle P \rangle\!\rangle
+  \xrightarrow{\mathfrak{a}}
+  \langle M \rangle \odot
+    \bigl(\langle N \rangle\!\rangle \odot \langle\!\langle P \rangle\!\rangle\bigr) .
+\]
+Here the associator of the monoidal category $\mathcal{B}(I, I)$ is the associator
+$\mathfrak{a}$ of $\mathcal{B}$, and $\mathfrak{a}_{M, N, P} \colon (M \odot N) \odot P
+\Rightarrow M \odot (N \odot P)$ is the associator in $\mathcal{B}(A, A)$.
+%%PROOF
+We keep the notation and conventions of the proof of Lemma~\ref{lem_penumbra_B_P1}. Both sides
+are $2$-cells from $C \odot X_{(M \odot N) \odot P} \odot C^{*}$ to
+\[
+  C \odot X_M \odot b \odot E \odot E^{*} \odot Y_N \odot E \odot E^{*} \odot b' \odot X_P
+  \odot C^{*} ,
+\]
+and each applies the coevaluation $C_E \colon U_{A^{*} \otimes A} \Rightarrow E \odot E^{*}$
+twice, once between $b$ and $Y_N$ and once between $Y_N$ and $b'$. Only these two $2$-cells are
+not invertible, and no property of $C_E$ is used beyond the interchange law.
+
+On the first side, the $C_E$ of $\kappa_{\mathrm{csh}}(M, N \odot P)$ acts on a unit $1$-cell
+between $b$ and $b'$, and the invertible steps of $\kappa_{\mathrm{dsh}}(N, P)$ act on
+$b' \odot X_{N \odot P} \odot C^{*}$, to the right of it. On the second side, the $C_E$ of
+$\kappa_{\mathrm{csh}}(M \odot N, P)$ acts between $b$ and $b'$, and the invertible steps of
+$\kappa_{\mathrm{sh}}(M, N)$ act on $C \odot X_{M \odot N} \odot b$, to the left of it. By the
+interchange law, on each side both applications of $C_E$ may be performed last, and the two
+commute with each other; the associator of $\mathcal{B}(I, I)$ on the second side is absorbed
+by naturality. It therefore suffices to show that the invertible $2$-cells preceding them agree,
+as $2$-cells from $C \odot X_{(M \odot N) \odot P} \odot C^{*}$ to
+$C \odot X_M \odot b \odot U_{A^{*} \otimes A} \odot Y_N \odot U_{A^{*} \otimes A} \odot b'
+\odot X_P \odot C^{*}$. A further use of the interchange law separates each of them into a
+splitting of the strand followed by a $2$-cell acting on the factor $X_N$.
+
+\emph{Splitting the strand.} The first side applies $\mathfrak{a}_{M, N, P} \otimes
+\mathrm{id}_U$, then $\varphi_{M, N \odot P}^{-1}$, then $\varphi_{N, P}^{-1}$; the second
+applies $\varphi_{M \odot N, P}^{-1}$, then $\varphi_{M, N}^{-1}$. Inverting the associativity
+of the merging $\varphi$ along the unit strand, recalled in the proof of
+Lemma~\ref{lem_penumbra_B_P1}, shows that
+\[
+  X_{(M \odot N) \odot P}
+  \xrightarrow{\mathfrak{a}_{M, N, P} \otimes \mathrm{id}_U} X_{M \odot (N \odot P)}
+  \xrightarrow{\varphi_{M, N \odot P}^{-1}} X_M \odot X_{N \odot P}
+  \xrightarrow{X_M \odot \varphi_{N, P}^{-1}} X_M \odot (X_N \odot X_P)
+\]
+equals
+\[
+  X_{(M \odot N) \odot P}
+  \xrightarrow{\varphi_{M \odot N, P}^{-1}} X_{M \odot N} \odot X_P
+  \xrightarrow{\varphi_{M, N}^{-1} \odot X_P} (X_M \odot X_N) \odot X_P
+  \xrightarrow{\mathfrak{a}} X_M \odot (X_N \odot X_P) .
+\]
+Thus the strand $X_{(M \odot N) \odot P}$ is split into its three factors in the same way
+whether $M$ or $P$ is split off first.
+
+\emph{Inserting the braidings.} On the factor $X_N$ the first side inserts the pair
+$b \odot b'$ to the left of $X_N$, by the inverse syllepsis of
+$\kappa_{\mathrm{csh}}(M, N \odot P)$, and moves $X_N$ through $b'$ by
+$\beta_N \colon b' \odot X_N \Rightarrow Y_N \odot b'$, a step of $\kappa_{\mathrm{dsh}}(N, P)$.
+The second side inserts the pair to the right of $X_N$, by the inverse syllepsis of
+$\kappa_{\mathrm{csh}}(M \odot N, P)$, and moves $X_N$ through $b$ by
+$b_{(N, U)} \colon X_N \odot b \Rightarrow b \odot Y_N$, a step of
+$\kappa_{\mathrm{sh}}(M, N)$. The two resulting $2$-cells
+$X_N \Rightarrow b \odot (Y_N \odot b')$ agree: the composite
+\[
+  X_N \xrightarrow{\mathfrak{l}^{-1}} U_{A \otimes A^{*}} \odot X_N
+  \xrightarrow{\nu_{A, A^{*}}^{-1} \odot X_N} (b \odot b') \odot X_N
+  \xrightarrow{\mathfrak{a}} b \odot (b' \odot X_N)
+  \xrightarrow{b \odot \beta_N} b \odot (Y_N \odot b')
+\]
+equals the composite
+\[
+  X_N \xrightarrow{\mathfrak{r}^{-1}} X_N \odot U_{A \otimes A^{*}}
+  \xrightarrow{X_N \odot \nu_{A, A^{*}}^{-1}} X_N \odot (b \odot b')
+  \xrightarrow{\mathfrak{a}^{-1}} (X_N \odot b) \odot b'
+  \xrightarrow{b_{(N, U)} \odot b'} (b \odot Y_N) \odot b'
+  \xrightarrow{\mathfrak{a}} b \odot (Y_N \odot b') .
+\]
+This identity, which says that the pair of braidings may be inserted on either side of $X_N$,
+rests on the modification condition of the syllepsis $\nu$ at the $1$-cell $(N, U)$ of
+$\mathcal{B} \times \mathcal{B}$. The unit $1$-cells $U_{A^{*} \otimes A}$ on either
+side of $Y_N$ are then inserted by the same unitors on both sides. This proves (P3).

@@ -1,0 +1,86 @@
+In the situation of Lemma~\ref{lem_penumbra_B_P5}, square (P8) of Definition~\ref{def_penumbra}
+commutes for the functors of Definition~\ref{def_penumbra_functors_B} and the structure maps of
+Definition~\ref{def_penumbra_maps_B}: for every $M \in \mathcal{B}(A, A)$,
+\[
+  \Bigl( \langle\!\langle U_A \odot M \rangle\!\rangle
+  \xrightarrow{\kappa_{\mathrm{dsh}}(U_A, M)}
+  \langle U_A \rangle\!\rangle \odot \langle\!\langle M \rangle\!\rangle
+  \xrightarrow{\iota_{\mathrm{esh}} \odot \langle\!\langle M \rangle\!\rangle}
+  U_I \odot \langle\!\langle M \rangle\!\rangle
+  \xrightarrow{\mathfrak{l}_{\langle\!\langle M \rangle\!\rangle}}
+  \langle\!\langle M \rangle\!\rangle \Bigr)
+  \;=\; \langle\!\langle \mathfrak{l}_M \rangle\!\rangle,
+\]
+where $\mathfrak{l}_M \colon U_A \odot M \Rightarrow M$ is the left unitor of $\mathcal{B}$ at $M$
+and $\mathfrak{l}_{\langle\!\langle M \rangle\!\rangle}$ is the left unitor of $\mathcal{B}(I, I)$
+at $\langle\!\langle M \rangle\!\rangle$.
+%%PROOF
+We use the notation of Definition~\ref{def_penumbra_maps_B}: $X_f = f \otimes U_{A^{*}}$,
+$Y_f = U_{A^{*}} \otimes f$, $b' = b_{A^{*}, A}$, $\chi$ and $\iota$ are the composition and unit
+constraints of $\otimes$, $\varphi_{f, g}^{-1} \colon X_{f \odot g} \Rightarrow X_f \odot X_g$ is
+$\mathrm{id} \otimes \mathfrak{l}_{U_{A^{*}}}^{-1}$ followed by $\chi$, and
+$\beta_f \colon b' \odot X_f \Rightarrow Y_f \odot b'$ is the inverse of the pseudonaturality
+2-cell $b_{(U_{A^{*}}, f)}$ of the braiding. Put $V = E^{*} \odot b'$ and $Z = X_M \odot C^{*}$, so
+that $\langle\!\langle M \rangle\!\rangle = V \odot Z$. Associators of $\mathcal{B}$ are
+suppressed. The idea is that $\kappa_{\mathrm{dsh}}$ creates $E \odot E^{*}$ behind the $E^{*}$ of
+the word and $\iota_{\mathrm{esh}}$ cancels $E^{*} \odot E$, so that the triangle identity of
+$(E, E^{*})$ on $E^{*}$ applies.
+
+After its first step $\varphi_{U_A, M}^{-1}$, which leads to
+$E^{*} \odot b' \odot X_{U_A} \odot Z$, every 2-cell of the left-hand side acts on the block
+$E^{*} \odot b' \odot X_{U_A}$. The left-hand side is therefore $\varphi_{U_A, M}^{-1}$ followed
+by $\psi \odot Z$, where $\psi \colon E^{*} \odot b' \odot X_{U_A} \Rightarrow E^{*} \odot b'$ is
+the composite of: $\beta_{U_A}$; the insertion $\mathfrak{l}_{b'}^{-1}$ of the unit 1-cell
+$U_{A^{*} \otimes A}$ before $b'$; $C_E$ on that unit; $\iota_{A^{*}, A}$ on $Y_{U_A}$ and the left
+unitor removing the unit it leaves; $L_E$ on $E^{*} \odot E$; and
+$\mathfrak{l}_{E^{*} \odot b'}$.
+
+The unit axiom of the pseudonatural transformation $b$ at the 0-cell $(A^{*}, A)$ of
+$\mathcal{B} \times \mathcal{B}$ gives
+\[
+  \beta_{U_A} \;=\; \Bigl( b' \odot X_{U_A} \xrightarrow{b' \odot \iota_{A, A^{*}}}
+  b' \odot U_{A \otimes A^{*}} \xrightarrow{\mathfrak{r}_{b'}} b'
+  \xrightarrow{\mathfrak{l}_{b'}^{-1}} U_{A^{*} \otimes A} \odot b'
+  \xrightarrow{\iota_{A^{*}, A}^{-1} \odot b'} Y_{U_A} \odot b' \Bigr).
+\]
+Substitute this into $\psi$. The 2-cell $\iota_{A^{*}, A}$ on $Y_{U_A}$ and the composite
+$\vartheta \colon b' \Rightarrow E \odot E^{*} \odot b'$ of $\mathfrak{l}_{b'}^{-1}$ and
+$C_E \odot b'$ act on disjoint factors of $Y_{U_A} \odot b'$; by the interchange law
+$\iota_{A^{*}, A}$ may be applied first, where it cancels $\iota_{A^{*}, A}^{-1}$. By naturality
+of the left unitor, $U_{A^{*} \otimes A} \odot \vartheta$ followed by the left unitor of
+$E \odot E^{*} \odot b'$ is $\mathfrak{l}_{b'}$ followed by $\vartheta$, and this
+$\mathfrak{l}_{b'}$ cancels the $\mathfrak{l}_{b'}^{-1}$ in the formula for $\beta_{U_A}$. Hence $\psi$ is
+$E^{*} \odot b' \odot \iota_{A, A^{*}}$ and $E^{*} \odot \mathfrak{r}_{b'}$ followed by
+\[
+  \zeta \colon\;
+  E^{*} \odot b' \xrightarrow{E^{*} \odot \mathfrak{l}_{b'}^{-1}}
+  E^{*} \odot U_{A^{*} \otimes A} \odot b' \xrightarrow{E^{*} \odot C_E \odot b'}
+  E^{*} \odot E \odot E^{*} \odot b' \xrightarrow{L_E \odot E^{*} \odot b'}
+  U_I \odot E^{*} \odot b' \xrightarrow{\mathfrak{l}_{E^{*} \odot b'}} E^{*} \odot b' .
+\]
+By the triangle axiom of $\mathcal{B}$ and naturality of the associator, $\zeta$ is the whiskering
+by $b'$ of
+$E^{*} \xrightarrow{\mathfrak{r}_{E^{*}}^{-1}} E^{*} \odot U_{A^{*} \otimes A}
+\xrightarrow{E^{*} \odot C_E} E^{*} \odot E \odot E^{*} \xrightarrow{L_E \odot E^{*}}
+U_I \odot E^{*} \xrightarrow{\mathfrak{l}_{E^{*}}} E^{*}$, which is the identity by the triangle
+identity of the dual pair $(E, E^{*})$ with coevaluation $C_E$ and evaluation $L_E$
+(Definition~\ref{def_dual_pair}). So $\psi$ merely erases the factor $X_{U_A}$ after the
+braiding, by $\iota_{A, A^{*}}$ and $\mathfrak{r}_{b'}$.
+
+By the triangle axiom, $\mathfrak{r}_{b'}$ may be replaced by $\mathfrak{l}_{X_M}$, and the
+left-hand side becomes $V \odot \Phi \odot C^{*}$ with
+\[
+  \Phi \colon\;
+  X_{U_A \odot M} \xrightarrow{\varphi_{U_A, M}^{-1}} X_{U_A} \odot X_M
+  \xrightarrow{\iota_{A, A^{*}} \odot X_M} U_{A \otimes A^{*}} \odot X_M
+  \xrightarrow{\mathfrak{l}_{X_M}} X_M .
+\]
+The left unit axiom of the pseudofunctor $\otimes$ at the 1-cell $(M, U_{A^{*}})$ of
+$\mathcal{B} \times \mathcal{B}$ states that $\chi$ followed by $\iota_{A, A^{*}} \odot X_M$ and
+$\mathfrak{l}_{X_M}$ equals $\mathfrak{l}_M \otimes \mathfrak{l}_{U_{A^{*}}}$. Hence $\Phi$ is
+$\mathrm{id} \otimes \mathfrak{l}_{U_{A^{*}}}^{-1}$ followed by
+$\mathfrak{l}_M \otimes \mathfrak{l}_{U_{A^{*}}}$, which is $\mathfrak{l}_M \otimes \mathrm{id}$ by
+functoriality of $\otimes$ on 2-cells. The left-hand side is therefore
+$V \odot (\mathfrak{l}_M \otimes \mathrm{id}) \odot C^{*}
+= \langle\!\langle \mathfrak{l}_M \rangle\!\rangle$. The dual pair $(C, C^{*})$ and the syllepsis
+play no part in the argument.

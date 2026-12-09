@@ -1,0 +1,97 @@
+Let $A$ be a $2$-dualizable $0$-cell of a symmetric monoidal bicategory $\mathcal{B}$. The
+functors of Definition~\ref{def_penumbra_functors_B} and the structure maps of
+Definition~\ref{def_penumbra_maps_B}, valued in the monoidal category
+$(\mathcal{B}(I, I), \odot, U_I)$ of Definition~\ref{def_unit_endomorphism_category}, satisfy
+equation (P4) of Definition~\ref{def_penumbra}: for all $M, N, P \in \mathcal{B}(A, A)$ the
+composite
+\[
+  \bigl(\langle\!\langle P \rangle\!\rangle \odot \langle\!\langle N \rangle\bigr)
+    \odot \langle M \rangle
+  \xrightarrow{\lambda_{\mathrm{dsh}}(P, N) \odot \langle M \rangle}
+  \langle\!\langle P \odot N \rangle\!\rangle \odot \langle M \rangle
+  \xrightarrow{\lambda_{\mathrm{esh}}(P \odot N, M)}
+  \langle (P \odot N) \odot M \rangle\!\rangle
+\]
+equals the composite
+\[
+  \bigl(\langle\!\langle P \rangle\!\rangle \odot \langle\!\langle N \rangle\bigr)
+    \odot \langle M \rangle
+  \xrightarrow{\mathfrak{a}}
+  \langle\!\langle P \rangle\!\rangle \odot
+    \bigl(\langle\!\langle N \rangle \odot \langle M \rangle\bigr)
+  \xrightarrow{\langle\!\langle P \rangle\!\rangle \odot \lambda_{\mathrm{sh}}(N, M)}
+  \langle\!\langle P \rangle\!\rangle \odot \langle N \odot M \rangle
+  \xrightarrow{\lambda_{\mathrm{esh}}(P, N \odot M)}
+  \langle P \odot (N \odot M) \rangle\!\rangle
+  \xrightarrow{\langle \mathfrak{a}_{P, N, M}^{-1} \rangle\!\rangle}
+  \langle (P \odot N) \odot M \rangle\!\rangle .
+\]
+Here the associator of the monoidal category $\mathcal{B}(I, I)$ is the associator
+$\mathfrak{a}$ of $\mathcal{B}$, and $\mathfrak{a}_{P, N, M}^{-1} \colon P \odot (N \odot M)
+\Rightarrow (P \odot N) \odot M$ is the inverse associator in $\mathcal{B}(A, A)$.
+%%PROOF
+We keep the notation and conventions of the proof of Lemma~\ref{lem_penumbra_B_P1}. Both sides
+are $2$-cells from
+\[
+  E^{*} \odot b' \odot X_P \odot C^{*} \odot C \odot X_N \odot C^{*} \odot C \odot X_M
+  \odot b \odot E
+\]
+to $E^{*} \odot Y_{(P \odot N) \odot M} \odot E$. Each applies the evaluation
+$P_C \colon C^{*} \odot C \Rightarrow U_{A \otimes A^{*}}$ to both pairs $C^{*} \odot C$, the
+first side to the left pair first and the second side to the right pair first.
+
+On the first side the removal of the unit $1$-cell and the merging $\varphi_{P, N}$ that follow
+the first $P_C$ act on factors disjoint from the right pair; on the second side the
+corresponding steps of $\lambda_{\mathrm{sh}}(N, M)$ act on factors disjoint from the left pair,
+and the associator of $\mathcal{B}(I, I)$ is absorbed by naturality. By the interchange law,
+both sides may therefore begin with the two applications of $P_C$, which commute with each
+other. The two removals of unit $1$-cells commute with each other and with the mergings that
+precede them; here the triangle axiom is used to regard the removal of a unit as acting on the
+factor to its left or on the factors to its right, as needed. After these steps both sides have
+arrived, by the same $2$-cell, at
+$E^{*} \odot b' \odot X_P \odot X_N \odot X_M \odot b \odot E$. From there the first side
+continues with
+\[
+  \varphi_{P, N} \odot X_M, \quad \varphi_{P \odot N, M}, \quad \beta_{(P \odot N) \odot M},
+  \quad \nu_{A^{*}, A}, \quad \mathfrak{l}_E ,
+\]
+each acting on the appropriate block, and the second side with
+\[
+  X_P \odot \varphi_{N, M}, \quad \varphi_{P, N \odot M}, \quad \beta_{P \odot (N \odot M)},
+  \quad \nu_{A^{*}, A}, \quad \mathfrak{l}_E, \quad
+  \mathrm{id}_U \otimes \mathfrak{a}_{P, N, M}^{-1} .
+\]
+
+What is specific to (P4) is that the rebracketing
+$\langle \mathfrak{a}_{P, N, M}^{-1} \rangle\!\rangle$ occurs at the end of the second side, on
+the factor $Y_{P \odot (N \odot M)}$, and must be brought back across the braiding. It commutes
+with $\nu_{A^{*}, A}$ and $\mathfrak{l}_E$ by the interchange law, since these act on
+$b' \odot b$ and $U_{A^{*} \otimes A} \odot E$. The pseudonaturality $2$-cells of the braiding
+are natural with respect to $2$-cells; applied to the $2$-cell
+$(\mathrm{id}_U, \mathfrak{a}_{P, N, M}^{-1})$ of $\mathcal{B} \times \mathcal{B}$ and passing to
+inverses, this gives
+\[
+  \bigl((\mathrm{id}_U \otimes \mathfrak{a}_{P, N, M}^{-1}) \odot b'\bigr)
+    \circ \beta_{P \odot (N \odot M)}
+  = \beta_{(P \odot N) \odot M}
+    \circ \bigl(b' \odot (\mathfrak{a}_{P, N, M}^{-1} \otimes \mathrm{id}_U)\bigr)
+\]
+as $2$-cells $b' \odot X_{P \odot (N \odot M)} \Rightarrow Y_{(P \odot N) \odot M} \odot b'$.
+After this substitution both sides end with $\beta_{(P \odot N) \odot M}$, $\nu_{A^{*}, A}$ and
+$\mathfrak{l}_E$, and they differ only on the block $X_P \odot X_N \odot X_M$, where the first
+side is
+\[
+  (X_P \odot X_N) \odot X_M
+  \xrightarrow{\varphi_{P, N} \odot X_M} X_{P \odot N} \odot X_M
+  \xrightarrow{\varphi_{P \odot N, M}} X_{(P \odot N) \odot M}
+\]
+and the second is
+\[
+  (X_P \odot X_N) \odot X_M
+  \xrightarrow{\mathfrak{a}} X_P \odot (X_N \odot X_M)
+  \xrightarrow{X_P \odot \varphi_{N, M}} X_P \odot X_{N \odot M}
+  \xrightarrow{\varphi_{P, N \odot M}} X_{P \odot (N \odot M)}
+  \xrightarrow{\mathfrak{a}_{P, N, M}^{-1} \otimes \mathrm{id}_U} X_{(P \odot N) \odot M} .
+\]
+These agree by the associativity of the merging $\varphi$ along the unit strand, as in the proof
+of Lemma~\ref{lem_penumbra_B_P1}, applied to $(P, N, M)$. This proves (P4).

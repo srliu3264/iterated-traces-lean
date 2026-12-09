@@ -1,9 +1,9 @@
 \chapter{The Morita bicategory}
 \label{chap:morita}
 
-The bicategory of algebras over a commutative ring, bimodules and bimodule maps is a symmetric monoidal bicategory in the fully weak sense. The paper states this as an example. The proof follows Shulman: the bicategory is the horizontal bicategory of a fibrant symmetric monoidal double category, and such a bicategory is symmetric monoidal.
+The bicategory of algebras over a commutative ring, bimodules and bimodule maps is a fully weak symmetric monoidal bicategory; [CP] states this as an example. The proof follows Shulman [Sh]: the bicategory is the horizontal bicategory of a fibrant symmetric monoidal double category, and the horizontal bicategory of such a double category is symmetric monoidal.
 
-\begin{definition}[The horizontal bicategory of a double category]
+\begin{definition}[{The horizontal bicategory of a double category}]
   \label{def_horizontal_bicategory}
   \lean{Cattrace.DoubleCategory.Horizontal}
   \leanok
@@ -14,7 +14,7 @@ In the indexed presentation: Hom A B := Hor A B and (M ⟶ N) := Sq (1\_A) (1\_B
   {\small \textit{Source.} Shulman, Constructing symmetric monoidal bicategories: lines 237-240 (the definition of H(D)); Theorem 4.1, lines 1216-1225 (H(D) is a bicategory); Remark 2.3 \textit{Lean module.} \texttt{Cattrace.DoubleCategory.Horizontal}.}
 \end{definition}
 
-\begin{definition}[Companions and conjoints]
+\begin{definition}[{Companions and conjoints}]
   \label{def_companion}
   \lean{Cattrace.DoubleCategory.Companion}
   \leanok
@@ -29,7 +29,7 @@ No transport is needed in (C2) and (C2'): the horizontal composites η ⊙ ε an
   {\small \textit{Source.} Shulman, Constructing symmetric monoidal bicategories: Definition 3.1, lines 539-612 (companion, the two equations (3.2), conjoint as a companion in D\textasciicircum{}\{hop\}); Remark 3.3; lines 613-617 (history); the paper, iterated\_traces.tex lines 2378-2392 (the same definition, citing [Defn. 3.1] and [Eqn. 3.2] of shulman\_symmetric) \textit{Lean module.} \texttt{Cattrace.DoubleCategory.Companion}.}
 \end{definition}
 
-\begin{definition}[Fibrant double category]
+\begin{definition}[{Fibrant double category}]
   \label{def_fibrant_double_category}
   \lean{Cattrace.DoubleCategory.Fibrant}
   \leanok
@@ -39,7 +39,7 @@ No transport is needed in (C2) and (C2'): the horizontal composites η ⊙ ε an
   {\small \textit{Source.} Shulman, Constructing symmetric monoidal bicategories: Definition 3.4, line 618 ('We say that a double category is fibrant if every vertical 1-morphism has both a companion and a conjoint'); Remark 3.5; Examples 3.6 (PDF; txt line 424); the paper, iterated\_traces.tex line 2394 (defn:fibrant\_double\_category) and the Lemma at line 2397 ('D(Cat\_V) is a fibrant double category. The companions and conjoints are the base change objects') \textit{Lean module.} \texttt{Cattrace.DoubleCategory.Fibrant}.}
 \end{definition}
 
-\begin{definition}[Symmetric monoidal double category]
+\begin{definition}[{Symmetric monoidal double category}]
   \label{def_symmetric_monoidal_double_category}
   \lean{Cattrace.SymmetricMonoidalDoubleCategory}
   \leanok
@@ -60,7 +60,7 @@ Shulman's two squares in (9) are drawn with x and u as vertical edges from the �
   {\small \textit{Source.} Shulman, Constructing symmetric monoidal bicategories: Definition 2.9, lines 371-377 (braided and symmetric pseudomonoid) and the unpacked items (7)-(10), lines 471-498; Example 2.10, line 473 (Mod, nCob, Prof are symmetric monoidal) \textit{Lean module.} \texttt{Cattrace.DoubleCategory.SymmetricMonoidal}.}
 \end{definition}
 
-\begin{theorem}[The horizontal bicategory of a fibrant symmetric monoidal double category (Shulman, Theorem 5.1)]
+\begin{theorem}[{The horizontal bicategory of a fibrant symmetric monoidal double category [Sh, Theorem 5.1]}]
   \label{shulman_symmetric_5_1}
   \lean{Cattrace.DoubleCategory.Horizontal.symmetricMonoidalBicategoryWeak}
   \leanok
@@ -111,7 +111,7 @@ Hence each side of each axiom is a θ between the syntactic structures of the ax
   {\small The proof also uses 24 further nodes of the project's dependency graph that this blueprint does not show: \texttt{lem\_monoidal\_double\_category\_pseudomonoid}, \texttt{def\_double\_functor}, \texttt{def\_double\_transformation}, \texttt{def\_double\_category\_prod}, \texttt{shulman\_symmetric\_4\_1}, \texttt{shulman\_symmetric\_4\_6}, \texttt{shulman\_symmetric\_3\_21}, \texttt{def\_pseudonatural\_adjoint\_equivalence}, \texttt{lem\_hat\_coherence}, \texttt{shulman\_symmetric\_4\_8} and 14 more.}
 \end{proof}
 
-\begin{definition}[The double category induced along a functor]
+\begin{definition}[{The double category induced along a functor}]
   \label{def_double_category_induced}
   \lean{Cattrace.DoubleCategory.induced}
   \leanok
@@ -124,7 +124,7 @@ Not in the source: Shulman's Mod (Example 2.4, lines 251-256) has rings as objec
   {\small \textit{Source.} Shulman, Constructing symmetric monoidal bicategories: Definition 2.1 (lines 140-167, the double category); Example 2.4 (lines 251-256, Mod with rings as objects); the re-indexing itself is in no source: it is the double-category form of Mathlib's CategoryTheory.InducedCategory (Mathlib/CategoryTheory/InducedCategory.lean l. 46) and CategoryTheory.Bicategory.InducedBicategory (Mathlib/CategoryTheory/Bicategory/InducedBicategory.lean) \textit{Lean module.} \texttt{Cattrace.DoubleCategory.Induced}.}
 \end{definition}
 
-\begin{lemma}[An induced double category of a fibrant one is fibrant]
+\begin{lemma}[{An induced double category of a fibrant one is fibrant}]
   \label{lem_double_category_induced_fibrant}
   \lean{Cattrace.DoubleCategory.Fibrant.induced}
   \leanok
@@ -145,7 +145,7 @@ Not in the source: Shulman's Mod (Example 2.4, lines 251-256) has rings as objec
   \end{enumerate}
 \end{proof}
 
-\begin{definition}[Restriction of scalars for bimodules]
+\begin{definition}[{Restriction of scalars for bimodules}]
   \label{def_bimod_restrict}
   \lean{Cattrace.Bimod.restrict}
   \leanok
@@ -156,7 +156,7 @@ A square (equivariant map, lem\_mod\_double\_category\_squares) α : M → N ove
   {\small \textit{Source.} Shulman, Constructing symmetric monoidal bicategories: Example 2.4, lines 251-256: the 2-morphisms of Mod are the equivariant bimodule maps over ring homomorphisms (f, g), of which the restriction f*M*g is the object-level form; restriction of scalars is standard and not spelled out there. Mathlib has the one-sided version for module objects, Mod\_.scalarRestriction (Mathlib/CategoryTheory/Monoidal/Mod.lean l. 363), and ModuleCat.restrictScalars for rings \textit{Lean module.} \texttt{Cattrace.Bicategory.Bimod.Restrict}.}
 \end{definition}
 
-\begin{definition}[Base-change bimodules]
+\begin{definition}[{Base-change bimodules}]
   \label{def_bimod_base_change}
   \lean{Cattrace.Bimod.baseChangeLeft}
   \leanok
@@ -165,7 +165,7 @@ A square (equivariant map, lem\_mod\_double\_category\_squares) α : M → N ove
   {\small \textit{Source.} Shulman, Constructing symmetric monoidal bicategories: Examples 3.6 (PDF, txt line 424: the companion of a ring homomorphism f : A → B is B as an A-B-bimodule via f on the left, dually the conjoint); the paper, iterated\_traces.tex line 2397 ('The companions and conjoints are the base change objects of defn:base\_change', the enriched version, Definition def:base\_change in Section 8) \textit{Lean module.} \texttt{Cattrace.Bicategory.Bimod.BaseChange}.}
 \end{definition}
 
-\begin{definition}[The external tensor product of bimodules]
+\begin{definition}[{The external tensor product of bimodules}]
   \label{def_bimod_external_tensor}
   \lean{Cattrace.Bimod.externalTensor}
   \leanok
@@ -176,7 +176,7 @@ On bimodule maps α : M → M', β : N → N', α ⊠ β := α ⊗ β, equivaria
   {\small \textit{Source.} Shulman, Constructing symmetric monoidal bicategories: the tensor product of bimodules of Shulman's Example 2.10 ('symmetric monoidal under the tensor product of rings', line 473) and of the paper's Definition at line 2315 ('The symmetric monoidal structure on D\_1 is defined pointwise: M ⊗ N ∈ \_\{A ⊗ B\}Mod\_\{C ⊗ D\}'), written for monoid objects in a braided monoidal category; Johnson–Yau, literature/johnson-yau-2-dimensional-categories/src/monoidal\_bicat.tex, Exercise exercise:psd-bimodules-monoidal, line 4373 ('the double category of rings and bimodules is symmetric monoidal with respect to the tensor product') \textit{Lean module.} \texttt{Cattrace.Bicategory.Bimod.ExternalTensor}.}
 \end{definition}
 
-\begin{lemma}[The double category of bimodules is fibrant]
+\begin{lemma}[{The double category of bimodules is fibrant}]
   \label{lem_mod_double_category_fibrant}
   \lean{Cattrace.Bimod.modDoubleCategoryFibrant}
   \leanok
@@ -217,7 +217,7 @@ Here the second equation needs the right equivariance of ε' along f, i.e. that 
   {\small The proof also uses 5 further nodes of the project's dependency graph that this blueprint does not show: \texttt{def\_mod\_double\_category}, \texttt{lem\_mod\_double\_category\_squares}, \texttt{lem\_mod\_double\_category\_hcomp\_functorial}, \texttt{lem\_mod\_double\_category\_constraints\_natural}, \texttt{lem\_bimod\_square\_tensor\_descends}.}
 \end{proof}
 
-\begin{lemma}[The double category of bimodules is symmetric monoidal]
+\begin{lemma}[{The double category of bimodules is symmetric monoidal}]
   \label{lem_mod_double_category_symmetric_monoidal}
   \lean{Cattrace.Bimod.modDoubleCategorySymmetricMonoidal}
   \leanok
@@ -273,7 +273,7 @@ There D\_0 is ⊗\_k of k-algebras, ⊠ is M ⊗\_k N with (a ⊗ a')(m ⊗ n)(b
   {\small The proof also uses 9 further nodes of the project's dependency graph that this blueprint does not show: \texttt{def\_mod\_double\_category}, \texttt{lem\_bimod\_square\_tensor\_descends}, \texttt{lem\_bimod\_tensor\_mu\_braiding}, \texttt{lem\_bimod\_tensor\_of\_reflexive\_coequalizers}, \texttt{lem\_mod\_double\_category\_constraints\_natural}, \texttt{lem\_mod\_double\_category\_hcomp\_functorial}, \texttt{lem\_tensor\_mu\_associativity\_inv}, \texttt{lem\_mod\_double\_category\_squares}, \texttt{def\_monoidal\_double\_category}.}
 \end{proof}
 
-\begin{lemma}[Algebras and monoids in modules: the comparison is symmetric monoidal]
+\begin{lemma}[{Algebras and monoids in modules: the comparison is symmetric monoidal}]
   \label{lem_mon_module_equivalence_algebra_monoidal}
   \lean{Cattrace.Bimod.inverseMonoidal}
   \leanok
@@ -296,7 +296,7 @@ Moreover G carries the associator, unitors and braiding of AlgCat k to the monoi
   \end{enumerate}
 \end{proof}
 
-\begin{definition}[The double category of algebras and bimodules]
+\begin{definition}[{The double category of algebras and bimodules}]
   \label{def_mod_alg_double_category}
   \lean{Cattrace.Bimod.modAlgDoubleCategory}
   \leanok
@@ -308,7 +308,7 @@ Its horizontal bicategory is isomorphic to Morita k (lem\_horizontal\_mod\_induc
   {\small \textit{Source.} Shulman, Constructing symmetric monoidal bicategories: Example 2.4, lines 251-256 (Mod: rings, ring homomorphisms, bimodules, equivariant bimodule maps; H(Mod) the bicategory of rings and bimodules); the paper, iterated\_traces.tex lines 278-283 and 983 (the Morita bicategory and its tensor product); the k-algebra form is the human's target of 2026-11-11 (GOAL.md) \textit{Lean module.} \texttt{Cattrace.Bicategory.Bimod.ModAlgDoubleCategory}.}
 \end{definition}
 
-\begin{lemma}[The double category of algebras and bimodules is symmetric monoidal]
+\begin{lemma}[{The double category of algebras and bimodules is symmetric monoidal}]
   \label{lem_mod_alg_double_category_symmetric_monoidal}
   \lean{Cattrace.Bimod.modAlgDoubleCategorySymmetricMonoidal}
   \leanok
@@ -334,7 +334,7 @@ The interchange isomorphism x : (M\_1 ⊗\_k N\_1) ⊗\_\{B ⊗\_k B'\} (M\_2 �
   {\small The proof also uses 1 further node of the project's dependency graph that this blueprint does not show: \texttt{def\_monoidal\_double\_category}.}
 \end{proof}
 
-\begin{definition}[The Morita bicategory of a commutative ring]
+\begin{definition}[{The Morita bicategory of a commutative ring}]
   \label{def_morita_bicategory}
   \lean{Cattrace.Morita}
   \leanok
@@ -351,7 +351,7 @@ Morita k is not a strict 2-category (⊙ is a coequalizer, associative only up t
   {\small \textit{Source.} Campbell-Ponto: Section 2.2 'Bicategorical duality', line 278 ('The most useful bicategory to keep in mind is the Morita bicategory of rings, bimodules and bimodule maps') and the Notation at lines 280-282 (U\_A = \_A A\_A, ⊙ the tensor product); Section 6, line 983 ('the bicategory of rings, bimodules and homomorphisms ... monoidal under the tensor product over Z'); the k-algebra form is the human's target of 2026-11-11 (GOAL.md last two rows, SETUP.md). Textbook: Johnson–Yau, literature/johnson-yau-2-dimensional-categories/src/2cat\_bicat.tex, Example ex:bimodules, lines 341-358 (the bicategory Bimod of rings, bimodules and bimodule homomorphisms, with its associator and unitors); Shulman, literature/shulman-constructing-symmetric-monoidal-bicategories/src/smbicat.tex, Example 2.4 (line 251: Mod = H(Mod), 'the usual bicategory of rings and bimodules') \textit{Lean module.} \texttt{Cattrace.Bicategory.Morita}.}
 \end{definition}
 
-\begin{theorem}[The Morita bicategory is a symmetric monoidal bicategory]
+\begin{theorem}[{The Morita bicategory is a symmetric monoidal bicategory}]
   \label{thm_morita_symmetric_monoidal}
   \lean{Cattrace.moritaSymmetricMonoidal}
   \leanok

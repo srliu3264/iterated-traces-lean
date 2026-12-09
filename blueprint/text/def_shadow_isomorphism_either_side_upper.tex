@@ -1,0 +1,46 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory, and suppose that an upper one-sided
+dualizability datum $(A', C'_A, E'_A, \triangle_A, \triangle'_A)$ is chosen for every 0-cell $A$
+(Definition~\ref{def_shadow_functor_either_side}), so that
+$C'_A \colon I \to A' \otimes A$ and $E'_A \colon A \otimes A' \to I$, the triangle 1-cell is
+$T_A = R_A^{-1} \odot (U_A \otimes C'_A) \odot a^{-1} \odot (E'_A \otimes U_A) \odot L_A$, and the
+upper shadow functor is
+$\operatorname{Sh}_A(M) = C'_A \odot b_{A',A} \odot (M \otimes U_{A'}) \odot E'_A$. For 0-cells
+$A$, $B$ and 1-cells $M \colon A \to B$, $N \colon B \to A$, the \emph{upper shadow isomorphism}
+is the 2-cell
+$\theta^{\mathrm{up}}_{M,N} \colon \operatorname{Sh}_A(M \odot N) \Rightarrow \operatorname{Sh}_B(N \odot M)$
+of $\mathcal{B}(I, I)$ defined as the composite
+\[
+  \operatorname{Sh}_A(M \odot N) \xrightarrow{\theta^{1}}
+  \operatorname{Sh}_A\bigl(M \odot (T_B \odot N)\bigr) \xrightarrow{\gamma^{\mathrm{up}}_{M,N}}
+  \operatorname{Sh}_B\bigl(N \odot (T_A \odot M)\bigr) \xrightarrow{\theta^{3}}
+  \operatorname{Sh}_B(N \odot M)
+\]
+of three invertible 2-cells: $\theta^{1}$ is $\operatorname{Sh}_A$ applied to
+\[
+  M \odot N \xrightarrow{M \odot \mathfrak{l}_N^{-1}} M \odot (U_B \odot N)
+  \xrightarrow{M \odot (\triangle_B \odot N)} M \odot (T_B \odot N),
+\]
+which inserts the triangle of $B$ between $M$ and $N$; $\gamma^{\mathrm{up}}_{M,N}$ is the upper
+rearrangement isomorphism of Definition~\ref{def_shadow_rearrangement_either_side}; and
+$\theta^{3}$ is $\operatorname{Sh}_B$ applied to
+\[
+  N \odot (T_A \odot M) \xrightarrow{N \odot (\triangle_A^{-1} \odot M)} N \odot (U_A \odot M)
+  \xrightarrow{N \odot \mathfrak{l}_M} N \odot M,
+\]
+which removes the triangle of $A$. The 2-cell $\theta^{\mathrm{up}}_{M,N}$ is invertible, each
+factor being so.
+
+Equivalently, let $\operatorname{Sh}^{\circ}$ be the mirror functors and
+$\beta \colon \operatorname{Sh}^{\circ} \cong \operatorname{Sh}$ the natural isomorphism of
+Definition~\ref{def_shadow_functor_either_side}, and let
+$\theta^{\circ}_{M,N} \colon \operatorname{Sh}^{\circ}_A(M \odot N) \Rightarrow \operatorname{Sh}^{\circ}_B(N \odot M)$
+be the mirror of the lower shadow isomorphism. Then $\theta^{\mathrm{up}}_{M,N}$ is the composite
+\[
+  \operatorname{Sh}_A(M \odot N) \xrightarrow{\beta^{-1}_{M \odot N}}
+  \operatorname{Sh}^{\circ}_A(M \odot N) \xrightarrow{\theta^{\circ}_{M,N}}
+  \operatorname{Sh}^{\circ}_B(N \odot M) \xrightarrow{\beta_{N \odot M}}
+  \operatorname{Sh}_B(N \odot M).
+\]
+For the upper data $(A^{*}, E^{*}, C^{*}, \triangle^{*}_A, \triangle^{*}_{A^{*}})$ of 2-dualizable
+0-cells, this is the shadow isomorphism of the second shadow
+$\langle\!\langle - \rangle\!\rangle$ of [CP, Theorem 6.18].

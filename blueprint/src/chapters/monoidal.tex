@@ -1,9 +1,9 @@
 \chapter{Symmetric monoidal bicategories and dualizable 0-cells}
 \label{chap:monoidal}
 
-The definitions of Section 6 of the paper. Each notion appears twice. The fully weak one is the definition the paper cites from Stay, with every coherence 2-cell present. The quasistrict one adds the requirement that most of that structure is an identity; it is the model in which the paper's own proofs are written. Every quasistrict structure is a weak one. The chapter ends with the symmetric monoidal category B(I, I) in which the shadows of Section 6 take their values.
+This chapter contains the definitions of [CP, Section 6]. Each notion appears in two forms. The fully weak form is the definition of Stay [St], with every coherence cell present. The quasistrict form requires most of that structure to be an identity; it is the setting in which the proofs of [CP] are written. Every quasistrict structure is a fully weak one. The chapter ends with the symmetric monoidal category $\mathcal{B}(I, I)$, in which the shadows of the next chapters take their values.
 
-\begin{definition}[Monoidal bicategory, fully weak (paper: Definition 6.3)]
+\begin{definition}[{Monoidal bicategory, fully weak [CP, Definition 6.3]}]
   \label{def_monoidal_bicategory_weak}
   \lean{Cattrace.MonoidalBicategoryWeak}
   \leanok
@@ -114,7 +114,7 @@ Nothing in the paper's list differs from Stay's definition except notation (L, R
   {\small \textit{Source.} Campbell-Ponto: Definition 6.3 (unlabeled), Section 6 'Monoidal bicategories to umbras', lines 961-983, which lists the structure and names the axioms following [stay]; the complete definition is Stay, literature/stay-compact-closed-bicategories/src/ccb.tex: data and conventions lines 617-631 and 690-702, pentagonator lines 703-720, associahedron lines 721-836, unit I and unitors lines 837-840, 2-unitors lines 841-875, the four unit equations lines 876-1103 (one tikz pair each at 879-947, 949-1001, 1003-1055, 1057-1103); cross-checked against Johnson–Yau, literature/johnson-yau-2-dimensional-categories/src/monoidal\_bicat.tex Definition def:monoidal-bicat and Explanation expl:monoidal-bicat, lines 44-190, and literature/johnson-yau-2-dimensional-categories/src/tricat.tex Definition def:tricategory, lines 421-870; the fully weak reading, with no strictness, is the human's instruction of 2026-11-11 for the two targets of that date (SETUP.md 'Decided by the human on 2026-11-11', GOAL.md notation paragraph and last two rows); the quasistrict twin is def\_monoidal\_bicategory \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.Weak.Basic}.}
 \end{definition}
 
-\begin{definition}[Braided monoidal bicategory, fully weak (paper: Definition 6.10)]
+\begin{definition}[{Braided monoidal bicategory, fully weak [CP, Definition 6.10]}]
   \label{def_braided_monoidal_bicategory_weak}
   \lean{Cattrace.BraidedMonoidalBicategoryWeak}
   \leanok
@@ -164,7 +164,7 @@ Nothing else: Stay's braided monoidal bicategory has no axiom relating b to the 
   {\small \textit{Source.} Campbell-Ponto: Definition 6.10 (unlabeled), Section 6, lines 1052-1075 (the braiding, the hexagons R and S and the names of the four equations); the complete definition is Stay's, literature/stay-compact-closed-bicategories/src/ccb.tex lines 1106-1941 ('A braided monoidal bicategory C is a monoidal bicategory in which objects can be moved past each other'): braiding line 1119, R and S lines 1122-1180, axiom (1,3) lines 1182-1337, axiom (3,1) lines 1338-1507, axiom (2,2) lines 1508-1792, Breen axiom lines 1793-1940; conventions for adjoint equivalences and reversed edges lines 657-688; Stay PDF literature/stay-compact-closed-bicategories/1301.1053.pdf Section 3; the fully weak reading, with no strictness, is the human's instruction of 2026-11-11 for the two targets of that date (SETUP.md 'Decided by the human on 2026-11-11', GOAL.md notation paragraph and last two rows); the quasistrict twin is def\_braided\_monoidal\_bicategory \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.Weak.Braided}.}
 \end{definition}
 
-\begin{definition}[Sylleptic monoidal bicategory, fully weak (paper: Definition 6.10)]
+\begin{definition}[{Sylleptic monoidal bicategory, fully weak [CP, Definition 6.10]}]
   \label{def_sylleptic_monoidal_bicategory_weak}
   \lean{Cattrace.SyllepticMonoidalBicategoryWeak}
   \leanok
@@ -188,7 +188,7 @@ Nothing else: Stay's sylleptic monoidal bicategory has exactly these two axioms,
   {\small \textit{Source.} Campbell-Ponto: Definition 6.10 (unlabeled), Section 6, lines 1076-1078 ('An invertible modification ν : b → b satisfying two equations relating ν and the modifications R and S above'); the complete definition is Stay's, literature/stay-compact-closed-bicategories/src/ccb.tex lines 1942-2086 ('A sylleptic monoidal bicategory C is a braided monoidal bicategory equipped with an invertible modification called the syllepsis'); Stay PDF literature/stay-compact-closed-bicategories/1301.1053.pdf Section 3; the fully weak reading, with no strictness, is the human's instruction of 2026-11-11 for the two targets of that date (SETUP.md 'Decided by the human on 2026-11-11', GOAL.md notation paragraph and last two rows); the quasistrict twin is def\_sylleptic\_monoidal\_bicategory \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.Weak.Sylleptic}.}
 \end{definition}
 
-\begin{definition}[Symmetric monoidal bicategory, fully weak (paper: Definition 6.10)]
+\begin{definition}[{Symmetric monoidal bicategory, fully weak [CP, Definition 6.10]}]
   \label{def_symmetric_monoidal_bicategory_weak}
   \lean{Cattrace.SymmetricMonoidalBicategoryWeak}
   \leanok
@@ -210,7 +210,7 @@ Nothing else is required: a symmetric monoidal bicategory is the data (B, ⊗, I
   {\small \textit{Source.} Campbell-Ponto: Definition 6.10 (unlabeled), Section 6, lines 1052-1079 (the whole definition; the symmetry axiom is 'an equation relating ν applied to A ⊗ B and B ⊗ A', line 1078); the complete definition is Stay's, literature/stay-compact-closed-bicategories/src/ccb.tex lines 2088-2126 ('A symmetric monoidal bicategory is a sylleptic monoidal bicategory subject to the following axiom'), the braided and sylleptic parts at lines 1106 and 1942 (def\_braided\_monoidal\_bicategory, def\_sylleptic\_monoidal\_bicategory); Stay PDF literature/stay-compact-closed-bicategories/1301.1053.pdf Section 3; the fully weak reading, with no strictness, is the human's instruction of 2026-11-11 for the two targets of that date (SETUP.md 'Decided by the human on 2026-11-11', GOAL.md notation paragraph and last two rows); the quasistrict twin is def\_symmetric\_monoidal\_bicategory \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.Weak.Symmetric}.}
 \end{definition}
 
-\begin{definition}[Monoidal bicategory, quasistrict]
+\begin{definition}[{Monoidal bicategory, quasistrict}]
   \label{def_monoidal_bicategory}
   \lean{Cattrace.MonoidalBicategory}
   \leanok
@@ -323,7 +323,7 @@ All of D1-D8, A1, U1-U4 above stay (the axioms are now consequences). 'Identity'
   {\small \textit{Source.} Campbell-Ponto: Definition 6.3 (unlabeled), Section 6 'Monoidal bicategories to umbras', lines 961-983, which lists the structure and names the axioms following [stay]; the complete definition is Stay, literature/stay-compact-closed-bicategories/src/ccb.tex: data and conventions lines 617-631 and 690-702, pentagonator lines 703-720, associahedron lines 721-836, unit I and unitors lines 837-840, 2-unitors lines 841-875, the four unit equations lines 876-1103 (one tikz pair each at 879-947, 949-1001, 1003-1055, 1057-1103); cross-checked against Johnson–Yau, literature/johnson-yau-2-dimensional-categories/src/monoidal\_bicat.tex Definition def:monoidal-bicat and Explanation expl:monoidal-bicat, lines 44-190, and literature/johnson-yau-2-dimensional-categories/src/tricat.tex Definition def:tricategory, lines 421-870; the ruling of 2026-10-30 (coord/HUMAN.md question 1, answered by the human: option (B), quasistrict (Schommer-Pries); recorded in SETUP.md and in the notation paragraph of GOAL.md) and the maintainer's reading of 2026-10-30 that 'quasistrict (Schommer-Pries)' is his Definition 2.28 in full (the human's confirmation of the wording pending): Schommer-Pries, literature/schommer-pries-classification-2d-etfts/src/chap2-SymBicat.tex, Definition 2.26 (def:graymonoid, lines 2352-2366), Definition 2.27 (def:CransSemiStrict, lines 2371-2386), Definition 2.28 (def:quasistrict, lines 2388-2409), PDF 1112.1000.pdf pp. 144-145; coord/changes/quasistrict.md \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.Basic}.}
 \end{definition}
 
-\begin{definition}[Symmetric monoidal bicategory, quasistrict]
+\begin{definition}[{Symmetric monoidal bicategory, quasistrict}]
   \label{def_symmetric_monoidal_bicategory}
   \lean{Cattrace.SymmetricMonoidalBicategory}
   \leanok
@@ -347,7 +347,7 @@ Stay's symmetry axiom above stays (now a consequence); this definition adds noth
   {\small \textit{Source.} Campbell-Ponto: Definition 6.10 (unlabeled), Section 6, lines 1052-1079 (the whole definition; the symmetry axiom is 'an equation relating ν applied to A ⊗ B and B ⊗ A', line 1078); the complete definition is Stay's, literature/stay-compact-closed-bicategories/src/ccb.tex lines 2088-2126 ('A symmetric monoidal bicategory is a sylleptic monoidal bicategory subject to the following axiom'), the braided and sylleptic parts at lines 1106 and 1942 (def\_braided\_monoidal\_bicategory, def\_sylleptic\_monoidal\_bicategory); Stay PDF literature/stay-compact-closed-bicategories/1301.1053.pdf Section 3; the ruling of 2026-10-30 (coord/HUMAN.md question 1: option (B), quasistrict (Schommer-Pries); SETUP.md; GOAL.md notation paragraph) and the maintainer's reading of 2026-10-30 that 'quasistrict (Schommer-Pries)' is his Definition 2.28 in full (the human's confirmation of the wording pending): Schommer-Pries, literature/schommer-pries-classification-2d-etfts/src/chap2-SymBicat.tex, Definition 2.28 (def:quasistrict, lines 2388-2409, (QS.1): 'the modifications R, S and σ are identities'), PDF 1112.1000.pdf pp. 144-145; Gurski–Osorno, literature/gurski-osorno-coherence-symmetric-monoidal-bicategories/src/coherence.tex lines 260-272 (the adjoint-equivalence data of the braiding through the syllepsis); coord/changes/quasistrict.md \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.Symmetric}.}
 \end{definition}
 
-\begin{definition}[1-dualizable 0-cell (paper: Definition 6.4)]
+\begin{definition}[{1-dualizable 0-cell [CP, Definition 6.4]}]
   \label{def_1_dualizable}
   \lean{Cattrace.OneDualizableData}
   \leanok
@@ -357,7 +357,7 @@ Stay's symmetry axiom above stays (now a consequence); this definition adds noth
   {\small \textit{Source.} Campbell-Ponto: Definition 6.4 (defn:1\_dualizable), Section 6, lines 988-1003; Example 6.5 (a ring A with A* = A\textasciicircum{}op); Figure fig:dualizable\_0\_cell (II-dual\_coeval\_eval\_for\_0\_cells.tex) for the triangle 2-cells as circuit diagrams \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.Dualizable}.}
 \end{definition}
 
-\begin{definition}[1-dualizable 0-cell, fully weak setting]
+\begin{definition}[{1-dualizable 0-cell, fully weak setting}]
   \label{def_1_dualizable_weak}
   \lean{Cattrace.OneDualizableDataWeak}
   \leanok
@@ -369,7 +369,7 @@ The components a\_\{A,A*,A\}, a\textasciicircum{}\{-1\}\_\{A*,A,A*\}, L\textasci
   {\small \textit{Source.} Campbell-Ponto: Definition 6.4 (defn:1\_dualizable), Section 6, lines 988-1003, read with the fully weak Definition 6.3 (line 963; Stay, literature/stay-compact-closed-bicategories/src/ccb.tex from line 690); Figure fig:dualizable\_0\_cell (II-dual\_coeval\_eval\_for\_0\_cells.tex) for the triangle 2-cells \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.DualizableWeak}.}
 \end{definition}
 
-\begin{definition}[2-dualizable 0-cell (paper: Definition 6.16)]
+\begin{definition}[{2-dualizable 0-cell [CP, Definition 6.16]}]
   \label{def_2_dualizable}
   \lean{Cattrace.TwoDualizableData}
   \leanok
@@ -379,7 +379,7 @@ The components a\_\{A,A*,A\}, a\textasciicircum{}\{-1\}\_\{A*,A,A*\}, L\textasci
   {\small \textit{Source.} Campbell-Ponto: Definition 6.16 (defn:2\_dualizable), Section 6, lines 1194-1202 ('This is a special case of fully dualizable objects in an n-category'); the equivalence of the four conditions is the unlabeled Lemma at line 1136 with proof lines 1156-1172 \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.TwoDualizable}.}
 \end{definition}
 
-\begin{definition}[2-dualizable 0-cell, fully weak setting]
+\begin{definition}[{2-dualizable 0-cell, fully weak setting}]
   \label{def_2_dualizable_weak}
   \lean{Cattrace.TwoDualizableDataWeak}
   \leanok
@@ -391,7 +391,7 @@ This is Definition 6.16 word for word; it differs from def\_2\_dualizable only i
   {\small \textit{Source.} Campbell-Ponto: Definition 6.16 (defn:2\_dualizable), Section 6, lines 1194-1202, read with the fully weak Definitions 6.3 and 6.4 (def\_monoidal\_bicategory\_weak, def\_1\_dualizable\_weak); the unlabeled Lemma at line 1136 with proof lines 1156-1172 for the equivalence of the four conditions \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.TwoDualizableWeak}.}
 \end{definition}
 
-\begin{definition}[The symmetric monoidal category B(I, I)]
+\begin{definition}[{The symmetric monoidal category $\mathcal{B}(I, I)$}]
   \label{def_unit_endomorphism_category}
   \lean{Cattrace.EndMonoidal.unitEndSymmetricCategory}
   \leanok
@@ -407,7 +407,7 @@ Uses: T is the value category of the shadow of Proposition 6.11 (lines 1085-1086
   {\small \textit{Source.} Campbell-Ponto: the paper names the category but leaves its symmetric monoidal structure implicit: Section 3 lines 422-428 ('there is a shadow and it takes values in B(I,I)'; 'If ⟨N⟩ is dualizable in B(I,I), we are entitled to take the trace of this map'), Proposition 6.11 lines 1085-1086 ('a shadow that takes values in the category B(I,I)'), Theorem 6.18 line 1214 with the proof's Figure fig:penumbra\_maps\_B (II-four\_shadows.tex, II-four\_shadows\_maps.tex; local PDF Figure 6.26, p. 26, GOAL.md's 'Figure 19': the maps of the penumbra in B(I, I), tensor products drawn as horizontal concatenation = ⊙), Definition 5.3 line 912 (γ, the symmetry of T), the circuit-diagram conventions at lines 1012 and 1026-1027 and the unit at line 1142; PDF p.7, p.20, p.22-23 \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.UnitEndomorphismCategory}.}
 \end{definition}
 
-\begin{definition}[The symmetric monoidal category B(I, I), fully weak setting]
+\begin{definition}[{The symmetric monoidal category $\mathcal{B}(I, I)$, fully weak setting}]
   \label{def_unit_endomorphism_category_weak}
   \lean{Cattrace.EndMonoidal.unitEndSymmetricCategoryWeak}
   \leanok
@@ -419,7 +419,7 @@ The product of T is ⊙, not ⊗ restricted to I, for the reasons recorded in de
   {\small \textit{Source.} Campbell-Ponto: the paper names the category and leaves its structure implicit: Section 3 lines 422-428, Proposition 6.11 lines 1085-1086, Theorem 6.18 line 1214 with Figure fig:penumbra\_maps\_B, Definition 5.3 line 912 (γ); now read with the fully weak Definitions 6.3 (line 963) and 6.10 (line 1052) \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.UnitEndomorphismCategoryWeak}.}
 \end{definition}
 
-\begin{lemma}[B(I, I) is symmetric monoidal, fully weak setting]
+\begin{lemma}[{$\mathcal{B}(I, I)$ is symmetric monoidal, fully weak setting}]
   \label{lem_unit_endomorphism_symmetric_monoidal_weak}
   \lean{Cattrace.MonoidalBicategory.unitEndSymmetry_symmetry_weak}
   \leanok

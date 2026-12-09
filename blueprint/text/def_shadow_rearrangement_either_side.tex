@@ -1,0 +1,115 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory, with tensorator
+$\chi_{(f,g),(f',g')} \colon (f \odot f') \otimes (g \odot g') \cong (f \otimes g) \odot (f' \otimes g')$
+and unit constraint $\iota_{X,Y} \colon U_X \otimes U_Y \cong U_{X \otimes Y}$. Let $A$ and $B$ be
+0-cells with one-sided dualizability data of the same side
+(Definition~\ref{def_shadow_functor_either_side}),
+$(A', C'_A, E'_A, \triangle_A, \triangle'_A)$ with triangle 1-cell $T_A$ and
+$(B', C'_B, E'_B, \triangle_B, \triangle'_B)$ with triangle 1-cell $T_B$, and let
+$M \colon A \to B$ and $N \colon B \to A$ be 1-cells. The \emph{rearrangement isomorphism} is an
+invertible 2-cell
+\[
+  \gamma_{M,N} \colon \operatorname{Sh}_A\bigl(M \odot (T_B \odot N)\bigr) \Rightarrow
+  \operatorname{Sh}_B\bigl(N \odot (T_A \odot M)\bigr)
+\]
+in $\mathcal{B}(I, I)$. We describe it on the lower side, where it is the composite
+\[
+  \operatorname{Sh}_A\bigl(M \odot (T_B \odot N)\bigr)
+  \xrightarrow{\kappa_{A,B}(M,N)} \Phi_{A,B}(M,N)
+  \xrightarrow{\sigma_{A,B}(M,N)} \Phi_{B,A}(N,M)
+  \xrightarrow{\kappa_{B,A}(N,M)^{-1}} \operatorname{Sh}_B\bigl(N \odot (T_A \odot M)\bigr)
+\]
+of three invertible 2-cells defined as follows.
+
+\emph{The necklace.} Let
+$P_{A,B} \colon (A \otimes B') \otimes (B \otimes A') \to (A' \otimes A) \otimes (B' \otimes B)$
+be the 1-cell
+\[
+  P_{A,B} = a^{-1}_{A \otimes B', B, A'} \odot b_{(A \otimes B') \otimes B,\, A'} \odot
+  a^{-1}_{A', A \otimes B', B} \odot (a^{-1}_{A',A,B'} \otimes U_B) \odot a_{A' \otimes A, B', B},
+\]
+which moves the last tensor factor $A'$ to the front. The \emph{necklace} is the 1-cell
+\[
+  \Phi_{A,B}(M,N) = L_I^{-1} \odot (C'_B \otimes C'_A) \odot
+  \bigl( (N \otimes U_{B'}) \otimes (M \otimes U_{A'}) \bigr) \odot P_{A,B} \odot
+  (E'_A \otimes E'_B) \odot L_I
+\]
+of $\mathcal{B}(I, I)$. In it $N$ acts on the factor $B$ produced by $C'_B$ and $M$ on the
+factor $A$ produced by $C'_A$, while $E'_A$ consumes $A'$ together with the target $A$ of $N$,
+and $E'_B$ consumes $B'$ together with the target $B$ of $M$.
+
+\emph{The opening.} The 2-cell
+$\kappa_{A,B}(M,N) \colon \operatorname{Sh}_A(M \odot (T_B \odot N)) \Rightarrow \Phi_{A,B}(M,N)$
+is the composite, in this order, of the following invertible 2-cells.
+\begin{enumerate}
+\item[(k1)] The tensorator and the unit constraint (with $U_{A'} \odot U_{A'} \cong U_{A'}$ by
+the unitor $\mathfrak{l}$) split $(M \odot (T_B \odot N)) \otimes U_{A'}$ into
+$(M \otimes U_{A'}) \odot (T_B \otimes U_{A'}) \odot (N \otimes U_{A'})$, and split
+$T_B \otimes U_{A'}$ into
+$(L_B^{-1} \otimes U_{A'}) \odot ((C'_B \otimes U_B) \otimes U_{A'}) \odot (a \otimes U_{A'}) \odot ((U_B \otimes E'_B) \otimes U_{A'}) \odot (R_B \otimes U_{A'})$.
+\item[(k2)] The 1-cell $C'_B$ is moved to the front. The pseudonaturality 2-cell of $L$ at $M$
+gives
+$(M \otimes U_{A'}) \odot (L_B^{-1} \otimes U_{A'}) \cong (L_A^{-1} \otimes U_{A'}) \odot ((U_I \otimes M) \otimes U_{A'})$;
+the tensorator gives
+$((U_I \otimes M) \otimes U_{A'}) \odot ((C'_B \otimes U_B) \otimes U_{A'}) \cong ((C'_B \otimes U_A) \otimes U_{A'}) \odot ((U_{B \otimes B'} \otimes M) \otimes U_{A'})$;
+the modification $\lambda$ identifies $L_A^{-1} \otimes U_{A'}$ with $L_{A \otimes A'}^{-1}$ up
+to an associator; the pseudonaturality 2-cell of $L$ at $C'_A$ gives
+$C'_A \odot L_{A \otimes A'}^{-1} \cong L_I^{-1} \odot (U_I \otimes C'_A)$; and the tensorator
+gives $(U_I \otimes C'_A) \odot (C'_B \otimes U_{A \otimes A'}) \cong C'_B \otimes C'_A$. The
+associators rebracket $((B \otimes B') \otimes A) \otimes A'$ as
+$(B \otimes B') \otimes (A \otimes A')$.
+\item[(k3)] The 1-cell $N$ is moved before $E'_B$: the tensorator interchanges
+$N \otimes U_{B'}$, acting on the first tensor factor, with $(U_B \otimes E'_B) \odot R_B$,
+acting on the others, and then merges
+$(U_{B \otimes B'} \otimes (M \otimes U_{A'})) \odot ((N \otimes U_{B'}) \otimes U_{B \otimes A'})$
+into $(N \otimes U_{B'}) \otimes (M \otimes U_{A'})$.
+\item[(k4)] The 1-cell $E'_A$ is moved to the end, by the pseudonaturality 2-cell of $R$ at
+$N$; the pseudonaturality 2-cell $b_{(f, U_{A'})}$ of the braiding at
+$f = (U_B \otimes E'_B) \odot R_B$, which gives
+$(f \otimes U_{A'}) \odot b_{A,A'} \cong b_{B \otimes (B' \otimes B),\, A'} \odot (U_{A'} \otimes f)$;
+the modification $\rho$, which identifies $U_{A'} \otimes R_B$ with $R_{A' \otimes B}$ up to an
+associator; the pseudonaturality 2-cell of $R$ at $E'_A$, which gives
+$R \odot E'_A \cong (E'_A \otimes U_I) \odot R_I$; the tensorator
+$(U \otimes E'_B) \odot (E'_A \otimes U_I) \cong E'_A \otimes E'_B$; and the canonical invertible
+2-cell $R_I \cong L_I$.
+\item[(k5)] The associators and their pseudonaturality 2-cells assemble the braiding and the
+rebracketings met in (k2)--(k4) into the single 1-cell $P_{A,B}$. Every rebracketing is by $a$ or
+$a^{-1}$, and every 2-cell between two composites of associators is built from the pentagonator
+$\pi$; one such 2-cell is fixed, and by coherence for monoidal bicategories the result does not
+depend on the choice.
+\end{enumerate}
+
+\emph{The swap.} The 2-cell
+$\sigma_{A,B}(M,N) \colon \Phi_{A,B}(M,N) \Rightarrow \Phi_{B,A}(N,M)$ is the composite of the
+following invertible 2-cells.
+\begin{enumerate}
+\item[(s1)] $L_I^{-1} \odot (C'_B \otimes C'_A) \cong L_I^{-1} \odot b_{I,I} \odot (C'_B \otimes C'_A) \cong L_I^{-1} \odot (C'_A \otimes C'_B) \odot b_{A \otimes A', B \otimes B'}$,
+by the canonical isomorphism $L_I^{-1} \odot b_{I,I} \cong L_I^{-1}$ and the pseudonaturality
+2-cell of the braiding at $(C'_A, C'_B)$.
+\item[(s2)] $b_{A \otimes A', B \otimes B'} \odot ((N \otimes U_{B'}) \otimes (M \otimes U_{A'})) \cong ((M \otimes U_{A'}) \otimes (N \otimes U_{B'})) \odot b_{B \otimes A', A \otimes B'}$,
+by the pseudonaturality 2-cell of the braiding at $(M \otimes U_{A'}, N \otimes U_{B'})$.
+\item[(s3)] $b_{B \otimes A', A \otimes B'} \odot P_{A,B} \cong P_{B,A} \odot b_{B' \otimes B, A' \otimes A}$,
+by an invertible 2-cell $\Theta$ expressing the compatibility of the cyclic shift $P$ with the
+braiding; it is built from the hexagon modifications $R$ and $S$, the pentagonator $\pi$, the
+pseudonaturality of $b$ at associators, and two instances of the syllepsis $\nu$.
+\item[(s4)] $b_{B' \otimes B, A' \otimes A} \odot (E'_A \otimes E'_B) \odot L_I \cong (E'_B \otimes E'_A) \odot b_{I,I} \odot L_I \cong (E'_B \otimes E'_A) \odot L_I$,
+by the pseudonaturality 2-cell of the braiding at $(E'_B, E'_A)$ and the canonical isomorphism
+$b_{I,I} \odot L_I \cong L_I$.
+\end{enumerate}
+
+On the upper side, the same construction read through the mirror dictionary of
+Definition~\ref{def_shadow_functor_either_side} (with the mirror of $\Theta$ in place of
+$\Theta$) gives an invertible 2-cell
+$\gamma^{\circ}_{M,N} \colon \operatorname{Sh}^{\circ}_A(M \odot (T_B \odot N)) \Rightarrow \operatorname{Sh}^{\circ}_B(N \odot (T_A \odot M))$
+between values of the mirror functors, and the upper rearrangement isomorphism is its conjugate
+\[
+  \operatorname{Sh}_A\bigl(M \odot (T_B \odot N)\bigr) \xrightarrow{\beta^{-1}}
+  \operatorname{Sh}^{\circ}_A\bigl(M \odot (T_B \odot N)\bigr) \xrightarrow{\gamma^{\circ}_{M,N}}
+  \operatorname{Sh}^{\circ}_B\bigl(N \odot (T_A \odot M)\bigr) \xrightarrow{\beta}
+  \operatorname{Sh}_B\bigl(N \odot (T_A \odot M)\bigr)
+\]
+by the natural isomorphism $\beta \colon \operatorname{Sh}^{\circ} \cong \operatorname{Sh}$.
+
+On either side $\gamma_{M,N}$ is invertible, every factor being invertible. In
+[CP, proof of Proposition 6.11] this isomorphism appears as a single arrow labelled $\gamma$ in
+the figure defining the shadow isomorphism, with the interchange 2-cells of (k1) suppressed; the
+decomposition through the necklace makes it explicit.

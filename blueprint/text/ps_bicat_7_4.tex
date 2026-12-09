@@ -1,0 +1,34 @@
+Let $\mathcal{B}$ be a bicategory with a shadow $\langle {-} \rangle$ valued in a category $\mathcal{T}$
+(Definition~\ref{def_shadow}), let $A$ be a 0-cell, $P, Q \colon A \to A$ 1-cells and
+$f \colon P \odot U_A \Rightarrow U_A \odot Q$ a 2-cell. Regard $(U_A, U_A)$ as a dual pair
+(Definition~\ref{def_dual_pair}) with coevaluation $\mathfrak{r}^{-1} \colon U_A \Rightarrow U_A \odot U_A$ and
+evaluation $\mathfrak{r} \colon U_A \odot U_A \Rightarrow U_A$, and let $\operatorname{tr}_{U_A}(f) \colon \langle P \rangle \to \langle Q \rangle$ be the
+twisted trace of $f$ with respect to $U_A$ (Definition~\ref{def_twisted_trace}). Then
+\[
+  \operatorname{tr}_{U_A}(f) = \langle \, P \xrightarrow{\mathfrak{r}^{-1}} P \odot U_A \xrightarrow{f} U_A \odot Q \xrightarrow{\mathfrak{l}} Q \, \rangle ,
+\]
+the shadow of $f$ with the unit isomorphisms of $\mathcal{B}$ absorbed.
+
+In [PS, Proposition 7.4] this is written $\operatorname{tr}(f) = \langle f \rangle$, with the unit isomorphisms suppressed.
+%%PROOF
+Write $U = U_A$. By Definition~\ref{def_twisted_trace}, $\operatorname{tr}_U(f)$ is the composite
+\begin{align*}
+  \langle P \rangle &\xrightarrow{\langle \mathfrak{r}^{-1} \rangle} \langle P \odot U \rangle \xrightarrow{\langle P \odot \mathfrak{r}^{-1} \rangle} \langle P \odot (U \odot U) \rangle
+        \xrightarrow{\langle \mathfrak{a}^{-1} \rangle} \langle (P \odot U) \odot U \rangle \xrightarrow{\langle f \odot U \rangle} \langle (U \odot Q) \odot U \rangle \\
+      &\xrightarrow{\theta_{U \odot Q, U}} \langle U \odot (U \odot Q) \rangle \xrightarrow{\langle \mathfrak{a}^{-1} \rangle} \langle (U \odot U) \odot Q \rangle
+        \xrightarrow{\langle \mathfrak{r} \odot Q \rangle} \langle U \odot Q \rangle \xrightarrow{\langle \mathfrak{l} \rangle} \langle Q \rangle .
+\end{align*}
+By the unit coherence of a bicategory, $\mathfrak{r}_{P \odot U} = (P \odot \mathfrak{r}_U) \circ \mathfrak{a}_{P, U, U}$, so the
+second and third 2-cells compose to $\mathfrak{r}_{P \odot U}^{-1} \colon P \odot U \Rightarrow (P \odot U) \odot U$.
+Likewise, since $\mathfrak{l}_U = \mathfrak{r}_U$ and $\mathfrak{l}_{U \odot Q} = (\mathfrak{l}_U \odot Q) \circ \mathfrak{a}_{U, U, Q}^{-1}$, the sixth
+and seventh 2-cells compose to $\mathfrak{l}_{U \odot Q} \colon U \odot (U \odot Q) \Rightarrow U \odot Q$. The unit axiom
+(ii) of the shadow for the 1-cell $U \odot Q$ gives
+$\langle \mathfrak{l}_{U \odot Q} \rangle \circ \theta_{U \odot Q, U} = \langle \mathfrak{r}_{U \odot Q} \rangle$. Hence
+\[
+  \operatorname{tr}_U(f) \colon \langle P \rangle \xrightarrow{\langle \mathfrak{r}^{-1} \rangle} \langle P \odot U \rangle \xrightarrow{\langle \mathfrak{r}_{P \odot U}^{-1} \rangle} \langle (P \odot U) \odot U \rangle
+  \xrightarrow{\langle f \odot U \rangle} \langle (U \odot Q) \odot U \rangle \xrightarrow{\langle \mathfrak{r}_{U \odot Q} \rangle} \langle U \odot Q \rangle \xrightarrow{\langle \mathfrak{l} \rangle} \langle Q \rangle .
+\]
+By naturality of the right unitor with respect to $f$, the composite of $\mathfrak{r}_{P \odot U}^{-1}$,
+$f \odot U$ and $\mathfrak{r}_{U \odot Q}$ is $f$. As $\langle {-} \rangle$ is a functor, the three middle morphisms compose to
+$\langle f \rangle$, and the whole composite is the shadow of
+$P \xrightarrow{\mathfrak{r}^{-1}} P \odot U \xrightarrow{f} U \odot Q \xrightarrow{\mathfrak{l}} Q$.

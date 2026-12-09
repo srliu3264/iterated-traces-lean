@@ -1,0 +1,23 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory in the fully weak sense of
+Definition~\ref{def_symmetric_monoidal_bicategory_weak}, with unit 0-cell $I$ and unitors $L$, $R$
+of its monoidal structure (Definition~\ref{def_monoidal_bicategory_weak}). The \emph{symmetric
+monoidal category} $\mathcal{B}(I, I)$ is defined as in
+Definition~\ref{def_unit_endomorphism_category}:
+\begin{enumerate}
+\item[(a)] its underlying category is the hom-category $\mathcal{B}(I, I)$, with objects the
+  1-cells $X \colon I \to I$, morphisms the 2-cells, and composition the vertical composition;
+\item[(b)] its monoidal structure is horizontal composition, with product $X \odot Y$ on objects
+  and $f \odot g$ on morphisms, unit object $U_I$, and associator and unitors those of
+  $\mathcal{B}$;
+\item[(c)] its symmetry $\gamma_{X,Y} \colon X \odot Y \cong Y \odot X$ is the Eckmann--Hilton
+  symmetry, the composite displayed in Definition~\ref{def_unit_endomorphism_category}(c), built
+  from the multiplication $\varphi(X, Y) = L^{\bullet}_I \odot (X \otimes Y) \odot R_I$, the
+  tensorator and unit constraint of $\otimes$, the pseudonaturality 2-cells of $L$ and $R$, the
+  invertible 2-cell $\upsilon \colon L_I \Rightarrow R_I$ and the unitors of $\mathcal{B}$;
+\item[(d)] the axioms of a symmetric monoidal category for $\gamma$ hold by
+  Lemma~\ref{lem_unit_endomorphism_symmetric_monoidal_weak}.
+\end{enumerate}
+Every cell entering $\gamma$ is part of the data of a fully weak monoidal bicategory, so the
+composite makes sense without any strictness. As in the quasistrict setting, the product of
+$\mathcal{B}(I, I)$ is $\odot$ and not the restriction of $\otimes$, and traces in
+$\mathcal{B}(I, I)$ are 2-cells $U_I \Rightarrow U_I$ of $\mathcal{B}$.

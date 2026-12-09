@@ -5,34 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iterated traces in 2-categories, in Lean 4</title>
 <meta name="description" content="A Lean 4 formalization of the main results of Campbell and Ponto, Iterated traces in 2-categories and Lefschetz theorems.">
+<script>
+  // Light by default; the reader's choice is remembered in this browser.
+  try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+</script>
+<script>
+  MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <style>
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
     --bg: #fbfaf7; --paper: #ffffff; --fg: #1d2330; --muted: #5b6472; --line: #e2dfd7;
     --accent: #1f4f8f; --accent-soft: #eaf0f8; --ok: #2c6e49; --ok-soft: #e6f2ea;
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #14171c; --paper: #1c2027; --fg: #e4e7ec; --muted: #a3acb9; --line: #303641;
-      --accent: #9dbdf2; --accent-soft: #212b3b; --ok: #8fd0a8; --ok-soft: #1d2c24;
-    }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #14171c; --paper: #1c2027; --fg: #e4e7ec; --muted: #a3acb9; --line: #303641;
+    --accent: #9dbdf2; --accent-soft: #212b3b; --ok: #8fd0a8; --ok-soft: #1d2c24;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans); }
   a { color: var(--accent); text-underline-offset: 2px; }
+  #theme-toggle { position: absolute; top: 1.1rem; right: 1.25rem; font: .85rem var(--sans); color: var(--muted);
+                  background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: .35rem .85rem; cursor: pointer; }
+  #theme-toggle:hover, #theme-toggle:focus-visible { border-color: var(--accent); color: var(--fg); }
   main { max-width: 56rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
 
   .eyebrow { font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 .9rem; }
   h1 { font: 600 2.6rem/1.15 var(--serif); letter-spacing: -.01em; margin: 0 0 1rem; text-wrap: balance; }
   .authors { margin: 0 0 1.6rem; color: var(--muted); }
   .authors a { color: inherit; }
+  .affiliation { font-size: .92rem; }
   .lede { font-size: 1.12rem; max-width: 44rem; margin: 0 0 1.2rem; }
-  .status { display: inline-flex; align-items: center; gap: .5rem; margin: 0; padding: .3rem .8rem; border-radius: 99px;
-            background: var(--ok-soft); color: var(--ok); font-size: .9rem; font-weight: 500; }
-  .status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+  .checks { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .checks li { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .8rem; border-radius: 99px;
+               background: var(--ok-soft); color: var(--ok); font-size: .9rem; font-weight: 500; }
+  .checks li::before { content: "✓"; font-weight: 700; }
+  .checks code { font-size: .85em; }
+  .checks-more { margin: .6rem 0 0; font-size: .88rem; }
+  .theorem .where { font: .93rem/1.6 var(--sans); color: var(--muted); margin-top: .6rem; }
+  mjx-container[display="true"] { margin: .9rem 0 !important; overflow-x: auto; overflow-y: hidden; }
 
   h2 { font: 600 1.45rem/1.3 var(--serif); margin: 3.2rem 0 1rem; }
 
@@ -41,9 +57,7 @@
           border-radius: 10px; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
   .card:hover, .card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
   .card h3 { font: 600 1.15rem/1.3 var(--serif); margin: 0 0 .35rem; color: var(--accent); }
-  .card p { margin: 0 0 .9rem; color: var(--muted); font-size: .93rem; line-height: 1.5; }
-  .card .count { margin-top: auto; font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .card .count b { color: var(--fg); font-weight: 600; }
+  .card p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.5; }
 
   .links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
   .links a { display: inline-block; padding: .4rem .9rem; border: 1px solid var(--line); border-radius: 99px;
@@ -74,30 +88,46 @@
 </style>
 </head>
 <body>
+<button id="theme-toggle" type="button" aria-label="Switch between light and dark theme">Dark theme</button>
+<script>
+  (function () {
+    var root = document.documentElement, button = document.getElementById("theme-toggle");
+    function label() { button.textContent = root.dataset.theme === "dark" ? "Light theme" : "Dark theme"; }
+    button.addEventListener("click", function () {
+      var dark = root.dataset.theme !== "dark";
+      if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
+      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+      label();
+    });
+    label();
+  })();
+</script>
 <main>
   <p class="eyebrow">A Lean 4 formalization</p>
   <h1>Iterated traces in 2-categories</h1>
-  <p class="authors"><a href="mailto:srliu@stanford.edu">Shurui Liu</a> and <a href="mailto:zhuxw@stanford.edu">Xinwen Zhu</a></p>
+  <p class="authors"><a href="mailto:srliu@stanford.edu">Shurui Liu</a> and <a href="mailto:zhuxw@stanford.edu">Xinwen Zhu</a><br><span class="affiliation">Stanford University</span></p>
   <p class="lede">The main results of J. A. Campbell and K. Ponto,
   <em>Iterated traces in 2-categories and Lefschetz theorems</em>
   (<a href="https://arxiv.org/abs/1908.07497">arXiv:1908.07497</a>), proved in Lean 4 on top of Mathlib.</p>
-  <p class="status">All nine target statements proved, with no <code>sorry</code></p>
+  <ul class="checks">
+    <li>No <code>sorry</code></li>
+    <li>Axioms: <code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code> only</li>
+    <li>Comparator: accepted by Lean's kernel</li>
+  </ul>
+  <p class="checks-more"><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/VERIFICATION.md">What was checked, and its limits</a></p>
 
   <div class="cards">
     <a class="card" href="blueprint/index.html">
       <h3>Blueprint</h3>
-      <p>The nine targets and what they use directly: statements, proofs in words, and a link from each to its Lean declaration.</p>
-      <span class="count"><b>81</b> definitions and statements · <b>7</b> chapters</span>
+      <p>Statements and proofs in words, linked to Lean.</p>
     </a>
     <a class="card" href="blueprint/dep_graph_document.html">
       <h3>Dependency graph</h3>
-      <p>How the definitions and statements of the blueprint depend on each other. Click a node to read it.</p>
-      <span class="count"><b>81</b> nodes, all formalized</span>
+      <p>The 81 nodes of the blueprint.</p>
     </a>
     <a class="card" href="dag-explorer.html">
       <h3>Graph explorer</h3>
-      <p>Everything the targets depend on. Pick a target and a depth, and click a node to read its statement and proof.</p>
-      <span class="count"><b>751</b> nodes</span>
+      <p>All 751 nodes behind the targets.</p>
     </a>
   </div>
 
@@ -105,17 +135,27 @@
     <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/paper/iterated-traces-lean.pdf">Paper about the formalization</a></li>
     <li><a href="https://github.com/srliu3264/iterated-traces-lean">Lean code on GitHub</a></li>
     <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/Challenge.lean">The nine statements in Lean</a></li>
-    <li><a href="https://github.com/srliu3264/iterated-traces-lean/blob/main/VERIFICATION.md">How it was checked</a></li>
   </ul>
 
   <h2>The main theorem</h2>
   <div class="theorem">
     <b>Theorem 1.1 of the paper</b>
-    <p>In a symmetric monoidal bicategory whose objects are 2-dualizable, the two ways of taking an
-    iterated trace of a 2-cell <code>φ : X ⊙ Y → Y ⊙ X</code> agree: the trace of
-    <code>tr_X(φ)</code> equals the trace of <code>tr_Y(φ)</code>.</p>
+    <p>Let \(\mathcal{B}\) be a symmetric monoidal bicategory with unit \(I\) in which every 0-cell is 2-dualizable.
+    Let \(X, Y \in \mathcal{B}(A, A)\), with \(X\) left dualizable and \(Y\) right dualizable, and let
+    \(\varphi \colon X \odot Y \to Y \odot X\) be a 2-cell. Then</p>
+    \[
+      \operatorname{tr}\bigl(\langle Y\rangle \xrightarrow{\ \operatorname{tr}_X(\varphi)\ } \langle Y\rangle\bigr)
+      \;=\;
+      \operatorname{tr}\bigl(\langle\!\langle X\rangle\!\rangle \xrightarrow{\ \operatorname{tr}_Y(\varphi)\ } \langle\!\langle X\rangle\!\rangle\bigr)
+      \quad\text{in } \operatorname{End}_{\mathcal{B}(I,I)}(U_I).
+    \]
+    <p class="where">Here \(\langle M\rangle = C \odot (M \otimes \mathrm{id}) \odot b \odot E\) and
+    \(\langle\!\langle M\rangle\!\rangle = E^{*} \odot b \odot (M \otimes \mathrm{id}) \odot C^{*}\), where
+    \(C \colon I \to A \otimes A^{*}\) and \(E \colon A^{*} \otimes A \to I\) are the coevaluation and evaluation
+    of \(A\), \(C^{*}\) and \(E^{*}\) are their right adjoints, and \(b\) is the braiding.</p>
   </div>
 
+<!-- Hidden for now: the table of the nine statements and the note on how the text was written.
   <h2>What is proved</h2>
   <div class="table-wrap">
   <table>
@@ -148,6 +188,7 @@
     written by the agents as well and have not been checked by a mathematician. What has been checked, by Lean,
     is the Lean code they point to.</p>
   </div>
+  -->
 </main>
 <footer>
   Source: J. A. Campbell and K. Ponto, <em>Iterated traces in 2-categories and Lefschetz theorems</em>,

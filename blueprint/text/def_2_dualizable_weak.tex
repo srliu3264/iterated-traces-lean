@@ -1,0 +1,29 @@
+Let $\mathcal{B}$ be a monoidal bicategory in the fully weak sense of
+Definition~\ref{def_monoidal_bicategory_weak} and let $A$ be a 1-dualizable 0-cell in the sense of
+Definition~\ref{def_1_dualizable_weak}, with coevaluation $C \colon I \to A \otimes A^{*}$ and
+evaluation $E \colon A^{*} \otimes A \to I$. Then $A$ is \emph{2-dualizable} if $C$ and $E$ satisfy
+one of the following conditions, in which dualizability of 1-cells is that of
+Definition~\ref{def_dual_pair}, a notion of the underlying bicategory alone:
+\begin{enumerate}
+\item $C$ and $E$ are left dualizable;
+\item $C$ is left and right dualizable;
+\item $C$ and $E$ are right dualizable;
+\item $E$ is left and right dualizable.
+\end{enumerate}
+The four conditions are stated to be equivalent in [CP, Definition 6.16].
+
+As in Definition~\ref{def_2_dualizable}, we use condition (3) and take its witnesses as part of the
+structure: right duals $C^{*} \colon A \otimes A^{*} \to I$ of $C$ and
+$E^{*} \colon I \to A^{*} \otimes A$ of $E$, with coevaluations
+\[
+  I_C \colon U_I \Rightarrow C \odot C^{*}, \qquad
+  C_E \colon U_{A^{*} \otimes A} \Rightarrow E \odot E^{*}
+\]
+and evaluations
+\[
+  P_C \colon C^{*} \odot C \Rightarrow U_{A \otimes A^{*}}, \qquad
+  L_E \colon E^{*} \odot E \Rightarrow U_I
+\]
+satisfying the triangle identities, so that $(C, C^{*})$ and $(E, E^{*})$ are dual pairs. The
+equivalence of the four conditions is then not needed. The definition differs from
+Definition~\ref{def_2_dualizable} only in the meaning of ``monoidal bicategory''.

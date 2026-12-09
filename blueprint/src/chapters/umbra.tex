@@ -1,9 +1,9 @@
 \chapter{Penumbras and umbras}
 \label{chap:umbra}
 
-Section 5 of the paper. A penumbra is the structure that lets dual pairs of 1-cells be carried to dual pairs of objects (Lemma 5.2). An umbra is a penumbra in which two of the four families of functors are shadows that are compatible with the symmetry. Theorem 5.5 says that for an umbra the two iterated traces agree. Nothing in this chapter mentions monoidal bicategories.
+This chapter follows [CP, Section 5]. A penumbra is a structure on a bicategory that carries dual pairs of 1-cells to dual pairs of objects (Lemma~\ref{lem_penumbra_dual}). An umbra is a penumbra in which two of the four families of functors are shadows compatible with the symmetry. Theorem~\ref{thm_main_umbra} states that the two iterated traces agree for every umbra. Monoidal bicategories play no role in this chapter.
 
-\begin{definition}[Penumbra (paper: Definition 5.1)]
+\begin{definition}[{Penumbra [CP, Definition 5.1]}]
   \label{def_penumbra}
   \lean{Cattrace.Penumbra}
   \leanok
@@ -16,7 +16,7 @@ An umbra (def\_umbra, Definition 5.3) is a penumbra valued in a symmetric monoid
   {\small \textit{Source.} Campbell-Ponto: Definition 5.1 (unlabeled), lines 776-797, Section 5 'Umbras and iterated traces'; its eight commuting squares in the figure def:penumbra, lines 819-865; the structure maps' names in STY-text.sty lines 55-62. PDF Section 5, Definition 5.1 and Figure (the commuting squares for a penumbra). \textit{Lean module.} \texttt{Cattrace.Paper.Penumbra}.}
 \end{definition}
 
-\begin{definition}[The dual pair of Lemma 5.2 and its two identities]
+\begin{definition}[{The dual pair of Lemma 5.2 and its two identities}]
   \label{def_penumbra_dual_pair}
   \lean{Cattrace.penumbraDualPair}
   \leanok
@@ -28,7 +28,7 @@ Theorem 5.5 takes its outer traces with respect to this pair, for the dual pairs
   {\small \textit{Source.} Campbell-Ponto: proof of Lemma 5.2 (lem:penumbra\_dual), lines 805-817: the two displays 'The coevaluation and evaluation for (⟨N⟩, ⟨⟨M⟩⟩) are the composites ...' define the data; the two triangle diagrams of figure fig:penumbra\_dual, lines 867-905, prove that they form a dual pair (Lemma 5.2). PDF Section 5 \textit{Lean module.} \texttt{Cattrace.Paper.PenumbraDualPair}.}
 \end{definition}
 
-\begin{lemma}[A penumbra preserves dual pairs (paper: Lemma 5.2)]
+\begin{lemma}[{A penumbra preserves dual pairs [CP, Lemma 5.2]}]
   \label{lem_penumbra_dual}
   \lean{Cattrace.penumbra_dualPair}
   \leanok
@@ -69,7 +69,7 @@ This is (D1'), hence (D1) (step 4).
   \end{enumerate}
 \end{proof}
 
-\begin{definition}[Umbra (paper: Definition 5.3)]
+\begin{definition}[{Umbra [CP, Definition 5.3]}]
   \label{def_umbra}
   \lean{Cattrace.Umbra}
   \leanok
@@ -79,7 +79,7 @@ This is (D1'), hence (D1) (step 4).
   {\small \textit{Source.} Campbell-Ponto: Definition 5.3 (defn:umbra), Section 5, lines 912-935, with the diagram eq:big\_square \textit{Lean module.} \texttt{Cattrace.Paper.Umbra}.}
 \end{definition}
 
-\begin{theorem}[Iterated traces commute for an umbra (paper: Theorem 5.5)]
+\begin{theorem}[{Iterated traces commute for an umbra [CP, Theorem 5.5]}]
   \label{thm_main_umbra}
   \lean{Cattrace.umbra_iteratedTrace_comm}
   \leanok

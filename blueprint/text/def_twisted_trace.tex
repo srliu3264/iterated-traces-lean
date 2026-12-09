@@ -1,0 +1,14 @@
+Let $\mathcal{B}$ be a bicategory with a shadow $\langle {-} \rangle$ valued in a category $\mathcal{T}$
+(Definition~\ref{def_shadow}). Let $(M, N)$ be a dual pair of 1-cells $M \colon A \to B$ and
+$N \colon B \to A$ with coevaluation $\eta \colon U_A \Rightarrow M \odot N$ and evaluation
+$\varepsilon \colon N \odot M \Rightarrow U_B$ (Definition~\ref{def_dual_pair}), let $P \colon A \to A$ and
+$Q \colon B \to B$ be 1-cells, and let $\varphi \colon P \odot M \Rightarrow M \odot Q$ be a 2-cell. The
+\emph{twisted trace} of $\varphi$ with respect to $M$ is the morphism
+$\operatorname{tr}_M(\varphi) \colon \langle P \rangle \to \langle Q \rangle$ of $\mathcal{T}$ given by the composite
+\begin{align*}
+  \langle P \rangle &\xrightarrow{\langle \mathfrak{r}^{-1} \rangle} \langle P \odot U_A \rangle \xrightarrow{\langle P \odot \eta \rangle} \langle P \odot (M \odot N) \rangle
+        \xrightarrow{\langle \mathfrak{a}^{-1} \rangle} \langle (P \odot M) \odot N \rangle \xrightarrow{\langle \varphi \odot N \rangle} \langle (M \odot Q) \odot N \rangle \\
+      &\xrightarrow{\theta_{M \odot Q, N}} \langle N \odot (M \odot Q) \rangle \xrightarrow{\langle \mathfrak{a}^{-1} \rangle} \langle (N \odot M) \odot Q \rangle
+        \xrightarrow{\langle \varepsilon \odot Q \rangle} \langle U_B \odot Q \rangle \xrightarrow{\langle \mathfrak{l} \rangle} \langle Q \rangle .
+\end{align*}
+When $A = B$ and $P = Q$, the twisted trace $\operatorname{tr}_M(\varphi)$ is an endomorphism of $\langle P \rangle$.

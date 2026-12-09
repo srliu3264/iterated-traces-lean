@@ -1,0 +1,21 @@
+Let $\mathcal{B}$ be a bicategory and $M \colon A \to B$ a 1-cell. The 1-cell $M$ is
+\emph{right dualizable} if there are a 1-cell $N \colon B \to A$ and 2-cells
+$\eta \colon U_A \Rightarrow M \odot N$, the \emph{coevaluation}, and
+$\varepsilon \colon N \odot M \Rightarrow U_B$, the \emph{evaluation}, satisfying the two
+\emph{triangle identities}:
+\begin{enumerate}
+\item[(T1)] the composite
+\[
+  M \xrightarrow{\mathfrak{l}^{-1}} U_A \odot M \xrightarrow{\eta \odot M} (M \odot N) \odot M \xrightarrow{\mathfrak{a}} M \odot (N \odot M)
+  \xrightarrow{M \odot \varepsilon} M \odot U_B \xrightarrow{\mathfrak{r}} M
+\]
+is the identity of $M$;
+\item[(T2)] the composite
+\[
+  N \xrightarrow{\mathfrak{r}^{-1}} N \odot U_A \xrightarrow{N \odot \eta} N \odot (M \odot N) \xrightarrow{\mathfrak{a}^{-1}} (N \odot M) \odot N
+  \xrightarrow{\varepsilon \odot N} U_B \odot N \xrightarrow{\mathfrak{l}} N
+\]
+is the identity of $N$.
+\end{enumerate}
+In this situation $(M, N)$, with the chosen $\eta$ and $\varepsilon$, is a \emph{dual pair}; the 1-cell $N$
+is a \emph{right dual} of $M$, it is \emph{left dualizable}, and $M$ is a \emph{left dual} of $N$.

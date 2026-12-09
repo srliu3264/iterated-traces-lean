@@ -1,0 +1,43 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory, and suppose that a lower one-sided
+dualizability datum $(A', C'_A, E'_A, \triangle_A, \triangle'_A)$, with triangle 1-cell $T_A$, is
+chosen for every 0-cell $A$ (Definition~\ref{def_shadow_functor_either_side}); let
+$\operatorname{Sh}_A(M) = C'_A \odot (M \otimes U_{A'}) \odot b_{A,A'} \odot E'_A$ be the lower
+shadow functors. For 0-cells $A$, $B$ and 1-cells $M \colon A \to B$, $N \colon B \to A$, the
+\emph{shadow isomorphism} is the 2-cell
+\[
+  \theta_{M,N} \colon \operatorname{Sh}_A(M \odot N) \Rightarrow \operatorname{Sh}_B(N \odot M)
+\]
+of $\mathcal{B}(I, I)$ defined as the composite
+\[
+  \operatorname{Sh}_A(M \odot N) \xrightarrow{\theta^{1}}
+  \operatorname{Sh}_A\bigl(M \odot (T_B \odot N)\bigr) \xrightarrow{\gamma_{M,N}}
+  \operatorname{Sh}_B\bigl(N \odot (T_A \odot M)\bigr) \xrightarrow{\theta^{3}}
+  \operatorname{Sh}_B(N \odot M)
+\]
+of the following three invertible 2-cells.
+\begin{enumerate}
+\item[($\theta$1)] The 2-cell $\theta^{1}$ is $\operatorname{Sh}_A$ applied to the 2-cell
+\[
+  M \odot N \xrightarrow{M \odot \mathfrak{l}_N^{-1}} M \odot (U_B \odot N)
+  \xrightarrow{M \odot (\triangle_B \odot N)} M \odot (T_B \odot N)
+\]
+of $\mathcal{B}(A, A)$, which inserts the triangle of $B$ between $M$ and $N$.
+\item[($\theta$2)] The 2-cell $\gamma_{M,N}$ is the lower rearrangement isomorphism of
+Definition~\ref{def_shadow_rearrangement_either_side}.
+\item[($\theta$3)] The 2-cell $\theta^{3}$ is $\operatorname{Sh}_B$ applied to the 2-cell
+\[
+  N \odot (T_A \odot M) \xrightarrow{N \odot (\triangle_A^{-1} \odot M)} N \odot (U_A \odot M)
+  \xrightarrow{N \odot \mathfrak{l}_M} N \odot M
+\]
+of $\mathcal{B}(B, B)$, which removes the triangle of $A$.
+\end{enumerate}
+The 2-cell $\theta_{M,N}$ is invertible, since $\triangle_A$ and $\triangle_B$ are invertible,
+$\gamma_{M,N}$ is invertible, and functors preserve isomorphisms. It does not involve the second
+triangle 2-cells $\triangle'_A$, $\triangle'_B$.
+
+This is the shadow isomorphism of [CP, proof of Proposition 6.11], defined there by a figure whose
+three arrows are labelled $\triangle$, $\gamma$ and $\triangle^{-1}$. The figure draws the 1-cells
+$M$, $T_B$, $N$ as separate boxes, that is, after the interchange step (k1) of
+Definition~\ref{def_shadow_rearrangement_either_side}; the description of $\theta$ in [CP] as an
+interchange, followed by $\triangle$, the rearrangement, $\triangle^{-1}$ and an interchange, is
+the same composite with (k1) and its inverse displayed.

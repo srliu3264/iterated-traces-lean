@@ -1,0 +1,92 @@
+Let $A$ be a $2$-dualizable $0$-cell of a symmetric monoidal bicategory $\mathcal{B}$. The
+functors of Definition~\ref{def_penumbra_functors_B} and the structure maps of
+Definition~\ref{def_penumbra_maps_B}, valued in the monoidal category
+$(\mathcal{B}(I, I), \odot, U_I)$ of Definition~\ref{def_unit_endomorphism_category}, satisfy
+equation (P1) of Definition~\ref{def_penumbra}: for all $M, N, P \in \mathcal{B}(A, A)$ the
+composite
+\[
+  \langle\!\langle M \odot N \rangle \odot \langle P \rangle
+  \xrightarrow{\kappa_{\mathrm{csh}}(M, N) \odot \langle P \rangle}
+  \bigl(\langle M \rangle \odot \langle\!\langle N \rangle\!\rangle\bigr) \odot \langle P \rangle
+  \xrightarrow{\mathfrak{a}}
+  \langle M \rangle \odot \bigl(\langle\!\langle N \rangle\!\rangle \odot \langle P \rangle\bigr)
+  \xrightarrow{\langle M \rangle \odot \lambda_{\mathrm{esh}}(N, P)}
+  \langle M \rangle \odot \langle N \odot P \rangle\!\rangle
+\]
+equals the composite
+\[
+  \langle\!\langle M \odot N \rangle \odot \langle P \rangle
+  \xrightarrow{\lambda_{\mathrm{sh}}(M \odot N, P)}
+  \langle (M \odot N) \odot P \rangle
+  \xrightarrow{\langle \mathfrak{a}_{M, N, P} \rangle}
+  \langle M \odot (N \odot P) \rangle
+  \xrightarrow{\kappa_{\mathrm{sh}}(M, N \odot P)}
+  \langle M \rangle \odot \langle N \odot P \rangle\!\rangle .
+\]
+Here the associator of the monoidal category $\mathcal{B}(I, I)$ is the associator
+$\mathfrak{a}$ of $\mathcal{B}$, and $\mathfrak{a}_{M, N, P} \colon (M \odot N) \odot P
+\Rightarrow M \odot (N \odot P)$ is the associator in $\mathcal{B}(A, A)$.
+%%PROOF
+We use the notation of Definition~\ref{def_penumbra_maps_B}: $U = U_{A^{*}}$,
+$X_M = M \otimes U$, $Y_M = U \otimes M$, $b = b_{A, A^{*}}$, $b' = b_{A^{*}, A}$, the merging
+$\varphi_{M, N} \colon X_M \odot X_N \Rightarrow X_{M \odot N}$, and
+$\beta_M = b_{(U, M)}^{-1} \colon b' \odot X_M \Rightarrow Y_M \odot b'$. Associators and unitors
+of $\mathcal{B}$ are suppressed, which is justified by coherence, and a $2$-cell is said to act
+on a block of consecutive factors of a composite $1$-cell when it is whiskered by the remaining
+factors. Write $Q = N \odot P$.
+
+Both sides are $2$-cells from
+$C \odot X_{M \odot N} \odot C^{*} \odot C \odot X_P \odot b \odot E$ to
+$C \odot X_M \odot b \odot E \odot E^{*} \odot Y_Q \odot E$. Each applies the evaluation $P_C$ to
+the pair $C^{*} \odot C$ and the coevaluation $C_E$ to an inserted unit $1$-cell, the second
+composite in this order and the first in the opposite order. We show that both are equal to the
+composite $\Omega$ of the following $2$-cells: $\varphi_{M, N}^{-1}$ on $X_{M \odot N}$; then
+$P_C$ on $C^{*} \odot C$ and the removal of the resulting unit $1$-cell; then $\varphi_{N, P}$ on
+$X_N \odot X_P$; then $b_{(Q, U)} \colon X_Q \odot b \Rightarrow b \odot Y_Q$; and finally the
+insertion of $U_{A^{*} \otimes A}$ after $b$ followed by $C_E$.
+
+\emph{The second composite.} Insert $\varphi_{M, N}^{-1}$ followed by $\varphi_{M, N}$ at the
+start. Since $\varphi_{M, N}$ and $P_C$ act on disjoint blocks, the interchange law and the
+naturality of the unitor move $\varphi_{M, N}$ past $P_C$ and the removal of the unit. The
+composite then contains, on the block $X_M \odot X_N \odot X_P$, the $2$-cell
+$\varphi_{M, N} \odot X_P$ followed by $\varphi_{M \odot N, P}$,
+$\mathfrak{a}_{M, N, P} \otimes \mathrm{id}_U$ and $\varphi_{M, Q}^{-1}$. The merging is
+associative along the unit strand: by the associativity axiom and the naturality of the
+composition constraint of the pseudofunctor $\otimes$,
+\[
+  (X_M \odot X_N) \odot X_P
+  \xrightarrow{\varphi_{M, N} \odot X_P} X_{M \odot N} \odot X_P
+  \xrightarrow{\varphi_{M \odot N, P}} X_{(M \odot N) \odot P}
+  \xrightarrow{\mathfrak{a}_{M, N, P} \otimes \mathrm{id}_U} X_{M \odot Q}
+\]
+equals
+\[
+  (X_M \odot X_N) \odot X_P
+  \xrightarrow{\mathfrak{a}} X_M \odot (X_N \odot X_P)
+  \xrightarrow{X_M \odot \varphi_{N, P}} X_M \odot X_Q
+  \xrightarrow{\varphi_{M, Q}} X_{M \odot Q} .
+\]
+Substituting, $\varphi_{M, Q}$ cancels against $\varphi_{M, Q}^{-1}$, and what remains is
+$\Omega$, since the last two steps of $\kappa_{\mathrm{sh}}(M, Q)$ are the last two steps of
+$\Omega$.
+
+\emph{The first composite.} It begins with $\varphi_{M, N}^{-1}$, as $\Omega$ does. The
+remaining steps of $\kappa_{\mathrm{csh}}(M, N)$ insert $b \odot E \odot E^{*} \odot b'$ after
+$X_M$, by the inverse syllepsis $\nu_{A, A^{*}}^{-1}$ and $C_E$, whereas the first three steps
+of $\lambda_{\mathrm{esh}}(N, P)$, namely $P_C$, the removal of the unit and $\varphi_{N, P}$,
+act on $X_N \odot C^{*} \odot C \odot X_P$. These blocks are disjoint, so by the interchange law
+the latter may be performed first. Similarly, the insertion of $E \odot E^{*}$ by $C_E$ acts on
+the factor $b$ alone and commutes with the remaining steps of $\lambda_{\mathrm{esh}}(N, P)$,
+which act on $b' \odot X_Q \odot b \odot E$; it may therefore be performed last, where it is the
+last step of $\Omega$. Between these, what is left acts on $X_Q \odot b$ as the composite
+\[
+  X_Q \odot b
+  \xrightarrow{\nu_{A, A^{*}}^{-1}} b \odot b' \odot X_Q \odot b
+  \xrightarrow{b \odot \beta_Q \odot b} b \odot Y_Q \odot b' \odot b
+  \xrightarrow{\nu_{A^{*}, A}} b \odot Y_Q .
+\]
+In a symmetric monoidal bicategory the pseudonaturality $2$-cell $b_{(f, g)}$ of the braiding is
+the conjugate of $b_{(g, f)}^{-1}$ by the syllepsis in exactly this manner; applied to
+$f = Q$ and $g = U$, this identifies the displayed composite with
+$b_{(Q, U)} \colon X_Q \odot b \Rightarrow b \odot Y_Q$. Hence the first composite also equals
+$\Omega$.

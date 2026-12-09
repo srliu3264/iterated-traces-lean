@@ -1,0 +1,46 @@
+Let $\mathcal{B}$ be a bicategory with a shadow $\langle {-} \rangle$ valued in a category $\mathcal{T}$
+(Definition~\ref{def_shadow}). Let $(M, N)$ be a dual pair of 1-cells $M \colon A \to B$ and
+$N \colon B \to A$ with coevaluation $\eta \colon U_A \Rightarrow M \odot N$ and evaluation
+$\varepsilon \colon N \odot M \Rightarrow U_B$ (Definition~\ref{def_dual_pair}), let $P \colon A \to A$ and
+$Q \colon B \to B$ be 1-cells, let $f \colon P \odot M \Rightarrow M \odot Q$ be a 2-cell, and let
+$f^{*} \colon N \odot P \Rightarrow Q \odot N$ be the mate of $f$ with respect to $\eta$ and $\varepsilon$
+(Definition~\ref{def_mate}). Then
+\[
+  \operatorname{tr}_M(f) = \operatorname{tr}_N(f^{*})
+\]
+as morphisms $\langle P \rangle \to \langle Q \rangle$ of $\mathcal{T}$. Here $\operatorname{tr}_M(f)$ is the twisted trace of $f$ with respect to
+the right dualizable 1-cell $M$ (Definition~\ref{def_twisted_trace}), and $\operatorname{tr}_N(f^{*})$ is the
+twisted trace of $f^{*}$ with respect to the left dualizable 1-cell $N$
+(Definition~\ref{def_twisted_trace_left_dual}); both are formed with the same shadow and with the
+same $\eta$ and $\varepsilon$ that define the mate.
+
+This is [CP, Proposition 2.19], which is [PS, Proposition 7.6].
+%%PROOF
+The two traces are compared through the object $\langle M \odot (Q \odot N) \rangle$: we show that they agree up to
+this object because $f^{*}$ is the mate of $f$, and from this object on by the axioms of a shadow.
+
+Let $\alpha$ and $\beta$ be the 2-cells $P \Rightarrow M \odot (Q \odot N)$ given by the composites
+\begin{align*}
+  \alpha &\colon P \xrightarrow{\mathfrak{l}^{-1}} U_A \odot P \xrightarrow{\eta \odot P} (M \odot N) \odot P \xrightarrow{\mathfrak{a}} M \odot (N \odot P)
+            \xrightarrow{M \odot f^{*}} M \odot (Q \odot N) , \\
+  \beta &\colon P \xrightarrow{\mathfrak{r}^{-1}} P \odot U_A \xrightarrow{P \odot \eta} P \odot (M \odot N) \xrightarrow{\mathfrak{a}^{-1}} (P \odot M) \odot N
+            \xrightarrow{f \odot N} (M \odot Q) \odot N \xrightarrow{\mathfrak{a}} M \odot (Q \odot N) .
+\end{align*}
+Then $\alpha = \beta$. This is the relation that characterizes the mate $f^{*}$ of $f$; it follows
+from the definition of $f^{*}$ by one application of the interchange law and the triangle
+identity (T1) of the dual pair $(M, N)$.
+
+Since $\langle {-} \rangle$ is a functor and $\mathfrak{a}$ is invertible, the definitions of the two twisted traces give
+\begin{align*}
+  \operatorname{tr}_N(f^{*}) &\colon \langle P \rangle \xrightarrow{\langle \alpha \rangle} \langle M \odot (Q \odot N) \rangle \xrightarrow{\theta_{M, Q \odot N}} \langle (Q \odot N) \odot M \rangle
+     \xrightarrow{\langle \mathfrak{a} \rangle} \langle Q \odot (N \odot M) \rangle \xrightarrow{\langle Q \odot \varepsilon \rangle} \langle Q \odot U_B \rangle \xrightarrow{\langle \mathfrak{r} \rangle} \langle Q \rangle , \\
+  \operatorname{tr}_M(f) &\colon \langle P \rangle \xrightarrow{\langle \beta \rangle} \langle M \odot (Q \odot N) \rangle \xrightarrow{\langle \mathfrak{a}^{-1} \rangle} \langle (M \odot Q) \odot N \rangle
+     \xrightarrow{\theta_{M \odot Q, N}} \langle N \odot (M \odot Q) \rangle \\
+   &\qquad \xrightarrow{\langle \mathfrak{a}^{-1} \rangle} \langle (N \odot M) \odot Q \rangle \xrightarrow{\langle \varepsilon \odot Q \rangle} \langle U_B \odot Q \rangle \xrightarrow{\langle \mathfrak{l} \rangle} \langle Q \rangle .
+\end{align*}
+It remains to see that the two composites $\langle M \odot (Q \odot N) \rangle \to \langle Q \rangle$ following $\langle \alpha \rangle$ and
+$\langle \beta \rangle$ are equal, that is, that $N \odot M$ may be contracted by $\varepsilon$ on either side of $Q$.
+This follows from the hexagon axiom (i) of the shadow for the triple $(M, Q, N)$, the naturality
+of $\theta_{Q, -}$ with respect to $\varepsilon$, and the unit axiom (ii) in the form
+$\langle \mathfrak{l} \rangle \circ \theta_{Q, U_B} = \langle \mathfrak{r} \rangle$. Precomposing this equality with $\langle \alpha \rangle = \langle \beta \rangle$ gives
+$\operatorname{tr}_N(f^{*}) = \operatorname{tr}_M(f)$.

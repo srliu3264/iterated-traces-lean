@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iterated traces in Lean · dependency explorer</title>
 <style>
-  :root { color-scheme: light dark; --bg:#f7f8fa; --fg:#202630; --paper:#fff; --muted:#59616d; --line:#dbe0e7; --edge:#98a0ad; --accent:#2855ad; --blocked:#b13c36; --body:#246953; --stated:#386aa4; --leaf:#504e82; --planned:#72767e; }
-  @media(prefers-color-scheme:dark) { :root { --bg:#171b21; --fg:#e1e6ed; --paper:#20262e; --muted:#b0bac8; --line:#3b4553; --edge:#7d899a; --accent:#9ebcff; --blocked:#f39c97; --body:#8bceb5; --stated:#9abbeb; --leaf:#b7b2ef; --planned:#b3b9c2; } }
+  :root { color-scheme: light; --bg:#f7f8fa; --fg:#202630; --paper:#fff; --muted:#59616d; --line:#dbe0e7; --edge:#98a0ad; --accent:#2855ad; --blocked:#b13c36; --body:#246953; --stated:#386aa4; --leaf:#504e82; --planned:#72767e; }
+  :root[data-theme="dark"] { color-scheme: dark; --bg:#171b21; --fg:#e1e6ed; --paper:#20262e; --muted:#b0bac8; --line:#3b4553; --edge:#7d899a; --accent:#9ebcff; --blocked:#f39c97; --body:#8bceb5; --stated:#9abbeb; --leaf:#b7b2ef; --planned:#b3b9c2; }
   * { box-sizing:border-box; }
   body { margin:0; font:14px/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
   header, main { max-width:1600px; margin:auto; padding:22px 28px; }
@@ -15,7 +15,8 @@
   h3 { font-size:14px; margin:18px 0 7px; }
   p { margin:5px 0 12px; }
   .muted { color:var(--muted); }
-  .crumbs { margin:0 0 10px; }
+  .crumbs { margin:0 0 10px; display:flex; align-items:center; gap:6px; }
+  #theme-toggle { margin-left:auto; min-height:0; padding:4px 12px; border-radius:99px; color:var(--muted); font-size:13px; }
   .crumbs a { color:var(--accent); text-decoration:none; }
   .crumbs a:hover { text-decoration:underline; }
   #summary { display:flex; gap:22px; flex-wrap:wrap; margin:16px 0 4px; }
@@ -69,8 +70,26 @@
   @media(max-width:1000px) { .layout { grid-template-columns:minmax(0,1fr); } aside { max-width:100%; } }
   @media(max-width:520px) { header,main { padding:16px; } .toolbar>label { width:100%; } #root-select,#search { width:100%; } .graph-wrap { height:55vh; } }
 </style>
+<script>
+  // Light by default; the reader's choice is remembered in this browser and shared with the home page.
+  try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+</script>
 <header>
-  <p class="crumbs"><a href="index.html">← Project home</a> · <a href="blueprint/index.html">Blueprint</a></p>
+  <p class="crumbs"><a href="index.html">← Project home</a> · <a href="blueprint/index.html">Blueprint</a>
+    <button id="theme-toggle" type="button" aria-label="Switch between light and dark theme">Dark theme</button></p>
+  <script>
+    (function () {
+      var root = document.documentElement, button = document.getElementById("theme-toggle");
+      function label() { button.textContent = root.dataset.theme === "dark" ? "Light theme" : "Dark theme"; }
+      button.addEventListener("click", function () {
+        var dark = root.dataset.theme !== "dark";
+        if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+        label();
+      });
+      label();
+    })();
+  </script>
   <h1>Iterated traces in Lean <span id="project" hidden></span></h1>
   <p class="muted">Dependency explorer for the formalization of Campbell–Ponto, <em>Iterated traces in 2-categories and Lefschetz theorems</em> · targets on the left, prerequisites on the right</p>
   <div id="summary"></div>

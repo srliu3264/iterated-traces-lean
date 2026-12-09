@@ -1,0 +1,145 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory (Definition~\ref{def_symmetric_monoidal_bicategory})
+and let $A$ be a $2$-dualizable $0$-cell (Definition~\ref{def_2_dualizable}) with chosen data: the
+dual $A^{*}$, the coevaluation $C \colon I \to A \otimes A^{*}$, the evaluation
+$E \colon A^{*} \otimes A \to I$, the invertible triangle $2$-cells $\triangle_A$ and
+$\triangle_{A^{*}}$ of Definition~\ref{def_1_dualizable}, and dual pairs
+(Definition~\ref{def_dual_pair}) $(C, C^{*})$ and $(E, E^{*})$ with coevaluations and evaluations
+\[
+  I_C \colon U_I \Rightarrow C \odot C^{*}, \quad
+  P_C \colon C^{*} \odot C \Rightarrow U_{A \otimes A^{*}}, \quad
+  C_E \colon U_{A^{*} \otimes A} \Rightarrow E \odot E^{*}, \quad
+  L_E \colon E^{*} \odot E \Rightarrow U_I .
+\]
+We define $2$-cells $\triangle^{*}_A$ and $\triangle^{*}_{A^{*}}$, which play for the pair
+$(E^{*}, C^{*})$ the role that $\triangle_{A^{*}}$ and $\triangle_A$ play for $(C, E)$, together
+with $2$-cells in the opposite direction.
+
+\emph{Structure cells.} The associator $a$ and the unit equivalences $L$, $R$ of the monoidal
+structure (Definition~\ref{def_monoidal_bicategory}) are adjoint equivalences; we write
+$a = a_{A, A^{*}, A} \colon (A \otimes A^{*}) \otimes A \to A \otimes (A^{*} \otimes A)$, and
+$a^{-1}$, $L_A^{-1}$, $R_A^{-1}$ for the chosen adjoint inverses, with invertible units and counits
+\begin{align*}
+  u_a &\colon U_{(A \otimes A^{*}) \otimes A} \Rightarrow a \odot a^{-1}, &
+  u_L &\colon U_{I \otimes A} \Rightarrow L_A \odot L_A^{-1}, &
+  u_R &\colon U_{A \otimes I} \Rightarrow R_A \odot R_A^{-1}, \\
+  c_a &\colon a^{-1} \odot a \Rightarrow U_{A \otimes (A^{*} \otimes A)}, &
+  c_L &\colon L_A^{-1} \odot L_A \Rightarrow U_A, &
+  c_R &\colon R_A^{-1} \odot R_A \Rightarrow U_A .
+\end{align*}
+Thus $L_A^{-1} \dashv L_A$ is a dual pair with coevaluation $c_L^{-1}$ and evaluation $u_L^{-1}$,
+while $a \dashv a^{-1}$ and $R_A \dashv R_A^{-1}$ are dual pairs with $(u_a, c_a)$ and $(u_R, c_R)$.
+For a $0$-cell $Y$ the assignments $- \otimes Y$ and $Y \otimes -$ are pseudofunctors
+$\mathcal{B} \to \mathcal{B}$; the unit constraints of $- \otimes Y$ are the unit constraints
+$\iota_{X, Y} \colon U_X \otimes U_Y \Rightarrow U_{X \otimes Y}$ of $\otimes$, and its composition
+constraints are
+\[
+  (f \odot g) \otimes U_Y \xrightarrow{\ \mathrm{id} \otimes \mathfrak{r}_{U_Y}^{-1}\ }
+  (f \odot g) \otimes (U_Y \odot U_Y) \xrightarrow{\ \chi\ } (f \otimes U_Y) \odot (g \otimes U_Y),
+\]
+where $\chi$ is the composition constraint of $\otimes$; those of $Y \otimes -$ are
+$\iota_{Y, X}$ and $\chi \circ (\mathfrak{r}_{U_Y}^{-1} \otimes \mathrm{id})$. A pseudofunctor $F$
+carries a dual pair $(M, M^{*}, \eta, \varepsilon)$ to the dual pair $(FM, FM^{*})$ whose
+coevaluation is $F\eta$ preceded by the inverse unit constraint and followed by the composition
+constraint, and whose evaluation is $F\varepsilon$ preceded by the inverse composition constraint
+and followed by the unit constraint. Applying $- \otimes A$ to $(C, C^{*})$ and $A \otimes -$ to
+$(E, E^{*})$ gives dual pairs with
+\begin{align*}
+  \eta_C &\colon U_{I \otimes A} \Rightarrow (C \otimes U_A) \odot (C^{*} \otimes U_A), &
+  \varepsilon_C &\colon (C^{*} \otimes U_A) \odot (C \otimes U_A) \Rightarrow U_{(A \otimes A^{*}) \otimes A}, \\
+  \eta_E &\colon U_{A \otimes (A^{*} \otimes A)} \Rightarrow (U_A \otimes E) \odot (U_A \otimes E^{*}), &
+  \varepsilon_E &\colon (U_A \otimes E^{*}) \odot (U_A \otimes E) \Rightarrow U_{A \otimes I} .
+\end{align*}
+In what follows a $2$-cell applied to a block of consecutive factors of a composite $1$-cell is
+understood to be whiskered by the remaining factors, and the associators and unitors of
+$\mathcal{B}$ relating different bracketings are left implicit.
+
+\emph{The triangle on $U_A$.} Put
+\[
+  T_A = L_A^{-1} \odot (C \otimes U_A) \odot a \odot (U_A \otimes E) \odot R_A, \qquad
+  T^{*}_A = R_A^{-1} \odot (U_A \otimes E^{*}) \odot a^{-1} \odot (C^{*} \otimes U_A) \odot L_A,
+\]
+both in $\mathcal{B}(A, A)$; $T_A$ is the target of $\triangle_A$. The five dual pairs
+$L_A^{-1} \dashv L_A$, $(C \otimes U_A, C^{*} \otimes U_A)$, $a \dashv a^{-1}$,
+$(U_A \otimes E, U_A \otimes E^{*})$, $R_A \dashv R_A^{-1}$ compose to a dual pair
+$(T_A, T^{*}_A)$ with coevaluation and evaluation
+\begin{align*}
+  \eta_T &\colon U_A \xrightarrow{c_L^{-1}} L_A^{-1} \odot L_A
+    \xrightarrow{\eta_C} L_A^{-1} \odot (C \otimes U_A) \odot (C^{*} \otimes U_A) \odot L_A
+    \xrightarrow{u_a} \cdots \xrightarrow{\eta_E} \cdots \xrightarrow{u_R} T_A \odot T^{*}_A, \\
+  \varepsilon_T &\colon T^{*}_A \odot T_A \xrightarrow{u_L^{-1}} \cdots
+    \xrightarrow{\varepsilon_C} \cdots \xrightarrow{c_a} \cdots
+    \xrightarrow{\varepsilon_E} R_A^{-1} \odot R_A \xrightarrow{c_R} U_A,
+\end{align*}
+where each cell of $\eta_T$ is inserted at the unit $1$-cell in the middle of the preceding
+composite ($u_a$ between $C \otimes U_A$ and $C^{*} \otimes U_A$, then $\eta_E$ between $a$ and
+$a^{-1}$, then $u_R$ between $U_A \otimes E$ and $U_A \otimes E^{*}$), and each cell of
+$\varepsilon_T$ contracts the two middle factors ($L_A \odot L_A^{-1}$, then
+$(C^{*} \otimes U_A) \odot (C \otimes U_A)$, then $a^{-1} \odot a$, then
+$(U_A \otimes E^{*}) \odot (U_A \otimes E)$). The \emph{dual triangle $2$-cell} on $U_A$ is
+\[
+  \triangle^{*}_A \colon U_A \xrightarrow{\ \eta_T\ } T_A \odot T^{*}_A
+  \xrightarrow{\ \triangle_A^{-1} \odot T^{*}_A\ } U_A \odot T^{*}_A
+  \xrightarrow{\ \mathfrak{l}\ } T^{*}_A,
+\]
+and we write
+\[
+  (\triangle^{*}_A)^{-1} \colon T^{*}_A \xrightarrow{\ \mathfrak{r}^{-1}\ } T^{*}_A \odot U_A
+  \xrightarrow{\ T^{*}_A \odot \triangle_A\ } T^{*}_A \odot T_A
+  \xrightarrow{\ \varepsilon_T\ } U_A .
+\]
+
+\emph{The triangle on $U_{A^{*}}$.} Write $U' = U_{A^{*}}$ and
+$a' = a_{A^{*}, A, A^{*}} \colon (A^{*} \otimes A) \otimes A^{*} \to A^{*} \otimes (A \otimes A^{*})$,
+and let $u'_a, c'_a$, $u'_L, c'_L$, $u'_R, c'_R$ be the units and counits of the adjoint
+equivalences $a'$, $L_{A^{*}}$, $R_{A^{*}}$, typed as above. Applying $A^{*} \otimes -$ to
+$(C, C^{*})$ and $- \otimes A^{*}$ to $(E, E^{*})$ gives dual pairs
+$(U' \otimes C, U' \otimes C^{*})$ and $(E \otimes U', E^{*} \otimes U')$ with
+\begin{align*}
+  \eta'_C &\colon U_{A^{*} \otimes I} \Rightarrow (U' \otimes C) \odot (U' \otimes C^{*}), &
+  \varepsilon'_C &\colon (U' \otimes C^{*}) \odot (U' \otimes C) \Rightarrow U_{A^{*} \otimes (A \otimes A^{*})}, \\
+  \eta'_E &\colon U_{(A^{*} \otimes A) \otimes A^{*}} \Rightarrow (E \otimes U') \odot (E^{*} \otimes U'), &
+  \varepsilon'_E &\colon (E^{*} \otimes U') \odot (E \otimes U') \Rightarrow U_{I \otimes A^{*}} .
+\end{align*}
+Put
+\[
+  T'_{A^{*}} = R_{A^{*}}^{-1} \odot (U' \otimes C) \odot a'^{-1} \odot (E \otimes U') \odot L_{A^{*}},
+  \qquad
+  T^{*\prime}_{A^{*}} = L_{A^{*}}^{-1} \odot (E^{*} \otimes U') \odot a' \odot (U' \otimes C^{*}) \odot R_{A^{*}},
+\]
+both in $\mathcal{B}(A^{*}, A^{*})$; $T'_{A^{*}}$ is the target of $\triangle_{A^{*}}$. The dual
+pairs $R_{A^{*}}^{-1} \dashv R_{A^{*}}$ (with $c_R'^{-1}$, $u_R'^{-1}$),
+$(U' \otimes C, U' \otimes C^{*})$, $a'^{-1} \dashv a'$ (with $c_a'^{-1}$, $u_a'^{-1}$),
+$(E \otimes U', E^{*} \otimes U')$ and $L_{A^{*}} \dashv L_{A^{*}}^{-1}$ (with $u'_L$, $c'_L$)
+compose, in this order, to a dual pair $(T'_{A^{*}}, T^{*\prime}_{A^{*}})$ whose coevaluation
+$\eta'_T \colon U' \Rightarrow T'_{A^{*}} \odot T^{*\prime}_{A^{*}}$ is the successive insertion of
+$c_R'^{-1}$, $\eta'_C$, $c_a'^{-1}$, $\eta'_E$, $u'_L$ and whose evaluation
+$\varepsilon'_T \colon T^{*\prime}_{A^{*}} \odot T'_{A^{*}} \Rightarrow U'$ is the successive
+contraction by $u_R'^{-1}$, $\varepsilon'_C$, $u_a'^{-1}$, $\varepsilon'_E$, $c'_L$. The \emph{dual
+triangle $2$-cell} on $U_{A^{*}}$ is
+\[
+  \triangle^{*}_{A^{*}} \colon U' \xrightarrow{\ \eta'_T\ } T'_{A^{*}} \odot T^{*\prime}_{A^{*}}
+  \xrightarrow{\ \triangle_{A^{*}}^{-1} \odot T^{*\prime}_{A^{*}}\ } U' \odot T^{*\prime}_{A^{*}}
+  \xrightarrow{\ \mathfrak{l}\ } T^{*\prime}_{A^{*}},
+\]
+and we write
+\[
+  (\triangle^{*}_{A^{*}})^{-1} \colon T^{*\prime}_{A^{*}} \xrightarrow{\ \mathfrak{r}^{-1}\ }
+  T^{*\prime}_{A^{*}} \odot U'
+  \xrightarrow{\ T^{*\prime}_{A^{*}} \odot \triangle_{A^{*}}\ } T^{*\prime}_{A^{*}} \odot T'_{A^{*}}
+  \xrightarrow{\ \varepsilon'_T\ } U' .
+\]
+
+In the language of mates, $\triangle^{*}_A$ and $(\triangle^{*}_A)^{-1}$ are the conjugates of
+$\triangle_A^{-1}$ and of $\triangle_A$ under the dual pairs $(U_A, U_A)$ and $(T_A, T^{*}_A)$,
+and likewise on $U_{A^{*}}$. The notation $(\triangle^{*})^{-1}$ is justified by
+Lemma~\ref{lem_triangle_star_invertible}. With these $2$-cells,
+$(A, E^{*}, C^{*}, \triangle^{*}_{A^{*}}, \triangle^{*}_A)$ has the form of $1$-dualizability data
+for the $0$-cell $A^{*}$ with dual $A$ in the sense of Definition~\ref{def_1_dualizable}: the
+coevaluation is $E^{*} \colon I \to A^{*} \otimes A$, the evaluation is
+$C^{*} \colon A \otimes A^{*} \to I$, the first triangle $2$-cell is $\triangle^{*}_{A^{*}}$ with
+target $T^{*\prime}_{A^{*}}$, and the second is $\triangle^{*}_A$ with target $T^{*}_A$.
+
+The $2$-cells $\triangle^{*}_A$ and $(\triangle^{*}_A)^{-1}$ are those drawn in
+[CP, proof of Theorem 6.18], where the units and counits of $a$, $L$, $R$ and the constraints of
+$\otimes$ are suppressed; $\triangle^{*}_{A^{*}}$ and its inverse are their mirror images, which
+[CP] leaves implicit.

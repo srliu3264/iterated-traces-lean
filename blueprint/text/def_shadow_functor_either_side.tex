@@ -1,0 +1,76 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory}), with associator
+$a_{X,Y,Z} \colon (X \otimes Y) \otimes Z \to X \otimes (Y \otimes Z)$, unit equivalences
+$L_X \colon I \otimes X \to X$ and $R_X \colon X \otimes I \to X$ with chosen adjoint inverses
+$L_X^{-1}$, $R_X^{-1}$, and braiding $b_{X,Y} \colon X \otimes Y \to Y \otimes X$. For 1-cells
+$f \colon X \to X'$ and $g \colon Y \to Y'$ we write
+$b_{(f,g)} \colon (f \otimes g) \odot b_{X',Y'} \cong b_{X,Y} \odot (g \otimes f)$ for the
+pseudonaturality 2-cell of the braiding. A composite of 1-cells written without brackets is
+bracketed from the right.
+
+A \emph{side} is one of the two words \emph{lower} and \emph{upper}. Let $A$ be a 0-cell. A
+\emph{one-sided dualizability datum} of a given side for $A$ is a tuple
+$(A', C', E', \triangle, \triangle')$ consisting of a 0-cell $A'$, two 1-cells $C'$ and $E'$, and
+two invertible 2-cells $\triangle \colon U_A \Rightarrow T$ and
+$\triangle' \colon U_{A'} \Rightarrow T'$, where the \emph{triangle 1-cells} $T \colon A \to A$
+and $T' \colon A' \to A'$ are as follows.
+\begin{itemize}
+\item On the lower side, $C' \colon I \to A \otimes A'$ and $E' \colon A' \otimes A \to I$, and
+\begin{align*}
+  T &= L_A^{-1} \odot (C' \otimes U_A) \odot a_{A,A',A} \odot (U_A \otimes E') \odot R_A, \\
+  T' &= R_{A'}^{-1} \odot (U_{A'} \otimes C') \odot a^{-1}_{A',A,A'} \odot (E' \otimes U_{A'}) \odot L_{A'}.
+\end{align*}
+\item On the upper side, $C' \colon I \to A' \otimes A$ and $E' \colon A \otimes A' \to I$, and
+\begin{align*}
+  T &= R_A^{-1} \odot (U_A \otimes C') \odot a^{-1}_{A,A',A} \odot (E' \otimes U_A) \odot L_A, \\
+  T' &= L_{A'}^{-1} \odot (C' \otimes U_{A'}) \odot a_{A',A,A'} \odot (U_{A'} \otimes E') \odot R_{A'}.
+\end{align*}
+\end{itemize}
+A lower datum for $A$ is precisely the data $(A^{*}, C, E, \triangle_A, \triangle_{A^{*}})$ making
+$A$ a 1-dualizable 0-cell (Definition~\ref{def_1_dualizable}). If $A$ is 2-dualizable, then
+$(A^{*}, E^{*}, C^{*}, \triangle^{*}_A, \triangle^{*}_{A^{*}})$, with the dual triangle 2-cells of
+Definition~\ref{def_triangle_star}, is an upper datum for $A$.
+
+The \emph{shadow functor} of a one-sided dualizability datum is the functor
+$\operatorname{Sh}_A \colon \mathcal{B}(A, A) \to \mathcal{B}(I, I)$ given on a 1-cell
+$M \colon A \to A$ by
+\[
+  \operatorname{Sh}_A(M) =
+  \begin{cases}
+    C' \odot \bigl( (M \otimes U_{A'}) \odot (b_{A,A'} \odot E') \bigr) & \text{on the lower side,} \\
+    C' \odot \bigl( b_{A',A} \odot ((M \otimes U_{A'}) \odot E') \bigr) & \text{on the upper side,}
+  \end{cases}
+\]
+and on a 2-cell $\alpha \colon M \Rightarrow M'$ by whiskering
+$\alpha \otimes \mathrm{id}_{U_{A'}}$ with the same 1-cells, that is, by
+$C' \odot \bigl( (\alpha \otimes \mathrm{id}_{U_{A'}}) \odot (b_{A,A'} \odot E') \bigr)$ on the
+lower side and by
+$C' \odot \bigl( b_{A',A} \odot ((\alpha \otimes \mathrm{id}_{U_{A'}}) \odot E') \bigr)$ on the
+upper side. It is a functor, being the composite of the functor $M \mapsto (M, U_{A'})$, the
+action of the pseudofunctor $\otimes$ on hom-categories, and the functors of pre- and
+post-composition with the fixed 1-cells $C'$, $b$ and $E'$. The shadow functor does not involve
+the 2-cells $\triangle$ and $\triangle'$. The definition uses only the tensor product, the unit
+equivalences, the associator and the braiding of $\mathcal{B}$, and is read without change in
+the fully weak setting (Definition~\ref{def_braided_monoidal_bicategory_weak}).
+
+On the lower side this is the composite of [CP, proof of Proposition 6.11]; on the upper side,
+for the datum $(A^{*}, E^{*}, C^{*}, \triangle^{*}_A, \triangle^{*}_{A^{*}})$, it is the second
+shadow $\langle\!\langle M \rangle\!\rangle = E^{*} \odot b_{A^{*},A} \odot (M \otimes U_{A^{*}}) \odot C^{*}$
+of [CP, Theorem 6.18], in which the braiding precedes $M$.
+
+We say that the upper case of a statement is the \emph{mirror} of the lower case if it is
+obtained by reversing the order of all tensor factors and, correspondingly, exchanging $a$ with
+$a^{-1}$ (with arguments reversed), $L$ with $R$, the modifications $\lambda$ with $\rho$, $\mu$
+with itself (reindexed), the hexagon modifications $R$ with $S$, $b_{X,Y}$ with $b_{Y,X}$, and
+every pseudonaturality 2-cell with that of its mirror. The upper shadow functor is not the exact
+mirror of the lower one; the mirror is the functor
+\[
+  \operatorname{Sh}^{\circ}_A(M) = C' \odot (U_{A'} \otimes M) \odot b_{A',A} \odot E' ,
+\]
+in which $M$ sits in the second tensor factor and the braiding follows it. The two are related
+by the natural isomorphism
+$\beta \colon \operatorname{Sh}^{\circ}_A \cong \operatorname{Sh}_A$ obtained by whiskering the
+pseudonaturality 2-cell
+$b_{(U_{A'},M)} \colon (U_{A'} \otimes M) \odot b_{A',A} \cong b_{A',A} \odot (M \otimes U_{A'})$
+with $C'$ and $E'$, and mirror constructions are transported to $\operatorname{Sh}_A$ along
+$\beta$.

@@ -1,9 +1,9 @@
 \chapter{The shadow of a symmetric monoidal bicategory}
 \label{chap:shadow}
 
-Proposition 6.11 of the paper: if every 0-cell is 1-dualizable, the composite of the coevaluation, M tensored with a unit, the braiding and the evaluation is a shadow with values in B(I, I). The construction is made once for either of two mirror-image sides, because Theorem 6.18 needs a second shadow built from the other side.
+This chapter proves [CP, Proposition 6.11]: if every 0-cell of a symmetric monoidal bicategory is 1-dualizable, then the composite of the coevaluation, $M \otimes U$, the braiding and the evaluation defines a shadow with values in $\mathcal{B}(I, I)$. The construction is carried out for either of two mirror-image sides, because Theorem~\ref{thm_monoidal_to_umbra} requires a second shadow built from the other side.
 
-\begin{definition}[The shadow functor of a dualizable 0-cell]
+\begin{definition}[{The shadow functor of a dualizable 0-cell}]
   \label{def_shadow_functor_either_side}
   \lean{Cattrace.ShadowDatum.shadowFunctor}
   \leanok
@@ -21,7 +21,7 @@ T' is the triangle 1-cell of A'. The functors Sh\_A, the rearrangement γ and th
   {\small \textit{Source.} Campbell-Ponto: proof of Proposition 6.11, lines 1090-1106 ('the shadow of M is the following bicategorical composition', tikz with C, M, the crossing and E); PDF p. 20. Upper side: proof of Theorem 6.18, lines 1244-1257 and Figure 6.26(B) of the PDF (the second shadow ⟨⟨M⟩⟩). \textit{Lean module.} \texttt{Cattrace.Paper.ShadowEitherSide}.}
 \end{definition}
 
-\begin{definition}[The rearrangement isomorphism]
+\begin{definition}[{The rearrangement isomorphism}]
   \label{def_shadow_rearrangement_either_side}
   \lean{Cattrace.ShadowDatum.gammaLower, Cattrace.ShadowDatum.gammaUpper}
   \leanok
@@ -40,7 +40,7 @@ The composite κ\_\{R,S\}(M,N) ; σ\_\{R,S\}(M,N) ; κ\_\{S,R\}(N,M)\textasciici
   {\small \textit{Source.} Campbell-Ponto: proof of Proposition 6.11, Figure fig:shadow\_isomorphism (II-shadow\_isomorphism.tex, the arrow labelled γ between the nodes Z3 and Y3; PDF Figure 6.13, p. 21) and line 1111 ('All regions in these diagram commute by the naturality of the monoidal symmetry map and the unit maps'). The decomposition κ ; σ ; κ\textasciicircum{}\{-1\} and the necklace Φ are the agent's; the paper only labels the arrow.}
 \end{definition}
 
-\begin{definition}[The shadow isomorphism, both sides]
+\begin{definition}[{The shadow isomorphism, both sides}]
   \label{def_shadow_isomorphism_either_side}
   \lean{Cattrace.ShadowDatum.thetaLower, Cattrace.ShadowDatum.thetaUpper}
   \leanok
@@ -54,7 +54,7 @@ Remark on the bracketing: the figure's Z3 is drawn with the three boxes M, T\_S,
   {\small \textit{Source.} Campbell-Ponto: proof of Proposition 6.11, line 1107 ('The shadow isomorphism is defined in fig:shadow\_isomorphism') and Figure fig:shadow\_isomorphism (II-shadow\_isomorphism.tex: nodes Z2 = C ⊙ (M ⊙ N ⊗ U) ⊙ b ⊙ E, Z3 with the S-triangle inserted after M, Y3 with the R-triangle inserted after N inside the S-loop, X5 = ⟨N ⊙ M⟩; arrows △, γ, △\textasciicircum{}\{-1\}); PDF Figure 6.13, p. 21.}
 \end{definition}
 
-\begin{definition}[The shadow isomorphism, lower side]
+\begin{definition}[{The shadow isomorphism, lower side}]
   \label{def_shadow_isomorphism_either_side_lower}
   \lean{Cattrace.ShadowDatum.thetaLower}
   \leanok
@@ -68,7 +68,7 @@ Remark on the bracketing: the figure's Z3 is drawn with the three boxes M, T\_S,
   {\small \textit{Source.} Campbell-Ponto: proof of Proposition 6.11, line 1107 ('The shadow isomorphism is defined in fig:shadow\_isomorphism') and Figure fig:shadow\_isomorphism (II-shadow\_isomorphism.tex: nodes Z2 = C ⊙ (M ⊙ N ⊗ U) ⊙ b ⊙ E, Z3 with the S-triangle inserted after M, Y3 with the R-triangle inserted after N inside the S-loop, X5 = ⟨N ⊙ M⟩; arrows △, γ, △\textasciicircum{}\{-1\}); PDF Figure 6.13, p. 21. \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.ShadowIsomorphism}.}
 \end{definition}
 
-\begin{definition}[The shadow isomorphism, upper side]
+\begin{definition}[{The shadow isomorphism, upper side}]
   \label{def_shadow_isomorphism_either_side_upper}
   \lean{Cattrace.ShadowDatum.thetaUpper}
   \leanok
@@ -82,7 +82,7 @@ Remark on the bracketing: the figure's Z3 is drawn with the three boxes M, T\_S,
   {\small \textit{Source.} Campbell-Ponto: proof of Proposition 6.11, line 1107 ('The shadow isomorphism is defined in fig:shadow\_isomorphism') and Figure fig:shadow\_isomorphism (II-shadow\_isomorphism.tex: nodes Z2 = C ⊙ (M ⊙ N ⊗ U) ⊙ b ⊙ E, Z3 with the S-triangle inserted after M, Y3 with the R-triangle inserted after N inside the S-loop, X5 = ⟨N ⊙ M⟩; arrows △, γ, △\textasciicircum{}\{-1\}); PDF Figure 6.13, p. 21. \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.ShadowIsomorphismUpper}.}
 \end{definition}
 
-\begin{lemma}[The shadow axioms, lower side]
+\begin{lemma}[{The shadow axioms, lower side}]
   \label{lem_shadow_either_side_lower}
   \lean{Cattrace.ShadowDatum.shadowStructure}
   \leanok
@@ -116,7 +116,7 @@ INSTANCES: (lower) with the lower data (A\textasciicircum{}∨, C, E, △\_A, �
   {\small The proof also uses 4 further nodes of the project's dependency graph that this blueprint does not show: \texttt{lem\_shadow\_either\_side\_natural\_lower}, \texttt{lem\_shadow\_either\_side\_assoc\_lower}, \texttt{lem\_shadow\_either\_side\_unit\_lower}, \texttt{lem\_shadow\_either\_side\_unit\_left}.}
 \end{proof}
 
-\begin{proposition}[The shadow of a symmetric monoidal bicategory (paper: Proposition 6.11)]
+\begin{proposition}[{The shadow of a symmetric monoidal bicategory [CP, Proposition 6.11]}]
   \label{prop_shadow}
   \lean{Cattrace.shadowOfSymmetricMonoidal}
   \leanok
@@ -141,7 +141,7 @@ The construction (functors and shadow isomorphism) uses only the first triangle 
   \end{enumerate}
 \end{proof}
 
-\begin{proposition}[The paper's Proposition 6.11, fully weak form]
+\begin{proposition}[{[CP, Proposition 6.11], fully weak form}]
   \label{prop_shadow_weak}
   \lean{Cattrace.shadowOfSymmetricMonoidal_weak}
   \leanok

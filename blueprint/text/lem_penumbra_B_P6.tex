@@ -1,0 +1,77 @@
+In the situation of Lemma~\ref{lem_penumbra_B_P5}, square (P6) of Definition~\ref{def_penumbra}
+commutes for the functors of Definition~\ref{def_penumbra_functors_B} and the structure maps of
+Definition~\ref{def_penumbra_maps_B}: for every $M \in \mathcal{B}(A, A)$,
+\[
+  \Bigl( \langle\!\langle M \rangle\!\rangle \odot U_I
+  \xrightarrow{\langle\!\langle M \rangle\!\rangle \odot \iota_{\mathrm{csh}}}
+  \langle\!\langle M \rangle\!\rangle \odot \langle\!\langle U_A \rangle
+  \xrightarrow{\lambda_{\mathrm{dsh}}(M, U_A)}
+  \langle\!\langle M \odot U_A \rangle\!\rangle
+  \xrightarrow{\langle\!\langle \mathfrak{r}_M \rangle\!\rangle}
+  \langle\!\langle M \rangle\!\rangle \Bigr)
+  \;=\; \mathfrak{r}_{\langle\!\langle M \rangle\!\rangle},
+\]
+where $\mathfrak{r}_M \colon M \odot U_A \Rightarrow M$ is the right unitor of $\mathcal{B}$ at
+$M$ and $\mathfrak{r}_{\langle\!\langle M \rangle\!\rangle} \colon
+\langle\!\langle M \rangle\!\rangle \odot U_I \Rightarrow \langle\!\langle M \rangle\!\rangle$ is
+the right unitor of $\mathcal{B}(I, I)$ at $\langle\!\langle M \rangle\!\rangle$.
+%%PROOF
+We use the notation of Definition~\ref{def_penumbra_maps_B}: $X_f = f \otimes U_{A^{*}}$,
+$b' = b_{A^{*}, A}$, $\chi$ and $\iota_{A, A^{*}} \colon U_A \otimes U_{A^{*}} \Rightarrow
+U_{A \otimes A^{*}}$ are the composition and unit constraints of $\otimes$, and
+$\varphi_{f, g} \colon X_f \odot X_g \Rightarrow X_{f \odot g}$ is $\chi^{-1}$ followed by
+$\mathrm{id} \otimes \mathfrak{l}_{U_{A^{*}}}$. Put $V = E^{*} \odot b'$ and $W = V \odot X_M$, so
+that $\langle\!\langle M \rangle\!\rangle = W \odot C^{*}$. Associators of $\mathcal{B}$ are
+suppressed. Here $\iota_{\mathrm{csh}}$ creates $C \odot C^{*}$ behind the $C^{*}$ of
+$\langle\!\langle M \rangle\!\rangle$ and $\lambda_{\mathrm{dsh}}$ cancels $C^{*} \odot C$, so the
+other triangle identity of $(C, C^{*})$ applies.
+
+Let $u_0 \colon C^{*} \Rightarrow X_{U_A} \odot C^{*}$ be the composite
+$C^{*} \xrightarrow{\mathfrak{l}_{C^{*}}^{-1}} U_{A \otimes A^{*}} \odot C^{*}
+\xrightarrow{\iota_{A, A^{*}}^{-1} \odot C^{*}} X_{U_A} \odot C^{*}$. By the triangle axiom of
+$\mathcal{B}$, the unit 1-cell that $\iota_{\mathrm{csh}}$ inserts after $C$ may equally be
+inserted before $C^{*}$, so $\iota_{\mathrm{csh}}$ is $I_C \colon U_I \Rightarrow C \odot C^{*}$
+followed by $C \odot u_0$. In the left-hand composite, $u_0$ acts on the last factor of
+$W \odot C^{*} \odot C \odot C^{*}$ and $P_C$, the first step of $\lambda_{\mathrm{dsh}}(M, U_A)$,
+on the block $C^{*} \odot C$; by the interchange law $P_C$ may be applied first. The left-hand
+side then begins with the whiskering by $W$ of
+\[
+  C^{*} \odot U_I \xrightarrow{C^{*} \odot I_C} C^{*} \odot C \odot C^{*}
+  \xrightarrow{P_C \odot C^{*}} U_{A \otimes A^{*}} \odot C^{*} ,
+\]
+which by the triangle identity of the dual pair $(C, C^{*})$ (Definition~\ref{def_dual_pair})
+equals $\mathfrak{r}_{C^{*}}$ followed by $\mathfrak{l}_{C^{*}}^{-1}$. Next come
+$U_{A \otimes A^{*}} \odot u_0$ and the left unitor of $X_{U_A} \odot C^{*}$; by naturality of the
+left unitor, $\mathfrak{l}_{C^{*}}^{-1}$ followed by these two is $u_0$. Hence the left-hand side
+is
+\[
+  W \odot C^{*} \odot U_I \xrightarrow{W \odot \mathfrak{r}_{C^{*}}} W \odot C^{*}
+  \xrightarrow{W \odot u_0} W \odot X_{U_A} \odot C^{*}
+  \xrightarrow{\varphi_{M, U_A}} V \odot X_{M \odot U_A} \odot C^{*}
+  \xrightarrow{\langle\!\langle \mathfrak{r}_M \rangle\!\rangle} V \odot X_M \odot C^{*} .
+\]
+
+By the triangle axiom once more, the unit 1-cell inserted before $C^{*}$ by
+$\mathfrak{l}_{C^{*}}^{-1}$ is the one inserted after $X_M$ by $\mathfrak{r}_{X_M}^{-1}$. The last
+three arrows therefore compose to $V \odot \Phi \odot C^{*}$, where
+\[
+  \Phi \colon\;
+  X_M \xrightarrow{\mathfrak{r}_{X_M}^{-1}} X_M \odot U_{A \otimes A^{*}}
+  \xrightarrow{X_M \odot \iota_{A, A^{*}}^{-1}} X_M \odot X_{U_A}
+  \xrightarrow{\chi^{-1}} (M \odot U_A) \otimes (U_{A^{*}} \odot U_{A^{*}})
+  \xrightarrow{\mathrm{id} \otimes \mathfrak{l}_{U_{A^{*}}}} X_{M \odot U_A}
+  \xrightarrow{\mathfrak{r}_M \otimes \mathrm{id}} X_M .
+\]
+By functoriality of $\otimes$ on 2-cells the last two arrows compose to
+$\mathfrak{r}_M \otimes \mathfrak{l}_{U_{A^{*}}}$, which is
+$\mathfrak{r}_M \otimes \mathfrak{r}_{U_{A^{*}}}$ because the two unitors agree at a unit 1-cell.
+This is the image under $\otimes$ of the right unitor of the 1-cell $(M, U_{A^{*}})$ of
+$\mathcal{B} \times \mathcal{B}$, and the right unit axiom of the pseudofunctor $\otimes$ states
+that it equals
+\[
+  (M \odot U_A) \otimes (U_{A^{*}} \odot U_{A^{*}}) \xrightarrow{\chi} X_M \odot X_{U_A}
+  \xrightarrow{X_M \odot \iota_{A, A^{*}}} X_M \odot U_{A \otimes A^{*}}
+  \xrightarrow{\mathfrak{r}_{X_M}} X_M .
+\]
+Substituting, $\Phi = \mathrm{id}$. The left-hand side is thus $W \odot \mathfrak{r}_{C^{*}}$,
+which is $\mathfrak{r}_{W \odot C^{*}} = \mathfrak{r}_{\langle\!\langle M \rangle\!\rangle}$.

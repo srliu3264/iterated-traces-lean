@@ -1,0 +1,132 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory in the fully weak sense of
+Definition~\ref{def_symmetric_monoidal_bicategory_weak}, with unit 0-cell $I$. Let
+$T = \mathcal{B}(I, I)$ be the monoidal category of endomorphism 1-cells of $I$ under horizontal
+composition, with product $\odot$, unit $U_I$, and associator $\mathfrak{a}$ and unitors
+$\mathfrak{l}$, $\mathfrak{r}$ those of $\mathcal{B}$, and let
+$\gamma_{X,Y} \colon X \odot Y \Rightarrow Y \odot X$ be the Eckmann--Hilton symmetry: the
+invertible 2-cell built from the multiplication
+$\varphi(X, Y) = L^{\bullet}_I \odot (X \otimes Y) \odot R_I$ on $T$, the tensorator $\chi$ and
+unit constraint $\iota$ of $\otimes$, the pseudonaturality 2-cells of $L$ and $R$, the invertible
+2-cell $\upsilon \colon L_I \Rightarrow R_I$ obtained from the 2-unitors, and the unitors of
+$\mathcal{B}$. Then $(T, \odot, U_I, \gamma)$ is a symmetric monoidal category:
+\begin{enumerate}
+\item[(N)] $\gamma$ is natural in both variables;
+\item[(H1)] for all $X$, $Y$, $Z$, the composites
+  $(X \odot Y) \odot Z \xrightarrow{\mathfrak{a}} X \odot (Y \odot Z)
+  \xrightarrow{\gamma_{X, Y \odot Z}} (Y \odot Z) \odot X \xrightarrow{\mathfrak{a}}
+  Y \odot (Z \odot X)$ and
+  $(X \odot Y) \odot Z \xrightarrow{\gamma_{X,Y} \odot Z} (Y \odot X) \odot Z
+  \xrightarrow{\mathfrak{a}} Y \odot (X \odot Z) \xrightarrow{Y \odot \gamma_{X,Z}}
+  Y \odot (Z \odot X)$ are equal;
+\item[(H2)] for all $X$, $Y$, $Z$, the composites
+  $X \odot (Y \odot Z) \xrightarrow{\mathfrak{a}^{-1}} (X \odot Y) \odot Z
+  \xrightarrow{\gamma_{X \odot Y, Z}} Z \odot (X \odot Y) \xrightarrow{\mathfrak{a}^{-1}}
+  (Z \odot X) \odot Y$ and
+  $X \odot (Y \odot Z) \xrightarrow{X \odot \gamma_{Y,Z}} X \odot (Z \odot Y)
+  \xrightarrow{\mathfrak{a}^{-1}} (X \odot Z) \odot Y \xrightarrow{\gamma_{X,Z} \odot Y}
+  (Z \odot X) \odot Y$ are equal;
+\item[(S)] $X \odot Y \xrightarrow{\gamma_{X,Y}} Y \odot X \xrightarrow{\gamma_{Y,X}} X \odot Y$
+  is the identity for all $X$, $Y$.
+\end{enumerate}
+%%PROOF
+The argument is that of Eckmann and Hilton in the form given by Joyal and Street: $\gamma$ is the
+braiding attached to a multiplication on $T$, which gives (N), (H1) and (H2) from the monoidal
+structure of $\mathcal{B}$ alone, and the braiding of $\mathcal{B}$ identifies this multiplication
+with its opposite, which gives (S). No strictness is used; every cell below is part of the data of
+Definitions~\ref{def_monoidal_bicategory_weak} and \ref{def_braided_monoidal_bicategory_weak}.
+
+\emph{The multiplication.} Write $U = U_I$. The functor $\varphi \colon T \times T \to T$ carries
+isomorphisms
+\[
+  \varphi_2 \colon \varphi(X, Y) \odot \varphi(X', Y') \cong \varphi(X \odot X', Y \odot Y'),
+  \quad
+  \varphi_0 \colon U \cong \varphi(U, U),
+  \quad
+  \lambda^{\varphi}_Y \colon \varphi(U, Y) \cong Y,
+  \quad
+  \rho^{\varphi}_X \colon \varphi(X, U) \cong X .
+\]
+Here $\varphi_2$ is built from the 2-cell
+$R_I \odot L^{\bullet}_I \xrightarrow{\upsilon^{-1} \odot L^{\bullet}_I} L_I \odot L^{\bullet}_I
+\xrightarrow{\eta_L^{-1}} U_{I \otimes I}$ and the inverse tensorator; $\varphi_0$ from the counit
+$\varepsilon_L$ of the adjoint equivalence $L_I$, $\upsilon$ and $\iota^{-1}$; and
+$\lambda^{\varphi}$, $\rho^{\varphi}$ from the pseudonaturality 2-cells of $L$ and $R$,
+$\upsilon^{-1}$ and $\varepsilon_L$. These data form a multiplication on $(T, \odot, U)$ in the
+sense of [CG]: $\varphi$ is a strong monoidal functor for the componentwise monoidal structure of
+$T \times T$, and $\lambda^{\varphi}$, $\rho^{\varphi}$ are monoidal natural isomorphisms from
+$\varphi(U, -)$ and $\varphi(-, U)$ to the identity. The verification uses the pseudofunctor axioms
+of $\otimes$ for $\chi$ and $\iota$, the pseudonaturality axioms of $L$ and $R$, the triangle
+identities of the adjunction $L_I \dashv L^{\bullet}_I$ and of the adjunction
+$R_I \dashv L^{\bullet}_I$ transported along $\upsilon$, and the interchange law and coherence of
+$\mathcal{B}$.
+
+\emph{Naturality and the hexagons.} By Proposition 3 of Joyal and Street, Braided monoidal
+categories (see also [CG]), a multiplication $\varphi$ on a monoidal category determines a braiding
+$c^{\varphi}$, namely
+\begin{align*}
+  X \odot Y
+  &\xrightarrow{(\rho^{\varphi}_X)^{-1} \odot (\lambda^{\varphi}_Y)^{-1}}
+    \varphi(X, U) \odot \varphi(U, Y)
+    \xrightarrow{\varphi_2} \varphi(X \odot U, U \odot Y)
+    \xrightarrow{\varphi(\mathfrak{r}, \mathfrak{l})} \varphi(X, Y) \\
+  &\xrightarrow{\varphi(\mathfrak{l}^{-1}, \mathfrak{r}^{-1})} \varphi(U \odot X, Y \odot U)
+    \xrightarrow{\varphi_2^{-1}} \varphi(U, Y) \odot \varphi(X, U)
+    \xrightarrow{\lambda^{\varphi}_Y \odot \rho^{\varphi}_X} Y \odot X .
+\end{align*}
+This composite is $\gamma_{X,Y}$ by definition, so $\gamma$ is natural and satisfies both hexagon
+identities. This part uses only the monoidal structure of $\mathcal{B}$.
+
+\emph{The opposite multiplication.} Let $\varphi^{\mathrm{op}}(X, Y) = \varphi(Y, X)$, with
+$\varphi^{\mathrm{op}}_2$ obtained from $\varphi_2$ by exchanging the two variables and with the
+roles of $\lambda^{\varphi}$ and $\rho^{\varphi}$ exchanged. It is again a multiplication on $T$,
+and its braiding is the reverse of that of $\varphi$:
+$c^{\varphi^{\mathrm{op}}}_{X,Y} = (c^{\varphi}_{Y,X})^{-1}$.
+
+\emph{The comparison.} The hexagon modifications $S$ and $R$ of the braiding $b$ give invertible
+modifications with components
+\[
+  u_X \colon b_{I,X} \odot R_X \Rightarrow L_X, \qquad
+  \zeta_X \colon b_{X,I} \odot L_X \Rightarrow R_X ,
+\]
+respectively. Cancelling the equivalence $R_I$ on the right of
+$b_{I,I} \odot R_I \xrightarrow{u_I} L_I \xrightarrow{\upsilon} R_I
+\xrightarrow{\mathfrak{l}^{-1}} U_{I \otimes I} \odot R_I$ yields an invertible 2-cell
+$\beta_I \colon b_{I,I} \Rightarrow U_{I \otimes I}$. The two unit 2-cells are compatible at $I$:
+the composites
+\[
+  b_{I,I} \odot R_I \xrightarrow{u_I} L_I \xrightarrow{\upsilon} R_I
+  \qquad\text{and}\qquad
+  b_{I,I} \odot R_I \xrightarrow{b_{I,I} \odot \upsilon^{-1}} b_{I,I} \odot L_I
+  \xrightarrow{\zeta_I} R_I
+\]
+are equal, a coherence statement relating the two hexagon modifications at the unit; thus the same
+$\beta_I$ trivializes $b_{I,I}$ against both $u_I$ and $\zeta_I$. Put $\beta = \beta_I^{-1}$ and
+define $\tau_{X,Y} \colon \varphi(X, Y) \Rightarrow \varphi(Y, X)$ by whiskering with
+$L^{\bullet}_I$ on the left and $R_I$ on the right the composite
+\[
+  X \otimes Y \xrightarrow{\mathfrak{r}^{-1}} (X \otimes Y) \odot U_{I \otimes I}
+  \xrightarrow{(X \otimes Y) \odot \beta} (X \otimes Y) \odot b_{I,I}
+  \xrightarrow{b_{(X,Y)}} b_{I,I} \odot (Y \otimes X)
+  \xrightarrow{\beta^{-1} \odot (Y \otimes X)} U_{I \otimes I} \odot (Y \otimes X)
+  \xrightarrow{\mathfrak{l}} Y \otimes X ,
+\]
+which inserts $b_{I,I}$ behind $X \otimes Y$, slides it to the front by the pseudonaturality
+2-cell of $b$, and removes it. Then $\tau$ is a natural isomorphism
+$\varphi \Rightarrow \varphi^{\mathrm{op}}$, by the naturality of $b_{(f,g)}$ in 2-cells. It is
+compatible with the tensor constraints,
+$\varphi^{\mathrm{op}}_2 \circ (\tau_{X,Y} \odot \tau_{X',Y'}) = \tau_{X \odot X', Y \odot Y'} \circ
+\varphi_2$, by the composition axiom of the pseudonatural transformation $b$ together with the
+tensorators and the cancellation of $\beta$ against $\beta^{-1}$. It is compatible with the unit
+constraints, $\rho^{\varphi}_X \circ \tau_{U,X} = \lambda^{\varphi}_X$ and
+$\lambda^{\varphi}_X \circ \tau_{X,U} = \rho^{\varphi}_X$: the first follows from the modification
+axiom of $u$ and the normalization of $\beta$ by $u_I$, the second from the modification axiom of
+$\zeta$ and the normalization of $\beta$ by $\zeta_I$, which is where the compatibility of $u_I$
+and $\zeta_I$ enters.
+
+\emph{Conclusion.} An isomorphism of multiplications that is compatible with the tensor and unit
+constraints identifies their braidings, so $c^{\varphi} = c^{\varphi^{\mathrm{op}}}$. Hence
+\[
+  \gamma_{X,Y} = c^{\varphi}_{X,Y} = c^{\varphi^{\mathrm{op}}}_{X,Y} = \gamma_{Y,X}^{-1},
+\]
+which is (S). The argument for (S) uses the braiding with its pseudonaturality 2-cells and the
+hexagon modifications, but neither the syllepsis nor the symmetry axiom.

@@ -1,0 +1,26 @@
+A \emph{shadow} on a bicategory $\mathcal{B}$ valued in a category $\mathcal{T}$ consists of a functor
+\[
+  \langle {-} \rangle \colon \mathcal{B}(A, A) \to \mathcal{T}
+\]
+for every 0-cell $A$ of $\mathcal{B}$, together with isomorphisms
+\[
+  \theta = \theta_{M, N} \colon \langle M \odot N \rangle \to \langle N \odot M \rangle
+\]
+for all 1-cells $M \colon A \to B$ and $N \colon B \to A$, natural in $M$ and $N$, such that the
+following two conditions hold.
+\begin{enumerate}
+\item[(i)] For all 1-cells $M \colon A \to B$, $N \colon B \to C$ and $P \colon C \to A$, the
+composites
+\[
+  \langle (M \odot N) \odot P \rangle \xrightarrow{\theta_{M \odot N, P}} \langle P \odot (M \odot N) \rangle \xrightarrow{\langle \mathfrak{a}^{-1} \rangle} \langle (P \odot M) \odot N \rangle
+\]
+and
+\[
+  \langle (M \odot N) \odot P \rangle \xrightarrow{\langle \mathfrak{a} \rangle} \langle M \odot (N \odot P) \rangle \xrightarrow{\theta_{M, N \odot P}} \langle (N \odot P) \odot M \rangle
+  \xrightarrow{\langle \mathfrak{a} \rangle} \langle N \odot (P \odot M) \rangle \xrightarrow{\theta_{N, P \odot M}} \langle (P \odot M) \odot N \rangle
+\]
+agree.
+\item[(ii)] For every 1-cell $M \colon A \to A$, the composite
+$\langle M \odot U_A \rangle \xrightarrow{\theta_{M, U_A}} \langle U_A \odot M \rangle \xrightarrow{\langle \mathfrak{l} \rangle} \langle M \rangle$ equals $\langle \mathfrak{r} \rangle$, and the composite
+$\langle U_A \odot M \rangle \xrightarrow{\theta_{U_A, M}} \langle M \odot U_A \rangle \xrightarrow{\langle \mathfrak{r} \rangle} \langle M \rangle$ equals $\langle \mathfrak{l} \rangle$.
+\end{enumerate}

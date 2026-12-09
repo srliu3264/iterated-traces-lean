@@ -1,0 +1,15 @@
+Let $\mathcal{B}$ be a bicategory with a shadow $\langle {-} \rangle$ valued in a category $\mathcal{T}$
+(Definition~\ref{def_shadow}). Let $(M, N)$ be a dual pair of 1-cells $M \colon A \to B$ and
+$N \colon B \to A$ with coevaluation $\eta \colon U_A \Rightarrow M \odot N$ and evaluation
+$\varepsilon \colon N \odot M \Rightarrow U_B$ (Definition~\ref{def_dual_pair}), so that $N$ is left dualizable
+with left dual $M$. Let $P \colon A \to A$ and $Q \colon B \to B$ be 1-cells and
+$\varphi \colon N \odot P \Rightarrow Q \odot N$ a 2-cell. The \emph{twisted trace} of $\varphi$ with respect
+to $N$ is the morphism $\operatorname{tr}_N(\varphi) \colon \langle P \rangle \to \langle Q \rangle$ of $\mathcal{T}$ given by the composite
+\begin{align*}
+  \langle P \rangle &\xrightarrow{\langle \mathfrak{l}^{-1} \rangle} \langle U_A \odot P \rangle \xrightarrow{\langle \eta \odot P \rangle} \langle (M \odot N) \odot P \rangle
+        \xrightarrow{\langle \mathfrak{a} \rangle} \langle M \odot (N \odot P) \rangle \xrightarrow{\langle M \odot \varphi \rangle} \langle M \odot (Q \odot N) \rangle \\
+      &\xrightarrow{\theta_{M, Q \odot N}} \langle (Q \odot N) \odot M \rangle \xrightarrow{\langle \mathfrak{a} \rangle} \langle Q \odot (N \odot M) \rangle
+        \xrightarrow{\langle Q \odot \varepsilon \rangle} \langle Q \odot U_B \rangle \xrightarrow{\langle \mathfrak{r} \rangle} \langle Q \rangle .
+\end{align*}
+This is the counterpart of Definition~\ref{def_twisted_trace} for a left dualizable 1-cell; see
+the remark following [CP, Definition 2.14].

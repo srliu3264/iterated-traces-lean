@@ -1,0 +1,106 @@
+Let $\mathcal{B}$ be a symmetric monoidal bicategory
+(Definition~\ref{def_symmetric_monoidal_bicategory}) and let $A$ be a 2-dualizable 0-cell with
+chosen data (Definition~\ref{def_2_dualizable}). Let $\langle - \rangle$,
+$\langle\!\langle - \rangle\!\rangle$, $\langle\!\langle - \rangle$, $\langle - \rangle\!\rangle$
+be the functors of Definition~\ref{def_penumbra_functors_B}, let $\theta$ be the shadow isomorphism
+of $\langle - \rangle$ (Proposition~\ref{prop_shadow}), let $\gamma$ be the symmetry of
+$\mathcal{B}(I, I)$ (Definition~\ref{def_unit_endomorphism_category}), let
+$\kappa_{\mathrm{csh}}$ and $\lambda_{\mathrm{esh}}$ be the structure maps of
+Definition~\ref{def_penumbra_maps_B}, and let $\tau$ be the 3-fold twisting map of
+Definition~\ref{def_3_fold_twisting_map}. Then for all $M, N, P \in \mathcal{B}(A, A)$ the left
+composite of the umbra square of Definition~\ref{def_umbra},
+\[
+  \langle\!\langle (M \odot N) \odot P \rangle
+  \xrightarrow{\kappa_{\mathrm{csh}}} \langle M \odot N \rangle \odot \langle\!\langle P \rangle\!\rangle
+  \xrightarrow{\theta_{M,N} \odot \mathrm{id}} \langle N \odot M \rangle \odot \langle\!\langle P \rangle\!\rangle
+  \xrightarrow{\gamma} \langle\!\langle P \rangle\!\rangle \odot \langle N \odot M \rangle
+  \xrightarrow{\lambda_{\mathrm{esh}}} \langle P \odot (N \odot M) \rangle\!\rangle ,
+\]
+is equal to $\tau_{M,N,P}$.
+%%PROOF
+The proof is the diagram chase of [CP, Figure 7.2]: the outer boundary of that figure is the
+claim, and each of its 19 interior regions is shown to commute. We use the conventions of
+Definition~\ref{def_penumbra_maps_B}: a 1-cell $I \to I$ is a word in the factors $C$, $E$, $C^{*}$,
+$E^{*}$, the braidings $b = b_{A,A^{*}}$ and $b' = b_{A^{*},A}$, and $X_f = f \otimes U_{A^{*}}$,
+$Y_f = U_{A^{*}} \otimes f$; a 2-cell on a block of consecutive factors is whiskered by the
+identities of the others. Write $T_A$ and $T^{*}_A$ for the targets of $\triangle_A$ and of
+$\triangle^{*}_A$ (Definition~\ref{def_triangle_star}), and $Q = \langle\!\langle P \rangle\!\rangle$.
+
+\emph{Reduction.} By Definition~\ref{def_3_fold_twisting_map}, $\tau_{M,N,P}$ is the composite of
+five 2-cells, $\delta\delta$, $\gamma_1$, $(P_C)^2$, $\gamma_2$ and $\varepsilon^{-1}$, in this
+order. Here $\delta \colon U_A \Rightarrow T_A \odot T^{*}_A$ is $\triangle_A$ followed by
+$\triangle^{*}_A$ on the strand leaving $C$, the 2-cell $\delta\delta$ inserts $\delta$ between $M$ and $N$ and between $N$
+and $P$, the isomorphisms $\gamma_1$ and $\gamma_2$ are the two rearrangements, $(P_C)^2$
+cancels two adjacent pairs $C^{*} \odot C$, and $\varepsilon$ inserts $\triangle^{*}_A$ between $P$ and $N$ and $\triangle_A$ between
+$N$ and $M$. Since $\triangle_A$ and $\triangle^{*}_A$ are invertible
+(Lemma~\ref{lem_triangle_star_invertible}), so is $\varepsilon$, and it suffices to show that the
+left composite followed by $\varepsilon$ equals
+$\delta\delta$ followed by $\gamma_1$, $(P_C)^2$ and $\gamma_2$. Recall that $\kappa_{\mathrm{csh}}$
+splits $X_{(M \odot N) \odot P}$ and inserts $b \odot E \odot E^{*} \odot b'$ between
+$X_{M \odot N}$ and $X_P$ by the inverse syllepsis and $C_E$; that $\theta_{M,N}$ is the insertion
+of $\triangle_A$ between $M$ and $N$, the rearrangement isomorphism of
+Definition~\ref{def_shadow_rearrangement_either_side}, and the removal of $\triangle_A$ between
+$N$ and $M$ (Definition~\ref{def_shadow_isomorphism_either_side}); and that
+$\lambda_{\mathrm{esh}}$ cancels the adjacent pair $C^{*} \odot C$ by $P_C$ and then straightens
+the word by the tensorator, a pseudonaturality 2-cell of $b$, the syllepsis and a unitor.
+
+\emph{Families of rearrangements.} The isomorphisms $\gamma_1$ and $\gamma_2$ are composites of
+constraint 2-cells of $\mathcal{B}$, each natural in the 1-cells it transports. Hence the composite
+defining $\gamma_1$ makes sense with any 1-cell $Z$ in place of the copy of $T^{*}_A$ next to $P$,
+giving a family $\rho_Z$ natural in $Z$ with $\gamma_1 = \rho_{T^{*}_A}$; likewise $\gamma_2 =
+\sigma_{U_A}$ for a natural family $\sigma_Z$ indexed by the 1-cell on the strand segment before
+$M$. Naturality gives
+\[
+  \rho_{U_A} \text{ then } \triangle^{*}_A \;=\; \triangle^{*}_A \text{ then } \gamma_1,
+  \qquad
+  \sigma_{T_A} \text{ then } \triangle_A^{-1} \;=\; \triangle_A^{-1} \text{ then } \gamma_2 .
+\]
+
+\emph{Moving the triangle 2-cells.} The insertions of $\varepsilon$ and the removal of
+$\triangle_A$ at the end of $\theta$ are moved towards the source. Triangle 2-cells at disjoint
+strand segments commute with each other and with $P_C$ on a disjoint pair by the interchange law;
+they pass the symmetry $\gamma$ by its naturality in the first argument; they pass the cells of
+$\lambda_{\mathrm{esh}}$ after its $P_C$ by the naturality of the tensorator, of the
+pseudonaturality 2-cells of $b$ and of the unitors; and
+they pass $\kappa_{\mathrm{csh}}$ because its splitting is natural and its other cells act on a
+disjoint block. The rearrangement stage of $\theta$ passes $\gamma$ in the same way. It then
+meets the cancellation $P_C$ of $\lambda_{\mathrm{esh}}$, and here one shows that rearranging and
+then cancelling equals cancelling first and then applying a rearrangement $\mathrm{str}$ of the
+shorter word. For this the cells of the rearrangement that follow the opening of the word are
+read with an arbitrary 1-cell $Z$ in the slot occupied by the pair $C^{*} \odot C$; the resulting
+family is natural in $Z$, and is applied to $P_C \colon C^{*} \odot C \Rightarrow U_{A \otimes A^{*}}$.
+That the family at $Z = C^{*} \odot C$ is the original rearrangement follows from the composition
+axioms of the pseudonatural transformations $b$ and $L$ and of the pseudofunctor $\otimes$, and
+the modification axiom of the comparison $b_{I,X} \odot R_X \Rightarrow L_X$. After these steps
+the left composite followed by $\varepsilon$ reads: insert $\triangle_A$, $\triangle^{*}_A$
+between $M$ and $N$ and $\triangle_A$ after $N$; insert $b \odot E \odot E^{*} \odot b'$; apply
+$\gamma$; cancel by $P_C$; apply $\mathrm{str}$; remove the outer triangle by $\triangle_A^{-1}$.
+By the second identity above the last two cells become $\mathrm{str}$ followed by
+$\sigma_{T_A}^{-1}$, then $\triangle_A^{-1}$, then $\gamma_2$.
+
+\emph{The three remaining regions.} First, a pentagon: $\gamma$, then the cancellation $P_C$, then
+$\mathrm{str}$ and $\sigma_{T_A}^{-1}$, equals a rearrangement $\rho'$ followed by $P_C$ on the
+pair that $\rho'$ makes adjacent. Here $\rho'$ consists of the constraint cells of $\rho_{U_A}$, read with
+$b \odot E \odot E^{*} \odot b'$ on the pair of strands where $\kappa_{\mathrm{csh}}$ acts, followed
+by the syllepsis on the two pairs $b' \odot b$ that arise at its ends. Both sides are composites of
+constraint 2-cells of $\mathcal{B}$ and of $\gamma$ around one application of $P_C$; this is the
+one region that is not an instance of naturality or of the interchange law, and it is a separate
+compatibility between the families $\rho$ and $\sigma$, the symmetry of $\mathcal{B}(I, I)$, the
+rearrangement of $\theta$ and the straightening of $\lambda_{\mathrm{esh}}$. Second, the insertion
+of $b \odot E \odot E^{*} \odot b'$ followed by $\rho'$ equals $\rho_{U_A}$ followed by the
+insertion of $E \odot E^{*}$ by $C_E$: this is the naturality of those constraint cells in the 1-cell on that pair of strands,
+together with the
+symmetry axiom, by which the two 2-cells $b' \odot b \odot b' \Rightarrow b'$ given by the
+syllepsis agree. Third, after $P_C$ and $\triangle_A^{-1}$ on disjoint blocks are exchanged, the
+chase arrives at the square singled out in [CP]: $C_E$ followed by $\triangle_A^{-1}$ equals
+$\triangle^{*}_A$ followed by $P_C$. It is the image of the identity of
+Lemma~\ref{lem_dual_triangle_compare} under the pseudofunctor $- \otimes A^{*}$, whiskered by the
+rest of the word; a pseudofunctor preserves composition and whiskering up to its constraint
+cells, which are the same on both sides.
+
+\emph{Conclusion.} The composite is now the insertion of $\triangle_A$, $\triangle^{*}_A$,
+$\triangle_A$, then $\rho_{U_A}$, $\triangle^{*}_A$, $P_C$, $P_C$ and $\gamma_2$. By the first
+identity above $\rho_{U_A}$ followed by $\triangle^{*}_A$ is $\triangle^{*}_A$ followed by
+$\gamma_1$; the four insertions compose to $\delta\delta$ and the two cancellations to $(P_C)^2$,
+in either order by the interchange law. Hence the left composite followed by $\varepsilon$ equals
+$\tau_{M,N,P}$ followed by $\varepsilon$.

@@ -1,9 +1,9 @@
 \chapter{From a symmetric monoidal bicategory to an umbra}
 \label{chap:toumbra}
 
-Theorem 6.18 of the paper: if every 0-cell is 2-dualizable, the two shadows and two further families of functors form an umbra with values in B(I, I). The proof has three parts: the second shadow, the eight squares and the naturality of a penumbra, and the square of an umbra, which is proved by comparing both of its sides with one map, the 3-fold twisting map.
+This chapter proves [CP, Theorem 6.18]: if every 0-cell is 2-dualizable, the two shadows and two further families of functors form an umbra with values in $\mathcal{B}(I, I)$. The proof has three parts: the second shadow; the naturality of the structure maps of the penumbra and its eight squares; and the square of an umbra, which is proved by comparing each of its sides with the 3-fold twisting map.
 
-\begin{definition}[The dual triangle 2-cells]
+\begin{definition}[{The dual triangle 2-cells}]
   \label{def_triangle_star}
   \lean{Cattrace.TwoDualizableData.triangleStar}
   \leanok
@@ -31,7 +31,7 @@ Together, (A, E*, C*, △*\_\{A*\}, △*\_A) is 1-dualizability data for the 0-c
   {\small \textit{Source.} Campbell-Ponto: proof of Theorem 6.18, lines 1218-1219 ('If A is a 2-dualizable 0-cell there are maps as in Figure fig:dual\_triangle\_2'); Figure fig:dual\_triangle\_2 (II-dual\_triangle.tex: nodes A1 →I\_C B1 →C\_E B2 →△\textasciicircum{}\{-1\} B3 with the dashed arrow △*; II-dual\_triangle\_1.tex: A2 →△ B1 →P\_C B2 →L\_E A3 with the dashed arrow (△*)\textasciicircum{}\{-1\}); PDF Figure 6.23, p. 25 \textit{Lean module.} \texttt{Cattrace.Bicategory.Monoidal.TriangleStar}.}
 \end{definition}
 
-\begin{lemma}[The dual triangle 2-cells are invertible]
+\begin{lemma}[{The dual triangle 2-cells are invertible}]
   \label{lem_triangle_star_invertible}
   \lean{Cattrace.TwoDualizableData.triangleStar_inverse}
   \leanok
@@ -99,7 +99,7 @@ Hence (△*\_\{A*\})\textasciicircum{}\{-1\} ; △*\_\{A*\} = id\_\{T*'\_\{A*\}\
   {\small The proof also uses 3 further nodes of the project's dependency graph that this blueprint does not show: \texttt{lem\_triangle\_dual\_pair}, \texttt{lem\_triangle\_star\_conjugate}, \texttt{lem\_adjoint\_equivalence\_symm}.}
 \end{proof}
 
-\begin{lemma}[The second shadow]
+\begin{lemma}[{The second shadow}]
   \label{lem_dual_shadow}
   \lean{Cattrace.TwoDualizableData.dshShadowStructure}
   \leanok
@@ -136,7 +136,7 @@ Then Sh\_A(M) = E*\_A ⊙ (b\_\{A*,A\} ⊙ ((M ⊗ U\_\{A*\}) ⊙ C*\_A)) (brack
   {\small The proof also uses 1 further node of the project's dependency graph that this blueprint does not show: \texttt{lem\_shadow\_either\_side}.}
 \end{proof}
 
-\begin{lemma}[The second shadow, fully weak form]
+\begin{lemma}[{The second shadow, fully weak form}]
   \label{lem_dual_shadow_weak}
   \lean{Cattrace.TwoDualizableData.dshShadowStructure_weak}
   \leanok
@@ -190,7 +190,7 @@ This node meets the gap exactly there and nowhere else; prop\_shadow\_weak meets
   {\small The proof also uses 21 further nodes of the project's dependency graph that this blueprint does not show: \texttt{lem\_triangle\_dual\_pair}, \texttt{lem\_triangle\_star\_conjugate}, \texttt{def\_tensor\_with\_0\_cell}, \texttt{lem\_adjoint\_equivalence\_symm}, \texttt{def\_pseudonatural\_adjoint\_equivalence}, \texttt{lem\_shadow\_either\_side\_weak}, \texttt{lem\_shadow\_either\_side\_upper\_weak}, \texttt{def\_shadow\_functor\_upper\_transport}, \texttt{def\_shadow\_rearrangement\_either\_side\_upper}, \texttt{lem\_cyclic\_shift\_braiding\_compat\_mirror} and 11 more.}
 \end{proof}
 
-\begin{definition}[The four functors of the penumbra on B]
+\begin{definition}[{The four functors of the penumbra on $\mathcal{B}$}]
   \label{def_penumbra_functors_B}
   \lean{Cattrace.TwoDualizableData.sh}
   \leanok
@@ -208,7 +208,7 @@ Names: ⟨−⟩ = sh (tex macro sh), ⟨⟨−⟩⟩ = dsh (dsh), ⟨⟨−⟩ 
   {\small \textit{Source.} Campbell-Ponto: proof of Theorem 6.18, lines 1244-1262 (the second shadow as 'the bicategorical composition' E*, braiding, M, C*; 'There are two other bicategorical compositions defined using C, E and their duals that define functors B(A,A) → B(I,I). These two constructions as well as the two shadows defined above are compared in Figure fig:penumbra\_functors\_B. These define the four functors of a penumbra.'); Figure fig:penumbra\_functors\_B (II-four\_shadows.tex); PDF Figure 6.26 (A)-(D), p. 26; the first functor is the shadow of Proposition 6.11, lines 1090-1105 \textit{Lean module.} \texttt{Cattrace.Paper.PenumbraFunctorsB}.}
 \end{definition}
 
-\begin{definition}[The structure maps of the penumbra on B]
+\begin{definition}[{The structure maps of the penumbra on $\mathcal{B}$}]
   \label{def_penumbra_maps_B}
   \lean{Cattrace.TwoDualizableData.lambdaDsh}
   \leanok
@@ -226,7 +226,7 @@ Summary: the λ's and ι\_csh are built from the evaluation P\_C and the coevalu
   {\small \textit{Source.} Campbell-Ponto: proof of Theorem 6.18, lines 1262-1264 ('The maps are defined in Figure fig:penumbra\_maps\_B'); Figure fig:penumbra\_maps\_B (II-four\_shadows\_maps.tex, subfigures in the order rspl, luspl, uspl, spl, lspl, ruspl, iunit, ounit); PDF Figure 6.26 (E)-(L), p. 26; the names of the maps in STY-text.sty lines 55-62 and in Definition 5.1, lines 780-793 \textit{Lean module.} \texttt{Cattrace.Paper.PenumbraMapsB}.}
 \end{definition}
 
-\begin{lemma}[The structure maps are natural]
+\begin{lemma}[{The structure maps are natural}]
   \label{lem_penumbra_maps_B_natural}
   \lean{Cattrace.PenumbraFunctorsB.lambda_dsh_natural_left, Cattrace.PenumbraFunctorsB.lambda_dsh_natural_right, Cattrace.PenumbraFunctorsB.kappa_dsh_natural_left, Cattrace.PenumbraFunctorsB.kappa_dsh_natural_right, Cattrace.PenumbraFunctorsB.lambda_esh_natural_left, Cattrace.PenumbraFunctorsB.lambda_esh_natural_right, Cattrace.PenumbraFunctorsB.kappa_csh_natural_left, Cattrace.PenumbraFunctorsB.kappa_csh_natural_right, Cattrace.PenumbraFunctorsB.lambda_sh_natural_left, Cattrace.PenumbraFunctorsB.lambda_sh_natural_right, Cattrace.PenumbraFunctorsB.kappa_sh_natural_left, Cattrace.PenumbraFunctorsB.kappa_sh_natural_right}
   \leanok
@@ -292,7 +292,7 @@ Hence κ\_csh ; (⟨f⟩ ⊙ ⟨⟨g⟩⟩) = ⟨⟨f ⊙ g⟩ ; κ\_csh. Involv
   {\small The proof also uses 2 further nodes of the project's dependency graph that this blueprint does not show: \texttt{lem\_tensorator\_natural}, \texttt{lem\_braiding\_naturality\_2cell\_natural}.}
 \end{proof}
 
-\begin{lemma}[Penumbra square (P1)]
+\begin{lemma}[{Penumbra square (P1)}]
   \label{lem_penumbra_B_P1}
   \lean{Cattrace.TwoDualizableData.associativity_sh_B}
   \leanok
@@ -332,7 +332,7 @@ Correspondence with def\_penumbra\_maps\_B: (L1)-(L3) are [H1]-[H5] of κ\_csh (
   {\small The proof also uses 3 further nodes of the project's dependency graph that this blueprint does not show: \texttt{lem\_tensor\_interchange\_unit\_strand\_assoc}, \texttt{lem\_braiding\_naturality\_conjugate}, \texttt{def\_braided\_monoidal\_bicategory}.}
 \end{proof}
 
-\begin{lemma}[Penumbra square (P2)]
+\begin{lemma}[{Penumbra square (P2)}]
   \label{lem_penumbra_B_P2}
   \lean{Cattrace.TwoDualizableData.associativity_dsh}
   \leanok
@@ -379,7 +379,7 @@ Hence θ\_L = l\_\{b' ⊙ X\_P\}\textasciicircum{}\{-1\}, which proves the remai
   {\small The proof also uses 3 further nodes of the project's dependency graph that this blueprint does not show: \texttt{def\_braided\_monoidal\_bicategory}, \texttt{def\_sylleptic\_monoidal\_bicategory}, \texttt{lem\_tensor\_interchange\_unit\_strand\_assoc}.}
 \end{proof}
 
-\begin{lemma}[Penumbra square (P3)]
+\begin{lemma}[{Penumbra square (P3)}]
   \label{lem_penumbra_B_P3}
   \lean{Cattrace.TwoDualizableData.associativity_csh}
   \leanok
@@ -416,7 +416,7 @@ It remains to prove Φ\_L = Φ\_R.
   {\small The proof also uses 5 further nodes of the project's dependency graph that this blueprint does not show: \texttt{lem\_tensor\_interchange\_unit\_strand\_assoc}, \texttt{lem\_syllepsis\_insert\_either\_side}, \texttt{def\_tensor\_with\_0\_cell}, \texttt{def\_braided\_monoidal\_bicategory}, \texttt{def\_sylleptic\_monoidal\_bicategory}.}
 \end{proof}
 
-\begin{lemma}[Penumbra square (P4)]
+\begin{lemma}[{Penumbra square (P4)}]
   \label{lem_penumbra_B_P4}
   \lean{Cattrace.PenumbraFunctorsB.associativity_esh}
   \leanok
@@ -453,7 +453,7 @@ Finally ⟨a\_B\textasciicircum{}\{-1\}⟩⟩ = E* ◁ ((id\_U ⊗ a\textasciici
   {\small The proof also uses 2 further nodes of the project's dependency graph that this blueprint does not show: \texttt{lem\_tensor\_interchange\_unit\_strand\_assoc}, \texttt{lem\_braiding\_naturality\_2cell\_natural}.}
 \end{proof}
 
-\begin{lemma}[Penumbra square (P5)]
+\begin{lemma}[{Penumbra square (P5)}]
   \label{lem_penumbra_B_P5}
   \lean{Cattrace.PenumbraFunctorsB.left_unitality_sh}
   \leanok
@@ -487,7 +487,7 @@ Therefore Ψ'{}' = l⁻¹\_\{M ⊗ U\} ; l\_\{M ⊗ U\} = id\_\{M ⊗ U\}.
   \end{enumerate}
 \end{proof}
 
-\begin{lemma}[Penumbra square (P6)]
+\begin{lemma}[{Penumbra square (P6)}]
   \label{lem_penumbra_B_P6}
   \lean{Cattrace.PenumbraFunctorsB.right_unitality_dsh}
   \leanok
@@ -523,7 +523,7 @@ Claim, equation (P6) of def\_penumbra for every M ∈ B(A, A): (⟨⟨M⟩⟩ �
   {\small The proof also uses 1 further node of the project's dependency graph that this blueprint does not show: \texttt{lem\_tensor\_interchange\_unit\_strand\_unitor}.}
 \end{proof}
 
-\begin{lemma}[Penumbra square (P7)]
+\begin{lemma}[{Penumbra square (P7)}]
   \label{lem_penumbra_B_P7}
   \lean{Cattrace.PenumbraFunctorsB.right_unitality_sh}
   \leanok
@@ -568,7 +568,7 @@ Therefore LHS = (C ◁ (φ\textasciicircum{}\{-1\}\_\{M,U\_A\} ▷ (b ⊙ E))) ;
   {\small The proof also uses 2 further nodes of the project's dependency graph that this blueprint does not show: \texttt{lem\_braiding\_naturality\_2cell\_natural}, \texttt{def\_braided\_monoidal\_bicategory}.}
 \end{proof}
 
-\begin{lemma}[Penumbra square (P8)]
+\begin{lemma}[{Penumbra square (P8)}]
   \label{lem_penumbra_B_P8}
   \lean{Cattrace.PenumbraFunctorsB.left_unitality_dsh}
   \leanok
@@ -608,7 +608,7 @@ Hence ζ = id\_\{E*\} ▷ b = id\_\{E* ⊙ b\} (id\_whiskerRight), and ψ = E* �
   {\small The proof also uses 3 further nodes of the project's dependency graph that this blueprint does not show: \texttt{lem\_tensor\_interchange\_unit\_strand\_unitor}, \texttt{lem\_adjunction\_triangle\_explicit}, \texttt{lem\_braiding\_naturality\_2cell\_natural}.}
 \end{proof}
 
-\begin{definition}[The 3-fold twisting map]
+\begin{definition}[{The 3-fold twisting map}]
   \label{def_3_fold_twisting_map}
   \lean{Cattrace.TwoDualizableData.threeFoldTwistingMap}
   \leanok
@@ -626,7 +626,7 @@ The paper: 'In a monoidal bicategory the composite in Figure fig:symmetric\_shad
   {\small \textit{Source.} Campbell-Ponto: proof of Theorem 6.18, lines 1268-1272; Figure fig:symmetric\_shadow (II-symmetric\_shadow.tex: nodes B9 →△(△*)△(△)* C1 ↔γ C2 →(P\_C)\textasciicircum{}2 C4 ↔γ C5 ←(△*)△ Y6); PDF Figure 7.1, p. 27 \textit{Lean module.} \texttt{Cattrace.Paper.ThreeFoldTwistingMap}.}
 \end{definition}
 
-\begin{lemma}[The two triangle 2-cells are compatible]
+\begin{lemma}[{The two triangle 2-cells are compatible}]
   \label{lem_dual_triangle_compare}
   \lean{Cattrace.TwoDualizableData.dualTriangleCompare}
   \leanok
@@ -660,7 +660,7 @@ Only the monoidal structure of B is used, not the braiding. The statement is the
   {\small The proof also uses 5 further nodes of the project's dependency graph that this blueprint does not show: \texttt{lem\_triangle\_dual\_pair}, \texttt{lem\_duals\_compose}, \texttt{lem\_adjoint\_equivalence\_symm}, \texttt{def\_tensor\_with\_0\_cell}, \texttt{lem\_triangle\_star\_conjugate}.}
 \end{proof}
 
-\begin{lemma}[The left side of the umbra square is the 3-fold twisting map]
+\begin{lemma}[{The left side of the umbra square is the 3-fold twisting map}]
   \label{lem_left_composite_eq_3_fold_twisting}
   \lean{Cattrace.TwoDualizableData.leftComposite_eq_threeFoldTwistingMap}
   \leanok
@@ -729,7 +729,7 @@ By (F3), κ\_csh ; (△(△*)△ ▷ Q) = △(△*)△(B9 → B1) ; [H2]-[H5](B1
   {\small The proof also uses 21 further nodes of the project's dependency graph that this blueprint does not show: \texttt{def\_unit\_endomorphism\_symmetry}, \texttt{lem\_unit\_endomorphism\_symmetry\_via\_braiding}, \texttt{def\_sylleptic\_monoidal\_bicategory}, \texttt{def\_tensor\_with\_0\_cell}, \texttt{lem\_triangle\_dual\_pair}, \texttt{lem\_shadow\_either\_side}, \texttt{lem\_tensorator\_natural}, \texttt{lem\_unit\_endomorphism\_symmetric\_monoidal}, \texttt{lem\_left\_composite\_dual\_triangle\_bridge}, \texttt{lem\_braiding\_naturality\_2cell\_natural} and 11 more.}
 \end{proof}
 
-\begin{lemma}[The right side of the umbra square is the 3-fold twisting map]
+\begin{lemma}[{The right side of the umbra square is the 3-fold twisting map}]
   \label{lem_right_composite_eq_3_fold_twisting}
   \lean{Cattrace.TwoDualizableData.rightComposite_eq_threeFoldTwistingMap}
   \leanok
@@ -805,7 +805,7 @@ Hence R ; ε = δδ ; γ\_1 ; (P\_C)\textasciicircum{}2 ; γ\_2 = τ ; ε, and c
   {\small The proof also uses 23 further nodes of the project's dependency graph that this blueprint does not show: \texttt{lem\_right\_composite\_dual\_triangle\_bridge}, \texttt{lem\_right\_composite\_straightening\_bridge}, \texttt{lem\_slot\_family\_gamma1\_natural\_right}, \texttt{lem\_slot\_family\_gamma2\_natural\_right}, \texttt{def\_unit\_endomorphism\_symmetry}, \texttt{lem\_unit\_endomorphism\_symmetry\_via\_braiding}, \texttt{lem\_braiding\_naturality\_2cell\_natural}, \texttt{def\_sylleptic\_monoidal\_bicategory}, \texttt{def\_tensor\_with\_0\_cell}, \texttt{lem\_triangle\_dual\_pair} and 13 more.}
 \end{proof}
 
-\begin{lemma}[The umbra square for B]
+\begin{lemma}[{The umbra square for $\mathcal{B}$}]
   \label{lem_umbra_square_B}
   \lean{Cattrace.UmbraOfSymmetricMonoidal.big_square}
   \leanok
@@ -831,7 +831,7 @@ Claim: the diagram eq:big\_square of Definition 5.3 (def\_umbra, condition (2)) 
   \end{enumerate}
 \end{proof}
 
-\begin{lemma}[The umbra square for B, fully weak form]
+\begin{lemma}[{The umbra square for $\mathcal{B}$, fully weak form}]
   \label{lem_umbra_square_B_weak}
   \lean{Cattrace.UmbraOfSymmetricMonoidal.big_square_weak}
   \leanok
@@ -885,7 +885,7 @@ sorry  -{}- the named sorry the weak umbra carries (PLAN.md F2); theta\_weak dat
   {\small The proof also uses 6 further nodes of the project's dependency graph that this blueprint does not show: \texttt{def\_umbra\_square\_left\_normal\_form\_weak}, \texttt{def\_umbra\_square\_normal\_forms\_agree\_weak}, \texttt{def\_umbra\_square\_right\_normal\_form\_weak}, \texttt{lem\_umbra\_square\_left\_bridge\_closed\_weak}, \texttt{lem\_umbra\_square\_normal\_forms\_agree\_weak}, \texttt{lem\_umbra\_square\_right\_bridge\_closed\_weak}.}
 \end{proof}
 
-\begin{theorem}[A symmetric monoidal bicategory with 2-dualizable 0-cells carries an umbra (paper: Theorem 6.18)]
+\begin{theorem}[{A symmetric monoidal bicategory with 2-dualizable 0-cells carries an umbra [CP, Theorem 6.18]}]
   \label{thm_monoidal_to_umbra}
   \lean{Cattrace.umbraOfSymmetricMonoidal}
   \leanok
@@ -920,7 +920,7 @@ Composition is in diagrammatic order (M ⊙ N = 'M then N'); b is the braiding o
   \end{enumerate}
 \end{proof}
 
-\begin{theorem}[The paper's Theorem 6.18, fully weak form]
+\begin{theorem}[{[CP, Theorem 6.18], fully weak form}]
   \label{thm_monoidal_to_umbra_weak}
   \lean{Cattrace.UmbraOfSymmetricMonoidal.umbra_weak}
   \leanok

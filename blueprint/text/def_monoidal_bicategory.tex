@@ -1,0 +1,60 @@
+A \emph{quasistrict monoidal bicategory} is a monoidal bicategory
+$(\mathcal{B}, \otimes, I, a, L, R, \pi, \lambda, \mu, \rho)$ in the fully weak sense of
+Definition~\ref{def_monoidal_bicategory_weak}, with all of its data (D1)--(D8) and its axioms (A1),
+(U1)--(U4), that is moreover a Gray monoid in the sense of [SP, Definition 2.26]; that is, it
+satisfies the following normalizations. Here a 2-cell is said to be an identity when its source and
+target 1-cells are equal and it is the identity 2-cell of that 1-cell.
+\begin{enumerate}
+\item[(G1)] The bicategory $\mathcal{B}$ is a strict 2-category: its associator $\mathfrak{a}$ and
+  its unitors $\mathfrak{l}$, $\mathfrak{r}$ are identities.
+\item[(G2)] The tensor product is strictly associative and strictly unital, as equalities of
+  pseudofunctors (on 0-cells, 1-cells, 2-cells and constraint cells):
+  \[
+    \otimes \circ (\otimes \times 1_{\mathcal{B}}) = \otimes \circ (1_{\mathcal{B}} \times \otimes)
+    \colon \mathcal{B}^{3} \to \mathcal{B},
+    \qquad
+    \otimes \circ (I, 1_{\mathcal{B}}) = 1_{\mathcal{B}} = \otimes \circ (1_{\mathcal{B}}, I)
+    \colon \mathcal{B} \to \mathcal{B},
+  \]
+  where $\otimes \circ (I, 1_{\mathcal{B}})$ and $\otimes \circ (1_{\mathcal{B}}, I)$ are the
+  pseudofunctors $A \mapsto I \otimes A$ and $A \mapsto A \otimes I$. In particular
+  $(A \otimes B) \otimes C = A \otimes (B \otimes C)$ and $I \otimes A = A = A \otimes I$ for all
+  0-cells.
+\item[(G3)] The associator $a$ and the unitors $L$, $R$ are the identity pseudonatural adjoint
+  equivalences of the pseudofunctors identified in (G2): the components $a_{A,B,C}$, $L_A$, $R_A$
+  and the components of the adjoint inverses $a^{\bullet}$, $L^{\bullet}$, $R^{\bullet}$ are
+  identity 1-cells, and the naturality 2-cells, the units and the counits of the three adjoint
+  equivalences are identities.
+\item[(G4)] The pentagonator $\pi$ and the 2-unitors $\lambda$, $\mu$, $\rho$ are identity
+  modifications: for all 0-cells the source and target 1-cells of $\pi_{A,B,C,D}$, of
+  $\lambda_{A,B}$, of $\mu_{A,B}$ and of $\rho_{A,B}$ are equal, and these components are
+  identities.
+\item[(G5)] The pseudofunctor $\otimes$ is \emph{cubical}. First,
+  $U_A \otimes U_C = U_{A \otimes C}$ for all 0-cells $A$, $C$, and the unit constraint
+  $\iota_{A,C} \colon U_A \otimes U_C \cong U_{A \otimes C}$ is an identity. Second, the tensorator
+  \[
+    \chi_{(g,g'),(f,f')} \colon (g \odot f) \otimes (g' \odot f') \cong
+    (g \otimes g') \odot (f \otimes f')
+  \]
+  is an identity whenever $f$ or $g'$ is a unit 1-cell: for $g \colon X \to X'$,
+  $g' \colon Y \to Y'$ and $f' \colon Y' \to Y''$,
+  \[
+    (g \odot U_{X'}) \otimes (g' \odot f') = (g \otimes g') \odot (U_{X'} \otimes f')
+  \]
+  and $\chi_{(g,g'),(U_{X'},f')}$ is an identity; and for $g \colon X \to X'$,
+  $f \colon X' \to X''$ and $f' \colon Y \to Y'$,
+  \[
+    (g \odot f) \otimes (U_Y \odot f') = (g \otimes U_Y) \odot (f \otimes f')
+  \]
+  and $\chi_{(g,U_Y),(f,f')}$ is an identity.
+\end{enumerate}
+By (G1) and (G5), $(g \otimes g') \odot (U \otimes f') = g \otimes (g' \odot f')$,
+$(g \otimes U) \odot (f \otimes f') = (g \odot f) \otimes f'$, and every tensor product of 1-cells
+factors as $h \otimes k = (h \otimes U) \odot (U \otimes k)$. The only constraint cell of the
+monoidal structure that is not an identity is the tensorator $\chi_{(g,g'),(f,f')}$ for $f$ and $g'$
+not unit 1-cells, the interchanger of the Gray monoid.
+
+In the quasistrict setting, \emph{monoidal bicategory} always means a quasistrict monoidal
+bicategory. The monoidal bicategories of [CP, Definition 6.3], which follows [St], are the fully
+weak ones of Definition~\ref{def_monoidal_bicategory_weak}; a quasistrict monoidal bicategory is
+one of these by forgetting (G1)--(G5).

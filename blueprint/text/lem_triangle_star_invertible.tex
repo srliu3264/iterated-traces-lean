@@ -1,0 +1,89 @@
+Let $A$ be a $2$-dualizable $0$-cell of a symmetric monoidal bicategory $\mathcal{B}$
+(Definitions~\ref{def_symmetric_monoidal_bicategory} and~\ref{def_2_dualizable}), with the chosen
+data and the notation of Definition~\ref{def_triangle_star}.
+\begin{enumerate}
+\item[(a)] The $2$-cells $\triangle^{*}_A \colon U_A \Rightarrow T^{*}_A$ and
+  $(\triangle^{*}_A)^{-1} \colon T^{*}_A \Rightarrow U_A$ are mutually inverse:
+  \[
+    (\triangle^{*}_A)^{-1} \circ \triangle^{*}_A = \mathrm{id}_{U_A}, \qquad
+    \triangle^{*}_A \circ (\triangle^{*}_A)^{-1} = \mathrm{id}_{T^{*}_A} .
+  \]
+\item[(b)] The $2$-cells $\triangle^{*}_{A^{*}} \colon U_{A^{*}} \Rightarrow T^{*\prime}_{A^{*}}$ and
+  $(\triangle^{*}_{A^{*}})^{-1} \colon T^{*\prime}_{A^{*}} \Rightarrow U_{A^{*}}$ are mutually
+  inverse.
+\end{enumerate}
+Consequently $(A, E^{*}, C^{*}, \triangle^{*}_{A^{*}}, \triangle^{*}_A)$ is $1$-dualizability data
+for the $0$-cell $A^{*}$ with dual $A$ (Definition~\ref{def_1_dualizable}), both of its triangle
+$2$-cells being invertible.
+
+Part (a) is stated in [CP, proof of Theorem 6.18], where the first of the two equations is proved
+by a diagram and the second is asserted; part (b) is the mirror image of (a).
+%%PROOF
+The $2$-cells $\triangle^{*}_A$ and $(\triangle^{*}_A)^{-1}$ are the conjugates of the mutually
+inverse $2$-cells $\triangle_A^{-1}$ and $\triangle_A$ under the dual pairs $(U_A, U_A)$ and
+$(T_A, T^{*}_A, \eta_T, \varepsilon_T)$, and conjugation is compatible with composition and
+identities. We spell this out. Write $T = T_A$, $T^{*} = T^{*}_A$, $U = U_A$ and
+$\triangle = \triangle_A$.
+
+\emph{First composite.} By definition, $(\triangle^{*}_A)^{-1} \circ \triangle^{*}_A$ is
+\[
+  U \xrightarrow{\eta_T} T \odot T^{*} \xrightarrow{\triangle^{-1} \odot T^{*}} U \odot T^{*}
+  \xrightarrow{\mathfrak{r}^{-1} \circ\, \mathfrak{l}} T^{*} \odot U
+  \xrightarrow{T^{*} \odot \triangle} T^{*} \odot T \xrightarrow{\varepsilon_T} U .
+\]
+The cells $\eta_T$ and $\triangle$ act on different factors of $U \odot U$, as do
+$\triangle^{-1}$ and $\triangle$ on $T \odot T^{*} \odot U$, and $\triangle^{-1}$ and
+$\varepsilon_T$ on $T \odot T^{*} \odot T$. By the interchange law and the naturality of the
+unitors, $\triangle$ may therefore be applied first and $\triangle^{-1}$ last, and the composite
+equals
+\[
+  U \xrightarrow{\triangle} T \xrightarrow{\mathfrak{l}^{-1}} U \odot T
+  \xrightarrow{\eta_T \odot T} (T \odot T^{*}) \odot T \xrightarrow{\mathfrak{a}}
+  T \odot (T^{*} \odot T) \xrightarrow{T \odot \varepsilon_T} T \odot U
+  \xrightarrow{\mathfrak{r}} T \xrightarrow{\triangle^{-1}} U .
+\]
+The middle part $T \Rightarrow T$ is one of the two zigzag composites of the dual pair
+$(T, T^{*})$, hence the identity. Concretely, since $(T, T^{*})$ is the composite of five dual
+pairs, this triangle identity reduces by the interchange law to those of the factors: the
+insertion $u_a$ followed by the contraction $c_a$ is the identity of $a$ by the triangle identity
+of $a \dashv a^{-1}$; on the factors $L_A^{-1}$ and $R_A$ one uses the triangle identities of
+$L_A^{-1} \dashv L_A$ and $R_A \dashv R_A^{-1}$; on $C \otimes U_A$ the cells $\eta_C$ then
+$\varepsilon_C$ cancel by the triangle identity of $(C, C^{*})$ transported along $- \otimes A$;
+and on $U_A \otimes E$ the cells $\eta_E$ then $\varepsilon_E$ cancel by the triangle identity of
+$(E, E^{*})$ transported along $A \otimes -$. The composite is thus
+$\triangle^{-1} \circ \triangle = \mathrm{id}_{U}$, as $\triangle_A$ is invertible.
+
+\emph{Second composite.} The composite $\triangle^{*}_A \circ (\triangle^{*}_A)^{-1}$ is
+\[
+  T^{*} \xrightarrow{\mathfrak{r}^{-1}} T^{*} \odot U \xrightarrow{T^{*} \odot \triangle}
+  T^{*} \odot T \xrightarrow{\varepsilon_T} U \xrightarrow{\eta_T} T \odot T^{*}
+  \xrightarrow{\triangle^{-1} \odot T^{*}} U \odot T^{*} \xrightarrow{\mathfrak{l}} T^{*} .
+\]
+By the interchange law, $\eta_T$ may be applied before $\varepsilon_T$, to a unit factor on the
+right of $T^{*} \odot T$, and then $\triangle^{-1}$ may be applied before $\varepsilon_T$ as well.
+After these exchanges $\triangle$ acts on the unit factor and $\triangle^{-1}$ on the adjacent
+factor $T$ of $T^{*} \odot U \odot T \odot T^{*}$, the result being
+$T^{*} \odot T \odot U \odot T^{*}$. By the naturality of the unitors their joint effect on
+$U \odot T \cong T \cong T \odot U$ is the composite
+$T \xrightarrow{\triangle^{-1}} U \xrightarrow{\triangle} T$, which is the identity because
+$\triangle_A$ is invertible. What remains is
+\[
+  T^{*} \xrightarrow{\mathfrak{r}^{-1}} T^{*} \odot U \xrightarrow{T^{*} \odot \eta_T}
+  T^{*} \odot (T \odot T^{*}) \xrightarrow{\mathfrak{a}^{-1}} (T^{*} \odot T) \odot T^{*}
+  \xrightarrow{\varepsilon_T \odot T^{*}} U \odot T^{*} \xrightarrow{\mathfrak{l}} T^{*},
+\]
+the other zigzag composite of $(T, T^{*})$, which is the identity by the second triangle
+identities of the same five dual pairs.
+
+\emph{Part (b).} The argument is the same with $\triangle_{A^{*}}$, $T'_{A^{*}}$,
+$T^{*\prime}_{A^{*}}$, $\eta'_T$, $\varepsilon'_T$ in place of $\triangle_A$, $T_A$, $T^{*}_A$,
+$\eta_T$, $\varepsilon_T$: the two $2$-cells are the conjugates of $\triangle_{A^{*}}^{-1}$ and
+$\triangle_{A^{*}}$ under $(U_{A^{*}}, U_{A^{*}})$ and $(T'_{A^{*}}, T^{*\prime}_{A^{*}})$, the
+interchange arguments are unchanged, and the zigzag composites of
+$(T'_{A^{*}}, T^{*\prime}_{A^{*}})$ are identities by the triangle identities of
+$R_{A^{*}}^{-1} \dashv R_{A^{*}}$, of $(C, C^{*})$ transported along $A^{*} \otimes -$, of
+$a'^{-1} \dashv a'$, of $(E, E^{*})$ transported along $- \otimes A^{*}$, and of
+$L_{A^{*}} \dashv L_{A^{*}}^{-1}$.
+
+The final assertion follows from (a) and (b) and the typing recorded at the end of
+Definition~\ref{def_triangle_star}.

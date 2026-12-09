@@ -1,0 +1,86 @@
+In the situation of Lemma~\ref{lem_penumbra_B_P5}, square (P7) of Definition~\ref{def_penumbra}
+commutes for the functors of Definition~\ref{def_penumbra_functors_B} and the structure maps of
+Definition~\ref{def_penumbra_maps_B}: for every $M \in \mathcal{B}(A, A)$,
+\[
+  \Bigl( \langle M \odot U_A \rangle
+  \xrightarrow{\kappa_{\mathrm{sh}}(M, U_A)}
+  \langle M \rangle \odot \langle U_A \rangle\!\rangle
+  \xrightarrow{\langle M \rangle \odot \iota_{\mathrm{esh}}}
+  \langle M \rangle \odot U_I
+  \xrightarrow{\mathfrak{r}_{\langle M \rangle}}
+  \langle M \rangle \Bigr)
+  \;=\; \langle \mathfrak{r}_M \rangle,
+\]
+where $\mathfrak{r}_M \colon M \odot U_A \Rightarrow M$ is the right unitor of $\mathcal{B}$ at
+$M$ and $\mathfrak{r}_{\langle M \rangle}$ is the right unitor of $\mathcal{B}(I, I)$ at
+$\langle M \rangle$.
+%%PROOF
+We use the notation of Definition~\ref{def_penumbra_maps_B}: $X_f = f \otimes U_{A^{*}}$,
+$Y_f = U_{A^{*}} \otimes f$, $b = b_{A, A^{*}}$, $\chi$ and $\iota$ are the composition and unit
+constraints of $\otimes$, $\varphi_{f, g}^{-1} \colon X_{f \odot g} \Rightarrow X_f \odot X_g$ is
+$\mathrm{id} \otimes \mathfrak{l}_{U_{A^{*}}}^{-1}$ followed by $\chi$, and
+$b_{(g, U_{A^{*}})} \colon X_g \odot b \Rightarrow b \odot Y_g$ is the pseudonaturality 2-cell of
+the braiding. Associators of $\mathcal{B}$ are suppressed. The idea is that
+$\kappa_{\mathrm{sh}}$ creates $E \odot E^{*}$ in front of the $E$ of the word and
+$\iota_{\mathrm{esh}}$ cancels $E^{*} \odot E$, so that a triangle identity of the dual pair
+$(E, E^{*})$ applies; the rest is unit coherence for $b$ and for $\otimes$.
+
+Put $Y = Y_{U_A} \odot E$ and let $\psi \colon Y \Rightarrow E$ be the composite
+$Y_{U_A} \odot E \xrightarrow{\iota_{A^{*}, A} \odot E} U_{A^{*} \otimes A} \odot E
+\xrightarrow{\mathfrak{l}_E} E$, so that $\iota_{\mathrm{esh}}$ is $E^{*} \odot \psi$ followed by
+$L_E \colon E^{*} \odot E \Rightarrow U_I$. Put $X = C \odot X_M \odot b$, so that
+$\langle M \rangle = X \odot E$. The first two steps of $\kappa_{\mathrm{sh}}(M, U_A)$ are
+$\varphi_{M, U_A}^{-1}$ and $b_{(U_A, U_{A^{*}})}$, and they lead to $X \odot Y$. Its last two steps
+insert a unit 1-cell after $b$ and apply $C_E$ to it; by the triangle axiom of $\mathcal{B}$ this
+unit may be inserted by $\mathfrak{l}_Y^{-1}$ instead. Since moreover
+$\mathfrak{r}_{X \odot E} = X \odot \mathfrak{r}_E$, the remainder of the left-hand side is the
+whiskering by $X$ of
+\[
+  Y \xrightarrow{\mathfrak{l}_Y^{-1}} U_{A^{*} \otimes A} \odot Y
+  \xrightarrow{C_E \odot Y} E \odot E^{*} \odot Y
+  \xrightarrow{E \odot E^{*} \odot \psi} E \odot E^{*} \odot E
+  \xrightarrow{E \odot L_E} E \odot U_I \xrightarrow{\mathfrak{r}_E} E .
+\]
+By the interchange law $\psi$ may be applied before $C_E$, and by naturality of the left unitor
+$\mathfrak{l}_Y^{-1}$ followed by $U_{A^{*} \otimes A} \odot \psi$ is $\psi$ followed by
+$\mathfrak{l}_E^{-1}$. The displayed composite is therefore $\psi$ followed by
+\[
+  E \xrightarrow{\mathfrak{l}_E^{-1}} U_{A^{*} \otimes A} \odot E
+  \xrightarrow{C_E \odot E} E \odot E^{*} \odot E
+  \xrightarrow{E \odot L_E} E \odot U_I \xrightarrow{\mathfrak{r}_E} E ,
+\]
+which is the identity by the triangle identity of the dual pair $(E, E^{*})$ with coevaluation
+$C_E$ and evaluation $L_E$ (Definition~\ref{def_dual_pair}). The left-hand side is thus
+\[
+  C \odot X_{M \odot U_A} \odot b \odot E \xrightarrow{\varphi_{M, U_A}^{-1}}
+  C \odot X_M \odot X_{U_A} \odot b \odot E \xrightarrow{b_{(U_A, U_{A^{*}})}}
+  C \odot X_M \odot b \odot Y_{U_A} \odot E \xrightarrow{X \odot \psi}
+  C \odot X_M \odot b \odot E .
+\]
+
+By the triangle axiom, the unitor $\mathfrak{l}_E$ in $\psi$ may be replaced by $\mathfrak{r}_b$,
+so the last two arrows are the whiskering by $C \odot X_M$ and $E$ of
+\[
+  X_{U_A} \odot b \xrightarrow{b_{(U_A, U_{A^{*}})}} b \odot Y_{U_A}
+  \xrightarrow{b \odot \iota_{A^{*}, A}} b \odot U_{A^{*} \otimes A} \xrightarrow{\mathfrak{r}_b} b .
+\]
+The unit axiom of the pseudonatural transformation $b$ at the 0-cell $(A, A^{*})$ of
+$\mathcal{B} \times \mathcal{B}$ identifies this with
+$X_{U_A} \odot b \xrightarrow{\iota_{A, A^{*}} \odot b} U_{A \otimes A^{*}} \odot b
+\xrightarrow{\mathfrak{l}_b} b$. Applying the triangle axiom again to replace $\mathfrak{l}_b$ by
+$\mathfrak{r}_{X_M}$, the left-hand side becomes $C \odot \Phi \odot b \odot E$ with
+\[
+  \Phi \colon\;
+  X_{M \odot U_A} \xrightarrow{\varphi_{M, U_A}^{-1}} X_M \odot X_{U_A}
+  \xrightarrow{X_M \odot \iota_{A, A^{*}}} X_M \odot U_{A \otimes A^{*}}
+  \xrightarrow{\mathfrak{r}_{X_M}} X_M .
+\]
+The right unit axiom of the pseudofunctor $\otimes$ at the 1-cell $(M, U_{A^{*}})$ of
+$\mathcal{B} \times \mathcal{B}$ states that $\chi$ followed by $X_M \odot \iota_{A, A^{*}}$ and
+$\mathfrak{r}_{X_M}$ equals $\mathfrak{r}_M \otimes \mathfrak{r}_{U_{A^{*}}}$. Hence $\Phi$ is
+$\mathrm{id} \otimes \mathfrak{l}_{U_{A^{*}}}^{-1}$ followed by
+$\mathfrak{r}_M \otimes \mathfrak{r}_{U_{A^{*}}}$, which is $\mathfrak{r}_M \otimes \mathrm{id}$ by
+functoriality of $\otimes$ on 2-cells and the equality of the two unitors at a unit 1-cell. The
+left-hand side is therefore $C \odot (\mathfrak{r}_M \otimes \mathrm{id}) \odot b \odot E
+= \langle \mathfrak{r}_M \rangle$. The dual pair $(C, C^{*})$ and the syllepsis play no part in
+the argument.
